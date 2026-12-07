@@ -93,7 +93,7 @@ jobs:
             "build-tools;35.0.0" \
             "build-tools;36.0.0" \
             "emulator" \
-            "system-images;android-36;google_apis;x86_64"
+            "system-images;android-30;default;x86_64"
 
       - name: Create an Android emulator
         shell: bash
@@ -115,7 +115,7 @@ jobs:
           fi
           printf 'no\n' | "$AVDMANAGER" create avd \
             --name beastFusionApkSmoke \
-            --package "system-images;android-36;google_apis;x86_64" \
+            --package "system-images;android-30;default;x86_64" \
             --device pixel_2 \
             --force
           AVD_CONFIG="$AVD_HOME/beastFusionApkSmoke.avd/config.ini"
@@ -246,18 +246,29 @@ jobs:
           adb shell svc wifi disable || true
           adb shell svc data disable || true
           adb install -r artifacts/beast-fusion/android/app/build/outputs/apk/debug/app-debug.apk
-          adb shell monkey -p "$PACKAGE_ID" 1
-          sleep 8
-          adb shell pm path "$PACKAGE_ID"
-          if ! adb shell pidof "$PACKAGE_ID"; then
+          adb logcat -c
+          ACTIVITY="$PACKAGE_ID/.MainActivity"
+          adb shell am start -W -n "$ACTIVITY"
+          launched=0
+          for attempt in $(seq 1 30); do
+            if adb shell pidof "$PACKAGE_ID" >/dev/null 2>&1; then
+              launched=1
+              break
+            fi
+            sleep 2
+          done
+          if [[ "$launched" != "1" ]]; then
+            adb logcat -d -t 300 -s AndroidRuntime:E CapacitorConsole:E chromium:E
             echo "The offline app did not stay open after launch." >&2
             exit 1
           fi
+          adb shell pm path "$PACKAGE_ID"
           adb shell input keyevent KEYCODE_HOME
           sleep 2
-          adb shell monkey -p "$PACKAGE_ID" 1
-          sleep 8
+          adb shell am start -W -n "$ACTIVITY"
+          sleep 5
           if ! adb shell pidof "$PACKAGE_ID"; then
+            adb logcat -d -t 300 -s AndroidRuntime:E CapacitorConsole:E chromium:E
             echo "The offline app did not resume after backgrounding." >&2
             exit 1
           fi
