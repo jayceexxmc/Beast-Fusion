@@ -33,6 +33,8 @@ export type OfflineSaveSlot = {
 
 export type OfflineSaveKind = 'automatic' | 'manual';
 
+export type OfflineSaveArchive = import('./offline-save-archive').OfflineSaveArchive;
+
 export type CurrencyDeltaRequest = {
   slotId: string;
   currency: string;
@@ -55,6 +57,8 @@ export interface OfflineDataProvider extends ProfileDataProvider<OfflinePlayerPr
   createSaveSlot(profileId: string, label: string): Promise<OfflineSaveSlot>;
   getActiveSaveSlot(profileId: string): Promise<OfflineSaveSlot | null>;
   selectSaveSlot(profileId: string, slotId: string): Promise<void>;
+  exportProfile(profileId: string): Promise<OfflineSaveArchive>;
+  importProfile(archive: unknown): Promise<OfflinePlayerProfile>;
   getWalletBalance(slotId: string, currency: string): Promise<number>;
   applyCurrencyDelta(request: CurrencyDeltaRequest): Promise<CurrencyDeltaResult>;
   saveGameState<T>(

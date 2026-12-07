@@ -1,6 +1,7 @@
-import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { OfflinePlayerProfile, OfflineSaveSlot } from './lib/data-providers/contracts';
 import { openSQLiteDataProvider } from './lib/data-providers/native-sqlite';
+import { MAX_OFFLINE_SAVE_ARCHIVE_BYTES } from './lib/data-providers/offline-save-archive';
 import type { SQLiteDataProvider } from './lib/data-providers/sqlite-data-provider';
 
 type OfflineState = {
@@ -31,6 +32,7 @@ export default function OfflineApp() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const saveFileInput = useRef<HTMLInputElement>(null);
 
   const refresh = useCallback(async (
     dataProvider: SQLiteDataProvider,
@@ -128,6 +130,60 @@ export default function OfflineApp() {
     });
   };
 
+  const exportSave = () => {
+    if (!state.activeProfileId) return;
+    void runAction(async (dataProvider) => {
+      const archive = await dataProvider.exportProfile(state.activeProfileId!);
+      const file = new File(
+        [JSON.stringify(archive, null, 2)],
+        `beast-fusion-save-${new Date().toISOString().slice(0, 10)}.json`,
+        { type: 'application/json' },
+      );
+      if (navigator.canShare?.({ files: [file] }) && navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Beast Fusion save',
+            text: 'Keep this file as a backup of your local Beast Fusion progress.',
+            files: [file],
+          });
+          return;
+        } catch (cause) {
+          if (cause instanceof DOMException && cause.name === 'AbortError') return;
+          throw cause;
+        }
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = file.name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    });
+  };
+
+  const importSave = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = '';
+    if (!file) return;
+    if (file.size > MAX_OFFLINE_SAVE_ARCHIVE_BYTES) {
+      setError('That save file is too large to import.');
+      return;
+    }
+    void runAction(async (dataProvider) => {
+      let save: unknown;
+      try {
+        save = JSON.parse(await file.text()) as unknown;
+      } catch {
+        throw new Error('That file is not valid save data.');
+      }
+      const importedProfile = await dataProvider.importProfile(save);
+      await refresh(dataProvider, importedProfile.id);
+    });
+  };
+
   const activeProfile = state.profiles.find((profile) => profile.id === state.activeProfileId) ?? null;
 
   return (
@@ -148,6 +204,14 @@ export default function OfflineApp() {
         </p>
 
         {error && <div className="offline-error" role="alert">{error}</div>}
+        <input
+          ref={saveFileInput}
+          className="offline-file-input"
+          type="file"
+          accept=".json,application/json"
+          onChange={importSave}
+          aria-label="Choose a Beast Fusion save file"
+        />
 
         {loading ? (
           <div className="offline-loading" role="status">Opening local save storage…</div>
@@ -175,6 +239,14 @@ export default function OfflineApp() {
             />
             <button className="offline-primary" type="submit" disabled={busy || !profileName.trim()}>
               {busy ? 'Creating…' : 'Create local profile'}
+            </button>
+            <button
+              className="offline-secondary"
+              type="button"
+              disabled={busy}
+              onClick={() => saveFileInput.current?.click()}
+            >
+              Import a saved profile
             </button>
           </form>
         ) : (
@@ -248,6 +320,18 @@ export default function OfflineApp() {
                   </button>
                 </div>
               </form>
+              <div className="offline-save-actions">
+                <button type="button" onClick={exportSave} disabled={busy}>
+                  Export backup
+                </button>
+                <button
+                  type="button"
+                  onClick={() => saveFileInput.current?.click()}
+                  disabled={busy}
+                >
+                  Import backup
+                </button>
+              </div>
             </div>
 
             <div className="offline-note">

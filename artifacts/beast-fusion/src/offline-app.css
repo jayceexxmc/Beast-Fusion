@@ -193,6 +193,7 @@ button {
 }
 
 .offline-primary,
+.offline-secondary,
 .offline-input-row button {
   min-height: 48px;
   border: 0;
@@ -204,7 +205,16 @@ button {
   cursor: pointer;
 }
 
+.offline-secondary {
+  min-height: 44px;
+  border: 1px solid rgba(177, 212, 185, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: #dce9de;
+  cursor: pointer;
+}
+
 .offline-primary:disabled,
+.offline-secondary:disabled,
 .offline-input-row button:disabled {
   cursor: not-allowed;
   opacity: 0.54;
@@ -298,6 +308,38 @@ button {
   padding-top: 4px;
 }
 
+.offline-save-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.offline-save-actions button {
+  min-height: 44px;
+  border: 1px solid rgba(177, 212, 185, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #dce9de;
+  font-weight: 700;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.offline-save-actions button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.offline-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 .offline-input-row {
   display: flex;
   gap: 8px;
@@ -372,5 +414,9 @@ button {
 
   .offline-input-row {
     flex-direction: column;
+  }
+
+  .offline-save-actions {
+    grid-template-columns: 1fr;
   }
 }

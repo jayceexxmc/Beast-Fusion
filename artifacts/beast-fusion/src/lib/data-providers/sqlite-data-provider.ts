@@ -4,9 +4,18 @@ import type {
   OfflineDataProvider,
   OfflinePlayerProfile,
   OfflineSaveKind,
+  OfflineSaveArchive,
   OfflineSaveSlot,
 } from './contracts';
 import { OFFLINE_SCHEMA_MIGRATIONS, OFFLINE_SCHEMA_VERSION } from './offline-schema';
+import {
+  MAX_OFFLINE_SAVE_ARCHIVE_BYTES,
+  OFFLINE_SAVE_ARCHIVE_FORMAT,
+  OFFLINE_SAVE_ARCHIVE_VERSION,
+  OFFLINE_SAVE_TABLES,
+  parseOfflineSaveArchive,
+  type OfflineSaveTableKey,
+} from './offline-save-archive';
 
 type SqliteQueryResult = { values?: unknown[] };
 type SqliteRunResult = { changes?: { changes?: number } };
@@ -299,6 +308,139 @@ export class SQLiteDataProvider implements OfflineDataProvider {
       await this.setAppState(ACTIVE_PROFILE_KEY, profileId);
       await this.setAppState(ACTIVE_SLOT_KEY, slotId);
     });
+  }
+
+  async exportProfile(profileId: string): Promise<OfflineSaveArchive> {
+    await this.initialize();
+    const profile = rows<{ username: string; created_at: string; updated_at: string }>(
+      await this.database.query(
+        'SELECT username, created_at, updated_at FROM offline_profiles WHERE id = ?',
+        [profileId],
+      ),
+    )[0];
+    if (!profile) throw new Error('That local profile no longer exists.');
+    const slots = rows<OfflineSaveSlot & { profile_id: string }>(
+      await this.database.query(
+        `SELECT id, profile_id, label, created_at, updated_at,
+          total_xp, level, wins, losses, matches_played
+        FROM offline_save_slots
+        WHERE profile_id = ?
+        ORDER BY created_at, id`,
+        [profileId],
+      ),
+    );
+    if (!slots.length) throw new Error('That local profile has no save slots to export.');
+
+    const archiveSlots: OfflineSaveArchive['slots'] = [];
+    for (const slot of slots) {
+      const tables = {} as Record<OfflineSaveTableKey, Array<Record<string, string | number | null>>>;
+      for (const tableSpec of OFFLINE_SAVE_TABLES) {
+        const selectedColumns = tableSpec.columns.join(', ');
+        const result = await this.database.query(
+          `SELECT ${selectedColumns} FROM ${tableSpec.table} WHERE slot_id = ?`,
+          [slot.id],
+        );
+        tables[tableSpec.key] = rows(result) as Array<Record<string, string | number | null>>;
+      }
+      archiveSlots.push({
+        label: slot.label,
+        total_xp: slot.total_xp,
+        level: slot.level,
+        wins: slot.wins,
+        losses: slot.losses,
+        matches_played: slot.matches_played,
+        created_at: slot.created_at,
+        updated_at: slot.updated_at,
+        tables,
+      });
+    }
+
+    const settingRows = rows<{ key: string; value_json: string; updated_at: string }>(
+      await this.database.query(
+        'SELECT key, value_json, updated_at FROM offline_settings WHERE profile_id = ? ORDER BY key',
+        [profileId],
+      ),
+    );
+    const archive: OfflineSaveArchive = {
+      format: OFFLINE_SAVE_ARCHIVE_FORMAT,
+      formatVersion: OFFLINE_SAVE_ARCHIVE_VERSION,
+      schemaVersion: OFFLINE_SCHEMA_VERSION,
+      exportedAt: this.now(),
+      profile,
+      slots: archiveSlots,
+      settings: settingRows,
+    };
+    if (new TextEncoder().encode(JSON.stringify(archive)).byteLength > MAX_OFFLINE_SAVE_ARCHIVE_BYTES) {
+      throw new Error('This local profile is too large to export as one save file.');
+    }
+    return archive;
+  }
+
+  async importProfile(input: unknown): Promise<OfflinePlayerProfile> {
+    await this.initialize();
+    const archive = parseOfflineSaveArchive(input, OFFLINE_SCHEMA_VERSION);
+    const profileId = this.createId();
+    const slotIds = archive.slots.map(() => this.createId());
+    const timestamp = this.now();
+
+    await this.withWriteTransaction(async () => {
+      await this.database.run(
+        'INSERT INTO offline_profiles(id, username, created_at, updated_at) VALUES (?, ?, ?, ?)',
+        [profileId, archive.profile.username, archive.profile.created_at, timestamp],
+        false,
+      );
+
+      for (const [index, slot] of archive.slots.entries()) {
+        const slotId = slotIds[index]!;
+        await this.database.run(
+          `INSERT INTO offline_save_slots(
+            id, profile_id, label, total_xp, level, wins, losses, matches_played, created_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            slotId,
+            profileId,
+            slot.label,
+            slot.total_xp,
+            slot.level,
+            slot.wins,
+            slot.losses,
+            slot.matches_played,
+            slot.created_at,
+            slot.updated_at,
+          ],
+          false,
+        );
+
+        for (const tableSpec of OFFLINE_SAVE_TABLES) {
+          const insertColumns = ['slot_id', ...tableSpec.columns];
+          const statement = `INSERT INTO ${tableSpec.table}(${insertColumns.join(', ')}) VALUES (${
+            insertColumns.map(() => '?').join(', ')
+          })`;
+          for (const row of slot.tables[tableSpec.key]) {
+            const values = tableSpec.columns.map((column) => {
+              if (column === 'id') return this.createId();
+              return row[column];
+            });
+            await this.database.run(statement, [slotId, ...values], false);
+          }
+        }
+      }
+
+      for (const setting of archive.settings) {
+        await this.database.run(
+          `INSERT INTO offline_settings(profile_id, key, value_json, updated_at)
+          VALUES (?, ?, ?, ?)`,
+          [profileId, setting.key, setting.value_json, setting.updated_at],
+          false,
+        );
+      }
+      await this.setAppState(ACTIVE_PROFILE_KEY, profileId);
+      await this.setAppState(ACTIVE_SLOT_KEY, slotIds[0]!);
+    });
+
+    const profile = await this.getProfile(profileId);
+    if (!profile) throw new Error('The imported local profile could not be read.');
+    return profile;
   }
 
   async getWalletBalance(slotId: string, currency: string): Promise<number> {

@@ -132,3 +132,72 @@ test('automatic and manual saves keep a recoverable prior checkpoint', async () 
   assert.equal(repaired.save_kind, 'automatic');
   database.close();
 });
+
+test('save export and import create an independent profile with every slot intact', async () => {
+  const { database, provider } = createTestProvider();
+  const profile = await provider.createProfile('Archive player');
+  const firstSlot = await provider.getActiveSaveSlot(profile.id);
+  assert.ok(firstSlot);
+  const secondSlot = await provider.createSaveSlot(profile.id, 'Second run');
+  await provider.applyCurrencyDelta({
+    slotId: firstSlot.id,
+    currency: 'coins',
+    delta: 520,
+    reason: 'test grant',
+    idempotencyKey: 'archive-grant',
+  });
+  database.prepare(
+    'INSERT INTO offline_settings(profile_id, key, value_json, updated_at) VALUES (?, ?, ?, ?)',
+  ).run(profile.id, 'motion', JSON.stringify({ reduced: false }), '2026-12-07T00:01:00.000Z');
+  await provider.saveGameState(firstSlot.id, 'collection', 1, { cards: ['bear', 'eagle'] });
+  await provider.saveGameState(secondSlot.id, 'raid', 1, { bossHp: 1250 }, 'manual');
+
+  const archive = await provider.exportProfile(profile.id);
+  assert.equal(archive.slots.length, 2);
+  assert.equal(archive.slots[0]?.tables.wallets[0]?.balance, 520);
+  const imported = await provider.importProfile(archive);
+  assert.notEqual(imported.id, profile.id);
+  assert.equal(imported.username, profile.username);
+  const importedSlots = await provider.listSaveSlots(imported.id);
+  assert.equal(importedSlots.length, 2);
+  assert.notEqual(importedSlots[0]?.id, firstSlot.id);
+  assert.equal(await provider.getWalletBalance(importedSlots[0]!.id, 'coins'), 520);
+  const importedSetting = database.prepare(
+    'SELECT value_json FROM offline_settings WHERE profile_id = ? AND key = ?',
+  ).get(imported.id, 'motion') as { value_json: string };
+  assert.deepEqual(JSON.parse(importedSetting.value_json), { reduced: false });
+  assert.deepEqual(
+    await provider.loadGameState(importedSlots[0]!.id, 'collection'),
+    { cards: ['bear', 'eagle'] },
+  );
+  assert.deepEqual(
+    await provider.loadGameState(importedSlots[1]!.id, 'raid'),
+    { bossHp: 1250 },
+  );
+  assert.equal(await provider.getWalletBalance(firstSlot.id, 'coins'), 520);
+  assert.equal(await provider.getActiveProfileId(), imported.id);
+  database.close();
+});
+
+test('save import rejects unsupported and damaged archives without creating a profile', async () => {
+  const { database, provider } = createTestProvider();
+  const profile = await provider.createProfile('Archive guard');
+  const archive = await provider.exportProfile(profile.id);
+  const profilesBeforeImport = await provider.listProfiles();
+
+  await assert.rejects(
+    provider.importProfile({ ...archive, format: 'another-game' }),
+    /not a Beast Fusion offline save/i,
+  );
+  await assert.rejects(
+    provider.importProfile({ ...archive, schemaVersion: 999 }),
+    /newer version/i,
+  );
+  const damaged = structuredClone(archive);
+  damaged.slots[0]!.tables.wallets.push({ currency: 'coins' });
+  await assert.rejects(provider.importProfile(damaged), /incomplete wallets record/i);
+
+  assert.equal((await provider.listProfiles()).length, profilesBeforeImport.length);
+  assert.equal(await provider.getActiveProfileId(), profile.id);
+  database.close();
+});

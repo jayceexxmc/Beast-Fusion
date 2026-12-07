@@ -1,0 +1,104 @@
+# Beast Fusion Offline Android Audit
+
+**Audit date:** 2026-12-07  
+**Scope:** Repository architecture and checked-in assets. Production player data and remote object-storage contents were not queried or changed.
+
+## Summary
+
+The existing product is a connected web game, not a self-contained web client that can be switched to offline mode with a single setting. Gameplay and economy logic are split between the React client, an Express API, PostgreSQL/Supabase RPCs and triggers, scheduled workers, and remote media. Simply placing the current website in a WebView would still require authentication, network services, and remote artwork.
+
+The offline build currently compiles as a small independent Capacitor shell with a SQLite profile/save foundation. It has no game screens or gameplay yet. Its generated web bundle is about **264 KB** and contains no bundled game artwork. The current source tree contains about **33.0 MB** of checked-in files across `src/assets` and `public`; that includes multi-megabyte instructional videos and duplicate logo variants that are not automatically included in the offline build. The total remote art library size is unknown and must be measured before choosing content for the APK.
+
+## 1. Supabase dependencies
+
+- The web client initializes `@supabase/supabase-js` using `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. The main app uses Supabase Auth, Postgres queries/RPCs, realtime channels, and Storage.
+- About 159 non-test source files import the shared Beast Fusion database module. This is a broad dependency surface, not a small set of calls that can be replaced at the application root.
+- The API server uses `VITE_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `SUPABASE_DATABASE_URL` for server-authorized REST, direct PostgreSQL, storage signing, and SQL-backed operations.
+- The repository contains **890 Supabase SQL migration files**. Their functions, triggers, constraints, and scheduled-work assumptions need to be inventoried before deciding which mechanics can be shared and which need local equivalents.
+
+## 2. Replit and other backend dependencies
+
+- The Express API server is a separate artifact and serves the client’s `/api/beast/...` actions.
+- `artifacts/api-server/src/lib/objectStorage.ts` uses the Replit object-storage sidecar and Replit-managed credentials. Those storage calls cannot run in an APK.
+- Server-side packages and services include PostgreSQL/Drizzle, Supabase Storage, Cloudflare AI for generated art/content, and Whop for paid checkout and payment verification.
+- Other server features include Resend or push delivery paths, scheduled workers, moderation, catalog reloads, and server-authoritative reward settlement. Online-only features must remain in the website and must not receive offline writes.
+
+## 3. Remote asset dependencies
+
+- The checked-in web stylesheet imports Google Fonts. The separate offline entry does not import that stylesheet and currently uses system fonts.
+- Game artwork is mostly addressed by storage paths and resolved through Supabase Storage, signed URLs, or helper APIs. Known buckets include card art, catalog art, care treasures, arena music, avatar hats, login-feature media, discovery art, and stickers.
+- Some server routes proxy or sign media. The source also includes Cloudflare-generated artwork workflows and Replit object storage for public assets.
+- Checked-in assets total approximately **33.0 MB** (about 30.3 MB under `src/assets` and 2.7 MB under `public`). This is not the full game asset requirement: remote storage size, formats, duplication, and per-feature essentiality remain unmeasured.
+- The current offline build is **264 KB** with no game artwork, music, or bundled game content. No reliable final APK storage estimate is possible until the offline feature set and media catalog are selected. The first offline content package should be measured after conversion/selection; optional large collections should not be silently bundled.
+
+## 4. Server-owned gameplay and economy
+
+The API has **27 non-test Beast Fusion route modules**, in addition to health and catalog routes. The route groups cover account/profile data, fusion creation and generated art, catalog actions, store verification, minigame results, Bible/trivia, Beastdoku, Peggle, Chess, Checkers, Word Rush, Complex Mode, Trophy Wars upgrades, showcases, moderation, and push. Room raids, rewards, leaderboards, Care Den, card grading, and inventory also depend on database RPCs, triggers, or direct Supabase operations.
+
+For each feature, the port must distinguish:
+
+1. reusable deterministic rules already in client/shared code;
+2. server-authoritative rules that need a local implementation and focused tests;
+3. features that require online players, payments, moderation, or shared state and should be disabled or labeled online-only.
+
+No gameplay parity claim is made by the current save foundation.
+
+## 5. Features that currently do not work in the offline edition
+
+- Cards, collection browsing, packs, fusions, pets, Care Den, grading, achievements, cosmetics, raids, Trophy Wars, minigames, seasonal events, and rewards are not connected to SQLite or rendered in the offline app.
+- There is no offline catalog/content manifest, starter collection, local image resolver, optimized game-asset bundle, music bundle, or downloadable content system.
+- Online PvP, shared rooms, trading, public leaderboards, paid checkout, account sign-in/transfer, push, remote moderation, generated art, and server-based content are intentionally not part of the local save path.
+- Android back navigation, orientation policy, background/resume save hooks, and release signing/update delivery have not yet been implemented or verified.
+
+## 6. Current local data model and required changes
+
+The initial SQLite schema is version 1 and has 18 domain tables for profiles, save slots, currency, inventory, cards, graded copies, decks, pets, game results/state, raids, achievements, cosmetics, settings, content-pack metadata, and recovery snapshots. It is a foundation, not yet the full application data model.
+
+Already implemented in the offline foundation:
+
+- independent local profiles and multiple save slots;
+- isolated currency wallets with transactional, idempotent changes;
+- versioned schema migration tracking;
+- feature-state saves with bounded recovery snapshots;
+- JSON backup export/import as a **new local profile**, with validation and ID remapping. Import does not replace an existing profile.
+
+Still required:
+
+- concrete per-game tables/serializers and schema migrations as mechanics are ported;
+- stricter domain validation for imported progression and game state;
+- a save-format migration policy separate from the SQLite schema migration policy;
+- atomic gameplay/reward transactions spanning inventory, currency, XP, and results;
+- backup/restore tests against newer and older APK versions.
+
+## 7. Security and save integrity
+
+- The Android manifest disables Android backup and removes `android.permission.INTERNET`; the offline bundle check rejects Supabase and Google Fonts URLs.
+- SQLite encryption is currently disabled. App-private storage is isolated by Android, but local data is not tamper-proof.
+- JSON backups are portable and validated, but are not signed or encrypted. A player can alter local progress; this cannot affect the online economy because there is no sync/write path.
+- Debug APKs are not a distribution/update solution. Release signing and signing-key custody must be designed before shipping an APK/AAB. Never place signing credentials in source control.
+- The offline source must continue to avoid importing the web app’s Supabase client or server-action modules. Bundle scanning alone is not a substitute for code review and offline runtime tests.
+
+## 8. Phased implementation plan
+
+1. **Prove the package route and isolate it.** Keep the production website/backend unchanged, build from the `offline-android` branch, and verify first launch in airplane mode on an emulator/device.
+2. **Define shared boundaries.** Keep the online Supabase provider for the web app; build/test SQLite provider contracts for local profile, save, inventory, and reward operations without importing online modules.
+3. **Audit and port one gameplay slice at a time.** Start with an offline-safe vertical slice (local collection, a deterministic solo mode, and exactly-once local rewards). Port packs, fusions, pets, raids, grading, Trophy Wars AI, and other features only with matching domain tests.
+4. **Choose and package content.** Inventory local and remote media by feature, rights, format, and byte size. Bundle only essential launch content, convert eligible images to WebP while retaining transparency, and define explicit optional packs for large collections.
+5. **Complete saves and device behavior.** Add lifecycle-aware autosaves, cross-feature transactions, save-format migrations, recovery/import/export tests, back-button behavior, touch checks, and an explicit orientation policy.
+6. **Harden and verify.** Test no-network cold launch, gameplay/reward results, database migration/recovery, no online writes, asset availability, update preservation, and a release-signed install/update path. Build an AAB only after the required signing process is available.
+
+## 9. Automated acceptance criteria
+
+- A fresh install starts in airplane mode with no login and no external requests.
+- A local profile, each save slot, all supported gameplay state, and wallet survive process death and an APK update.
+- Currency, XP, inventory, and reward settlement either commit together or not at all; retrying the same action cannot double-award.
+- Export/import round-trips every implemented feature and imports as an independent profile; malformed, oversized, future-version, or constraint-breaking files do not partially import.
+- Core gameplay and starter artwork/audio load with network disabled; every intentionally online-only entry point is clearly labeled or unavailable.
+- Automated checks prove no Supabase/API request or online economy mutation is reachable from the offline build.
+- Android back, orientation, touch, background/resume, and recovery behavior are verified on a real emulator or device.
+
+## Verification status at audit time
+
+- Offline web build and local SQLite provider tests pass. Current provider coverage: profile/slot isolation, transaction idempotency, recovery, and backup export/import.
+- GitHub Actions successfully packages the Capacitor APK and checks that the APK has no internet permission. The airplane-mode emulator launch/database-open test is running; an installed APK is not yet claimed as verified.
+- The website build and local web workflow remain separate from the offline app.
