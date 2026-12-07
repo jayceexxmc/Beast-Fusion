@@ -86,6 +86,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          AVD_HOME="${ANDROID_AVD_HOME:-$RUNNER_TEMP/android-avd}"
+          ANDROID_USER_HOME="${ANDROID_USER_HOME:-$RUNNER_TEMP/android-user}"
+          mkdir -p "$AVD_HOME" "$ANDROID_USER_HOME"
+          {
+            echo "ANDROID_AVD_HOME=$AVD_HOME"
+            echo "ANDROID_USER_HOME=$ANDROID_USER_HOME"
+          } >> "$GITHUB_ENV"
+          export ANDROID_AVD_HOME="$AVD_HOME"
+          export ANDROID_USER_HOME
           AVDMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 4 -type f -name avdmanager -print -quit)"
           if [[ -z "$AVDMANAGER" ]]; then
             echo "avdmanager was not found in the Android SDK." >&2
@@ -96,8 +105,12 @@ jobs:
             --package "system-images;android-36;google_apis;x86_64" \
             --device pixel_2 \
             --force
-          AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
           AVD_CONFIG="$AVD_HOME/beastFusionApkSmoke.avd/config.ini"
+          if [[ ! -f "$AVD_CONFIG" ]]; then
+            echo "The AVD configuration was not created at the expected path." >&2
+            find "$AVD_HOME" -maxdepth 3 -print
+            exit 1
+          fi
           sed -i -e '/^hw.lcd.width=/d' \
             -e '/^hw.lcd.height=/d' \
             -e '/^hw.lcd.density=/d' \
