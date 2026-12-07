@@ -172,7 +172,35 @@ jobs:
             exit 1
           fi
 
+      - name: Build unsigned Android App Bundle
+        id: aab
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd artifacts/beast-fusion/android
+          build_status=0
+          for attempt in 1 2 3; do
+            set +e
+            ./gradlew --no-daemon --max-workers=2 bundleRelease 2>&1 | tee "$RUNNER_TEMP/gradle-aab.log"
+            build_status=${PIPESTATUS[0]}
+            set -e
+            if [[ "$build_status" == "0" ]]; then
+              break
+            fi
+            if ! grep -qE 'status code 429|HTTP 429|Too Many Requests' "$RUNNER_TEMP/gradle-aab.log"; then
+              exit "$build_status"
+            fi
+            if [[ "$attempt" == "3" ]]; then
+              echo "Maven Central continued to rate-limit AAB dependencies after retries." >&2
+              exit "$build_status"
+            fi
+            echo "Maven Central rate-limited AAB dependencies; retrying in $((attempt * 20)) seconds."
+            sleep $((attempt * 20))
+          done
+          test -s app/build/outputs/bundle/release/app-release.aab
+
       - name: Install and launch the APK
+        if: always() && steps.apk.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
@@ -186,7 +214,19 @@ jobs:
             -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect -accel "$ACCEL" \
             > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          adb wait-for-device
+          device_ready=0
+          for attempt in $(seq 1 120); do
+            if [[ "$(adb get-state 2>/dev/null || true)" == "device" ]]; then
+              device_ready=1
+              break
+            fi
+            sleep 5
+          done
+          if [[ "$device_ready" != "1" ]]; then
+            cat "$RUNNER_TEMP/emulator.log"
+            echo "The Android emulator did not become available to ADB." >&2
+            exit 1
+          fi
           ready=0
           for attempt in $(seq 1 180); do
             if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == "1" ]]; then
@@ -213,10 +253,13 @@ jobs:
           fi
           adb shell run-as "$PACKAGE_ID" test -s databases/beast_fusion_offlineSQLite.db
 
-      - name: Upload the debug APK
+      - name: Upload the debug APK and unsigned Android App Bundle
         if: always() && steps.apk.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: beast-fusion-offline-debug-apk
-          path: artifacts/beast-fusion/android/app/build/outputs/apk/debug/app-debug.apk
+          name: beast-fusion-offline-android-builds
+          path: |
+            artifacts/beast-fusion/android/app/build/outputs/apk/debug/app-debug.apk
+            artifacts/beast-fusion/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: warn
           retention-days: 7
