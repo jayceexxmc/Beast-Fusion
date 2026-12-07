@@ -1,0 +1,14 @@
+.arena-hand-wrap{width:100%;min-width:0;flex:0 0 auto}
+.bt-arena:has(.arena-hand-wrap){height:auto!important}
+.bt-arena .bt-stage:has(.arena-hand-wrap){flex:0 0 auto;overflow:visible}
+.bt-arena .arena-hand-wrap .bt-hand{scrollbar-width:none}
+.bt-arena .arena-hand-wrap .bt-hand::-webkit-scrollbar{display:none}
+.arena-hand-meter{display:grid;gap:3px;padding:3px 8px 6px;border:1px solid #b99a52;border-radius:10px;background:#12372d;color:#ffedb2}
+.arena-hand-meter>span{font:600 11px/1.4 system-ui;text-align:center}
+.arena-hand-meter input{display:block;appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;min-width:0;height:32px;margin:0;background:transparent;cursor:ew-resize;touch-action:pan-y;opacity:1}
+.arena-hand-meter input:disabled{opacity:1;cursor:default}
+.arena-hand-meter input:focus-visible{outline:2px solid #fff0b4;outline-offset:2px;border-radius:7px}
+.arena-hand-meter input::-webkit-slider-runnable-track{height:10px;border:1px solid #b99a52;border-radius:999px;background:#081d16}
+.arena-hand-meter input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:var(--arena-hand-thumb);height:14px;margin-top:-3px;border:1px solid #fff0b4;border-radius:999px;background:linear-gradient(#ffe9a1,#c5a05a);box-shadow:0 1px 3px #0006}
+.arena-hand-meter input::-moz-range-track{height:8px;border:1px solid #b99a52;border-radius:999px;background:#081d16}
+.arena-hand-meter input::-moz-range-thumb{width:var(--arena-hand-thumb);height:12px;border:1px solid #fff0b4;border-radius:999px;background:linear-gradient(#ffe9a1,#c5a05a);box-shadow:0 1px 3px #0006}

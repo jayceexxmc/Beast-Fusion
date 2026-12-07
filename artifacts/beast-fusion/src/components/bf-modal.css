@@ -1,0 +1,47 @@
+.bf-modal { padding:0;border:0;background:transparent;max-width:min(640px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);margin:auto;color:inherit;overflow:visible; }
+.bf-modal::backdrop { background:#0f1d16b8;backdrop-filter:blur(3px); }
+.bf-modal .bf-modal-panel.panel { display:flex;flex-direction:column;max-height:calc(100dvh - 24px);padding:0;margin:0;overflow:hidden;background:#f9f7ee !important;color:#24392f !important;animation:bf-modal-in .22s ease-out; }
+.bf-modal .bf-modal-head h2,.bf-modal .howto-sections h3,.bf-modal .howto-sections p,.bf-modal .howto-signoff { color:#24392f !important; }
+.bf-modal .fmc-field input,.bf-modal .fmc-field textarea,.bf-modal .fmc-field select { background:#fffdf6 !important;color:#24392f !important; }
+.bf-modal .btn.secondary,.bf-modal .btn.ghost { background:#e6ecde;color:#24392f;border-color:#91a58b; }
+.bf-modal .notice { background:#e9eee4;color:#24392f;border-color:#75937b; }
+.bf-modal .notice.error { background:#fae5dc;color:#763125;border-color:#c28c7c; }
+.bf-modal-head { display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 22px 14px;border-bottom:1px solid #dedacd; }
+.bf-modal-head h2 { margin:0;font-size:22px;line-height:1.2; }
+.bf-modal-body { overflow-y:auto;overscroll-behavior:contain;padding:18px 22px;flex:1 1 auto;min-height:0; }
+.bf-modal-foot { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:14px 22px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #dedacd; }
+.bf-modal-foot .notice { flex:1 1 100%;margin:0; }
+.bf-icon-btn { padding:9px !important;flex:none; }
+.howto-sections { list-style:none;margin:0;padding:0;display:grid;gap:16px; }
+.howto-sections>li { border-left:3px solid #286b4d;padding:2px 0 2px 14px; }
+.howto-sections h3 { margin:0 0 5px;font-size:15px; }
+.howto-sections p { margin:0;font-size:14px;line-height:1.6;opacity:.92; }
+.howto-mode-list { margin:8px 0 0;padding-left:22px;display:grid;gap:5px;color:#24392f; }
+.howto-mode-list li { font-size:13px;line-height:1.5; }
+.howto-media { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start;gap:10px;margin-top:12px; }
+.howto-shot { margin:0;min-width:0; }
+.howto-shot a { display:grid;place-items:center;overflow:hidden;max-width:320px;border:1px solid #aeb9a5;border-radius:12px;background:#17271f; }
+.howto-shot a:focus-visible { outline:3px solid #9c7b32;outline-offset:2px; }
+.howto-shot img { display:block;width:100%;height:min(70vh,560px);object-fit:contain; }
+.howto-shot-landscape { grid-column:1/-1; }
+.howto-shot-landscape a { width:min(100%,640px);max-width:640px; }
+.howto-shot-landscape img { height:auto;max-height:min(70vh,560px); }
+.howto-video-shot { grid-column:1/-1; }
+.howto-video-shot video { display:block;width:min(100%,360px);height:min(70vh,560px);margin:0 auto;border:1px solid #aeb9a5;border-radius:12px;background:#17271f;object-fit:contain; }
+.howto-shot figcaption { margin-top:5px;color:#42574b;font-size:12px;line-height:1.4; }
+.howto-signoff { margin:22px 0 4px;font-weight:800;font-style:italic;text-align:center; }
+.fmc-form { display:grid;gap:14px; }
+.fmc-field { display:grid;gap:6px;font-size:13px;font-weight:700; }
+.fmc-field input,.fmc-field select,.fmc-field textarea { font:inherit;font-weight:400;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid #c7c4b6;background:transparent;color:inherit;width:100%;box-sizing:border-box; }
+.fmc-field select option { color:#273a31;background:#f9f7ee; }
+.fmc-field textarea { min-height:160px;max-height:45dvh;resize:vertical; }
+.fmc-count { font-size:11px;font-weight:400;opacity:.7;justify-self:end; }
+.fmc-count.over { color:#a64538;opacity:1;font-weight:700; }
+.fmc-skel { height:42px;border-radius:10px;background:#8885;animation:bf-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes bf-modal-in { from { opacity:0;transform:translateY(10px); } to { opacity:1;transform:none; } }
+@keyframes bf-pulse { from { opacity:.4; } to { opacity:.9; } }
+@media (max-width:640px) {
+  .bf-modal-head,.bf-modal-body,.bf-modal-foot { padding-left:16px;padding-right:16px; }
+  .bf-modal-foot .btn { flex:1; }
+}
+@media (prefers-reduced-motion:reduce) { .bf-modal-panel.panel,.fmc-skel { animation:none; } }

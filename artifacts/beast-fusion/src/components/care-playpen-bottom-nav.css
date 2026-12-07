@@ -1,0 +1,116 @@
+.care-playpen-nav {
+  --nav-forest: #183b2e;
+  --nav-lime: #d9ef83;
+  display: block;
+  width: 100%;
+  max-width: 852px;
+  margin-inline: auto;
+  overflow: visible;
+  padding: 3px 0 6px;
+}
+
+.care-playpen-nav__artboard {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 849 / 294;
+  isolation: isolate;
+}
+
+.care-playpen-nav__artwork {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.care-playpen-nav__buttons {
+  position: absolute;
+  inset: 28% 2.5% 26%;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.care-playpen-nav__button {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 22%;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.care-playpen-nav__button:hover {
+  background: #f7e9aa1a;
+  box-shadow: inset 0 0 0 1px #fff1bd42;
+}
+
+.care-playpen-nav__button[aria-current="page"] {
+  background: #d9ef831c;
+  box-shadow: inset 0 0 0 1px #d9ef8366;
+}
+
+.care-playpen-nav__button:disabled {
+  cursor: not-allowed;
+  background: transparent;
+  box-shadow: none;
+}
+
+.care-playpen-nav__button:disabled::before {
+  content: "";
+  position: absolute;
+  inset: 4% 5%;
+  border-radius: 9px;
+  background: #263833a8;
+  -webkit-backdrop-filter: grayscale(1) brightness(.62);
+  backdrop-filter: grayscale(1) brightness(.62);
+  box-shadow: inset 0 0 0 1px #eef1e733;
+  pointer-events: none;
+}
+
+.care-playpen-nav__button:focus-visible {
+  z-index: 1;
+  outline: 3px solid #f1ce74;
+  outline-offset: -3px;
+  background: #fff1bd24;
+  box-shadow: 0 0 0 2px #183b2e;
+}
+
+.care-playpen-nav__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 700px) {
+  .care-playpen-nav {
+    margin-top: -8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .care-playpen-nav {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .care-playpen-nav__button {
+    transition: none;
+  }
+}

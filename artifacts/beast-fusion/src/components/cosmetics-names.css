@@ -1,0 +1,49 @@
+/* ---- Card-name colors (prefix name- stripped). Solid tones stay legible on paper; dark surfaces brighten via cosmetics.css. ---- */
+.cos-n-neon-green{color:#1f9a3a;text-shadow:0 0 6px #8cff8c66;}
+.cos-n-lemon-yellow{color:#a08a00;text-shadow:0 1px 0 #fff6c0;}
+.cos-n-sunshine-yellow{color:#b07d00;text-shadow:0 1px 0 #fff3c0;}
+.cos-n-golden-yellow{color:#a86a00;}
+.cos-n-sky-blue{color:#2a7fc0;}
+.cos-n-azure{color:#1f6fd0;}
+.cos-n-royal-blue{color:#2443b0;}
+.cos-n-cobalt{color:#1d3f9a;}
+.cos-n-navy{color:#1b2a5e;}
+.cos-n-midnight-blue{color:#1a2050;}
+.cos-n-cyan{color:#0a8a9e;}
+.cos-n-aqua{color:#11887e;}
+.cos-n-ice-blue{color:#3a86ad;}
+.cos-n-mint{color:#239a72;}
+.cos-n-lime{color:#5f8f0a;}
+.cos-n-emerald{color:#0f7a4a;}
+.cos-n-pine{color:#1f5a3c;}
+.cos-n-olive{color:#5f6a1a;}
+.cos-n-sea-green{color:#1f7a5f;}
+.cos-n-forest-green{color:#235a2a;}
+.cos-n-scarlet{color:#d0261a;}
+.cos-n-crimson{color:#b0122e;}
+.cos-n-cherry{color:#a3102a;}
+.cos-n-rose-red{color:#c21e56;}
+.cos-n-burgundy{color:#7a1630;}
+.cos-n-coral-red{color:#d9473a;}
+.cos-n-peach{color:#c9643a;text-shadow:0 1px 0 #fff0e0;}
+.cos-n-lavender{color:#7a5ab8;text-shadow:0 1px 0 #f4ecff;}
+.cos-n-violet{color:#6a2ab0;}
+.cos-n-magenta{color:#b0128a;}
+.cos-n-hot-pink{color:#d0207a;}
+.cos-n-white{color:#fffdf6;text-shadow:0 0 1px #203a32,0 0 1px #203a32,0 1px 2px #203a32aa;}
+.cos-n-animated-neon,.cos-n-animated-ocean,.cos-n-animated-forest,.cos-n-animated-flame,.cos-n-animated-rainbow,.cos-n-animated-galaxy,.cos-n-animated-gold,.cos-n-animated-ice,.cos-n-animated-sunset,.cos-n-animated-candy{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;background-size:300% 100%;background-position:0 0;text-shadow:none;width:fit-content;max-width:100%;}
+.cos-n-animated-neon{background-image:linear-gradient(90deg,#14a34a,#0fb8c9,#c018a8,#14a34a);}
+.cos-n-animated-ocean{background-image:linear-gradient(90deg,#0b4f7a,#1d93b8,#1fb8a2,#0b4f7a);}
+.cos-n-animated-forest{background-image:linear-gradient(90deg,#1f5a2c,#4f8f2a,#8a9a1a,#1f5a2c);}
+.cos-n-animated-flame{background-image:linear-gradient(90deg,#a3150e,#e0521a,#e8a01a,#a3150e);}
+.cos-n-animated-rainbow{background-image:linear-gradient(90deg,#c0392b,#c77a12,#8a8a12,#2f7a3c,#2453a6,#6b3aa0,#c0392b);}
+.cos-n-animated-galaxy{background-image:linear-gradient(90deg,#2a1a6f,#7a3ab8,#1f6a95,#c04a9a,#2a1a6f);}
+.cos-n-animated-gold{background-image:linear-gradient(90deg,#7a5512,#c99a2e,#e8c04a,#a8761a,#7a5512);}
+.cos-n-animated-ice{background-image:linear-gradient(90deg,#1a5f86,#4aa8d0,#2a7aa8,#1a5f86);}
+.cos-n-animated-sunset{background-image:linear-gradient(90deg,#c2304a,#e0682a,#d99018,#8a3aa0,#c2304a);}
+.cos-n-animated-candy{background-image:linear-gradient(90deg,#d0207a,#7a5ab8,#1f9ac0,#d0407a);}
+html:not([data-motion-effects="reduced"]) .cos-n-anim{animation:nmFlow 6s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cos-n-animated-gold,html:not([data-motion-effects="reduced"]) .cos-n-animated-ice{animation-duration:4s;}
+html:not([data-motion-effects="reduced"]) .cos-n-animated-candy,html:not([data-motion-effects="reduced"]) .cos-n-animated-neon{animation-duration:3.5s;}
+@keyframes nmFlow{to{background-position:300% 0}}
+html[data-motion-effects="reduced"] .cos-n-anim{animation:none!important;background-position:0 0;}

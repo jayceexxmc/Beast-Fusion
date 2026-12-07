@@ -1,0 +1,4 @@
+.leaderboard-profile-link { color:inherit;text-decoration:none;min-width:0; }
+.leaderboard-profile-link:hover { text-decoration:underline;text-underline-offset:3px; }
+.leaderboard-profile-link:focus-visible { outline:2px solid currentColor;outline-offset:3px;border-radius:8px; }
+.leaderboard-profile-link .player-avatar { text-decoration:none;flex-shrink:0; }

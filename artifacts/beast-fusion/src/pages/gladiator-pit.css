@@ -1,0 +1,121 @@
+.gp-page { --gp-ink:#f3e9d3;--gp-muted:#c8c5b1;--gp-line:#ddc17a65;--gp-gold:#f1d177;--gp-green:#a6d4a0; }
+.gp-header { position:relative;overflow:hidden;margin:14px 0 18px;padding:clamp(19px,4vw,32px);border:1px solid #df9a6e6b;border-radius:24px;background:radial-gradient(circle at 85% 10%,#ab513844,transparent 36%),linear-gradient(140deg,#3b251f,#1a3027 70%);color:var(--gp-ink); }
+.gp-back { margin-bottom:15px; }
+.gp-kicker,.gp-eyebrow { display:flex;align-items:center;gap:7px;color:#c5a66d;font:600 10px var(--app-font-mono);letter-spacing:.15em;text-transform:uppercase; }
+.gp-header h1 { margin:5px 0 8px;color:#fff2d4;font:700 clamp(38px,8vw,62px)/.98 var(--app-font-serif); }
+.gp-header h1 span { color:#e78658; }
+.gp-header>p { max-width:570px;margin:0;color:#d8d0bb;line-height:1.55; }
+.gp-wallet { display:flex;align-items:center;gap:8px;width:max-content;margin-top:17px;padding:10px 13px;border:1px solid #d7bf7966;border-radius:14px;background:#07171158;color:#f2e4c6; }
+.gp-wallet strong { color:#f6d776;font:700 17px var(--app-font-mono); }
+.gp-wallet strong.negative { color:#ff948a; }
+.gp-wallet small,.gp-wallet span { color:#c6c4b2;font-size:12px; }
+.gp-panel { margin:14px 0;padding:clamp(15px,3.5vw,24px);border:1px solid #b5c09d50;border-radius:22px;background:linear-gradient(150deg,#1c3328,#10231c 85%);color:var(--gp-ink);box-shadow:0 12px 30px #08130f33; }
+.gp-panel h2 { margin:5px 0;color:#f2ead6;font:700 clamp(23px,4vw,31px)/1.08 var(--app-font-serif); }
+.gp-match-head { display:flex;justify-content:space-between;align-items:flex-start;gap:12px; }
+.gp-match-head p { margin:5px 0 0;color:var(--gp-muted);font:500 11px var(--app-font-mono); }
+.gp-refresh { flex:none;padding:8px 10px; }
+.gp-countdown { display:flex;align-items:center;gap:7px;margin:14px 0;padding:9px 12px;border:1px solid var(--gp-line);border-radius:13px;background:#be8e2b12;color:#f4db91;font:600 12px var(--app-font-mono); }
+.gp-countdown.settled { border-color:#87bd7c66;color:#c7f3a6;background:#4b82341c; }
+.gp-fighters { position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0; }
+.gp-fighter { position:relative;display:grid;grid-template-columns:1fr auto;gap:0 9px;align-items:center;overflow:visible;padding:0;text-align:left;border:2px solid #c4cca749;border-radius:18px;background:#0a1a14;color:var(--gp-ink);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s; }
+.gp-fighter.is-attacking { z-index:3; }
+.gp-fighter:hover:not(:disabled) { transform:translateY(-2px);border-color:#efc96b; }
+.gp-fighter:focus-visible { outline:3px solid #f7db77;outline-offset:3px; }
+.gp-fighter.chosen { border-color:#ffdf72;background:linear-gradient(120deg,#273829,#101b15);box-shadow:0 0 0 3px #f1d17755,0 12px 28px #0005; }
+.gp-fighter:disabled { cursor:not-allowed; }
+.gp-fighter>.gp-fighter-art { position:relative;display:block;grid-column:1/-1;width:100%;aspect-ratio:1.25; }
+.gp-fighter-art>.raid-art { width:100%;height:100%;aspect-ratio:auto; }
+.gp-fighter-art>.raid-art img,.gp-fighter-art>.raid-art video { object-fit:contain;background:#0a1a14; }
+.gp-fighter-art[data-side="left"] { --gp-attack-x:48%;--gp-attack-y:0px;--gp-recoil-x:-14px;--gp-recoil-y:0px; }
+.gp-fighter-art[data-side="right"] { --gp-attack-x:-48%;--gp-attack-y:0px;--gp-recoil-x:14px;--gp-recoil-y:0px; }
+.gp-fighter-art.is-attacking,.gp-fighter-art.is-defending { pointer-events:none;transform-origin:center; }
+.gp-fighter-art.is-attacking { z-index:2;animation:gp-art-lunge 420ms cubic-bezier(.2,.7,.25,1) var(--gp-attack-hits,1); }
+.gp-fighter-art.is-defending { animation:gp-art-recoil 360ms ease-out; }
+.gp-fighter-art[data-hits="2"] { --gp-attack-hits:2; }
+.gp-fighter-art[data-hits="3"] { --gp-attack-hits:3; }
+@keyframes gp-art-lunge {
+  0%,100% { transform:translate3d(0,0,0) scale(1); }
+  38%,54% { transform:translate3d(var(--gp-attack-x),var(--gp-attack-y),0) scale(1.08); }
+  72% { transform:translate3d(var(--gp-recoil-x),var(--gp-recoil-y),0) scale(.96); }
+}
+@keyframes gp-art-recoil {
+  0%,100% { transform:translate3d(0,0,0) scale(1); }
+  38% { transform:translate3d(var(--gp-recoil-x),var(--gp-recoil-y),0) scale(.96);filter:brightness(1.25); }
+}
+.gp-fighter-details { display:grid;gap:5px;min-width:0;padding:11px 0 12px 12px; }
+.gp-fighter-details strong { color:#fff1d6;font:700 19px/1.2 var(--app-font-serif);overflow-wrap:anywhere; }
+.gp-fighter-details>span { color:#c4c7b4;font:500 10px var(--app-font-mono);line-height:1.4; }
+.gp-fighter-details .gp-odds { color:#d6d4c2; }
+.gp-fighter-details .gp-profit { color:#ffe08a;font-size:13px;font-weight:700; }
+.gp-fighter-details .gp-payout { color:#b9e4a9; }
+.gp-fighter-details .gp-loss-amount { color:#ff9d91;font-weight:700; }
+.gp-radio { display:grid;place-items:center;flex:none;width:27px;height:27px;margin:12px;border:2px solid #d0c8ae;border-radius:50%;color:#142318;background:#0a1a14; }
+.chosen .gp-radio { border-color:#ffe17d;background:#ffe17d; }
+.gp-selection-feedback { margin:10px 0 0;padding:9px 12px;border-left:3px solid #d9bb6a;border-radius:0 10px 10px 0;background:#07171166;color:#f3df9f;font-size:12px;font-weight:700;line-height:1.4; }
+.gp-selection-prompt { margin:0 0 12px;padding:9px 10px;border:1px solid #d2b96455;border-radius:10px;color:#eee0b5;font-size:12px;line-height:1.4; }
+.gp-bet-form { margin-top:12px;padding:14px;border:1px solid #dfc27855;border-radius:16px;background:#070f0c55; }
+.gp-loss-warning { margin:0 0 12px;padding:10px 11px;border:1px solid #fa746d99;border-radius:12px;background:#692b2b66;color:#ffd0ca;font-size:12px;font-weight:700;line-height:1.5; }
+.gp-loss-warning strong { color:#ff9186;text-transform:uppercase;letter-spacing:.05em; }
+.gp-insufficient { margin:9px 0 0;color:#ff978d;font-size:12px;font-weight:700;line-height:1.45; }
+.gp-bet-form>label { display:block;margin-bottom:7px;color:#f4ecd9;font-size:13px;font-weight:700; }
+.gp-wager-row { display:grid;gap:8px; }
+.gp-wager-entry { display:flex;align-items:stretch;gap:8px;min-width:0; }
+.gp-wager-entry input { flex:1;width:145px;min-width:0;padding:10px 12px;border:1px solid #91a382;border-radius:12px;background:#0b1b15;color:#f5ebd4;font:700 15px var(--app-font-mono); }
+.gp-max-bet { flex:0 0 auto;min-height:42px;padding:8px 12px;white-space:nowrap; }
+.gp-place { justify-content:center;min-height:44px;background:linear-gradient(120deg,#ab542f,#71311f);border-color:#e1a26b;color:#fff0d4; }
+.gp-place:disabled { opacity:.55; }
+.gp-payout-preview { margin:9px 0 0;color:#c9c7b5;font-size:11px;line-height:1.5; }
+.gp-bet-result { margin-top:13px;padding:14px;border:1px solid #e0c57866;border-radius:15px;background:#232c21; }
+.gp-bet-confirm-backdrop { position:fixed;inset:0;z-index:10000;background:#07100d99;backdrop-filter:blur(4px); }
+.gp-bet-confirm-dialog { position:fixed;z-index:1;box-sizing:border-box;margin:0;max-width:calc(100vw - 24px);overflow:auto;overscroll-behavior:contain; }
+.gp-bet-title { display:flex;align-items:center;gap:8px;color:#f7e8be;text-transform:capitalize; }
+.gp-bet-result p { margin:7px 0 0;color:#d2d0c0;line-height:1.45;font-size:12px; }
+.gp-bet-result.won { border-color:#a3d184;color:#d8f2b6; }
+.gp-bet-result.lost { border-color:#c8755d;color:#ffd1bf; }
+.gp-outcome-win { color:#c6f0ac!important;font-weight:700; }
+.gp-outcome-loss { color:#efbba5!important;font-weight:700; }
+.gp-cancel { margin-top:10px;padding:8px 10px;font-size:12px; }
+.gp-rules .gp-eyebrow { color:#e7c975; }
+.gp-rule-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px; }
+.gp-rule-grid p { margin:0;padding:12px;border:1px solid #c5d0a926;border-radius:13px;background:#06110d3a;color:#d7d7c5;font-size:12px;line-height:1.55; }
+.gp-rule-grid b { color:#fff0c4; }
+.gp-rule-grid .gp-loss-rule { border-color:#fa746d88;background:#61292955;color:#ffd0ca; }
+.gp-rule-grid .gp-loss-rule b { color:#ff9186; }
+.gp-rule-grid .gp-no-shield { display:flex;align-items:center;gap:8px;border-color:#d18d6560;color:#f0c0a8; }
+.gp-history-head h2 { margin:5px 0 0; }
+.gp-history-list { display:grid;gap:8px;margin-top:13px; }
+.gp-history-item { padding:12px;border:1px solid #c5d0a933;border-radius:14px;background:#0717114a; }
+.gp-claim-reward { margin-top:10px; }
+.gp-claim-reward { background:#20744a;color:#fff;border-color:#83d5a3; }
+.gp-history-item:has(.gp-claim-reward) { border-color:#8bd39b88; }
+.gp-history-top { display:flex;justify-content:space-between;align-items:center;color:#c9c6b4;font:500 10px var(--app-font-mono); }
+.gp-badge { padding:4px 8px;border-radius:99px;text-transform:uppercase; }
+.gp-badge.won { color:#cdf2ad;background:#4e77372a; }
+.gp-badge.lost { color:#f2b6a1;background:#7b34252f; }
+.gp-badge.open { color:#f4df9a;background:#977a2d30; }
+.gp-badge.cancelled { color:#d0cfbf;background:#6c70662b; }
+.gp-history-fight { display:flex;align-items:center;gap:9px;margin-top:7px; }
+.gp-history-fight>.raid-art { flex:none;width:42px;height:42px; }
+.gp-history-fight>div:nth-child(2) { display:grid;gap:3px;min-width:0; }
+.gp-history-fight strong { color:#f1ebd9;font-size:12px; }
+.gp-history-fight span { color:#bfc2b1;font:500 10px var(--app-font-mono); }
+.gp-history-winner { display:flex;align-items:center;gap:5px;margin-left:auto;color:#f3d78b; }
+.gp-history-reward { margin:7px 0 0 51px;color:#c9e9ac;font-size:11px;line-height:1.4; }
+.gp-history-item.lost .gp-history-reward { color:#efbaa6; }
+.gp-history-empty { margin-top:12px;padding:13px;border:1px dashed #b8c6a533;border-radius:13px;color:#c6c8b6;font-size:12px; }
+.gp-error { margin:10px 0; }
+@media(max-width:620px) {
+ .gp-fighters { grid-template-columns:1fr; }
+ .gp-fighter { grid-template-columns:108px minmax(0,1fr) auto; }
+ .gp-fighter>.gp-fighter-art { grid-column:1;grid-row:1/3;align-self:center;width:92px;height:92px;margin:8px;min-height:0;aspect-ratio:1; }
+  .gp-fighter-art[data-side="left"] { --gp-attack-x:0px;--gp-attack-y:clamp(48px,15vw,64px);--gp-recoil-x:0px;--gp-recoil-y:-14px; }
+  .gp-fighter-art[data-side="right"] { --gp-attack-x:0px;--gp-attack-y:clamp(-64px,-15vw,-48px);--gp-recoil-x:0px;--gp-recoil-y:14px; }
+ .gp-fighter-details { grid-column:2;grid-row:1/3;padding:10px 0; }
+ .gp-radio { grid-column:3;grid-row:1/3; }
+ .gp-rule-grid { grid-template-columns:1fr; }
+ .gp-match-head { align-items:flex-start; }
+ .gp-wallet { margin-top:13px; }
+ .gp-history-winner { max-width:42%; }
+}
+@media(prefers-reduced-motion:reduce) { .gp-fighter { transition:none; } }
+html[data-motion-effects="reduced"] .gp-fighter-art.is-attacking,html[data-motion-effects="reduced"] .gp-fighter-art.is-defending { animation:none;transform:none;filter:none; }

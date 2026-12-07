@@ -1,0 +1,124 @@
+/* Bold elemental silhouettes and jewel-toned palettes for the third particle set. */
+.cos-p-particles-geodes i{border-radius:0;clip-path:polygon(50% 0,91% 16%,100% 56%,67% 100%,18% 84%,0 40%,24% 7%);background:conic-gradient(from 25deg,#2d174f,#a882ef,#e6d7ff,#6940a7,#1e8799,#cfb5ff,#2d174f);box-shadow:inset 0 0 3px #fff8,0 0 5px #b897ff;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-geodes i{animation:cp3GeodeGlimmer 4.8s ease-in-out infinite;}
+@keyframes cp3GeodeGlimmer{0%,100%{opacity:.18;transform:rotate(-20deg) scale(.62)}50%{opacity:.96;transform:rotate(20deg) scale(1.18)}}
+.cos-p-particles-flamespiral i{border-radius:50% 5% 50% 50%;background:conic-gradient(from 210deg,#ff4b24,#ffbd37 28%,#fff08a 43%,#e54822 68%,#7d261f);filter:drop-shadow(0 0 4px #ff762d);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-flamespiral i{animation:cp3FlameSpiral 3.1s ease-in-out infinite;}
+@keyframes cp3FlameSpiral{0%,100%{opacity:.1;transform:rotate(-45deg) scale(.62,.92)}50%{opacity:.98;transform:rotate(45deg) scale(1.12,1.28)}}
+.cos-p-particles-tornadotwists i{border-radius:50%;border:2px solid transparent;border-left-color:#d4f2ff;border-bottom-color:#73b4d0;background:radial-gradient(circle,transparent 35%,#8ccde344 38% 49%,transparent 52%);box-shadow:0 0 4px #70c9ea;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-tornadotwists i{animation:cp3TornadoTwist 3.4s cubic-bezier(.45,0,.55,1) infinite;}
+@keyframes cp3TornadoTwist{0%,100%{opacity:.08;transform:rotate(0) scale(.48,.92)}50%{opacity:.94;transform:rotate(300deg) scale(1.22,.72)}}
+.cos-p-particles-riverkoi i{border-radius:60% 42% 50% 46%;clip-path:polygon(0 40%,20% 18%,57% 15%,78% 33%,100% 16%,94% 50%,100% 84%,77% 65%,56% 84%,20% 78%);background:linear-gradient(145deg,#fff4ce 0 22%,#f18a48 24% 42%,#fff8e0 45% 63%,#28567a 65%);filter:drop-shadow(0 0 3px #ffc782);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-riverkoi i{animation:cp3KoiSwim 4.2s ease-in-out infinite;}
+@keyframes cp3KoiSwim{0%,100%{opacity:.12;transform:translateX(-9px) rotate(-8deg)}50%{opacity:.95;transform:translateX(9px) rotate(8deg)}}
+.cos-p-particles-volcanicglass i{border-radius:0;clip-path:polygon(50% 0,100% 31%,77% 100%,18% 82%,0 25%);background:linear-gradient(135deg,#171c29,#46505d 32%,#9ca6b1 43%,#242638 52%,#7752a1 72%,#151722);filter:drop-shadow(0 0 3px #bd8cff);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-volcanicglass i{animation:cp3GlassFlash 3.8s ease-in-out infinite;}
+@keyframes cp3GlassFlash{0%,100%{opacity:.16;transform:rotate(-24deg) scale(.72)}40%{opacity:.98;transform:rotate(0) scale(1.1)}}
+.cos-p-particles-mossstones i{border-radius:42% 58% 62% 38%;background:radial-gradient(circle at 24% 24%,#a7d975 0 17%,transparent 20%),radial-gradient(circle at 72% 68%,#6ea964 0 18%,transparent 21%),linear-gradient(145deg,#b1a68b,#656b4c 65%,#3d5943);box-shadow:inset 0 0 3px #d2e2ad,0 2px 3px #142a20;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-mossstones i{animation:cp3MossStoneDrift 6s ease-in-out infinite;}
+@keyframes cp3MossStoneDrift{0%,100%{opacity:.2;transform:translateY(5px) rotate(-12deg) scale(.74)}50%{opacity:.9;transform:translateY(-5px) rotate(12deg) scale(1.13)}}
+.cos-p-particles-suncrowns i{border-radius:0;clip-path:polygon(0 20%,23% 36%,34% 0,50% 31%,70% 2%,79% 37%,100% 18%,88% 100%,13% 100%);background:linear-gradient(180deg,#fff8ad,#ffbf38 48%,#e77a20);filter:drop-shadow(0 0 4px #ffdb65);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-suncrowns i{animation:cp3SunCrownRise 3.7s ease-in-out infinite;}
+@keyframes cp3SunCrownRise{0%,100%{opacity:.08;transform:translateY(7px) scale(.64)}52%{opacity:.98;transform:translateY(-5px) scale(1.18)}}
+.cos-p-particles-moonjellies i{border-radius:50% 50% 44% 44%;background:radial-gradient(ellipse at 50% 22%,#fff 0 7%,#f3cbff 9%,#c790f4 43%,#6357bc 70%);box-shadow:0 0 5px #d4a2ff;}
+.cos-p-particles-moonjellies i::after{content:"";position:absolute;left:10%;right:10%;top:72%;height:70%;background:repeating-linear-gradient(90deg,#e9bcff 0 1px,transparent 1px 4px);border-radius:50%;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-moonjellies i{animation:cp3JellyPulse 4.4s ease-in-out infinite;}
+@keyframes cp3JellyPulse{0%,100%{opacity:.14;transform:translateY(6px) scale(.7,.85)}50%{opacity:.96;transform:translateY(-6px) scale(1.12,1.06)}}
+.cos-p-particles-meteorrings i{border-radius:50%;border:2px solid #f6a466;border-left-color:#ffe6a8;border-bottom-color:#8f526c;box-shadow:0 0 4px #ffb77c;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-meteorrings i{animation:cp3MeteorOrbit 3.5s linear infinite;}
+@keyframes cp3MeteorOrbit{0%{opacity:.08;transform:rotate(0) scale(.55)}50%{opacity:.95;transform:rotate(180deg) scale(1.2)}100%{opacity:.08;transform:rotate(360deg) scale(.55)}}
+.cos-p-particles-tidalstarfish i{border-radius:0;clip-path:polygon(50% 0,62% 32%,97% 20%,72% 49%,95% 82%,59% 68%,45% 100%,39% 65%,4% 75%,29% 48%,7% 18%,42% 33%);background:radial-gradient(circle at 40% 35%,#ffdbbc,#e8755f 48%,#963f66);filter:drop-shadow(0 0 3px #ffad8d);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-tidalstarfish i{animation:cp3StarfishRoll 5.7s ease-in-out infinite;}
+@keyframes cp3StarfishRoll{0%,100%{opacity:.12;transform:rotate(-32deg) scale(.65)}50%{opacity:.92;transform:rotate(32deg) scale(1.18)}}
+.cos-p-particles-fossilfragments i{border-radius:45% 8% 42% 12%;background:radial-gradient(ellipse at 50% 48%,transparent 0 23%,#cfbb94 25% 38%,transparent 40%),linear-gradient(135deg,#ead8b5,#998366 56%,#f2e4c7);box-shadow:0 0 3px #ead5a8;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-fossilfragments i{animation:cp3FossilTurn 5.1s ease-in-out infinite;}
+@keyframes cp3FossilTurn{0%,100%{opacity:.12;transform:translateY(-5px) rotate(-30deg)}50%{opacity:.88;transform:translateY(5px) rotate(30deg)}}
+.cos-p-particles-magmapools i{border-radius:50% 38% 52% 40%;background:radial-gradient(ellipse at 50% 55%,#fff39a 0 12%,#ffb52e 19%,#f45125 42%,#6f2826 70%);box-shadow:0 0 6px #ff6033;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-magmapools i{animation:cp3MagmaPulse 2.9s ease-in-out infinite;}
+@keyframes cp3MagmaPulse{0%,100%{opacity:.13;transform:scale(.55) rotate(-12deg)}50%{opacity:1;transform:scale(1.22) rotate(12deg)}}
+.cos-p-particles-electricorbs i{border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 9%,#c9ffff 12%,#56e8f1 35%,#2574cb 70%,#343790);box-shadow:0 0 3px 1px #75f7f4,0 0 9px #37adff;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-electricorbs i{animation:cp3ElectricCharge 1.8s steps(2,end) infinite;}
+@keyframes cp3ElectricCharge{0%,100%{opacity:.18;transform:scale(.65)}50%{opacity:1;transform:scale(1.18)}}
+.cos-p-particles-copperleaves i{border-radius:100% 0 100% 0;background:repeating-linear-gradient(120deg,#e5bd7b 0 1px,#b56a43 1px 3px,#573d3c 3px 4px);box-shadow:0 0 3px #e7a568;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-copperleaves i{animation:cp3CopperFlutter 5.5s ease-in-out infinite;}
+@keyframes cp3CopperFlutter{0%,100%{opacity:.12;transform:translate3d(4px,6px,0) rotate(-30deg)}50%{opacity:.91;transform:translate3d(-4px,-6px,0) rotate(30deg)}}
+.cos-p-particles-rosequartz i{border-radius:0;clip-path:polygon(50% 0,67% 18%,100% 28%,89% 64%,50% 100%,12% 64%,0 28%,32% 18%);background:linear-gradient(140deg,#fff1f5,#f6a6bf 42%,#bc628a 54%,#ffe2ed 70%,#c65b85);filter:drop-shadow(0 0 4px #ffc1da);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-rosequartz i{animation:cp3RoseFacet 4.3s ease-in-out infinite;}
+@keyframes cp3RoseFacet{0%,100%{opacity:.12;transform:rotateY(0) scale(.65)}50%{opacity:.97;transform:rotateY(38deg) scale(1.15)}}
+.cos-p-particles-anglerfish i{border-radius:55% 45% 46% 54%;clip-path:polygon(0 28%,16% 17%,66% 14%,89% 30%,100% 50%,89% 70%,64% 86%,19% 80%,0 66%,12% 48%);background:radial-gradient(circle at 68% 45%,#f5ffd5 0 8%,transparent 10%),linear-gradient(140deg,#bde45d,#548846 54%,#223c50);filter:drop-shadow(0 0 4px #c7ff71);}
+.cos-p-particles-anglerfish i::after{content:"";position:absolute;left:60%;top:-34%;width:1px;height:58%;background:#c9ff82;transform:rotate(25deg);box-shadow:0 0 4px #dcff8e;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-anglerfish i{animation:cp3AnglerDrift 4.7s ease-in-out infinite;}
+@keyframes cp3AnglerDrift{0%,100%{opacity:.12;transform:translateX(-7px) scale(.72)}50%{opacity:.94;transform:translateX(7px) scale(1.13)}}
+.cos-p-particles-desertscarabs i{border-radius:48% 48% 45% 45%;background:radial-gradient(ellipse at 50% 25%,#ffd878 0 10%,transparent 12%),linear-gradient(90deg,#63462d,#e4af45 24%,#49332b 49%,#c98c30 70%,#442d28);box-shadow:inset 0 0 2px #fff1a8,0 0 4px #d9a744;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-desertscarabs i{animation:cp3ScarabSkitter 3.6s ease-in-out infinite;}
+@keyframes cp3ScarabSkitter{0%,100%{opacity:.16;transform:translate3d(-6px,4px,0) rotate(-18deg)}50%{opacity:.94;transform:translate3d(6px,-4px,0) rotate(18deg)}}
+.cos-p-particles-auroraarcs i{border-radius:50%;border:2px solid transparent;border-top-color:#89ffe7;border-right-color:#6cb8ff;background:radial-gradient(ellipse,transparent 45%,#79f5d32b 50%,transparent 68%);filter:drop-shadow(0 0 4px #77ffd8);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-auroraarcs i{animation:cp3AuroraArc 6s ease-in-out infinite;}
+@keyframes cp3AuroraArc{0%,100%{opacity:.08;transform:rotate(-55deg) scale(.6,.9)}50%{opacity:.95;transform:rotate(55deg) scale(1.2,.72)}}
+.cos-p-particles-skykites i{border-radius:0;clip-path:polygon(50% 0,100% 45%,52% 100%,0 45%);background:linear-gradient(145deg,#fff8d7 0 22%,#f27f70 24% 48%,#47a9cf 50% 73%,#6154a0 75%);filter:drop-shadow(0 0 3px #82d9ff);}
+.cos-p-particles-skykites i::after{content:"";position:absolute;left:48%;top:70%;height:60%;border-left:1px dashed #f6ebcb;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-skykites i{animation:cp3KiteGlide 5.2s ease-in-out infinite;}
+@keyframes cp3KiteGlide{0%,100%{opacity:.1;transform:translate3d(-8px,7px,0) rotate(-24deg)}50%{opacity:.96;transform:translate3d(8px,-7px,0) rotate(24deg)}}
+.cos-p-particles-glaciericebergs i{border-radius:0 0 35% 35%;clip-path:polygon(0 72%,14% 41%,27% 57%,45% 8%,57% 39%,69% 24%,100% 76%,85% 100%,13% 100%);background:linear-gradient(145deg,#f3ffff,#a7e7f1 40%,#5798bb 72%,#315e80);filter:drop-shadow(0 0 4px #a9edff);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-glaciericebergs i{animation:cp3IcebergFloat 6.6s ease-in-out infinite;}
+@keyframes cp3IcebergFloat{0%,100%{opacity:.12;transform:translateY(5px) scale(.72)}50%{opacity:.9;transform:translateY(-5px) scale(1.1)}}
+.cos-p-particles-raincloudbeads i{border-radius:50% 50% 50% 8%;background:linear-gradient(135deg,#f6ffff,#70c8ec 52%,#4974bb);transform:rotate(45deg);box-shadow:0 0 4px #77e4ff;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-raincloudbeads i{animation:cp3CloudBead 2.7s ease-in infinite;}
+@keyframes cp3CloudBead{0%,100%{opacity:.06;transform:translateY(-9px) rotate(45deg) scale(.7)}48%{opacity:.95;transform:translateY(5px) rotate(45deg) scale(1.1)}}
+.cos-p-particles-blacksandvortex i{border-radius:50%;background:conic-gradient(from 0deg,#191923,#5f4968,#d7a866,#42303f,#15151d);box-shadow:inset 0 0 3px #fff5,0 0 4px #cf9b6b;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-blacksandvortex i{animation:cp3SandVortex 4.1s linear infinite;}
+@keyframes cp3SandVortex{0%{opacity:.12;transform:rotate(0) scale(.58)}50%{opacity:.95;transform:rotate(210deg) scale(1.18)}100%{opacity:.12;transform:rotate(360deg) scale(.58)}}
+.cos-p-particles-sapphirecubes i{border-radius:0;clip-path:polygon(50% 0,94% 24%,94% 73%,50% 100%,6% 74%,6% 25%);background:linear-gradient(30deg,#15356f 0 32%,#4389e2 34% 64%,#b8e6ff 66%);filter:drop-shadow(0 0 4px #5ea9ff);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-sapphirecubes i{animation:cp3SapphireCube 4.6s ease-in-out infinite;}
+@keyframes cp3SapphireCube{0%,100%{opacity:.12;transform:rotate(-18deg) scale(.62)}50%{opacity:.96;transform:rotate(18deg) scale(1.2)}}
+.cos-p-particles-sandstoneglyphs i{border-radius:0;background:linear-gradient(90deg,transparent 18%,#dcb475 20% 27%,transparent 29% 42%,#8a573d 44% 52%,transparent 54% 72%,#efd08f 74% 81%,transparent 83%),linear-gradient(#bd8954,#744832);clip-path:polygon(15% 0,85% 0,100% 50%,84% 100%,12% 100%,0 50%);filter:drop-shadow(0 0 3px #e4b66d);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-sandstoneglyphs i{animation:cp3GlyphPulse 4.9s ease-in-out infinite;}
+@keyframes cp3GlyphPulse{0%,100%{opacity:.08;transform:rotate(-12deg) scale(.72)}50%{opacity:.94;transform:rotate(12deg) scale(1.12)}}
+.cos-p-particles-lavendertendrils i{border-radius:50%;border:2px solid transparent;border-left-color:#d8b1ff;border-top-color:#8054bf;background:radial-gradient(circle,transparent 45%,#d5adff35 48%,transparent 64%);filter:drop-shadow(0 0 3px #bd90ff);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-lavendertendrils i{animation:cp3LavenderCurl 5.6s ease-in-out infinite;}
+@keyframes cp3LavenderCurl{0%,100%{opacity:.12;transform:rotate(-45deg) scale(.66,.9)}50%{opacity:.95;transform:rotate(45deg) scale(1.2,.75)}}
+.cos-p-particles-seaanemone i{border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffaf87 0 10deg,#f15e8a 11deg 19deg,#a7428d 20deg 28deg);clip-path:polygon(50% 0,63% 24%,90% 8%,78% 37%,100% 50%,78% 62%,91% 92%,62% 76%,50% 100%,38% 76%,8% 92%,22% 62%,0 50%,22% 37%,9% 8%,38% 24%);filter:drop-shadow(0 0 4px #ff89b2);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-seaanemone i{animation:cp3AnemonePulse 3.8s ease-in-out infinite;}
+@keyframes cp3AnemonePulse{0%,100%{opacity:.08;transform:scale(.48) rotate(-18deg)}50%{opacity:.96;transform:scale(1.2) rotate(18deg)}}
+.cos-p-particles-rainbowwhirlpool i{border-radius:50%;background:conic-gradient(from 90deg,#fa6289,#ffcf54,#94e66d,#53e2dd,#568cff,#bd6dff,#fa6289);mask:radial-gradient(circle,transparent 0 25%,#000 28% 43%,transparent 48%);filter:drop-shadow(0 0 4px #e7a2ff);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-rainbowwhirlpool i{animation:cp3WhirlpoolSpin 3.2s linear infinite;}
+@keyframes cp3WhirlpoolSpin{0%{opacity:.12;transform:rotate(0) scale(.62)}50%{opacity:.96;transform:rotate(190deg) scale(1.2)}100%{opacity:.12;transform:rotate(360deg) scale(.62)}}
+.cos-p-particles-riverstones i{border-radius:48% 52% 58% 42%;background:radial-gradient(ellipse at 30% 25%,#f4e7d2,#9fb7a6 38%,#647d7f 67%,#344b50);box-shadow:inset 0 0 3px #fff8,0 2px 4px #101f25;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-riverstones i{animation:cp3StoneSkip 4.3s cubic-bezier(.3,.8,.45,1) infinite;}
+@keyframes cp3StoneSkip{0%,100%{opacity:.12;transform:translateY(8px) scale(.7)}40%{opacity:.9;transform:translateY(-7px) scale(1.1)}70%{transform:translateY(2px) scale(.9)}}
+.cos-p-particles-neonsoundwaves i{border-radius:50%;border:2px solid #57f6ff;background:radial-gradient(circle,transparent 45%,#c738ff22 48%,transparent 72%);box-shadow:0 0 4px #49f9ff,0 0 8px #ec52ff;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-neonsoundwaves i{animation:cp3SoundWave 2.5s ease-out infinite;}
+@keyframes cp3SoundWave{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(1.8)}}
+.cos-p-particles-owlfeathers i{border-radius:82% 10% 82% 8%;background:repeating-linear-gradient(145deg,#efe0b6 0 1px,#846c55 1px 3px,#d4bb93 3px 5px);clip-path:polygon(50% 0,84% 19%,94% 62%,50% 100%,7% 62%,17% 19%);filter:drop-shadow(0 1px 2px #30291f);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-owlfeathers i{animation:cp3OwlFeather 5.8s ease-in-out infinite;}
+@keyframes cp3OwlFeather{0%,100%{opacity:.15;transform:translate3d(4px,6px,0) rotate(-28deg)}50%{opacity:.92;transform:translate3d(-4px,-6px,0) rotate(28deg)}}
+.cos-p-particles-fireopals i{border-radius:40% 60% 42% 58%;background:conic-gradient(from 20deg,#ff603c,#ffd15a,#84e5a7,#6dd9ed,#9a6cff,#fa6bb2,#ff603c);box-shadow:inset 0 0 3px #fff9,0 0 5px #ffb3a2;}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-fireopals i{animation:cp3FireOpal 4s ease-in-out infinite;}
+@keyframes cp3FireOpal{0%,100%{opacity:.12;transform:rotate(-30deg) scale(.68)}50%{opacity:.98;transform:rotate(30deg) scale(1.18)}}
+.cos-p-particles-lavacracks i{border-radius:0;clip-path:polygon(28% 0,44% 0,34% 32%,65% 25%,48% 53%,76% 47%,38% 100%,44% 61%,20% 73%,31% 43%,0 50%);background:linear-gradient(90deg,#421d26,#ed552b 38%,#ffe184 52%,#a92930 70%,#411b2c);filter:drop-shadow(0 0 4px #ff7441);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-lavacracks i{animation:cp3LavaCrack 2.7s steps(3,end) infinite;}
+@keyframes cp3LavaCrack{0%,100%{opacity:.06;transform:scale(.55) rotate(-12deg)}50%{opacity:1;transform:scale(1.18) rotate(12deg)}}
+.cos-p-particles-mintspires i{border-radius:0;clip-path:polygon(50% 0,82% 42%,66% 42%,100% 100%,0 100%,34% 42%,17% 42%);background:linear-gradient(90deg,#58b49b,#d5fff0 45%,#7ee7c4 63%,#397c98);filter:drop-shadow(0 0 4px #8fffe0);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-mintspires i{animation:cp3MintSpire 4.6s ease-in-out infinite;}
+@keyframes cp3MintSpire{0%,100%{opacity:.12;transform:translateY(5px) rotate(-12deg) scale(.7)}50%{opacity:.96;transform:translateY(-5px) rotate(12deg) scale(1.14)}}
+.cos-p-particles-citrineprismrain i{border-radius:0;clip-path:polygon(50% 0,100% 28%,74% 100%,24% 80%,0 31%);background:linear-gradient(135deg,#fff6b0,#efc534 38%,#fff2a1 52%,#c17b22);filter:drop-shadow(0 0 3px #ffd54e);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-citrineprismrain i{animation:cp3CitrineFall 3.4s linear infinite;}
+@keyframes cp3CitrineFall{0%{opacity:0;transform:translate3d(-4px,-12px,0) rotate(-18deg)}22%{opacity:.96}100%{opacity:0;transform:translate3d(5px,13px,0) rotate(18deg)}}
+.cos-p-particles-inkblots i{border-radius:43% 57% 36% 64%;background:radial-gradient(circle at 38% 36%,#fff 0 5%,transparent 7%),radial-gradient(circle at 69% 58%,#241e38 0 18%,transparent 20%),radial-gradient(circle at 28% 70%,#10131e 0 23%,transparent 25%),#493862;filter:drop-shadow(0 0 3px #aa8bd2);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-inkblots i{animation:cp3InkBloom 4.7s ease-out infinite;}
+@keyframes cp3InkBloom{0%,100%{opacity:.08;transform:scale(.28) rotate(0)}48%{opacity:.92;transform:scale(1.12) rotate(22deg)}}
+.cos-p-particles-spiderwebs i{border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0 26deg,#eff1ff 27deg 29deg,transparent 30deg 45deg);mask:radial-gradient(circle,transparent 0 17%,#000 19% 22%,transparent 24% 39%,#000 41% 44%,transparent 46% 60%,#000 62% 65%,transparent 67%);filter:drop-shadow(0 0 3px #c1c8ff);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-spiderwebs i{animation:cp3WebWeave 6s ease-in-out infinite;}
+@keyframes cp3WebWeave{0%,100%{opacity:.1;transform:rotate(-15deg) scale(.64)}50%{opacity:.9;transform:rotate(15deg) scale(1.18)}}
+.cos-p-particles-waterjets i{border-radius:50% 50% 8% 8%;clip-path:polygon(50% 0,80% 33%,100% 70%,78% 100%,22% 100%,0 70%,20% 33%);background:linear-gradient(180deg,#fff,#86f4ef 34%,#23a9df 66%,#255fbd);filter:drop-shadow(0 0 4px #73eaff);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-waterjets i{animation:cp3WaterJet 2.2s cubic-bezier(.25,.7,.4,1) infinite;}
+@keyframes cp3WaterJet{0%,100%{opacity:.05;transform:translateY(9px) scale(.55,.72)}46%{opacity:.96;transform:translateY(-5px) scale(1.1,1.28)}}
+.cos-p-particles-desertprisms i{border-radius:0;clip-path:polygon(50% 0,66% 31%,100% 43%,66% 56%,50% 100%,34% 56%,0 43%,34% 31%);background:conic-gradient(from 45deg,#fff2b8,#e58a40,#b9412e,#edca68,#72519a,#fff2b8);filter:drop-shadow(0 0 4px #ffc66d);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-desertprisms i{animation:cp3DesertPrism 5.2s ease-in-out infinite;}
+@keyframes cp3DesertPrism{0%,100%{opacity:.1;transform:rotate(0) scale(.58)}50%{opacity:.96;transform:rotate(45deg) scale(1.2)}}
+.cos-p-particles-cosmicrings i{border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#ffdf8c 0 23%,transparent 25%),linear-gradient(165deg,transparent 38%,#a992ff 41% 48%,#55e1e9 50% 55%,transparent 58%);filter:drop-shadow(0 0 4px #b28dff);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-cosmicrings i{animation:cp3CosmicOrbit 4.4s linear infinite;}
+@keyframes cp3CosmicOrbit{0%{opacity:.12;transform:rotate(-35deg) scale(.62)}50%{opacity:.95;transform:rotate(35deg) scale(1.18)}100%{opacity:.12;transform:rotate(-35deg) scale(.62)}}
+.cos-p-particles-relicglyphs i{border-radius:3px 3px 45% 45%;background:repeating-linear-gradient(0deg,transparent 0 2px,#ff9c4f 2px 3px,transparent 3px 5px),linear-gradient(90deg,#332647,#a94b39 35%,#f2b450 52%,#67405b);clip-path:polygon(20% 0,80% 0,100% 27%,82% 100%,18% 100%,0 27%);filter:drop-shadow(0 0 4px #f0864d);}
+html:not([data-motion-effects="reduced"]) .cos-p-particles-relicglyphs i{animation:cp3RelicPulse 3.9s ease-in-out infinite;}
+@keyframes cp3RelicPulse{0%,100%{opacity:.12;transform:translateY(5px) rotate(-10deg) scale(.7)}50%{opacity:.96;transform:translateY(-5px) rotate(10deg) scale(1.13)}}

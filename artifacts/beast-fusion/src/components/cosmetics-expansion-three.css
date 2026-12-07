@@ -1,0 +1,180 @@
+/* 100 new borders: botanical, painterly, mineral, sky, and aquatic motifs. */
+.cos-b-rainbow-inkblot{--cos-w:7px;--cos-ring:radial-gradient(ellipse 7px 4px at 18% 28%,#ffef8a 0 62%,transparent 70%),radial-gradient(circle at 78% 69%,#4ce0d0 0 4px,transparent 5px),radial-gradient(ellipse at 55% 35%,#f669bb 0 22%,transparent 52%),conic-gradient(#ff4d67,#ffb743,#f8f04f,#49d99b,#4eb8ff,#a579ff,#ff4d67);}
+.cos-b-cloud-bank{--cos-w:7px;--cos-ring:radial-gradient(circle at 18% 50%,#fff 0 5px,transparent 6px),radial-gradient(circle at 48% 35%,#f4fbff 0 7px,transparent 8px),radial-gradient(circle at 78% 60%,#cde8f8 0 8px,transparent 9px),linear-gradient(145deg,#789bd1,#dff5ff 52%,#fff);}
+.cos-b-grassy-fringe{--cos-w:7px;--cos-ring:repeating-linear-gradient(112deg,transparent 0 5px,#6f9d3b 5px 7px,#d1d965 7px 8px,#3d7639 8px 11px),linear-gradient(#274c31,#9aba4c);}
+.cos-b-wildflower-crown{--cos-ring:radial-gradient(ellipse 3px 6px at 50% 20%,#ffef9e 0 55%,transparent 65%) 0 0/14px 14px,radial-gradient(circle at 50% 60%,#f15a87 0 2px,#f6c34c 2.4px 3.4px,transparent 4px) 7px 7px/14px 14px,linear-gradient(90deg,#276b49,#a1c65c);}
+.cos-b-fern-spiral{--cos-ring:repeating-conic-gradient(from 10deg at 50% 50%,#174f3c 0 9deg,#52a76b 9deg 15deg,#b2d98a 15deg 19deg,#286645 19deg 28deg);}
+.cos-b-ember-petals{--cos-ring:radial-gradient(ellipse 4px 2px at 50% 15%,#ffe38c 0 65%,transparent 75%) 0 0/13px 12px,radial-gradient(ellipse 4px 2px at 50% 85%,#ff644d 0 65%,transparent 75%) 6px 6px/13px 12px,linear-gradient(135deg,#571d27,#c83f36,#f29743);}
+.cos-b-coral-fan{--cos-ring:repeating-radial-gradient(ellipse at 50% 105%,transparent 0 3px,#ffe1cf 3.5px 4px,#ff9d83 4.5px 5px,transparent 5.5px 8px),linear-gradient(125deg,#9f315a,#f28b89);}
+.cos-b-opal-tide{--cos-ring:radial-gradient(ellipse at 15% 80%,#e8fcff88 0 18%,transparent 48%),radial-gradient(ellipse at 85% 15%,#f2d8ff 0 16%,transparent 45%),linear-gradient(115deg,#3d9eab,#b9e9db 35%,#f9d9e7 58%,#94a9dd);}
+.cos-b-prism-shards{--cos-ring:conic-gradient(from 24deg,#fa6d85 0 12%,#ffd35b 12% 25%,#70e0c1 25% 38%,#5b9cf5 38% 50%,#b37bfa 50% 63%,#f6f1d0 63% 75%,#ff956d 75% 88%,#fa6d85 88%);}
+.cos-b-moonlit-ivy{--cos-ring:radial-gradient(ellipse 5px 2px at 50% 25%,#b9e8a8 0 66%,transparent 72%) 0 0/13px 13px,radial-gradient(circle at 50% 80%,#d8cf99 0 1px,transparent 2px) 6px 6px/13px 13px,linear-gradient(145deg,#172f36,#39674f);}
+.cos-b-firefly-meadow{--cos-ring:radial-gradient(circle,#fff9a6 0 1.8px,transparent 2.7px) 2px 3px/15px 18px,radial-gradient(circle,#a9f184 0 1px,transparent 2px) 9px 12px/20px 18px,linear-gradient(#103d39,#477647);}
+.cos-b-berry-bramble{--cos-ring:radial-gradient(circle at 35% 40%,#e64f84 0 3px,#8f2457 3.5px 4px,transparent 4.5px) 0 0/16px 15px,radial-gradient(ellipse 5px 2px at 70% 65%,#8bd078 0 70%,transparent 78%) 4px 5px/16px 15px,linear-gradient(135deg,#283d2c,#693b59);}
+.cos-b-golden-dandelion{--cos-ring:radial-gradient(circle at 50% 50%,#8a6430 0 1px,transparent 1.6px) 0 0/13px 13px,repeating-conic-gradient(from 0deg at 50% 50%,#ffe78a 0 5deg,transparent 5deg 18deg) 0 0/13px 13px,linear-gradient(#8d742d,#e6b94c);}
+.cos-b-mossy-hollow{--cos-ring:radial-gradient(circle at 20% 28%,#b3d76b 0 3px,transparent 4px),radial-gradient(circle at 75% 72%,#d2c476 0 4px,transparent 5px),radial-gradient(ellipse at 52% 55%,#152d29,#497b48 72%,#a2b95d);}
+.cos-b-rainforest-canopy{--cos-ring:repeating-radial-gradient(ellipse at 50% 120%,#144936 0 5px,#398452 5.5px 9px,#8cc36c 9.5px 11px,transparent 11.5px 15px),linear-gradient(#153c35,#72a84d);}
+.cos-b-crystal-geode{--cos-ring:conic-gradient(from 8deg,#132d5e 0 9%,#47a8d0 9% 15%,#d0f5ef 15% 19%,#7552be 19% 28%,#27235c 28% 35%,#eb9de0 35% 41%,#132d5e 41% 50%,#47a8d0 50% 59%,#d0f5ef 59% 65%,#7552be 65% 78%,#27235c 78% 86%,#eb9de0 86% 92%,#132d5e 92%);}
+.cos-b-stardust-ribbon{--cos-ring:radial-gradient(circle,#fff 0 1px,transparent 1.8px) 2px 3px/15px 16px,radial-gradient(circle,#f5ceff 0 1.5px,transparent 2.2px) 8px 8px/20px 18px,linear-gradient(150deg,#20204e,#603c91 55%,#1b516c);}
+.cos-b-honeycomb-meadow{--cos-ring:radial-gradient(circle at 25% 50%,transparent 0 4px,#ffe282 4.3px 5px,transparent 5.5px) 0 0/13px 12px,radial-gradient(circle at 75% 50%,transparent 0 4px,#f5ad43 4.3px 5px,transparent 5.5px) 6px 6px/13px 12px,linear-gradient(#74512a,#bd8b38);}
+.cos-b-sunbeam-weave{--cos-ring:repeating-linear-gradient(75deg,transparent 0 4px,#fff4ad 4px 5px,#f4bf4f 5px 7px,transparent 7px 11px),linear-gradient(110deg,#bf692c,#f5d36a);}
+.cos-b-silver-thistle{--cos-ring:radial-gradient(ellipse 2px 6px at 50% 50%,#e7eaff 0 60%,transparent 72%) 0 0/12px 12px,repeating-conic-gradient(#4e6077 0 9deg,#bac7d3 9deg 15deg,#788ba0 15deg 23deg);}
+.cos-b-orchid-smoke{--cos-ring:radial-gradient(ellipse at 25% 70%,#e5a1f2 0 13%,transparent 40%),radial-gradient(ellipse at 72% 22%,#8b72d4 0 18%,transparent 45%),linear-gradient(135deg,#281d4f,#9167ae 52%,#44355f);}
+.cos-b-lava-lace{--cos-ring:repeating-linear-gradient(35deg,transparent 0 7px,#ffe099 7px 8px,transparent 8px 12px),repeating-linear-gradient(-42deg,transparent 0 9px,#ff7043 9px 11px,transparent 11px 15px),linear-gradient(#321a22,#b53b24);}
+.cos-b-tidal-kelp{--cos-ring:repeating-linear-gradient(78deg,transparent 0 7px,#4bce9c 7px 10px,#146f78 10px 13px,transparent 13px 19px),linear-gradient(120deg,#0d394d,#2c8b84);}
+.cos-b-autumn-curl{--cos-ring:repeating-conic-gradient(from 35deg at 50% 50%,#923a29 0 12deg,#e78036 12deg 23deg,#f3c05b 23deg 29deg,#6a392d 29deg 42deg);}
+.cos-b-snowdrift-pine{--cos-ring:radial-gradient(ellipse 5px 3px at 50% 15%,#fff 0 60%,transparent 72%) 0 0/14px 12px,repeating-linear-gradient(120deg,#174b40 0 4px,#a8d8cf 4px 5px,#dff2ed 5px 7px,#174b40 7px 11px);}
+.cos-b-rosewater-ripple{--cos-ring:repeating-radial-gradient(ellipse at 60% 30%,#ffe7ee 0 2px,#e8a4b7 2.6px 4px,#bd6588 4.5px 6px,transparent 6.5px 9px),linear-gradient(135deg,#7d405c,#eab4bd);}
+.cos-b-electric-jelly{--cos-ring:radial-gradient(ellipse 5px 4px at 50% 35%,#c9faff 0 60%,#62ddff 68% 78%,transparent 85%) 0 0/16px 16px,repeating-linear-gradient(90deg,transparent 0 6px,#d2faff 6px 7px,transparent 7px 12px),linear-gradient(#142969,#743dab);}
+.cos-b-peacock-quill{--cos-ring:radial-gradient(ellipse 3px 6px at 50% 35%,#ffd86e 0 15%,#38ded2 16% 40%,#2457a8 41% 70%,transparent 75%) 0 0/13px 13px,linear-gradient(135deg,#123c68,#287c72);}
+.cos-b-cactus-bloom{--cos-ring:radial-gradient(circle at 50% 35%,#ffdc8a 0 2px,#ed6886 2.5px 4px,transparent 4.5px) 0 0/14px 14px,repeating-linear-gradient(90deg,#216248 0 4px,#b0ca6d 4px 5px,#327658 5px 9px);}
+.cos-b-indigo-ink{--cos-ring:radial-gradient(ellipse at 18% 35%,#9f91ff 0 12%,transparent 34%),radial-gradient(ellipse at 78% 70%,#4e84ff 0 16%,transparent 39%),linear-gradient(135deg,#10163b,#372778,#172d61);}
+.cos-b-butterfly-mosaic{--cos-ring:radial-gradient(ellipse 3px 5px at 30% 50%,#ffdb78 0 50%,transparent 60%) 0 0/14px 12px,radial-gradient(ellipse 3px 5px at 70% 50%,#79d8cc 0 50%,transparent 60%) 0 0/14px 12px,linear-gradient(135deg,#463875,#bd5c9e);}
+.cos-b-glasswing-veil{--cos-ring:repeating-linear-gradient(45deg,transparent 0 7px,#efffff 7px 8px,transparent 8px 14px),repeating-linear-gradient(-45deg,transparent 0 9px,#9fd8e888 9px 10px,transparent 10px 16px),linear-gradient(135deg,#426b87,#c5eaf0);}
+.cos-b-galaxy-constellation{--cos-ring:radial-gradient(circle,#fff8bf 0 1.3px,transparent 2px) 0 0/19px 16px,radial-gradient(circle,#96bdff 0 1px,transparent 1.7px) 8px 8px/23px 20px,linear-gradient(135deg,#120e36,#452a71,#123b5e);}
+.cos-b-velvet-flame{--cos-ring:repeating-linear-gradient(105deg,#6e1e35 0 5px,#bf3d49 5px 8px,#f08d45 8px 10px,#521c3e 10px 15px);}
+.cos-b-watercolor-splash{--cos-ring:radial-gradient(ellipse at 12% 25%,#fb91a7bb 0 18%,transparent 42%),radial-gradient(ellipse at 73% 69%,#62cbe0bb 0 20%,transparent 45%),radial-gradient(ellipse at 55% 27%,#e7cf63aa 0 18%,transparent 42%),linear-gradient(135deg,#7f6bba,#ecc6d3);}
+.cos-b-aurora-ice{--cos-ring:repeating-linear-gradient(105deg,transparent 0 7px,#8ef9e7 7px 9px,#bbf9ff 9px 11px,#9c91f9 11px 13px,transparent 13px 19px),linear-gradient(#172952,#57aac4);}
+.cos-b-tangerine-grove{--cos-ring:radial-gradient(circle at 50% 45%,#ffca62 0 3px,#ec7538 3.5px 4.5px,transparent 5px) 0 0/16px 16px,radial-gradient(ellipse 5px 2px at 50% 10%,#7caf4d 0 65%,transparent 72%) 8px 8px/16px 16px,linear-gradient(#754132,#d17b3d);}
+.cos-b-deep-sea-glass{--cos-ring:radial-gradient(circle at 20% 30%,#9fece488 0 3px,transparent 4px),radial-gradient(circle at 73% 72%,#73b8db 0 4px,transparent 5px),linear-gradient(145deg,#092e4a,#1d7185 50%,#7bc6bd);}
+.cos-b-wild-mint{--cos-ring:repeating-radial-gradient(ellipse at 30% 60%,#edffda 0 2px,#9bd28b 2.5px 4px,#4c9c75 4.5px 6px,transparent 6.5px 10px),linear-gradient(135deg,#155548,#8acb91);}
+.cos-b-copper-bloom{--cos-ring:radial-gradient(ellipse 2px 6px at 50% 18%,#ffd7a0 0 60%,transparent 70%) 0 0/14px 14px,radial-gradient(circle at 50% 70%,#e78256 0 2.5px,#a34a39 3px 4px,transparent 4.5px) 7px 7px/14px 14px,linear-gradient(135deg,#59392e,#ce7a4b);}
+.cos-b-chrysalis-silk{--cos-ring:repeating-linear-gradient(28deg,transparent 0 5px,#f2dc8a 5px 6px,#a4e0c6 6px 7px,#d8a7df 7px 8px,transparent 8px 13px),linear-gradient(135deg,#477c70,#b3d8a6);}
+.cos-b-sunlit-prairie{--cos-ring:radial-gradient(circle,#fff4a1 0 1.5px,transparent 2.3px) 0 2px/16px 17px,repeating-linear-gradient(100deg,transparent 0 8px,#83ac4b 8px 10px,#d9c35c 10px 11px,transparent 11px 17px),linear-gradient(#a15c3c,#edba62);}
+.cos-b-pebble-stream{--cos-ring:radial-gradient(ellipse 5px 3px at 50% 50%,#dbe3d7 0 70%,#718986 75%,transparent 82%) 0 0/13px 10px,radial-gradient(ellipse 4px 3px at 50% 50%,#77b7b2 0 70%,transparent 82%) 6px 5px/13px 10px,linear-gradient(#23596b,#85b8b0);}
+.cos-b-lichen-lace{--cos-ring:radial-gradient(circle at 50% 50%,#c9e385 0 1.8px,transparent 2.6px) 0 0/10px 10px,repeating-linear-gradient(45deg,transparent 0 4px,#d7dfa0 4px 5px,transparent 5px 9px),linear-gradient(#435f3a,#9aa75d);}
+.cos-b-violet-fungi{--cos-ring:radial-gradient(ellipse 5px 2px at 50% 40%,#f0c1ff 0 60%,#8c64c5 70%,transparent 80%) 0 0/14px 12px,linear-gradient(90deg,transparent 46%,#d6bbeb 46% 52%,transparent 52%) 0 6px/14px 12px,linear-gradient(#2c284a,#7754a0);}
+.cos-b-dragon-scale-crown{--cos-ring:repeating-radial-gradient(ellipse at 50% 0%,#62d7bc 0 4px,#158576 4.5px 6px,#123e51 6.5px 9px,transparent 9.5px 12px),linear-gradient(#102f49,#247b75);}
+.cos-b-crescent-moonlace{--cos-ring:radial-gradient(circle at 50% 50%,transparent 0 4px,#fff0ad 4.5px 5px,transparent 5.5px) 0 0/13px 13px,radial-gradient(circle at 50% 50%,transparent 0 2px,#b9b6e9 2.5px 3px,transparent 3.5px) 6px 6px/13px 13px,linear-gradient(135deg,#28234c,#7e6c9f);}
+.cos-b-pop-art-confetti{--cos-ring:radial-gradient(circle,#ffef58 0 2px,transparent 2.8px) 0 0/14px 14px,radial-gradient(circle,#ff538c 0 2.5px,transparent 3.3px) 7px 7px/16px 15px,repeating-linear-gradient(135deg,#172e69 0 5px,#4a75c8 5px 8px);}
+.cos-b-moss-marble{--cos-ring:linear-gradient(32deg,transparent 38%,#d8d9a0 39% 41%,transparent 42%),linear-gradient(145deg,transparent 56%,#829b6d 57% 60%,transparent 61%),radial-gradient(ellipse at 52% 50%,#9ca976,#506e55 55%,#354b3c);}
+.cos-b-saffron-poppy{--cos-ring:radial-gradient(circle at 50% 50%,#51273b 0 2px,#ffdf6a 2.5px 3.5px,transparent 4px) 0 0/15px 15px,radial-gradient(ellipse 3px 6px at 50% 15%,#ff8862 0 64%,transparent 72%) 0 0/15px 15px,linear-gradient(135deg,#a53d43,#e6a64d);}
+
+.cos-b-rainforest-drizzle{--cos-w:6px;--cos-ring:radial-gradient(circle,#d7fff2 0 1.4px,transparent 2px) 0 0/17px 15px,linear-gradient(115deg,#0e5749,#41bb8f,#174d5b);}
+.cos-b-cloud-parade{--cos-w:6px;--cos-ring:radial-gradient(ellipse 6px 3px,#fff 0 64%,transparent 72%) 0 0/19px 13px,linear-gradient(145deg,#7aa2db,#d4f1ff);}
+.cos-b-rainbow-ink-bloom{--cos-w:7px;--cos-ring:radial-gradient(ellipse at 30% 45%,#ffed70 0 18%,transparent 42%),radial-gradient(ellipse at 68% 55%,#49decd 0 19%,transparent 43%),conic-gradient(#ff5d7b,#ffbb4b,#e8ee59,#48d69d,#4b9bff,#aa68f2,#ff5d7b);}
+.cos-b-meadow-wind{--cos-ring:repeating-linear-gradient(100deg,transparent 0 7px,#d7df70 7px 8px,#68ac5d 8px 10px,transparent 10px 17px),linear-gradient(#174d41,#a4bf52);}
+.cos-b-aurora-ribbon{--cos-ring:repeating-linear-gradient(112deg,transparent 0 6px,#63f1cd 6px 8px,#a5d8ff 8px 10px,#c98cff 10px 12px,transparent 12px 18px),linear-gradient(135deg,#142b56,#27677b);}
+.cos-b-falling-maple{--cos-ring:radial-gradient(ellipse 4px 3px,#f8b949 0 62%,transparent 72%) 0 0/15px 18px,radial-gradient(ellipse 3px 5px,#d85639 0 60%,transparent 72%) 8px 9px/17px 19px,linear-gradient(#763c31,#c57b42);}
+.cos-b-rising-bubbles{--cos-ring:radial-gradient(circle,transparent 0 3px,#bdfaff 3.3px 4px,transparent 4.8px) 0 0/15px 18px,radial-gradient(circle,transparent 0 2px,#73d8f0 2.3px 3px,transparent 3.8px) 8px 8px/18px 20px,linear-gradient(#123f71,#43a7af);}
+.cos-b-pollinator-flight{--cos-ring:radial-gradient(ellipse 3px 2px,#ffe073 0 65%,transparent 75%) 0 0/15px 13px,radial-gradient(circle,#fff 0 1px,transparent 1.8px) 8px 8px/21px 18px,linear-gradient(120deg,#3d7d4d,#c19b42);}
+.cos-b-molten-stained-glass{--cos-ring:repeating-linear-gradient(32deg,transparent 0 8px,#f6bd57 8px 9px,transparent 9px 15px),repeating-linear-gradient(122deg,transparent 0 12px,#f26a49 12px 13px,transparent 13px 20px),linear-gradient(135deg,#6e2450,#ea7547,#38214e);}
+.cos-b-tidal-moon{--cos-ring:radial-gradient(circle at 78% 24%,#fff2bd 0 3px,transparent 3.7px),repeating-radial-gradient(ellipse at 50% 125%,transparent 0 5px,#9ce8e4 5.5px 6.4px,#3bb5c2 7px 8px,transparent 8.5px 13px),linear-gradient(#113b67,#2c8b9a);}
+.cos-b-firefly-swirl{--cos-ring:radial-gradient(circle,#fff8a2 0 1.8px,transparent 2.6px) 0 0/18px 18px,radial-gradient(circle,#a8f484 0 1px,transparent 2px) 8px 8px/23px 23px,conic-gradient(from 45deg,#133b3b,#57985e,#172e46);}
+.cos-b-prismatic-ribbon{--cos-ring:repeating-linear-gradient(115deg,#ff6685 0 4px,#ffd164 4px 7px,#5fe2c1 7px 10px,#64aaf7 10px 13px,#b979ed 13px 16px);}
+.cos-b-crystal-pulse{--cos-ring:conic-gradient(from 0deg,#1d315c,#77c4ee,#edffff,#b695ff,#4d56a5,#1d315c);}
+.cos-b-nebula-drip{--cos-ring:radial-gradient(ellipse at 25% 20%,#f4a2e5 0 16%,transparent 39%),radial-gradient(ellipse at 72% 80%,#62d4df 0 18%,transparent 42%),linear-gradient(135deg,#20144e,#543582,#192a5f);}
+.cos-b-sunburst-rotator{--cos-ring:repeating-conic-gradient(from 0deg,#ffe369 0 8deg,#f98c4c 8deg 15deg,#fff1a0 15deg 20deg,#c84f41 20deg 25deg);}
+.cos-b-coral-current{--cos-ring:radial-gradient(ellipse 5px 2px at 50% 80%,#ffbd8c 0 65%,transparent 74%) 0 0/16px 13px,repeating-linear-gradient(92deg,transparent 0 6px,#5ce0c9 6px 8px,#1f878b 8px 10px,transparent 10px 16px),linear-gradient(#16475e,#b05074);}
+.cos-b-moonlit-moths{--cos-ring:radial-gradient(ellipse 3px 5px,#ece4ff 0 55%,transparent 68%) 0 0/18px 18px,radial-gradient(circle,#ffe59a 0 1.4px,transparent 2px) 8px 8px/22px 22px,linear-gradient(#22254f,#77598c);}
+.cos-b-glacial-flow{--cos-ring:repeating-linear-gradient(102deg,transparent 0 7px,#eeffff 7px 9px,#8ce9f5 9px 11px,#8ea8ff 11px 13px,transparent 13px 20px),linear-gradient(135deg,#264777,#b4e8f1);}
+.cos-b-painted-comet{--cos-ring:radial-gradient(circle at 20% 50%,#fff4ba 0 2px,transparent 3px),repeating-linear-gradient(138deg,transparent 0 7px,#f4a5ff 7px 9px,#79d9ff 9px 11px,transparent 11px 17px),linear-gradient(135deg,#30245f,#4a8fbe);}
+.cos-b-ink-ripple{--cos-ring:repeating-radial-gradient(ellipse at 24% 70%,transparent 0 4px,#ffc9ef 4.5px 5.2px,#8c74e5 5.7px 6.5px,transparent 7px 11px),linear-gradient(145deg,#201c56,#533d9a);}
+.cos-b-starflower-waltz{--cos-ring:radial-gradient(circle at 50% 50%,#fff5a8 0 1.5px,#fa7bb2 2px 3.5px,transparent 4px) 0 0/17px 16px,radial-gradient(ellipse 2px 5px,#ffc5e6 0 60%,transparent 70%) 8px 8px/17px 16px,linear-gradient(#59326d,#bf6499);}
+.cos-b-golden-grass-sway{--cos-ring:repeating-linear-gradient(102deg,transparent 0 6px,#f7e38a 6px 7px,#bece56 7px 9px,#648843 9px 11px,transparent 11px 16px),linear-gradient(#345139,#c29b3d);}
+.cos-b-stormglass{--cos-ring:repeating-linear-gradient(115deg,transparent 0 8px,#e5f7ff 8px 9px,#79c8f2 9px 10px,transparent 10px 15px),radial-gradient(ellipse at 30% 25%,#a4cbff 0 20%,transparent 44%),linear-gradient(145deg,#17243d,#586995);}
+.cos-b-jellyfish-drift{--cos-ring:radial-gradient(ellipse 5px 4px,#c0faff 0 65%,#a88aff 72%,transparent 82%) 0 0/18px 17px,repeating-linear-gradient(90deg,transparent 0 7px,#8df2ee 7px 8px,transparent 8px 13px),linear-gradient(#26306e,#2b8ea6);}
+.cos-b-firepetal-flicker{--cos-ring:radial-gradient(ellipse 4px 2px at 50% 20%,#ffe993 0 62%,transparent 72%) 0 0/14px 14px,radial-gradient(ellipse 4px 2px at 50% 80%,#ff744f 0 62%,transparent 72%) 7px 7px/14px 14px,linear-gradient(145deg,#6a1f38,#ec7043);}
+.cos-b-tidepool-spark{--cos-ring:radial-gradient(circle,#fff8bc 0 1.7px,transparent 2.5px) 1px 3px/17px 16px,radial-gradient(circle,#85ffeb 0 2.5px,transparent 3.4px) 9px 8px/21px 19px,linear-gradient(#15475c,#32a7a0);}
+.cos-b-dandelion-drift{--cos-ring:radial-gradient(circle at 50% 50%,#fff3a3 0 1.3px,transparent 2px) 0 0/17px 17px,repeating-conic-gradient(from 0deg at 50% 50%,#fff0a0 0 4deg,transparent 4deg 19deg) 0 0/17px 17px,linear-gradient(#789a47,#e0b952);}
+.cos-b-candy-kaleidoscope{--cos-ring:repeating-conic-gradient(from 10deg,#ff65a8 0 12deg,#f8e564 12deg 23deg,#66e3cf 23deg 34deg,#7c9cff 34deg 45deg,#c878eb 45deg 56deg);}
+.cos-b-opal-orbit{--cos-ring:conic-gradient(from 0deg at 50% 50%,#7de6da,#e7cdf7,#fff0bf,#8cc5f5,#f5bdd3,#7de6da);}
+.cos-b-thundershade{--cos-ring:linear-gradient(115deg,transparent 38%,#fcffcf 39% 42%,transparent 43%),linear-gradient(60deg,transparent 46%,#86dfff 47% 49%,transparent 50%),linear-gradient(135deg,#17244b,#6254a0);}
+.cos-b-feather-fan{--cos-ring:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 4px,#f3d493 4.5px 5px,#70c9d0 5.5px 6px,#425fa7 6.5px 7px,transparent 7.5px 11px);}
+.cos-b-prism-rainfall{--cos-ring:repeating-linear-gradient(100deg,transparent 0 6px,#fff8ce 6px 7px,#a2f4e3 7px 8px,#91b7ff 8px 9px,#f3adff 9px 10px,transparent 10px 16px),linear-gradient(#393078,#72adc0);}
+.cos-b-flamingo-parade{--cos-ring:radial-gradient(ellipse 3px 5px,#ffb5c9 0 60%,transparent 70%) 0 0/16px 16px,linear-gradient(90deg,transparent 47%,#d94c85 47% 53%,transparent 53%) 0 7px/16px 16px,linear-gradient(135deg,#804775,#f4adad);}
+.cos-b-birch-wind{--cos-ring:repeating-linear-gradient(90deg,#f3eddb 0 6px,#2e363a 6px 7px,#e9e4d8 7px 12px,#84979a 12px 13px),linear-gradient(#cbd9cf,#f5f0e1);}
+.cos-b-seafoam-lace{--cos-ring:radial-gradient(circle at 50% 50%,transparent 0 4px,#d6fff2 4.4px 5px,transparent 5.6px) 0 0/14px 14px,radial-gradient(circle at 50% 50%,transparent 0 2px,#64d8c7 2.4px 3px,transparent 3.6px) 7px 7px/14px 14px,linear-gradient(#1e5f70,#83cfbd);}
+.cos-b-rose-gold-ember{--cos-ring:repeating-linear-gradient(110deg,transparent 0 7px,#ffe0a5 7px 8px,#ef9c8a 8px 10px,#ab5077 10px 12px,transparent 12px 17px),linear-gradient(135deg,#67334f,#dc9a72);}
+.cos-b-cloudburst-lace{--cos-ring:radial-gradient(circle,transparent 0 3px,#effaff 3.4px 4px,transparent 4.7px) 0 0/13px 13px,radial-gradient(circle,transparent 0 3px,#9edaf2 3.4px 4px,transparent 4.7px) 6px 6px/13px 13px,linear-gradient(#597baf,#d7edfb);}
+.cos-b-night-garden{--cos-ring:radial-gradient(circle,#ffef9a 0 1.4px,transparent 2px) 0 0/17px 16px,radial-gradient(ellipse 4px 2px,#b6f2a0 0 65%,transparent 73%) 8px 8px/17px 16px,linear-gradient(#171d45,#3b3566);}
+.cos-b-aurora-canopy{--cos-ring:repeating-linear-gradient(102deg,transparent 0 8px,#78e8c3 8px 10px,#8bbcff 10px 12px,#cba5ff 12px 14px,transparent 14px 20px),linear-gradient(#162c52,#287b77);}
+.cos-b-violet-swirl{--cos-ring:repeating-conic-gradient(from 20deg at 50% 50%,#45267f 0 11deg,#b166cf 11deg 20deg,#edb3df 20deg 27deg,#6e3b9b 27deg 36deg);}
+.cos-b-spectrum-pulse{--cos-ring:conic-gradient(from 0deg,#ff4f83,#ffb345,#f6ed56,#4bdda0,#42b9ec,#7e76ff,#d563dd,#ff4f83);}
+.cos-b-kelp-forest{--cos-ring:repeating-linear-gradient(82deg,transparent 0 6px,#46d4ae 6px 8px,#1c837e 8px 11px,#87c56d 11px 12px,transparent 12px 17px),linear-gradient(#0c3c53,#217779);}
+.cos-b-orchid-dance{--cos-ring:radial-gradient(ellipse 3px 5px at 50% 18%,#ffddff 0 65%,transparent 74%) 0 0/15px 15px,radial-gradient(circle at 50% 68%,#f6b4df 0 2px,#a657bf 2.5px 3.5px,transparent 4px) 7px 7px/15px 15px,linear-gradient(130deg,#4d3975,#c273b3);}
+.cos-b-meteor-stitch{--cos-ring:repeating-linear-gradient(140deg,transparent 0 7px,#fff0be 7px 8px,#ff875c 8px 10px,transparent 10px 15px),radial-gradient(circle,#fff 0 1px,transparent 1.8px) 5px 4px/18px 17px,linear-gradient(#272b55,#663d73);}
+.cos-b-honey-lanterns{--cos-ring:radial-gradient(ellipse 4px 5px,#fff3ad 0 60%,#f5aa4d 70% 80%,transparent 87%) 0 0/18px 17px,linear-gradient(90deg,transparent 48%,#f4cb6b 48% 52%,transparent 52%) 0 5px/18px 17px,linear-gradient(#344735,#987343);}
+.cos-b-monsoon-vines{--cos-ring:repeating-linear-gradient(120deg,transparent 0 6px,#87d49a 6px 8px,#286d59 8px 10px,transparent 10px 16px),radial-gradient(circle,#9ce9ff 0 1.7px,transparent 2.5px) 4px 4px/18px 18px,linear-gradient(#173f59,#477e6a);}
+.cos-b-cinder-moths{--cos-ring:radial-gradient(ellipse 3px 5px,#d8c5a3 0 55%,transparent 67%) 0 0/17px 17px,radial-gradient(circle,#ffac5c 0 1.5px,transparent 2.4px) 8px 8px/22px 22px,linear-gradient(#29263a,#85453f);}
+.cos-b-glittering-geode{--cos-ring:conic-gradient(from 10deg,#19344f,#6fe4e0,#f1fbff,#ab7ce1,#385b9b,#e8a8cc,#19344f);}
+.cos-b-inkblot-surge{--cos-ring:radial-gradient(ellipse at 18% 28%,#ffed74 0 17%,transparent 40%),radial-gradient(ellipse at 73% 72%,#61ebd7 0 17%,transparent 42%),radial-gradient(circle at 70% 25%,#f66ca5 0 11%,transparent 29%),conic-gradient(#ff627b,#ffad46,#e8e851,#4ad6a2,#54a9ff,#9a64e8,#ff627b);}
+.cos-b-blooming-nebula{--cos-ring:radial-gradient(ellipse at 50% 50%,#ffd0f1 0 8%,#b786f1 22%,transparent 54%),conic-gradient(from 30deg,#162250,#61418e,#ca6ca7,#286f9e,#162250);}
+
+/* Legacy contour tokens are retained for the themed styles; shared rendering keeps every border aligned to the card shape. */
+.cos-b-cloud-bank,.cos-b-cloud-parade,.cos-b-cloudburst-lace,.cos-b-rising-bubbles,.cos-b-tidal-moon,.cos-b-cloudburst-lace{
+  --cos-clip:polygon(7% 1%,12% 5%,18% 1%,24% 5%,30% 1%,36% 5%,42% 1%,48% 5%,54% 1%,60% 5%,66% 1%,72% 5%,78% 1%,84% 5%,90% 1%,97% 7%,94% 15%,100% 22%,96% 30%,100% 38%,96% 46%,100% 54%,96% 62%,100% 70%,96% 78%,100% 86%,93% 99%,87% 95%,81% 99%,75% 95%,69% 99%,63% 95%,57% 99%,51% 95%,45% 99%,39% 95%,33% 99%,27% 95%,21% 99%,15% 95%,8% 99%,0 91%,4% 83%,0 75%,4% 67%,0 59%,4% 51%,0 43%,4% 35%,0 27%,4% 19%,0 11%);
+}
+.cos-b-rainbow-inkblot,.cos-b-watercolor-splash,.cos-b-inkblot-surge,.cos-b-indigo-ink{
+  --cos-clip:polygon(5% 8%,13% 4%,18% 10%,25% 1%,32% 7%,40% 2%,47% 8%,55% 0,62% 7%,70% 2%,77% 9%,85% 1%,92% 7%,99% 14%,95% 23%,100% 30%,94% 38%,100% 47%,95% 55%,99% 63%,92% 71%,98% 80%,90% 89%,94% 98%,82% 94%,74% 100%,67% 93%,58% 99%,49% 93%,40% 100%,32% 94%,23% 99%,16% 92%,7% 98%,1% 87%,7% 78%,0 70%,6% 61%,1% 52%,7% 43%,0 35%,6% 26%,0 18%);
+}
+.cos-b-grassy-fringe,.cos-b-meadow-wind,.cos-b-golden-grass-sway,.cos-b-sunlit-prairie,.cos-b-rainforest-canopy,.cos-b-kelp-forest,.cos-b-tidal-kelp{
+  --cos-clip:polygon(0 0,5% 8%,9% 0,14% 10%,18% 0,23% 9%,27% 0,32% 11%,36% 0,41% 9%,45% 0,50% 10%,55% 0,59% 9%,64% 0,68% 10%,73% 0,77% 8%,82% 0,86% 10%,91% 0,95% 9%,100% 0,96% 100%,92% 92%,87% 100%,82% 91%,77% 100%,73% 92%,68% 100%,63% 91%,59% 100%,54% 92%,50% 100%,45% 91%,40% 100%,36% 92%,31% 100%,27% 91%,22% 100%,18% 92%,13% 100%,9% 91%,4% 100%);
+}
+.cos-b-wildflower-crown,.cos-b-ember-petals,.cos-b-coral-fan,.cos-b-saffron-poppy,.cos-b-orchid-dance,.cos-b-starflower-waltz{
+  --cos-clip:polygon(8% 0,12% 8%,18% 2%,22% 11%,28% 3%,32% 12%,38% 2%,42% 11%,48% 1%,52% 12%,58% 2%,62% 11%,68% 2%,72% 12%,78% 3%,82% 11%,88% 2%,92% 10%,100% 5%,96% 20%,100% 29%,94% 38%,100% 47%,94% 56%,100% 65%,94% 74%,99% 84%,91% 100%,84% 91%,78% 99%,72% 90%,66% 100%,60% 91%,54% 99%,48% 90%,42% 100%,36% 91%,30% 99%,24% 90%,18% 100%,12% 91%,5% 99%,0 86%,6% 77%,0 68%,6% 59%,0 50%,6% 41%,0 32%,6% 23%,0 14%);
+}
+.cos-b-prism-shards,.cos-b-crystal-geode,.cos-b-dragon-scale-crown,.cos-b-meteor-stitch,.cos-b-glittering-geode{
+  --cos-clip:polygon(10% 0,20% 5%,30% 0,40% 6%,50% 0,60% 6%,70% 0,80% 5%,90% 0,100% 10%,95% 20%,100% 30%,94% 40%,100% 50%,94% 60%,100% 70%,95% 80%,100% 90%,90% 100%,80% 95%,70% 100%,60% 94%,50% 100%,40% 94%,30% 100%,20% 95%,10% 100%,0 90%,5% 80%,0 70%,6% 60%,0 50%,6% 40%,0 30%,5% 20%);
+}
+.cos-b-fern-spiral,.cos-b-moonlit-ivy,.cos-b-berry-bramble,.cos-b-lichen-lace,.cos-b-monsoon-vines,.cos-b-aurora-canopy{
+  --cos-clip:polygon(0 6%,7% 0,12% 8%,18% 1%,24% 9%,30% 2%,36% 10%,42% 2%,48% 9%,54% 1%,60% 8%,66% 1%,72% 9%,78% 1%,84% 8%,91% 0,100% 7%,94% 16%,100% 25%,94% 34%,100% 43%,94% 52%,100% 61%,94% 70%,100% 79%,93% 88%,100% 96%,90% 100%,83% 92%,76% 100%,69% 92%,62% 100%,55% 92%,48% 100%,41% 92%,34% 100%,27% 92%,20% 100%,13% 92%,6% 100%,0 92%,6% 83%,0 74%,6% 65%,0 56%,6% 47%,0 38%,6% 29%,0 20%);
+}
+.cos-b-aurora-ribbon,.cos-b-opal-orbit,.cos-b-prismatic-ribbon,.cos-b-spectrum-pulse,.cos-b-candy-kaleidoscope{
+  --cos-clip:polygon(7% 1%,21% 4%,34% 0,50% 5%,66% 0,79% 4%,93% 1%,100% 13%,96% 28%,100% 42%,96% 57%,100% 72%,96% 87%,89% 99%,73% 95%,58% 100%,42% 95%,27% 100%,11% 95%,0 87%,4% 72%,0 57%,4% 42%,0 28%,4% 13%);
+}
+.cos-b-rainbow-inkblot,.cos-b-cloud-bank,.cos-b-grassy-fringe,.cos-b-wildflower-crown,.cos-b-fern-spiral,.cos-b-ember-petals,.cos-b-coral-fan,.cos-b-opal-tide,.cos-b-prism-shards,.cos-b-moonlit-ivy,.cos-b-firefly-meadow,.cos-b-berry-bramble,.cos-b-golden-dandelion,.cos-b-mossy-hollow,.cos-b-rainforest-canopy,.cos-b-crystal-geode,.cos-b-stardust-ribbon,.cos-b-honeycomb-meadow,.cos-b-sunbeam-weave,.cos-b-silver-thistle,.cos-b-orchid-smoke,.cos-b-lava-lace,.cos-b-tidal-kelp,.cos-b-autumn-curl,.cos-b-snowdrift-pine,.cos-b-rosewater-ripple,.cos-b-electric-jelly,.cos-b-peacock-quill,.cos-b-cactus-bloom,.cos-b-indigo-ink,.cos-b-butterfly-mosaic,.cos-b-glasswing-veil,.cos-b-galaxy-constellation,.cos-b-velvet-flame,.cos-b-watercolor-splash,.cos-b-aurora-ice,.cos-b-tangerine-grove,.cos-b-deep-sea-glass,.cos-b-wild-mint,.cos-b-copper-bloom,.cos-b-chrysalis-silk,.cos-b-sunlit-prairie,.cos-b-pebble-stream,.cos-b-lichen-lace,.cos-b-violet-fungi,.cos-b-dragon-scale-crown,.cos-b-crescent-moonlace,.cos-b-pop-art-confetti,.cos-b-moss-marble,.cos-b-saffron-poppy,.cos-b-rainforest-drizzle,.cos-b-cloud-parade,.cos-b-rainbow-ink-bloom,.cos-b-meadow-wind,.cos-b-aurora-ribbon,.cos-b-falling-maple,.cos-b-rising-bubbles,.cos-b-pollinator-flight,.cos-b-molten-stained-glass,.cos-b-tidal-moon,.cos-b-firefly-swirl,.cos-b-prismatic-ribbon,.cos-b-crystal-pulse,.cos-b-nebula-drip,.cos-b-sunburst-rotator,.cos-b-coral-current,.cos-b-moonlit-moths,.cos-b-glacial-flow,.cos-b-painted-comet,.cos-b-ink-ripple,.cos-b-starflower-waltz,.cos-b-golden-grass-sway,.cos-b-stormglass,.cos-b-jellyfish-drift,.cos-b-firepetal-flicker,.cos-b-tidepool-spark,.cos-b-dandelion-drift,.cos-b-candy-kaleidoscope,.cos-b-opal-orbit,.cos-b-thundershade,.cos-b-feather-fan,.cos-b-prism-rainfall,.cos-b-flamingo-parade,.cos-b-birch-wind,.cos-b-seafoam-lace,.cos-b-rose-gold-ember,.cos-b-cloudburst-lace,.cos-b-night-garden,.cos-b-aurora-canopy,.cos-b-violet-swirl,.cos-b-spectrum-pulse,.cos-b-kelp-forest,.cos-b-orchid-dance,.cos-b-meteor-stitch,.cos-b-honey-lanterns,.cos-b-monsoon-vines,.cos-b-cinder-moths,.cos-b-glittering-geode,.cos-b-inkblot-surge,.cos-b-blooming-nebula{
+  --cos-radius:24px 18px 28px 16px / 19px 27px 17px 26px;
+}
+
+/* Distinct motion families keep the animated borders from feeling like recolors. */
+html:not([data-motion-effects="reduced"]) .cos-b-rainforest-drizzle::after,
+html:not([data-motion-effects="reduced"]) .cos-b-rising-bubbles::after,
+html:not([data-motion-effects="reduced"]) .cos-b-firefly-swirl::after,
+html:not([data-motion-effects="reduced"]) .cos-b-nebula-drip::after,
+html:not([data-motion-effects="reduced"]) .cos-b-ink-ripple::after,
+html:not([data-motion-effects="reduced"]) .cos-b-tidepool-spark::after,
+html:not([data-motion-effects="reduced"]) .cos-b-monsoon-vines::after,
+html:not([data-motion-effects="reduced"]) .cos-b-blooming-nebula::after{background-size:180% 180%,160% 160%,100% 100%;animation:cbNeb 13s ease-in-out infinite alternate;}
+html:not([data-motion-effects="reduced"]) .cos-b-cloud-parade::after,
+html:not([data-motion-effects="reduced"]) .cos-b-falling-maple::after,
+html:not([data-motion-effects="reduced"]) .cos-b-pollinator-flight::after,
+html:not([data-motion-effects="reduced"]) .cos-b-moonlit-moths::after,
+html:not([data-motion-effects="reduced"]) .cos-b-starflower-waltz::after,
+html:not([data-motion-effects="reduced"]) .cos-b-dandelion-drift::after,
+html:not([data-motion-effects="reduced"]) .cos-b-flamingo-parade::after,
+html:not([data-motion-effects="reduced"]) .cos-b-honey-lanterns::after,
+html:not([data-motion-effects="reduced"]) .cos-b-cinder-moths::after{background-size:32px 32px,38px 36px,100% 100%;animation:cbFall 11s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cos-b-rainbow-ink-bloom::after,
+html:not([data-motion-effects="reduced"]) .cos-b-aurora-ribbon::after,
+html:not([data-motion-effects="reduced"]) .cos-b-prismatic-ribbon::after,
+html:not([data-motion-effects="reduced"]) .cos-b-glacial-flow::after,
+html:not([data-motion-effects="reduced"]) .cos-b-painted-comet::after,
+html:not([data-motion-effects="reduced"]) .cos-b-golden-grass-sway::after,
+html:not([data-motion-effects="reduced"]) .cos-b-stormglass::after,
+html:not([data-motion-effects="reduced"]) .cos-b-prism-rainfall::after,
+html:not([data-motion-effects="reduced"]) .cos-b-birch-wind::after,
+html:not([data-motion-effects="reduced"]) .cos-b-aurora-canopy::after,
+html:not([data-motion-effects="reduced"]) .cos-b-kelp-forest::after{background-size:240% 180%,180% 160%,100% 100%;animation:cbWind 12s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cos-b-molten-stained-glass::after,
+html:not([data-motion-effects="reduced"]) .cos-b-sunburst-rotator::after,
+html:not([data-motion-effects="reduced"]) .cos-b-crystal-pulse::after,
+html:not([data-motion-effects="reduced"]) .cos-b-opal-orbit::after,
+html:not([data-motion-effects="reduced"]) .cos-b-candy-kaleidoscope::after,
+html:not([data-motion-effects="reduced"]) .cos-b-spectrum-pulse::after,
+html:not([data-motion-effects="reduced"]) .cos-b-glittering-geode::after{background-size:220% 220%;animation:cbShift 9s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cos-b-meadow-wind::after,
+html:not([data-motion-effects="reduced"]) .cos-b-tidal-moon::after,
+html:not([data-motion-effects="reduced"]) .cos-b-coral-current::after,
+html:not([data-motion-effects="reduced"]) .cos-b-jellyfish-drift::after,
+html:not([data-motion-effects="reduced"]) .cos-b-firepetal-flicker::after,
+html:not([data-motion-effects="reduced"]) .cos-b-seafoam-lace::after,
+html:not([data-motion-effects="reduced"]) .cos-b-night-garden::after,
+html:not([data-motion-effects="reduced"]) .cos-b-orchid-dance::after{background-size:160% 200%,160% 200%,100% 100%;animation:cbTide 8s ease-in-out infinite alternate;}
+html:not([data-motion-effects="reduced"]) .cos-b-thundershade::after,
+html:not([data-motion-effects="reduced"]) .cos-b-feather-fan::after,
+html:not([data-motion-effects="reduced"]) .cos-b-rose-gold-ember::after,
+html:not([data-motion-effects="reduced"]) .cos-b-violet-swirl::after,
+html:not([data-motion-effects="reduced"]) .cos-b-honey-lanterns::after,
+html:not([data-motion-effects="reduced"]) .cos-b-inkblot-surge::after{animation:cbBreathe 3.8s ease-in-out infinite;}
+html[data-motion-effects="reduced"] .cos-border::after{animation:none!important;}

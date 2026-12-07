@@ -1,0 +1,52 @@
+.cml-backdrop {
+  position: fixed; inset: 0; z-index: 140; display: grid; place-items: center;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgba(8, 18, 22, .78); backdrop-filter: blur(5px);
+}
+.cml-dialog {
+  display: flex; flex-direction: column; width: min(680px, 100%);
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: hidden; border: 1px solid rgba(204, 230, 194, .24); border-radius: 18px;
+  background: linear-gradient(160deg, #10202b, #142a29 55%, #171f33);
+  color: #ecefdf; box-shadow: 0 24px 70px rgba(0, 0, 0, .45);
+  animation: cml-in .2s ease both;
+}
+@keyframes cml-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.cml-head { flex: 0 0 auto; display: grid; gap: .6rem; padding: 1rem 1.1rem .85rem; border-bottom: 1px solid rgba(204, 230, 194, .16); }
+.cml-close { justify-self: start; min-height: 40px; padding: 8px 14px; }
+.cml-close:focus-visible, .cml-body:focus-visible { outline: 2px solid #d9f078; outline-offset: 2px; }
+.cml-heading { display: flex; align-items: center; gap: .7rem; }
+.cml-heading-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: rgba(217, 240, 120, .14); color: #d9f078; }
+.cml-heading .eyebrow { color: #a9c9db; }
+.cml-heading h2 { margin: .1rem 0 0; color: #f6f4df; font-size: 1.5rem; }
+.cml-sub { margin: 0; color: #b9cbc6; font-size: .8rem; line-height: 1.5; }
+.cml-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: .75rem 1.1rem 1rem; display: grid; align-content: start; gap: .75rem;
+  user-select: text; -webkit-user-select: text;
+}
+.cml-turn { display: grid; gap: .35rem; }
+.cml-turn-head {
+  position: sticky; top: -.9rem; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  margin: 0; padding: .45rem 0; background: #12252a; color: #f6f4df;
+  font: 700 .95rem/1.3 var(--app-font-serif); overflow-wrap: anywhere;
+}
+.cml-turn-badge { flex: 0 0 auto; padding: .2rem .55rem; border-radius: 99px; background: #d9f078; color: #1d3328; font: 500 .68rem var(--app-font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.cml-turn.is-setup .cml-turn-badge { background: #a9c9db; }
+.cml-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.cml-entry { padding: .5rem .65rem; border: 1px solid rgba(204, 230, 194, .14); border-left: 3px solid #77d6c2; border-radius: 10px; background: rgba(255, 255, 255, .04); }
+.cml-entry-text { margin: 0; color: #f1f2e4; font-size: .88rem; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere; }
+.cml-details { list-style: none; margin: .35rem 0 0; padding: 0; display: grid; gap: .24rem; color: #c3d3cd; font-size: .78rem; line-height: 1.35; overflow-wrap: anywhere; }
+.cml-detail-row { display: flex; align-items: flex-start; gap: .4rem; }
+.cml-detail-label { flex: 0 0 3.35rem; padding-top: .03rem; color: #a9c9db; font-size: .61rem; font-weight: 850; letter-spacing: .06em; line-height: 1.55; text-transform: uppercase; }
+.cml-detail-row.is-power .cml-detail-label { color: #f3dc79; }
+.cml-detail-row.is-ability .cml-detail-label { color: #77d6c2; }
+.cml-detail-row.is-lanes .cml-detail-label { color: #a9c9db; }
+.cml-detail-row.is-effect .cml-detail-label { color: #b9cbc6; }
+.cml-turn-empty, .cml-note { margin: 0; color: #b9cbc6; font-size: .82rem; line-height: 1.5; }
+.cml-note { padding: .6rem .75rem; border: 1px solid rgba(243, 220, 121, .35); border-radius: 10px; background: rgba(243, 220, 121, .08); color: #f3e4a6; }
+.cml-empty { display: grid; justify-items: center; gap: .45rem; padding: 2rem 1rem; text-align: center; border: 1px dashed rgba(204, 230, 194, .25); border-radius: 14px; }
+.cml-empty-mark { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(119, 214, 194, .14); color: #77d6c2; }
+.cml-empty strong { font: 700 1.1rem var(--app-font-serif); color: #f6f4df; }
+.cml-empty p { margin: 0; max-width: 340px; color: #b9cbc6; font-size: .84rem; line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) { .cml-dialog { animation: none; } }

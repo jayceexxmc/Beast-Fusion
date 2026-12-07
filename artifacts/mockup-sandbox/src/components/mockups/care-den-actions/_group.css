@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --background: 42 44% 94%;
+  --foreground: 224 31% 15%;
+  --card: 42 38% 98%;
+  --card-foreground: 224 31% 15%;
+  --primary: 152 56% 31%;
+  --secondary: 42 32% 87%;
+  --muted: 42 28% 89%;
+  --muted-foreground: 224 13% 44%;
+  --border: 39 22% 79%;
+  --radius: 1rem;
+  --app-font-sans: 'Manrope', sans-serif;
+  --app-font-serif: 'Space Grotesk', sans-serif;
+  --app-font-mono: 'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: #17291f;
+  color: #f5f2e8;
+  font-family: var(--app-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; }

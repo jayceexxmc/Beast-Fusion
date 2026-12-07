@@ -1,0 +1,145 @@
+/* Paired-color cosmetics. These stay still so the pattern remains easy to read. */
+.cos-border[class*="cos-b-duo-stripe-"] {
+  --cos-ring: repeating-linear-gradient(45deg, var(--duo-a) 0 5px, var(--duo-b) 5px 10px);
+}
+.cos-border[class*="cos-b-duo-spots-"] {
+  --cos-ring:
+    radial-gradient(circle at 2px 2px, var(--duo-a) 0 1.7px, transparent 1.9px) 0 0 / 8px 8px,
+    linear-gradient(var(--duo-b), var(--duo-b));
+}
+.cos-border[class*="cos-b-duo-half-"] {
+  --cos-ring: linear-gradient(90deg, var(--duo-a) 0 50%, var(--duo-b) 50% 100%);
+}
+
+.cos-b-duo-stripe-ember-current { --duo-a:#e85f37; --duo-b:#136d8c; }
+.cos-b-duo-stripe-rose-gold { --duo-a:#d3557b; --duo-b:#d8a42c; }
+.cos-b-duo-stripe-cobalt-citrus { --duo-a:#2059ba; --duo-b:#dbea3e; }
+.cos-b-duo-stripe-violet-tide { --duo-a:#7541a1; --duo-b:#29a8b0; }
+.cos-b-duo-stripe-forest-sunset { --duo-a:#28613c; --duo-b:#e07732; }
+.cos-b-duo-stripe-ink-ice { --duo-a:#22272e; --duo-b:#86cdec; }
+.cos-b-duo-stripe-coral-berry { --duo-a:#f07868; --duo-b:#982d68; }
+.cos-b-duo-stripe-silver-lime { --duo-a:#7e8c94; --duo-b:#a7cd33; }
+.cos-b-duo-stripe-orchid-ocean { --duo-a:#b449b1; --duo-b:#126b91; }
+.cos-b-duo-stripe-ruby-smoke { --duo-a:#b32542; --duo-b:#7b8287; }
+.cos-b-duo-stripe-honey-slate { --duo-a:#e0a62f; --duo-b:#57636d; }
+.cos-b-duo-stripe-peach-emerald { --duo-a:#f2a987; --duo-b:#167254; }
+.cos-b-duo-stripe-sapphire-flame { --duo-a:#1355a7; --duo-b:#ed5630; }
+.cos-b-duo-stripe-mint-cocoa { --duo-a:#70bf9f; --duo-b:#63442e; }
+.cos-b-duo-stripe-teal-lilac { --duo-a:#167d80; --duo-b:#c1a2ed; }
+.cos-b-duo-stripe-plum-copper { --duo-a:#61336e; --duo-b:#ce7540; }
+.cos-b-duo-stripe-snow-scarlet { --duo-a:#eff6fa; --duo-b:#cf3047; }
+
+.cos-b-duo-spots-strawberry-vanilla { --duo-a:#d7355d; --duo-b:#f7ecdb; }
+.cos-b-duo-spots-sea-glass-copper { --duo-a:#48bda9; --duo-b:#ba6b3d; }
+.cos-b-duo-spots-lemon-berry { --duo-a:#dceb44; --duo-b:#862965; }
+.cos-b-duo-spots-cloudberry-moss { --duo-a:#f5f2f3; --duo-b:#657744; }
+.cos-b-duo-spots-tiger-moon { --duo-a:#e67826; --duo-b:#181820; }
+.cos-b-duo-spots-peacock-ivory { --duo-a:#228f9a; --duo-b:#f5edd4; }
+.cos-b-duo-spots-rose-ink { --duo-a:#e35785; --duo-b:#302336; }
+.cos-b-duo-spots-sunflower-navy { --duo-a:#f0c431; --duo-b:#21386e; }
+.cos-b-duo-spots-jungle-orange { --duo-a:#367744; --duo-b:#eb8a36; }
+.cos-b-duo-spots-lavender-lemon { --duo-a:#a387d6; --duo-b:#ecd94d; }
+.cos-b-duo-spots-poppy-slate { --duo-a:#ee4d44; --duo-b:#56616b; }
+.cos-b-duo-spots-turquoise-maroon { --duo-a:#27a8a4; --duo-b:#792f4d; }
+.cos-b-duo-spots-plum-mint { --duo-a:#702d70; --duo-b:#89cda9; }
+.cos-b-duo-spots-opal-plum { --duo-a:#a8dcd4; --duo-b:#742f69; }
+.cos-b-duo-spots-melon-charcoal { --duo-a:#ec9269; --duo-b:#353941; }
+.cos-b-duo-spots-gold-forest { --duo-a:#d4a32c; --duo-b:#31583a; }
+.cos-b-duo-spots-iceberry-indigo { --duo-a:#92dcf1; --duo-b:#413c89; }
+
+.cos-b-duo-half-sunset-seafoam { --duo-a:#ed7355; --duo-b:#6ad1b3; }
+.cos-b-duo-half-ice-flame { --duo-a:#bfeafb; --duo-b:#dd542c; }
+.cos-b-duo-half-onyx-citrine { --duo-a:#252830; --duo-b:#d8ce36; }
+.cos-b-duo-half-lavender-evergreen { --duo-a:#bd9ce4; --duo-b:#24683d; }
+.cos-b-duo-half-burgundy-blush { --duo-a:#79283e; --duo-b:#f3bfcb; }
+.cos-b-duo-half-cobalt-gold { --duo-a:#2852bd; --duo-b:#e5bb38; }
+.cos-b-duo-half-cloud-shadow { --duo-a:#edf3f6; --duo-b:#454b67; }
+.cos-b-duo-half-mint-rose { --duo-a:#6dc29a; --duo-b:#de78a3; }
+.cos-b-duo-half-ocean-pumpkin { --duo-a:#16789c; --duo-b:#ef8d31; }
+.cos-b-duo-half-amethyst-snow { --duo-a:#7247a5; --duo-b:#f6f3fc; }
+.cos-b-duo-half-fern-coral { --duo-a:#3a7744; --duo-b:#ed8a7a; }
+.cos-b-duo-half-ruby-ivory { --duo-a:#b72939; --duo-b:#fff5df; }
+.cos-b-duo-half-neon-indigo { --duo-a:#54ec85; --duo-b:#423da2; }
+.cos-b-duo-half-bronze-cyan { --duo-a:#95622c; --duo-b:#40c8d4; }
+.cos-b-duo-half-black-white { --duo-a:#15191c; --duo-b:#f9f7f0; }
+.cos-b-duo-half-plum-chartreuse { --duo-a:#7c307e; --duo-b:#c7dc3c; }
+
+/* Keep the existing white outline so every two-tone name remains readable. */
+.cos-name[class*="cos-n-duo-stripe-"],
+.cos-name[class*="cos-n-duo-spots-"],
+.cos-name[class*="cos-n-duo-half-"] {
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: .75px #fff;
+  paint-order: stroke fill;
+  text-shadow: none;
+  width: fit-content;
+  max-width: 100%;
+}
+.cos-name[class*="cos-n-duo-stripe-"] {
+  background-image: repeating-linear-gradient(90deg, var(--duo-a) 0 3px, var(--duo-b) 3px 6px);
+}
+.cos-name[class*="cos-n-duo-spots-"] {
+  background-image:
+    radial-gradient(circle at 2px 2px, var(--duo-a) 0 1.2px, transparent 1.4px),
+    linear-gradient(var(--duo-b), var(--duo-b));
+  background-size: 5px 5px, 100% 100%;
+}
+.cos-name[class*="cos-n-duo-half-"] {
+  background-image: linear-gradient(90deg, var(--duo-a) 0 50%, var(--duo-b) 50% 100%);
+}
+
+.cos-n-duo-stripe-ember-current { --duo-a:#e85f37; --duo-b:#136d8c; }
+.cos-n-duo-stripe-rose-gold { --duo-a:#d3557b; --duo-b:#d8a42c; }
+.cos-n-duo-stripe-cobalt-citrus { --duo-a:#2059ba; --duo-b:#dbea3e; }
+.cos-n-duo-stripe-violet-tide { --duo-a:#7541a1; --duo-b:#29a8b0; }
+.cos-n-duo-stripe-forest-sunset { --duo-a:#28613c; --duo-b:#e07732; }
+.cos-n-duo-stripe-ink-ice { --duo-a:#22272e; --duo-b:#86cdec; }
+.cos-n-duo-stripe-coral-berry { --duo-a:#f07868; --duo-b:#982d68; }
+.cos-n-duo-stripe-silver-lime { --duo-a:#7e8c94; --duo-b:#a7cd33; }
+.cos-n-duo-stripe-orchid-ocean { --duo-a:#b449b1; --duo-b:#126b91; }
+.cos-n-duo-stripe-ruby-smoke { --duo-a:#b32542; --duo-b:#7b8287; }
+.cos-n-duo-stripe-honey-slate { --duo-a:#e0a62f; --duo-b:#57636d; }
+.cos-n-duo-stripe-peach-emerald { --duo-a:#f2a987; --duo-b:#167254; }
+.cos-n-duo-stripe-sapphire-flame { --duo-a:#1355a7; --duo-b:#ed5630; }
+.cos-n-duo-stripe-mint-cocoa { --duo-a:#70bf9f; --duo-b:#63442e; }
+.cos-n-duo-stripe-teal-lilac { --duo-a:#167d80; --duo-b:#c1a2ed; }
+.cos-n-duo-stripe-plum-copper { --duo-a:#61336e; --duo-b:#ce7540; }
+.cos-n-duo-stripe-snow-scarlet { --duo-a:#eff6fa; --duo-b:#cf3047; }
+
+.cos-n-duo-spots-strawberry-vanilla { --duo-a:#d7355d; --duo-b:#f7ecdb; }
+.cos-n-duo-spots-sea-glass-copper { --duo-a:#48bda9; --duo-b:#ba6b3d; }
+.cos-n-duo-spots-lemon-berry { --duo-a:#dceb44; --duo-b:#862965; }
+.cos-n-duo-spots-cloudberry-moss { --duo-a:#f5f2f3; --duo-b:#657744; }
+.cos-n-duo-spots-tiger-moon { --duo-a:#e67826; --duo-b:#181820; }
+.cos-n-duo-spots-peacock-ivory { --duo-a:#228f9a; --duo-b:#f5edd4; }
+.cos-n-duo-spots-rose-ink { --duo-a:#e35785; --duo-b:#302336; }
+.cos-n-duo-spots-sunflower-navy { --duo-a:#f0c431; --duo-b:#21386e; }
+.cos-n-duo-spots-jungle-orange { --duo-a:#367744; --duo-b:#eb8a36; }
+.cos-n-duo-spots-lavender-lemon { --duo-a:#a387d6; --duo-b:#ecd94d; }
+.cos-n-duo-spots-poppy-slate { --duo-a:#ee4d44; --duo-b:#56616b; }
+.cos-n-duo-spots-turquoise-maroon { --duo-a:#27a8a4; --duo-b:#792f4d; }
+.cos-n-duo-spots-plum-mint { --duo-a:#702d70; --duo-b:#89cda9; }
+.cos-n-duo-spots-opal-plum { --duo-a:#a8dcd4; --duo-b:#742f69; }
+.cos-n-duo-spots-melon-charcoal { --duo-a:#ec9269; --duo-b:#353941; }
+.cos-n-duo-spots-gold-forest { --duo-a:#d4a32c; --duo-b:#31583a; }
+.cos-n-duo-spots-iceberry-indigo { --duo-a:#92dcf1; --duo-b:#413c89; }
+
+.cos-n-duo-half-sunset-seafoam { --duo-a:#ed7355; --duo-b:#6ad1b3; }
+.cos-n-duo-half-ice-flame { --duo-a:#bfeafb; --duo-b:#dd542c; }
+.cos-n-duo-half-onyx-citrine { --duo-a:#252830; --duo-b:#d8ce36; }
+.cos-n-duo-half-lavender-evergreen { --duo-a:#bd9ce4; --duo-b:#24683d; }
+.cos-n-duo-half-burgundy-blush { --duo-a:#79283e; --duo-b:#f3bfcb; }
+.cos-n-duo-half-cobalt-gold { --duo-a:#2852bd; --duo-b:#e5bb38; }
+.cos-n-duo-half-cloud-shadow { --duo-a:#edf3f6; --duo-b:#454b67; }
+.cos-n-duo-half-mint-rose { --duo-a:#6dc29a; --duo-b:#de78a3; }
+.cos-n-duo-half-ocean-pumpkin { --duo-a:#16789c; --duo-b:#ef8d31; }
+.cos-n-duo-half-amethyst-snow { --duo-a:#7247a5; --duo-b:#f6f3fc; }
+.cos-n-duo-half-fern-coral { --duo-a:#3a7744; --duo-b:#ed8a7a; }
+.cos-n-duo-half-ruby-ivory { --duo-a:#b72939; --duo-b:#fff5df; }
+.cos-n-duo-half-neon-indigo { --duo-a:#54ec85; --duo-b:#423da2; }
+.cos-n-duo-half-bronze-cyan { --duo-a:#95622c; --duo-b:#40c8d4; }
+.cos-n-duo-half-black-white { --duo-a:#15191c; --duo-b:#f9f7f0; }
+.cos-n-duo-half-plum-chartreuse { --duo-a:#7c307e; --duo-b:#c7dc3c; }

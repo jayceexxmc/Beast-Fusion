@@ -1,0 +1,346 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+.bible-inspired {
+  --forest-deep: #14291f;
+  --forest-mid: #244334;
+  --forest-light: #496347;
+  --frame-gold: #c4a35d;
+  --frame-glow: #edcb7d;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow: hidden;
+  padding: clamp(12px, 2.6vw, 34px);
+  color: #3d3324;
+  background:
+    radial-gradient(ellipse at 50% 18%, #d39d4a28 0 6%, transparent 34%),
+    radial-gradient(ellipse at 5% 30%, #70914e4d 0 5%, transparent 24%),
+    radial-gradient(ellipse at 97% 63%, #b17a3d42 0 5%, transparent 25%),
+    linear-gradient(135deg, #12271f 0%, #31513a 42%, #172b20 100%);
+  font-family: 'Manrope', sans-serif;
+}
+
+.bible-inspired *,
+.bible-inspired *::before,
+.bible-inspired *::after { box-sizing: border-box; }
+
+.bible-inspired-world {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 4% 100%, #71925347 0 11%, transparent 32%),
+    radial-gradient(ellipse at 98% 100%, #a5673b45 0 12%, transparent 31%),
+    linear-gradient(90deg, #091a16a6, transparent 19%, transparent 81%, #091a16a6);
+}
+
+.bible-inspired-world::before,
+.bible-inspired-world::after {
+  content: "";
+  position: absolute;
+  top: -8%;
+  width: 28%;
+  height: 78%;
+  opacity: .65;
+  background:
+    radial-gradient(ellipse at 18% 10%, #55784b 0 9%, transparent 9.5%),
+    radial-gradient(ellipse at 64% 20%, #31573d 0 13%, transparent 13.5%),
+    radial-gradient(ellipse at 26% 40%, #799154 0 10%, transparent 10.5%),
+    radial-gradient(ellipse at 74% 52%, #244831 0 14%, transparent 14.5%),
+    radial-gradient(ellipse at 30% 76%, #67834c 0 12%, transparent 12.5%);
+  filter: blur(1px);
+}
+.bible-inspired-world::before { left: -5%; transform: rotate(-8deg); }
+.bible-inspired-world::after { right: -5%; transform: scaleX(-1) rotate(-8deg); }
+
+.bible-inspired-moon {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  width: clamp(90px, 15vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, #f0d99c35 0 29%, #d9b86b17 30% 54%, transparent 70%);
+}
+.bible-inspired-firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f0d98f;
+  box-shadow: 0 0 13px 4px #edcf714f;
+}
+.firefly-one { top: 25%; left: 8%; }
+.firefly-two { top: 64%; right: 7%; }
+.firefly-three { top: 82%; left: 17%; }
+.bible-inspired-leaf {
+  position: absolute;
+  width: clamp(36px, 7vw, 88px);
+  height: clamp(62px, 11vw, 138px);
+  border: 1px solid #c4a35d55;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(145deg, #9ab06b48, #304d3140 68%, transparent);
+  transform: rotate(32deg);
+}
+.leaf-one { top: 5%; left: 4%; }
+.leaf-two { top: 20%; right: 2%; transform: rotate(77deg) scale(.72); }
+.leaf-three { bottom: 4%; right: 8%; transform: rotate(20deg) scale(.68); }
+
+.bible-inspired-frame {
+  position: relative;
+  width: min(1450px, 100%);
+  margin: 0 auto;
+  padding: clamp(7px, 1.1vw, 14px);
+  border: 1px solid #d5b46b;
+  border-radius: 24px;
+  background:
+    linear-gradient(135deg, #e3c77c65, transparent 21% 76%, #e3c77c45),
+    linear-gradient(145deg, #3a3627, #795d31 14%, #26392b 18%, #17291f 82%, #a0783d);
+  box-shadow: 0 24px 70px #08130fc2, inset 0 0 0 2px #d6b56d2c, inset 0 0 28px #dfb75824;
+}
+.bible-inspired-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #e1c77977;
+  border-radius: 18px;
+  pointer-events: none;
+}
+.bible-inspired-inner {
+  position: relative;
+  padding: clamp(14px, 2.2vw, 30px);
+  border: 1px solid #a984454a;
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 50% 0%, #d4b36b19, transparent 36%),
+    linear-gradient(155deg, #26392bfa, #1d3025f7 58%, #273a2bfa);
+  box-shadow: inset 0 0 0 1px #edcc7730, inset 0 0 35px #0718106b;
+}
+
+.bible-inspired .bible-preview-shell {
+  min-height: 0;
+  padding: 0;
+  color: #3d3324;
+  background: transparent;
+  font-family: 'Manrope', sans-serif;
+}
+.bible-inspired .bible-page {
+  max-width: none;
+  color: #392f22;
+  animation-duration: .5s;
+}
+.bible-inspired .bible-page:not(.bible-fullscreen-reader) {
+  --bible-paper: #e8d5ac;
+  --bible-panel: #f3e8cc;
+  --bible-ink: #382d20;
+  --bible-muted: #665a45;
+  --bible-line: #b89b64;
+  --bible-leaf: #d5d4a8;
+  --bible-accent: #496544;
+  --bible-gold: #916d27;
+  --app-font-sans: 'Manrope', sans-serif;
+  --app-font-serif: 'IM Fell English', Georgia, serif;
+  --app-font-mono: 'DM Mono', monospace;
+}
+.bible-inspired .bible-page:not(.bible-fullscreen-reader) .bible-masthead {
+  align-items: center;
+  padding: 3px 8px 21px;
+}
+.bible-inspired .bible-masthead:after {
+  height: 1px;
+  background: linear-gradient(90deg, #c5a25c, #c5a25c55 72%, transparent);
+}
+.bible-inspired .bible-masthead h1 {
+  color: #f0dfb8;
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: clamp(36px, 4vw, 52px);
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 12px #0e1b13;
+}
+.bible-inspired .bible-masthead .eyebrow { color: #dbc58e; }
+.bible-inspired .bible-masthead .subhead {
+  max-width: 640px;
+  color: #d8d1b6;
+}
+.bible-inspired .bible-edition {
+  border-color: #bc9a58;
+  border-radius: 5px;
+  background: #e6d5ae;
+  color: #3e3626;
+  box-shadow: inset 0 0 0 2px #f9edcd;
+}
+
+.bible-inspired .bible-workspace {
+  position: relative;
+  grid-template-columns: minmax(280px, .88fr) minmax(0, 1.12fr);
+  gap: clamp(7px, 1vw, 14px);
+  align-items: stretch;
+  margin-top: 18px;
+  padding: clamp(8px, 1.35vw, 18px);
+  border: 1px solid #d5b875;
+  border-radius: 7px;
+  background:
+    linear-gradient(90deg, transparent 49.7%, #9f824a55 49.9%, #fff1c65c 50%, #9f824a44 50.2%, transparent 50.4%),
+    linear-gradient(112deg, #d1b987, #f0e1bf 5%, #e8d7b0 48%, #ad8a50 50%, #ebd9b2 52%, #f3e6c8 96%, #c0a36a);
+  box-shadow: 0 16px 35px #09170f73, inset 0 0 0 3px #f2dfb565, inset 0 0 0 5px #9c77433b;
+}
+.bible-inspired .bible-workspace::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 8px;
+  bottom: 8px;
+  left: 50%;
+  width: 18px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #634b2b17, #6f532c3a 43%, #fff1c667 51%, #76592d21);
+  pointer-events: none;
+}
+.bible-inspired .bible-sidebar,
+.bible-inspired .bible-workspace > section { position: relative; z-index: 1; }
+.bible-inspired .bible-sidebar { gap: 9px; }
+.bible-inspired .bible-card {
+  border-color: #af9056;
+  border-radius: 5px;
+  background:
+    radial-gradient(ellipse at 90% 0%, #fff4d543, transparent 44%),
+    linear-gradient(145deg, #f2e4c3, #e4d0a5);
+  box-shadow: inset 0 0 0 2px #f8eccd9c, 0 3px 10px #66512e20;
+}
+.bible-inspired .bible-controls,
+.bible-inspired .bible-streak,
+.bible-inspired .bible-crate-card,
+.bible-inspired .bible-meter-card { padding: clamp(13px, 1.5vw, 19px); }
+.bible-inspired .bible-meter-card { background: linear-gradient(145deg, #d4d5a6, #c3c999); }
+.bible-inspired .bible-streak-days .done { color: #28583d; background: #d9e5c7; }
+.bible-inspired .bible-streak-days .current { outline-color: #8b6825; }
+.bible-inspired .bible-action {
+  border: 1px solid #80612c;
+  border-radius: 5px;
+  background: linear-gradient(#806a39, #594c2d);
+  color: #fff0cf;
+  box-shadow: inset 0 1px #fff3cb5e;
+}
+.bible-inspired .bible-action:hover:not(:disabled) { background: linear-gradient(#927842, #65532f); }
+.bible-inspired .bible-action.secondary {
+  border-color: #9d8550;
+  background: linear-gradient(#e6d8ad, #d2c394);
+  color: #3d3929;
+}
+.bible-inspired .bible-action.secondary:hover:not(:disabled) { background: #efe2b8; }
+.bible-inspired .bible-select {
+  border-color: #a48a58;
+  border-radius: 5px;
+  background-color: #f3e5c3;
+}
+.bible-inspired .bible-chapter-step { border-color: #a58a59; border-radius: 5px; }
+.bible-inspired .bible-chapter-step:hover:not(:disabled) { background: #e0d2a8; }
+.bible-inspired .bible-reading {
+  border-color: #a88d5c;
+  border-radius: 4px;
+  background: #f3e7cb;
+  box-shadow: inset 0 0 0 2px #fff4d0a1, 2px 3px 10px #765c3022;
+}
+.bible-inspired .bible-reading-head {
+  border-color: #c4a873;
+  background: linear-gradient(115deg, #e3d3a9, #f3e8cf 66%);
+}
+.bible-inspired .bible-reading-title-row h2 { font-family: 'IM Fell English', Georgia, serif; }
+.bible-inspired .bible-verses {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 35px, #8f754014 36px),
+    radial-gradient(ellipse at 100% 100%, #ddc9912b, transparent 42%),
+    #f3e8d0;
+}
+.bible-inspired .bible-verse {
+  grid-template-columns: 29px minmax(0, 1fr) 38px;
+  color: #342c22;
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: clamp(17px, 1.6vw, 21px);
+  line-height: 1.74;
+}
+.bible-inspired .bible-verse-num {
+  color: #5b7046;
+  font-family: 'DM Mono', monospace;
+}
+.bible-inspired .bible-verse-favorite {
+  border-color: #b29a6a;
+  border-radius: 5px;
+}
+.bible-inspired .bible-verse-favorite.is-favorite,
+.bible-inspired .bible-passage-favorite.is-favorite {
+  color: #8c6825;
+  background: #ead99f;
+  border-color: #a78232;
+}
+.bible-inspired .bible-copyright,
+.bible-inspired .bible-bottom-claim {
+  border-color: #c3a76e;
+  background: #e8d7ae;
+}
+.bible-inspired .bible-passage-favorite { border-radius: 5px; }
+.bible-inspired .bible-status,
+.bible-inspired .bible-resume { border-color: #bca16d; background: #f1e4c3; }
+.bible-inspired .bible-outcome { border-color: #a9935d; background: #dce0b5; }
+.bible-inspired .bible-fullscreen-toolbar {
+  border-color: #a88d5c;
+  border-radius: 4px;
+  background: #e4d3aa;
+}
+.bible-inspired-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 5px 0;
+  padding-top: 12px;
+  border-top: 1px solid #b9964e66;
+  color: #cfbf98;
+  font: 500 9px 'DM Mono', monospace;
+  letter-spacing: .14em;
+}
+
+@media (max-width: 900px) {
+  .bible-inspired .bible-workspace {
+    grid-template-columns: minmax(240px, .82fr) minmax(0, 1.18fr);
+    gap: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .bible-inspired { padding: 10px; }
+  .bible-inspired-frame { padding: 6px; border-radius: 17px; }
+  .bible-inspired-inner { padding: 13px 10px; border-radius: 12px; }
+  .bible-inspired .bible-masthead { grid-template-columns: 1fr; }
+  .bible-inspired .bible-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px;
+    background: linear-gradient(145deg, #eadab6, #f4e8cb 50%, #e4d1a8);
+  }
+  .bible-inspired .bible-workspace::before { display: none; }
+  .bible-inspired .bible-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bible-inspired .bible-controls { grid-column: 1 / -1; }
+  .bible-inspired .bible-reading { max-width: 100%; }
+}
+@media (max-width: 480px) {
+  .bible-inspired .bible-sidebar { grid-template-columns: minmax(0, 1fr); }
+  .bible-inspired .bible-controls { grid-column: auto; }
+  .bible-inspired .bible-reading-title-row { display: grid; }
+  .bible-inspired .bible-reading-actions { align-items: flex-start; }
+  .bible-inspired .bible-text-label { text-align: left; }
+  .bible-inspired .bible-verse {
+    grid-template-columns: 22px minmax(0, 1fr) 34px;
+    gap: 6px;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .bible-inspired .bible-verse-favorite { width: 34px; min-height: 38px; }
+  .bible-inspired .bible-reading-head { padding-inline: 14px; }
+  .bible-inspired .bible-verses { padding-inline: 13px; }
+  .bible-inspired .bible-copyright { padding-inline: 14px; }
+  .bible-inspired-footer { font-size: 7px; letter-spacing: .07em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bible-inspired .bible-page { animation-duration: .01ms; }
+}

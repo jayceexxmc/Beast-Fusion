@@ -1,0 +1,55 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
+const root=path.resolve(__dirname,'../../..');
+const {Client}=require(path.resolve(root,'node_modules/.pnpm',fs.readdirSync(root+'/node_modules/.pnpm').find(n=>n.startsWith('pg@')),'node_modules/pg'));
+async function main(){
+ const db=new Client({connectionString:process.env.SUPABASE_DATABASE_URL,ssl:{ca:fs.readFileSync('/tmp/supabase-ca.crt','utf8'),rejectUnauthorized:true}});
+ const q=(s,v)=>db.query(s,v),one=async(s,v)=>(await q(s,v)).rows[0];
+ const call=async(uid,sql,args=[])=>{await q('savepoint role_call');try{await q('set local role authenticated');await q("select set_config('request.jwt.claim.sub',$1,true),set_config('request.jwt.claim.role','authenticated',true)",[uid]);const r=await q(sql,args);await q('reset role');await q('release savepoint role_call');return r} catch(e){await q('rollback to savepoint role_call');await q('release savepoint role_call');throw e;}};
+ const deny=async(fn,text)=>{await q('savepoint expected_denial');try{await fn();assert.fail('Expected denial: '+text)}catch(e){assert.match(e.message,text)}finally{await q('rollback to savepoint expected_denial');await q('release savepoint expected_denial')}};
+ try{
+  await db.connect();await q('begin');
+  const admin=crypto.randomUUID(),player=crypto.randomUUID(),outsider=crypto.randomUUID();
+  for(const[id,tag]of[[admin,'admin'],[player,'player'],[outsider,'other']])await q("insert into auth.users(id,aud,role,email,email_confirmed_at,raw_app_meta_data,raw_user_meta_data) values($1,'authenticated','authenticated',$2,now(),'{}','{}')",[id,tag+id+'@example.test']);
+  await q('insert into public.bf_admin_users(user_id) values($1)',[admin]);
+  assert.equal((await call(admin,'select public.bf_admin_status() s')).rows[0].s.admin,true);
+  assert.equal((await call(player,'select public.bf_admin_status() s')).rows[0].s.admin,false);
+  const emojiPage=(await call(player,'select public.bf_announcement_list(0) s')).rows[0].s;assert(emojiPage.emojis.length>=100);assert.equal(emojiPage.total,0);
+  assert((await call(player,'select public.bf_feedback_list($1,$2,0) s',['mine','all'])).rows[0].s.tickets.length===0);
+  await deny(()=>call(player,'select public.bf_feedback_list($1,$2,0)',['all','all']),/Administrator/i);
+  await deny(()=>call(player,'select public.bf_announcement_save($1)',[JSON.stringify({id:crypto.randomUUID(),version:0,title:'Spoofed',body:'Players cannot publish official change notices.',image_path:null})]),/permission denied|administrator/i);
+  const postId=crypto.randomUUID(),requestId=crypto.randomUUID(),postBody='Please add a profile history page and improve battle loading on mobile.';
+  const postData={id:postId,subject:'Suggestion for mobile play',category:'feature',body:postBody};
+  const created=(await call(player,'select public.bf_feedback_create($1) r',[JSON.stringify(postData)])).rows[0].r.ticket;
+  assert.equal(created.status,'open');assert.equal(created.category,'feature');assert.equal(created.last_message,postBody);assert.equal(created.unread,false);
+  assert.deepEqual((await call(player,'select public.bf_feedback_create($1) r',[JSON.stringify(postData)])).rows[0].r.ticket.id,postId);
+  await deny(()=>call(outsider,'select public.bf_feedback_create($1)',[JSON.stringify({...postData,id:postId})]),/request ID/i);
+  await deny(()=>call(outsider,'select public.bf_feedback_thread($1)',[postId]),/not found/i);
+  assert.equal((await call(outsider,'select public.bf_feedback_list($1,$2,0) r',['mine','all'])).rows[0].r.total,0);
+  const deniedDetail=await call(outsider,'select count(*)::int n from public.bf_feedback_tickets where id=$1',[postId]);assert.equal(deniedDetail.rows[0].n,0);
+  let adminList=(await call(admin,'select public.bf_feedback_list($1,$2,0) r',['all','open'])).rows[0].r;assert.equal(adminList.total,1);assert.equal(adminList.tickets[0].player_name,created.player_name);assert(adminList.tickets[0].unread);
+  let thread=(await call(admin,'select public.bf_feedback_thread($1) r',[postId])).rows[0].r;assert.equal(thread.replies.length,1);assert.equal(thread.replies[0].author_role,'player');assert.equal(thread.ticket.unread,false);
+  assert((await call(player,'select public.bf_feedback_thread($1) r',[postId])).rows[0].r);
+  const replyId=crypto.randomUUID(),text='Thanks. We have noted the feature request and will review it.';
+  const replySql='select public.bf_feedback_reply($1,$2,$3) r';
+  let response=(await call(admin,replySql,[postId,replyId,text])).rows[0].r;assert.equal(response.ticket.status,'answered');assert(response.reply.author_role==='admin');
+  assert.deepEqual((await call(admin,replySql,[postId,replyId,text])).rows[0].r.reply.id,replyId);
+  await deny(()=>call(admin,replySql,[postId,replyId,'Forged replay body']),/request ID/i);
+  let playerList=(await call(player,'select public.bf_feedback_list($1,$2,0) r',['mine','all'])).rows[0].r;assert(playerList.tickets.find(t=>t.id===postId).unread);
+  assert.equal((await call(player,'select public.bf_feedback_thread($1) r',[postId])).rows[0].r.ticket.unread,false);
+  const playerReply=crypto.randomUUID();response=(await call(player,replySql,[postId,playerReply,'Additional detail that helps reproduce the loading issue.'])).rows[0].r;
+  assert.equal(response.ticket.status,'open');assert.equal(response.ticket.unread,false);
+  adminList=(await call(admin,'select public.bf_feedback_list($1,$2,0) r',['all','open'])).rows[0].r;assert.equal(adminList.total,1);assert(adminList.tickets[0].unread);
+  await deny(()=>call(outsider,'select public.bf_feedback_status($1,3,$2)',[postId,'closed']),/permission denied|Administrator/i);
+  const stale=await call(admin,'select public.bf_feedback_status($1,2,$2) r',[postId,'closed']).catch(e=>({error:e}));assert(stale.error);assert.match(stale.error.message,/version changed/i);
+  const current=(await call(admin,'select public.bf_feedback_thread($1) r',[postId])).rows[0].r.ticket;
+  assert.equal((await call(admin,'select public.bf_feedback_status($1,$2,$3) r',[postId,current.version,'closed'])).rows[0].r.ticket.status,'closed');
+  await deny(()=>call(player,replySql,[postId,crypto.randomUUID(),'Trying to reply after the conversation was closed.']),/closed/i);
+  assert((await call(player,'select public.bf_feedback_read($1)',[postId])).rows[0].bf_feedback_read.ok);
+  assert((await call(player,'select public.bf_feedback_list($1,$2,0) r',['mine','closed'])).rows[0].r.tickets.some(t=>t.id===postId));
+  const bounds=await call(player,"select has_function_privilege('authenticated','public.bf_feedback_create(jsonb)','execute') a, has_function_privilege('authenticated','public.bf_announcement_react(uuid,text,boolean)','execute') b,has_table_privilege('authenticated','public.bf_feedback_tickets','insert') c,has_table_privilege('authenticated','public.bf_feedback_replies','delete') d");
+  assert(bounds.rows[0].a&&bounds.rows[0].b&&!bounds.rows[0].c&&!bounds.rows[0].d);
+  await deny(()=>call(player,'select public.bf_announcement_react($1,$2,true)',[crypto.randomUUID(),'🤫']),/available reaction/i);
+  console.log('PASS announcements Admin RBAC/idempotent publication/edit, private per-user reactions and emoji allowlist. Feedback cross-player RLS, admin queue, replies/reads, exactly-once requests, version guards, safe closed-thread behavior and validated status.');
+ }finally{await q('rollback').catch(()=>{});await db.end()}
+}
+main().catch(e=>{console.error(e.stack||e);process.exitCode=1});

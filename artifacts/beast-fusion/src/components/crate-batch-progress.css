@@ -1,0 +1,13 @@
+.notice.cbp-notice { background:#e7f3e8;border-color:#8ec99b;color:#245536; }
+.notice.cbp-notice > p { margin:0 0 9px; }
+.cbp-track { position:relative;height:12px;overflow:hidden;border:1px solid #8cc49a;border-radius:99px;background:#d2e4d4;isolation:isolate; }
+.cbp-completed { position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,#087a48,#19ad69);transition:width .24s ease; }
+.cbp-sweep { position:absolute;inset:0 auto 0 -35%;width:35%;border-radius:inherit;background:linear-gradient(90deg,#07884f00,#07884f55 25%,#f1fff4 50%,#07884f88 75%,#07884f00);animation:cbp-sweep 1.05s ease-in-out infinite; }
+.cbp-track.reduced-motion .cbp-sweep { left:36%;width:28%;animation:none;background:linear-gradient(90deg,#07884f55,#f1fff4,#07884f88); }
+.notice.cbp-notice.error { background:#f4dfdb;border-color:#e8bab1;color:#8b3e34; }
+.notice.cbp-notice.error .cbp-track { border-color:#bd927e;background:#e8d8d0; }
+.notice.cbp-notice.error .cbp-completed { background:#8c6046; }
+@keyframes cbp-sweep { from { transform:translateX(0); } to { transform:translateX(390%); } }
+@media (prefers-reduced-motion: reduce) {
+  .cbp-completed { transition:none; }
+}

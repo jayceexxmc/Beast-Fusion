@@ -1,0 +1,28 @@
+/*
+ * Reversible Mythical footer foil trial.
+ * Remove this import from main.tsx to restore the previous pastel Mythical footer.
+ * Card data, art, finishes, variants, and equipped footer cosmetics are untouched.
+ */
+:is(.creature-card, .specimen).rarity-mythical:not(.is-golden):not(.is-monochrome):not(.cos-footer):not(:has(> .cfx[data-effects~="variant"])) > .card-copy {
+  --rarity-copy-ink: #30213d;
+  --rarity-copy-muted: #49344f;
+  background:
+    linear-gradient(
+      118deg,
+      #f27dab 0%,
+      #c477dc 17%,
+      #8b8de9 33%,
+      #68b8e7 49%,
+      #62d7d0 64%,
+      #a4dc9c 77%,
+      #f1d57e 89%,
+      #e889bd 100%
+    );
+  box-shadow:
+    inset 0 -10px 18px #754a9324;
+}
+
+:is(.creature-card, .specimen).rarity-mythical:not(.is-golden):not(.is-monochrome):not(.cos-footer):not(:has(> .cfx[data-effects~="variant"])) > .card-copy > .card-name:not(.cos-name) {
+  color: #30213d;
+  -webkit-text-fill-color: #30213d;
+}

@@ -1,0 +1,32 @@
+.completion-bonus-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.completion-bonus-panel .reward-card-preview-trigger--completion {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  grid-template-areas:
+    "art copy"
+    "hint hint";
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+  width: 100%;
+}
+
+.completion-bonus-art { grid-area: art; }
+.completion-bonus-copy { grid-area: copy; min-width: 0; }
+
+.completion-bonus-panel .reward-card-preview-trigger--completion .reward-card-preview-hint {
+  grid-area: hint;
+  justify-self: start;
+  margin: 0 !important;
+}
+
+@media (max-width: 520px) {
+  .completion-bonus-panel { grid-template-columns: minmax(0, 1fr); }
+  .completion-bonus-panel > .btn { justify-self: start; }
+}

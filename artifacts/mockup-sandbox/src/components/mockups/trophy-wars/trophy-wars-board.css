@@ -1,0 +1,968 @@
+.trophy-wars-surface {
+  --tw-ink: #20392f;
+  --tw-pine: #27463a;
+  --tw-mist: #d5e2ce;
+  --tw-lime: #d9f078;
+  --tw-ember: #f0a176;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #8197837a;
+  border-radius: 22px;
+  background: #e8ecdd;
+  color: var(--tw-ink);
+  box-shadow: 0 18px 46px #243c2d20, 0 3px 8px #243c2d12;
+  animation: trophy-wars-arrive .48s cubic-bezier(.2,.75,.25,1) both;
+}
+.trophy-wars-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 20px 14px;
+  background: linear-gradient(110deg, #f5f1e4, #e4eadb);
+}
+.trophy-wars-status-main { min-width: 0; }
+.trophy-wars-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #647568;
+  font: 500 9px/1.2 var(--app-font-mono, monospace);
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+}
+.trophy-wars-kicker-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: #78924e;
+  box-shadow: 0 0 0 3px #78924e20;
+  transform: rotate(45deg);
+}
+.trophy-wars-turnline { display: flex; align-items: center; gap: 9px; margin-top: 9px; }
+.trophy-wars-turnline strong { font: 700 16px/1.2 var(--app-font-serif, sans-serif); letter-spacing: -.35px; }
+.trophy-wars-turnline strong.is-announcing {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 9px;
+  border: 1px solid #91a865;
+  border-radius: 8px;
+  background: #e0edb7;
+  color: #294532;
+  box-shadow: 0 0 0 3px #d9f0783b;
+  font-size: clamp(11px, 3.2vw, 14px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  animation: trophy-wars-turn-callout .24s cubic-bezier(.2,.75,.25,1) both;
+}
+.trophy-wars-turn-dot { width: 8px; height: 8px; border-radius: 50%; background: #8c9586; }
+.trophy-wars-turn-dot.is-yours { background: #4f8659; box-shadow: 0 0 0 4px #4f86591c; }
+.trophy-wars-round {
+  margin-left: 2px;
+  padding: 4px 7px;
+  border: 1px solid #81908045;
+  border-radius: 5px;
+  color: #536659;
+  font: 500 9px var(--app-font-mono, monospace);
+  letter-spacing: .7px;
+}
+.trophy-wars-clock {
+  flex: 0 0 auto;
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  min-width: 72px;
+  padding-left: 15px;
+  border-left: 1px solid #7e907e45;
+}
+.trophy-wars-clock > span { color: #728075; font: 500 8px var(--app-font-mono, monospace); letter-spacing: 1px; }
+.trophy-wars-clock strong { color: #2e4739; font: 600 21px/1 var(--app-font-mono, monospace); font-variant-numeric: tabular-nums; }
+.trophy-wars-status-actions { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+.trophy-wars-fullscreen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 1px solid #71836e70;
+  border-radius: 8px;
+  background: #edf0df;
+  color: #31483b;
+  cursor: pointer;
+  font: 700 9px/1 var(--app-font-mono, monospace);
+  white-space: nowrap;
+}
+.trophy-wars-fullscreen:focus-visible { outline: 3px solid #78924e; outline-offset: 2px; }
+.trophy-wars-board-frame { display: grid; gap: 8px; padding: 10px; background: #253d32; }
+.trophy-wars-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 2;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #18372d;
+  background-position: center;
+  background-size: 100% 100%;
+  border: 1px solid #d5dfc777;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 5px #1e382d40, 0 9px 24px #06160f55;
+}
+.trophy-wars-map-shade {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #091f1c40 0%, transparent 12%, transparent 87%, #091f1c40 100%), linear-gradient(90deg, #061a1720, transparent 17%, transparent 83%, #061a1720);
+}
+.trophy-wars-north-base-art {
+  position: absolute;
+  z-index: 0;
+  top: 1%;
+  left: 50%;
+  width: 36%;
+  height: auto;
+  transform: translateX(-50%);
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 9px #1a0808a8);
+}
+.trophy-wars-south-base-art {
+  position: absolute;
+  z-index: 0;
+  bottom: 1%;
+  left: 50%;
+  width: 36%;
+  height: auto;
+  transform: translateX(-50%);
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 9px #09152aa8);
+}
+.trophy-wars-edges {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.trophy-wars-edges line {
+  stroke: #d3edcf;
+  stroke-width: .5;
+  stroke-opacity: .22;
+  vector-effect: non-scaling-stroke;
+}
+.trophy-wars-node {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 7.2vw, 44px);
+  height: clamp(28px, 7.2vw, 44px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.trophy-wars-node:disabled { opacity: 1; }
+.trophy-wars-node.is-valid-move { cursor: pointer; }
+.trophy-wars-node-core {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #e4f0dd;
+  border-radius: 50%;
+  background: #233c3b;
+  box-shadow: 0 1px 4px #061b1cbb;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.trophy-wars-node.is-valid-move .trophy-wars-node-core {
+  width: 15px;
+  height: 15px;
+  border: 3px solid #e5f1b0;
+  background: #84aa62;
+  box-shadow: 0 0 0 5px #d9f0782b, 0 1px 6px #081b15a8;
+}
+.trophy-wars-node.is-valid-move:hover .trophy-wars-node-core { transform: scale(1.2); background: #a8ce70; }
+.trophy-wars-node-core { position: relative; z-index: 1; }
+.trophy-wars-node.is-powerup-node .trophy-wars-node-core {
+  border-color: #fff;
+  box-shadow: 0 0 0 1px #10251f, 0 0 7px #fff9;
+}
+.trophy-wars-node-powerup-ring {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: clamp(22px, 6vw, 30px);
+  aspect-ratio: 1;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  background: conic-gradient(
+    #ff4059 0deg 48deg,
+    #ff9b31 48deg 96deg,
+    #ffe35d 96deg 144deg,
+    #76e76f 144deg 192deg,
+    #47e4d4 192deg 240deg,
+    #548fff 240deg 288deg,
+    #bb68f4 288deg 336deg,
+    #ff4059 336deg 360deg
+  );
+  box-shadow: 0 0 0 2px #10251f, 0 0 11px #b5f1c7b8;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.trophy-wars-node-halo {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #ebf4b77a;
+  border-radius: 50%;
+  animation: trophy-wars-node-pulse 2.6s ease-in-out infinite;
+}
+.trophy-wars-node:focus-visible,
+.trophy-wars-piece:focus-visible,
+.trophy-wars-powerup:focus-visible {
+  outline: 3px solid #fff5b1;
+  outline-offset: 3px;
+}
+.trophy-wars-piece-position {
+  position: absolute;
+  z-index: 4;
+  width: clamp(48px, 12.5vw, 76px);
+  transform: translate(-50%, -50%);
+  will-change: left, top;
+  transition: left 1300ms cubic-bezier(.22,.7,.2,1), top 1300ms cubic-bezier(.22,.7,.2,1);
+}
+.trophy-wars-explosion-layer {
+  position: absolute;
+  z-index: 16;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.trophy-wars-explosion-ghost {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 12.5vw, 76px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff4ce;
+  border-radius: 50%;
+  background: #203d32;
+  color: #fff4ce;
+  font-size: 18px;
+  font-weight: 800;
+  animation: trophy-wars-exploder-ghost 2s ease-out both;
+}
+.trophy-wars-explosion-ghost img { width: 100%; height: 100%; object-fit: cover; }
+.trophy-wars-explosion-sprite {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: clamp(82px, 23vw, 138px);
+  height: auto;
+  max-height: 34%;
+  object-fit: contain;
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2px 8px #ff8a3466);
+  animation: trophy-wars-exploder-reveal 2s ease-out both;
+}
+.trophy-wars-piece-position.is-bot-controlled {
+  transition: left 6000ms cubic-bezier(.18,.72,.18,1), top 6000ms cubic-bezier(.18,.72,.18,1);
+}
+.trophy-wars-piece-position.is-bot-striking {
+  z-index: 13;
+  animation: trophy-wars-bot-strike 650ms ease-in-out both;
+}
+.trophy-wars-piece-position.is-bot-hit {
+  z-index: 14;
+  animation: trophy-wars-bot-hit 750ms ease-out both;
+}
+.trophy-wars-piece-position.is-skipping-battle-animation {
+  transition: none !important;
+  animation: none !important;
+}
+.trophy-wars-bot-attack-feedback {
+  position: absolute;
+  z-index: 18;
+  max-width: min(78%, 260px);
+  padding: 6px 10px;
+  border: 2px solid #fff1aa;
+  border-radius: 999px;
+  background: #10281ff2;
+  color: #fff8dc;
+  font-size: clamp(10px, 2.8vw, 14px);
+  font-weight: 900;
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 1px 3px #000;
+  box-shadow: 0 4px 14px #0008;
+  pointer-events: none;
+  transform: translate(-50%, -115%);
+  animation: trophy-wars-bot-feedback 950ms ease-out both;
+}
+.trophy-wars-bot-attack-feedback.is-damage {
+  border-color: #ffd45a;
+  color: #ffe88a;
+}
+.trophy-wars-bot-attack-feedback.is-no-damage {
+  border-color: #c1d1cb;
+}
+.trophy-wars-piece-position.is-deploying {
+  animation-duration: 2600ms;
+  animation-timing-function: cubic-bezier(.18,.72,.18,1);
+  animation-fill-mode: both;
+}
+.trophy-wars-piece-position.is-deploying.north {
+  animation-name: trophy-wars-deploy-from-north;
+}
+.trophy-wars-piece-position.is-deploying.south {
+  animation-name: trophy-wars-deploy-from-south;
+}
+@keyframes trophy-wars-deploy-from-north {
+  from { opacity: .25; transform: translate(-50%, -50%) translateY(-90px) scale(.65); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+@keyframes trophy-wars-deploy-from-south {
+  from { opacity: .25; transform: translate(-50%, -50%) translateY(90px) scale(.65); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+@keyframes trophy-wars-bot-strike {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  35% { transform: translate(-50%, -50%) scale(1.16) rotate(-5deg); }
+  68% { transform: translate(-50%, -50%) scale(1.04) rotate(2deg); }
+}
+@keyframes trophy-wars-bot-hit {
+  0%, 100% { filter: none; }
+  24%, 58% { filter: drop-shadow(0 0 12px #ff3737) brightness(1.7); }
+  42% { filter: drop-shadow(0 0 4px #ff3737) brightness(.65); }
+}
+@keyframes trophy-wars-bot-feedback {
+  0% { opacity: 0; transform: translate(-50%, -90%) scale(.84); }
+  14%, 82% { opacity: 1; transform: translate(-50%, -115%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -140%) scale(.96); }
+}
+@keyframes trophy-wars-exploder-reveal {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.35); }
+  16% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  34%, 76% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.2); }
+}
+@keyframes trophy-wars-exploder-ghost {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(.88); }
+}
+.trophy-wars-piece {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff8e8;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 3px #071b20a8);
+  transition: transform .18s ease, filter .18s ease, opacity .14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.trophy-wars-piece:hover { transform: translateY(-2px) scale(1.04); }
+.trophy-wars-piece-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 10.6vw, 64px);
+  height: clamp(42px, 10.6vw, 64px);
+  overflow: hidden;
+  border: 2px solid var(--trophy-player-outline, #e8ebd8);
+  border-radius: 50%;
+  background: #dce6d2;
+  box-shadow: 0 0 0 2px #203c32a8, inset 0 0 0 1px #fff9;
+  filter: drop-shadow(0 0 6px var(--trophy-player-glow, transparent));
+}
+.trophy-wars-piece-art img { width: 100%; height: 100%; object-fit: cover; }
+.trophy-wars-powered-arrow {
+  position: absolute;
+  z-index: 3;
+  top: -6px;
+  left: -4px;
+  display: grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  border: 1px solid #a7f38a;
+  border-radius: 50%;
+  background: #173b27ed;
+  color: #b8ff90;
+  filter: drop-shadow(0 0 5px #6be85d);
+  pointer-events: none;
+}
+.trophy-wars-piece-fallback {
+  color: #284839;
+  font: 700 22px var(--app-font-serif, sans-serif);
+}
+.trophy-wars-piece-hits {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 19px;
+  padding: 0 4px;
+  border: 1px solid #fbf5dd;
+  border-radius: 7px;
+  background: #203a32;
+  color: #fbf4dc;
+  font: 500 9px var(--app-font-mono, monospace);
+  box-shadow: 0 2px 4px #0a1a15a6;
+}
+.trophy-wars-piece-hits span { opacity: .72; }
+.trophy-wars-piece-caption {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  margin-top: 2px;
+  padding: 2px 3px 3px;
+  border: 1px solid #ecf0d740;
+  border-radius: 5px;
+  background: #1d392fef;
+  color: #f7f3df;
+  font: 500 7px/1.1 var(--app-font-mono, monospace);
+  letter-spacing: .2px;
+  text-shadow: 0 1px #17271e;
+}
+.trophy-wars-piece-caption span:first-child { font-weight: 700; }
+.trophy-wars-piece-caption span:last-child {
+  max-width: 100%;
+  padding: 1px 4px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #c7d7b8;
+  font-size: clamp(7px, 1.9vw, 9px);
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.trophy-wars-piece[data-trophy-form="monochrome"] .trophy-wars-piece-caption span:last-child {
+  border-color: #f4f4ee;
+  background: linear-gradient(105deg, #212526, #c5cbc8 54%, #f6f5ed);
+  color: #111918;
+  text-shadow: none;
+  box-shadow: 0 0 0 1px #101814;
+}
+.trophy-wars-piece[data-trophy-form="invaluable"] .trophy-wars-piece-caption span:last-child {
+  border-color: #ffe59a;
+  background: linear-gradient(105deg, #725022, #f4d77a 54%, #b68132);
+  color: #241a08;
+  text-shadow: none;
+  box-shadow: 0 0 0 1px #101814;
+}
+.trophy-wars-piece[data-trophy-form="gold"] .trophy-wars-piece-caption span:last-child {
+  border-color: #f7ca62;
+  background: linear-gradient(105deg, #604018, #e1af45 54%, #99702b);
+  color: #241a08;
+  text-shadow: none;
+}
+.trophy-wars-piece.is-selected,
+.trophy-wars-piece.is-dragging { opacity: .46; }
+.trophy-wars-piece.is-selected { opacity: .22; transform: translateY(-3px) scale(1.1); filter: drop-shadow(0 4px 5px #071b20b8); }
+.trophy-wars-piece.is-selected .trophy-wars-piece-art { box-shadow: 0 0 0 3px #e2f58a, 0 0 0 7px #d9f07845; }
+.trophy-wars-piece.is-support .trophy-wars-piece-art { box-shadow: 0 0 0 3px #9fd4d0, 0 0 0 7px #77b8ad45; }
+.trophy-wars-piece.is-attack-target .trophy-wars-piece-art { box-shadow: 0 0 0 3px #f3a17b, 0 0 0 7px #f3a17b45; }
+.trophy-wars-inspect-cover {
+  position: fixed;
+  z-index: 180;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #06130fe0;
+  backdrop-filter: blur(4px);
+}
+.trophy-wars-inspect-dialog {
+  display: grid;
+  gap: 14px;
+  width: min(100%, 430px);
+  max-height: min(86dvh, 680px);
+  overflow-y: auto;
+  padding: 17px;
+  border: 1px solid #78977d;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1d382f, #152d27);
+  color: #eaf0e5;
+  box-shadow: 0 18px 60px #0009;
+}
+.trophy-wars-inspect-dialog > header { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: center; gap: 11px; }
+.trophy-wars-inspect-dialog > header > img,
+.trophy-wars-inspect-fallback { display: grid; width: 62px; height: 62px; place-items: center; border: 1px solid #b8cf9c; border-radius: 12px; background: #263f31; color: #f0dfa0; object-fit: cover; font-size: 22px; font-weight: 900; }
+.trophy-wars-powerup-dialog-icon { display: grid; width: 62px; height: 62px; place-items: center; border: 1px solid #b8cf9c; border-radius: 12px; background: #263f31; color: #d9f078; box-shadow: 0 0 16px #a6d65e35; }
+.trophy-wars-powerup-dialog-hint { padding: 11px 12px; border: 1px solid #587261; border-radius: 11px; background: #102720; }
+.trophy-wars-powerup-dialog-done { min-height: 42px; border: 1px solid #75c99a; border-radius: 11px; background: #2f946e; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.trophy-wars-inspect-kicker { color: #cedda2; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.trophy-wars-inspect-dialog h2 { margin: 3px 0; color: #f0f2e6; font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+.trophy-wars-inspect-dialog p { margin: 0; color: #c2d0c1; font-size: 12px; line-height: 1.45; }
+.trophy-wars-inspect-close { display: inline-flex; width: auto; height: auto; min-height: 38px; align-items: center; justify-content: center; gap: 5px; padding: 6px 10px; border: 1px solid #718c78; border-radius: 11px; background: #152d27; color: #eaf0e5; cursor: pointer; white-space: nowrap; }
+.trophy-wars-inspect-odds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.trophy-wars-inspect-odds > div { display: grid; justify-items: center; gap: 3px; padding: 9px 5px; border: 1px solid #587261; border-radius: 11px; background: #102720; }
+.trophy-wars-inspect-odds span { color: #c2d0c1; font-size: 11px; }
+.trophy-wars-inspect-odds strong { color: #f1e7b7; font-size: 17px; }
+.trophy-wars-inspect-buffs { display: grid; gap: 7px; padding: 12px; border: 1px solid #587261; border-radius: 12px; background: #102720; }
+.trophy-wars-inspect-buffs h3 { margin: 0; color: #eaf0e5; font-size: 14px; }
+.trophy-wars-inspect-buffs ul { display: grid; gap: 6px; margin: 0; padding-left: 19px; color: #d2dec9; font-size: 12px; line-height: 1.4; }
+.trophy-wars-inspect-attack { display: flex; min-height: 46px; align-items: center; justify-content: center; gap: 8px; border: 1px solid #65b58d; border-radius: 12px; background: #2f946e; color: white; font: inherit; font-weight: 800; cursor: pointer; }
+.trophy-wars-inspect-hint { text-align: center; }
+.trophy-wars-forest-bear {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 76px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff5e8;
+  cursor: not-allowed;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 8px #ff2424e8) drop-shadow(0 2px 4px #100b0b);
+  animation: trophy-wars-bear-glow 1.35s ease-in-out infinite alternate;
+}
+.trophy-wars-forest-bear:disabled { opacity: 1; }
+.trophy-wars-forest-bear.is-attack-target { cursor: crosshair; }
+.trophy-wars-forest-bear:focus-visible { outline: 3px solid #fff5b1; outline-offset: 4px; border-radius: 12px; }
+.trophy-wars-forest-bear-art {
+  display: grid;
+  place-items: center;
+  width: clamp(40px, 10vw, 58px);
+  height: clamp(40px, 10vw, 58px);
+  overflow: hidden;
+  border: 3px solid #ff4a3d;
+  border-radius: 50%;
+  background: radial-gradient(circle, #7d211e 0%, #341513 74%);
+  box-shadow: 0 0 0 3px #ffb1a035, 0 0 18px 6px #ff2424a8, inset 0 0 9px #ff615588;
+}
+.trophy-wars-forest-bear-art img { width: 100%; height: 100%; object-fit: cover; }
+.trophy-wars-forest-bear-art > span { font-size: 28px; line-height: 1; }
+.trophy-wars-forest-bear-label {
+  padding: 2px 4px;
+  border: 1px solid #ffb0a67a;
+  border-radius: 4px;
+  background: #491b19ed;
+  color: #fff0e9;
+  font: 800 7px/1.1 var(--app-font-mono, monospace);
+  letter-spacing: .25px;
+  white-space: nowrap;
+}
+@keyframes trophy-wars-bear-glow {
+  from { filter: drop-shadow(0 0 5px #ff2424c9) drop-shadow(0 2px 4px #100b0b); }
+  to { filter: drop-shadow(0 0 13px #ff2424) drop-shadow(0 2px 5px #100b0b); }
+}
+.trophy-wars-base-dock {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  min-height: 72px;
+  padding: 7px 9px;
+  border: 1px solid #dce8cf5c;
+  border-radius: 10px;
+  background: #102922;
+  box-shadow: 0 2px 9px #06140f63;
+}
+.trophy-wars-base-health {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  width: 68px;
+  color: #f3eed8;
+}
+.trophy-wars-reserve-pieces {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 58px;
+  gap: 3px;
+  padding: 3px 5px;
+  border: 1px solid #d2e3b659;
+  border-radius: 9px;
+  background: linear-gradient(100deg, #1c3c30, #294737);
+  box-shadow: inset 0 1px 0 #ffffff12, 0 2px 6px #07170f61;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.trophy-wars-reserve-pieces .trophy-wars-piece {
+  width: 48px;
+  flex: 0 0 48px;
+  padding: 1px 0;
+}
+.trophy-wars-reserve-pieces .trophy-wars-piece-art {
+  width: 44px;
+  height: 44px;
+  border-width: 1px;
+}
+.trophy-wars-reserve-pieces .trophy-wars-piece-hits {
+  top: -2px;
+  right: calc(50% - 24px);
+  min-width: 18px;
+  height: 16px;
+  font-size: 7px;
+}
+.trophy-wars-reserve-pieces .trophy-wars-piece-caption {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+  padding: 1px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trophy-wars-reserve-pieces .trophy-wars-piece-caption span:first-child {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.trophy-wars-reserve-pieces .trophy-wars-piece-caption span:last-child,
+.trophy-wars-reserve-pieces .trophy-wars-target-mark { display: none; }
+.trophy-wars-reserve-empty {
+  padding: 4px 8px;
+  color: #bbcbb6;
+  font: 500 8px var(--app-font-mono, monospace);
+  white-space: nowrap;
+}
+.trophy-wars-target-mark {
+  position: absolute;
+  top: 24px;
+  left: -3px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #a84838;
+  color: #fff7e9;
+}
+.trophy-wars-powerup {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 20px;
+  padding: 3px 5px;
+  border: 1px solid #ffedb9;
+  border-radius: 6px;
+  background: #f4d77d;
+  color: #3d402b;
+  box-shadow: 0 2px 6px #0617109c;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  font: 700 7px var(--app-font-mono, monospace);
+  letter-spacing: .2px;
+  transition: transform .18s ease, background-color .18s ease;
+}
+.trophy-wars-powerup:hover { transform: translate(-50%, -50%) scale(1.08); background: #ffe69a; }
+.trophy-wars-base-icon { display: grid; place-items: center; color: #d9f078; }
+.trophy-wars-base-health > span:last-child { display: grid; gap: 2px; }
+.trophy-wars-base-health small { color: #bdcbb6; font: 500 7px var(--app-font-mono, monospace); letter-spacing: .7px; }
+.trophy-wars-base-health strong { display: flex; align-items: center; gap: 4px; font: 600 10px var(--app-font-mono, monospace); }
+.trophy-wars-base-health strong svg { color: #f0a176; }
+.trophy-wars-column-label {
+  position: absolute;
+  z-index: 2;
+  top: 18.1%;
+  color: #e6ebd19e;
+  font: 500 7px var(--app-font-mono, monospace);
+  letter-spacing: .8px;
+  pointer-events: none;
+}
+.trophy-wars-column-label.col-one { left: 21.3%; transform: translateX(-50%); }
+.trophy-wars-column-label.col-two { left: 50%; transform: translateX(-50%); }
+.trophy-wars-column-label.col-three { left: 78.5%; transform: translateX(-50%); }
+.trophy-wars-map-callout {
+  position: absolute;
+  z-index: 12;
+  top: 8px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: min(82%, 380px);
+  max-height: 92px;
+  padding: 6px 10px;
+  overflow: hidden;
+  border: 1px solid #d9f078;
+  border-radius: 11px;
+  background: #10251fe8;
+  color: #f8f5df;
+  box-shadow: 0 5px 16px #07150fa8, 0 0 0 2px #d9f07824;
+  backdrop-filter: blur(3px);
+  font: 800 clamp(12px, 3.4vw, 19px)/1.12 var(--app-font-serif, sans-serif);
+  letter-spacing: .01em;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 2px 10px #07150fcc;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: trophy-wars-board-callout .26s cubic-bezier(.2,.75,.25,1) both;
+}
+.trophy-wars-map-callout.has-player-actions {
+  display: block;
+  padding: 6px 8px;
+  font-size: clamp(10px, 2.6vw, 14px);
+  text-transform: none;
+}
+.trophy-wars-callout-actions { display: grid; gap: 3px; width: 100%; }
+.trophy-wars-callout-action {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+  width: 100%;
+}
+.trophy-wars-callout-action strong {
+  padding-top: 1px;
+  color: #d9f078;
+  font: 800 .72em/1.2 var(--app-font-mono, monospace);
+  text-align: right;
+  text-transform: uppercase;
+}
+.trophy-wars-callout-action-text {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #f8f5df;
+  font: 700 1em/1.2 var(--app-font-serif, sans-serif);
+  text-align: left;
+  text-overflow: ellipsis;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.trophy-wars-callout-player-name { font-weight: 950; }
+.trophy-wars-map-callout.is-turn { border-color: #d9f078; background: #173d30ee; }
+.trophy-wars-map-callout.is-event { border-color: #d4c77c; background: #282f20eb; }
+.trophy-wars-map-callout.is-danger,
+.trophy-wars-map-callout.is-defeat { border-color: #ff8a73; background: #4a1c20ed; color: #fff0e8; }
+.trophy-wars-map-callout.is-victory { border-color: #f6d974; background: #26442fed; color: #fff6d4; }
+.trophy-wars-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 17px;
+  background: #f1efe3;
+}
+.trophy-wars-side-key,
+.trophy-wars-action-readout { display: flex; align-items: center; gap: 8px; }
+.trophy-wars-side-key { color: #667267; font-size: 11px; }
+.trophy-wars-side-key strong { color: #30483a; }
+.trophy-wars-side-swatch { width: 8px; height: 8px; border-radius: 50%; background: #d98b67; }
+.trophy-wars-side-swatch.south { background: #82a856; }
+.trophy-wars-action-readout {
+  color: #607064;
+  font: 500 9px var(--app-font-mono, monospace);
+  text-align: right;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  line-height: 1.4;
+}
+.trophy-wars-action-readout svg { color: #788d62; flex: 0 0 auto; }
+.trophy-wars-action-counts { display: inline-flex; align-items: center; gap: 8px; }
+.trophy-wars-move-notice {
+  color: #30483a;
+  font-weight: 700;
+}
+.trophy-wars-surface:fullscreen,
+.trophy-wars-surface.is-fullscreen-fallback {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: var(--trophy-wars-fullscreen-width, 100vw);
+  max-width: none;
+  height: var(--trophy-wars-fullscreen-height, 100dvh);
+  min-height: var(--trophy-wars-fullscreen-height, 100dvh);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  animation: none;
+  z-index: 9999;
+}
+.trophy-wars-surface.is-fullscreen-fallback { position: fixed; inset: 0; }
+.trophy-wars-surface:fullscreen .trophy-wars-board-frame,
+.trophy-wars-surface.is-fullscreen-fallback .trophy-wars-board-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  max-width: 100%;
+  gap: 4px;
+  padding: 6px;
+  overflow: hidden;
+}
+.trophy-wars-surface:fullscreen .trophy-wars-status,
+.trophy-wars-surface.is-fullscreen-fallback .trophy-wars-status { padding: 8px 12px; }
+.trophy-wars-surface:fullscreen .trophy-wars-map,
+.trophy-wars-surface.is-fullscreen-fallback .trophy-wars-map {
+  width: auto;
+  height: 100%;
+  min-width: 0;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  aspect-ratio: 1 / 2;
+  justify-self: center;
+}
+.trophy-wars-surface:fullscreen .trophy-wars-base-dock,
+.trophy-wars-surface.is-fullscreen-fallback .trophy-wars-base-dock {
+  min-height: 50px;
+  gap: 5px;
+  padding: 4px 7px;
+}
+.trophy-wars-surface:fullscreen .trophy-wars-reserve-pieces,
+.trophy-wars-surface.is-fullscreen-fallback .trophy-wars-reserve-pieces { min-height: 40px; gap: 2px; padding: 2px 3px; }
+.trophy-wars-surface:fullscreen .trophy-wars-reserve-pieces .trophy-wars-piece,
+.trophy-wars-surface.is-fullscreen-fallback .trophy-wars-reserve-pieces .trophy-wars-piece { width: 36px; flex-basis: 36px; }
+.trophy-wars-surface:fullscreen .trophy-wars-reserve-pieces .trophy-wars-piece-art,
+.trophy-wars-surface.is-fullscreen-fallback .trophy-wars-reserve-pieces .trophy-wars-piece-art { width: 32px; height: 32px; }
+.trophy-wars-surface:fullscreen .trophy-wars-footer,
+.trophy-wars-surface.is-fullscreen-fallback .trophy-wars-footer {
+  min-height: 34px;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+}
+.trophy-wars-surface:fullscreen .trophy-wars-fullscreen-actions,
+.trophy-wars-surface.is-fullscreen-fallback .trophy-wars-fullscreen-actions {
+  min-width: 0;
+  padding: 6px 10px max(8px, env(safe-area-inset-bottom));
+  border-top: 1px solid #80977c66;
+  background: #18342b;
+}
+.trophy-wars-fullscreen-actions .tw-action-buttons { width: 100%; justify-content: stretch; }
+.trophy-wars-fullscreen-actions .tw-button { min-height: 38px; flex: 1 1 0; }
+@keyframes trophy-wars-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes trophy-wars-node-pulse { 0%,100% { opacity: .42; transform: scale(.86); } 50% { opacity: .95; transform: scale(1.04); } }
+@keyframes trophy-wars-turn-callout { from { opacity: .5; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes trophy-wars-board-callout { from { opacity: .45; transform: translate(-50%, -50%) scale(.93); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@media (min-width: 760px) {
+  .trophy-wars-board-frame { padding: 13px; }
+  .trophy-wars-map { border-radius: 13px; }
+}
+@media (max-width: 480px) {
+  .trophy-wars-surface { border-radius: 17px; }
+  .trophy-wars-status { padding: 13px 13px 12px; gap: 10px; }
+  .trophy-wars-turnline { gap: 7px; }
+  .trophy-wars-turnline strong { font-size: 14px; }
+  .trophy-wars-round { padding: 3px 5px; font-size: 8px; }
+  .trophy-wars-clock { min-width: 48px; padding-left: 7px; }
+  .trophy-wars-clock > span { font-size: 7px; }
+  .trophy-wars-clock strong { font-size: 16px; }
+  .trophy-wars-status-actions { gap: 6px; }
+  .trophy-wars-fullscreen { min-height: 32px; gap: 3px; padding: 0 6px; font-size: 8px; }
+  .trophy-wars-board-frame { gap: 6px; padding: 6px; }
+  .trophy-wars-base-dock { min-height: 70px; gap: 6px; padding: 6px 7px; }
+  .trophy-wars-base-health { width: 60px; gap: 4px; }
+  .trophy-wars-base-health small { font-size: 6px; letter-spacing: .4px; }
+  .trophy-wars-reserve-pieces { min-height: 56px; gap: 2px; padding: 3px; }
+  .trophy-wars-piece-position { width: clamp(46px, 14vw, 58px); }
+  .trophy-wars-piece-art { width: clamp(40px, 11vw, 48px); height: clamp(40px, 11vw, 48px); }
+  .trophy-wars-piece-caption { font-size: 6px; }
+  .trophy-wars-reserve-pieces .trophy-wars-piece { width: 41px; flex-basis: 41px; }
+  .trophy-wars-reserve-pieces .trophy-wars-piece-art { width: 37px; height: 37px; }
+  .trophy-wars-reserve-pieces .trophy-wars-piece-hits { right: calc(50% - 21px); }
+  .trophy-wars-footer { align-items: flex-start; flex-direction: column; gap: 7px; padding: 10px 13px; }
+  .trophy-wars-action-readout { text-align: left; }
+}
+@media (max-width: 360px) {
+  .trophy-wars-base-health { width: 52px; }
+  .trophy-wars-reserve-pieces .trophy-wars-piece { width: 37px; flex-basis: 37px; }
+  .trophy-wars-reserve-pieces .trophy-wars-piece-art { width: 33px; height: 33px; }
+}
+@media (orientation: landscape) {
+  .trophy-wars-surface:fullscreen,
+  .trophy-wars-surface.is-fullscreen-fallback {
+    grid-template-columns: minmax(0, 1.65fr) minmax(190px, .85fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .trophy-wars-surface:fullscreen .trophy-wars-status,
+  .trophy-wars-surface.is-fullscreen-fallback .trophy-wars-status { grid-column: 1 / -1; grid-row: 1; }
+  .trophy-wars-surface:fullscreen .trophy-wars-board-frame,
+  .trophy-wars-surface.is-fullscreen-fallback .trophy-wars-board-frame {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr) minmax(116px, 31%);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .trophy-wars-surface:fullscreen .trophy-wars-map,
+  .trophy-wars-surface.is-fullscreen-fallback .trophy-wars-map {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+  .trophy-wars-surface:fullscreen .trophy-wars-base-dock.north,
+  .trophy-wars-surface.is-fullscreen-fallback .trophy-wars-base-dock.north {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .trophy-wars-surface:fullscreen .trophy-wars-base-dock.south,
+  .trophy-wars-surface.is-fullscreen-fallback .trophy-wars-base-dock.south {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .trophy-wars-surface:fullscreen .trophy-wars-footer,
+  .trophy-wars-surface.is-fullscreen-fallback .trophy-wars-footer {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .trophy-wars-surface:fullscreen .trophy-wars-fullscreen-actions,
+  .trophy-wars-surface.is-fullscreen-fallback .trophy-wars-fullscreen-actions {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    display: flex;
+    align-items: center;
+    border-top: 0;
+    border-left: 1px solid #80977c66;
+  }
+  .trophy-wars-fullscreen-actions .tw-action-buttons { display: grid; grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trophy-wars-surface,
+  .trophy-wars-node-halo,
+  .trophy-wars-map-callout,
+  .trophy-wars-turnline strong.is-announcing { animation: none; }
+}

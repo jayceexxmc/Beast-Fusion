@@ -1,0 +1,746 @@
+.playpen-yard-page-compete .playpen-activity-page-compete {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 18px;
+  color: #f2f5df;
+  background: transparent;
+  box-shadow: none;
+}
+
+.playpen-decathlon {
+  position: fixed;
+  z-index: 1101;
+  inset: 0;
+  isolation: isolate;
+  width: 100%;
+  min-height: 0;
+  height: 100dvh;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  color: #f4f4e5;
+  background: #112d24;
+  box-shadow: none;
+}
+
+.decathlon-map-art,
+.decathlon-screen-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.decathlon-map-art {
+  z-index: -2;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.015);
+}
+
+.decathlon-screen-shade {
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #0a24187a 0%, #0b271a35 22%, #0b271a18 55%, #0b271a66 100%),
+    radial-gradient(ellipse at center, #102c1e12, #071b1348);
+}
+
+.decathlon-screen-content {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+  gap: 10px;
+  padding: max(10px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));
+}
+
+.decathlon-topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-height: 48px;
+}
+
+.decathlon-icon-button,
+.decathlon-medal-balance {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 1px solid #e9d794b0;
+  color: #fff5d5;
+  background: #1a3c31e8;
+  box-shadow: 0 4px 12px #07160f66;
+}
+
+.decathlon-icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+}
+
+.decathlon-icon-button svg { width: 20px; height: 20px; }
+.decathlon-brand { min-width: 0; flex: 1; text-align: center; }
+.decathlon-brand > span,
+.decathlon-eyebrow {
+  display: block;
+  color: #e8d99d;
+  font: 800 9px/1.25 var(--app-font-mono, monospace);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.decathlon-brand h2 {
+  margin: 2px 0 0;
+  color: #fff5d6;
+  font: 900 clamp(19px, 5vw, 26px)/1 var(--app-font-serif, 'Space Grotesk', sans-serif);
+  text-shadow: 0 2px 8px #06140e;
+}
+
+.decathlon-medal-balance {
+  min-width: 70px;
+  min-height: 40px;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 13px;
+}
+.decathlon-medal-balance svg { width: 17px; height: 17px; color: #f3d576; }
+.decathlon-medal-balance strong { font-size: 14px; }
+.decathlon-medal-balance span { font: 800 7px var(--app-font-mono, monospace); letter-spacing: .08em; }
+
+.decathlon-main {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.decathlon-event-scrim {
+  position: absolute;
+  z-index: 5;
+  inset: 58px 0 48px;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  background: #07150f20;
+  backdrop-filter: none;
+}
+.decathlon-event-panel {
+  position: relative;
+  display: flex;
+  width: min(700px,100%);
+  height: min(760px,calc(100dvh - 125px));
+  min-height: 0;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #b6a256 #183a2d;
+  scrollbar-width: thin;
+  padding: 12px;
+  border: 1px solid #e5d899d9;
+  border-radius: 18px;
+  color: #f2f5df;
+  background: transparent;
+  box-shadow: none;
+}
+.decathlon-event-panel .decathlon-main { flex: none; min-height: 0; overflow: visible; }
+.decathlon-popup-close {
+  position: sticky;
+  z-index: 3;
+  top: 6px;
+  align-self: flex-end;
+  margin-bottom: -38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid #e3d3967a;
+  border-radius: 9px;
+  color: #f6f0dd;
+  background: #294939;
+}
+.decathlon-popup-close svg { width: 16px; height: 16px; }
+.decathlon-event-panel > .decathlon-main { padding-top: 30px; }
+
+.decathlon-map-landing {
+  position: absolute;
+  z-index: 1;
+  inset: 58px 8px 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 0;
+  color: #fff8e2;
+  text-align: center;
+  text-shadow: 0 2px 8px #07170fcc;
+}
+.decathlon-map-copy { display: grid; justify-items: center; gap: 5px; }
+.decathlon-map-actions { display: grid; justify-items: center; gap: 4px; transform: translateY(22px); }
+.decathlon-map-eyebrow { color: #f0dc9b; font: 800 9px var(--app-font-mono,monospace); letter-spacing: .16em; }
+.decathlon-map-landing h3 { margin: 0; font: 900 clamp(20px,5vw,30px)/1.05 var(--app-font-serif,'Space Grotesk',sans-serif); }
+.decathlon-map-landing p { max-width: 360px; margin: 0; color: #f0f1dd; font-size: 10px; line-height: 1.35; }
+.decathlon-map-compete {
+  min-width: min(220px,72vw);
+  min-height: 44px;
+  margin: 0;
+  padding: 7px 18px;
+  border: 2px solid #fff0ac;
+  border-radius: 16px;
+  color: #33240b;
+  background: linear-gradient(180deg,#ffe48f,#dfa742);
+  box-shadow: inset 0 1px 0 #fff8c8,0 6px 18px #09180f99;
+  font-size: 14px;
+  font-weight: 900;
+}
+.decathlon-map-slots { color: #fff3ce; font-size: 9px; font-weight: 800; }
+
+.decathlon-pet-select,
+.decathlon-intro-card,
+.decathlon-race-card {
+  border: 1px solid #e5d899a8;
+  border-radius: 16px;
+  background: #12362b36;
+  box-shadow: 0 5px 16px #06170f30;
+  backdrop-filter: blur(1px);
+}
+
+.decathlon-pet-select {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px;
+}
+.decathlon-pet-art,
+.decathlon-picker-art,
+.decathlon-racer-art {
+  display: block;
+  overflow: hidden;
+  flex: none;
+  border: 1px solid #f1db8e;
+  border-radius: 11px;
+  background: #243a2d;
+  box-shadow: 0 2px 8px #07170f8c;
+}
+.decathlon-pet-art { width: 46px; height: 46px; }
+.decathlon-racer-art { padding: 0; cursor: zoom-in; }
+.decathlon-racer-art:focus-visible { outline: 3px solid #ffe28b; outline-offset: 2px; }
+.decathlon-pet-art .care-art,
+.decathlon-picker-art .care-art,
+.decathlon-racer-art .care-art { width: 100%; height: 100%; }
+.decathlon-pet-info { display: grid; min-width: 0; flex: 1; gap: 2px; }
+.decathlon-pet-info strong {
+  overflow: hidden;
+  color: #fff8e4;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.decathlon-pet-info > span:last-child { color: #cad8c3; font-size: 9px; }
+.decathlon-select-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid #d5ca94a1;
+  border-radius: 10px;
+  color: #f6edcf;
+  background: #234535;
+  font-size: 10px;
+  font-weight: 800;
+}
+.decathlon-select-button svg { width: 14px; height: 14px; }
+
+.decathlon-pet-picker {
+  display: grid;
+  gap: 5px;
+  max-height: 174px;
+  overflow: auto;
+  padding: 7px;
+  border: 1px solid #dfd396a8;
+  border-radius: 14px;
+  background: #102b22f2;
+  box-shadow: 0 8px 22px #07160f99;
+}
+.decathlon-pet-picker button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #f5f2e5;
+  background: transparent;
+  text-align: left;
+}
+.decathlon-pet-picker button.is-selected { border-color: #e8d384; background: #27503b; }
+.decathlon-picker-art { width: 36px; height: 36px; border-radius: 9px; }
+.decathlon-pet-picker button > span:nth-child(2) { display: grid; min-width: 0; flex: 1; gap: 2px; }
+.decathlon-pet-picker strong { overflow: hidden; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.decathlon-pet-picker small { color: #bfd1c0; font-size: 9px; }
+.decathlon-pet-picker button > svg { width: 15px; height: 15px; color: #f2d878; }
+
+.decathlon-intro-card {
+  display: grid;
+  grid-template-columns: 43px minmax(0,1fr);
+  gap: 9px;
+  align-items: center;
+  padding: 13px;
+}
+.decathlon-intro-icon,
+.decathlon-modal-icon {
+  display: grid;
+  place-items: center;
+  border: 1px solid #efd67d;
+  border-radius: 13px;
+  color: #ffe38e;
+  background: #6b572c;
+}
+.decathlon-intro-icon { width: 42px; height: 42px; }
+.decathlon-intro-icon svg { width: 22px; height: 22px; }
+.decathlon-intro-card h3 { margin: 4px 0; color: #fff8e5; font-size: 17px; line-height: 1.15; }
+.decathlon-intro-card p { grid-column: 1 / -1; margin: 2px 0 0; color: #d5e1cf; font-size: 11px; line-height: 1.45; }
+.decathlon-play-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+  min-height: 46px;
+  padding: 9px 15px;
+  border: 1px solid #ffdf7e;
+  border-radius: 13px;
+  color: #33240b;
+  background: linear-gradient(180deg,#f9dc82,#d9a33c);
+  box-shadow: inset 0 1px 0 #fff8c8, 0 5px 14px #09180f88;
+  font-size: 13px;
+  font-weight: 900;
+}
+.decathlon-play-button svg { width: 17px; height: 17px; }
+.decathlon-play-button:disabled { opacity: .6; cursor: not-allowed; }
+.decathlon-entry-note { grid-column: 1 / -1; color: #cbd6c4; font-size: 9px; text-align: center; }
+
+.decathlon-race-card {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+.decathlon-race-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.decathlon-race-heading h3 { margin: 3px 0 2px; color: #fff7de; font-size: 17px; }
+.decathlon-race-heading p { margin: 0; color: #d1dfd0; font-size: 9px; }
+.decathlon-countdown {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  min-width: 69px;
+  padding: 6px 8px;
+  border: 1px solid #efd986a8;
+  border-radius: 11px;
+  color: #ffedb7;
+  background: #2b463555;
+  font-variant-numeric: tabular-nums;
+}
+.decathlon-countdown svg { width: 15px; height: 15px; }
+.decathlon-countdown strong { font: 900 13px var(--app-font-mono, monospace); }
+.decathlon-countdown span { color: #d3dfc7; font-size: 8px; }
+.decathlon-countdown.is-finished { color: #f6d876; }
+.decathlon-result-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid #f4d579;
+  border-radius: 12px;
+  color: #fff7df;
+  background: linear-gradient(110deg,#785d2665,#31553e65);
+}
+.decathlon-result-banner > svg { width: 22px; height: 22px; flex: none; color: #ffe08a; }
+.decathlon-result-banner span { display: grid; gap: 1px; }
+.decathlon-result-banner strong { font-size: 12px; }
+.decathlon-result-banner small { color: #f5e6bc; font-size: 9px; }
+
+.decathlon-course {
+  display: grid;
+  gap: 5px;
+  flex: none;
+  padding: 8px 9px;
+  border: 1px solid #e5d89980;
+  border-radius: 13px;
+  background: linear-gradient(145deg,#18433338,#0d2a2140);
+  box-shadow: inset 0 1px 0 #ffffff0c;
+}
+.decathlon-course-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #f2df9c;
+  font: 800 7px var(--app-font-mono,monospace);
+  letter-spacing: .08em;
+}
+.decathlon-course-heading strong { color: #fff1c5; font-size: 8px; }
+.decathlon-course-lanes { display: grid; gap: 3px; }
+.decathlon-course-lane {
+  display: grid;
+  grid-template-columns: 32px minmax(54px,.9fr) minmax(85px,2fr) 40px;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+}
+.decathlon-course-rank {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 18px;
+  border: 1px solid #e4d79b70;
+  border-radius: 999px;
+  color: #f7edcc;
+  background: #274936;
+  font: 900 7px var(--app-font-mono,monospace);
+  grid-column: 1;
+  grid-row: 1;
+}
+.decathlon-course-name { grid-column: 2; grid-row: 1; overflow: hidden; color: #fff9e9; font-size: 8px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
+.decathlon-course-rail {
+  position: relative;
+  display: block;
+  height: 29px;
+  margin-inline: 10px;
+  grid-column: 3;
+  grid-row: 1;
+  border: 1px solid #d8c6818a;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(180deg,#9e765b 0 2px,#76563f 2px 8px,#9e765b 8px 10px);
+  box-shadow: inset 0 2px 4px #06170f9c,0 1px 2px #07180f55;
+}
+.decathlon-course-rail::before {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  left: 5px;
+  border-top: 1px dashed #f2e7bd9c;
+  content: "";
+  transform: translateY(-50%);
+}
+.decathlon-course-rail::after {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  bottom: 2px;
+  width: 4px;
+  border-right: 2px dashed #fff0c5;
+  border-left: 2px solid #fff0c5;
+  content: "";
+}
+.decathlon-course-progress {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg,#59aa78bb,#f2d87e);
+  box-shadow: 0 0 5px #d7c26d6b;
+  transition: width 1.05s linear;
+}
+.decathlon-course-runner {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: block;
+  width: 36px;
+  height: 36px;
+  padding: 1px;
+  overflow: hidden;
+  border: 2px solid #e5d8a8;
+  border-radius: 50%;
+  background: #15382d;
+  box-shadow: 0 1px 5px #06150fcc;
+  transform: translate(-50%,-50%);
+  transition: left 1.05s linear;
+}
+.decathlon-course-lane.is-mine .decathlon-course-runner {
+  width: 40px;
+  height: 40px;
+  border-color: #ffe27d;
+  box-shadow: 0 0 0 2px #f3d77a52,0 1px 7px #06150fcc;
+}
+.decathlon-course-art,
+.decathlon-course-art > * {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden;
+  border-radius: 50% !important;
+}
+.decathlon-course-art .care-art { aspect-ratio: 1; }
+.decathlon-course-percent { grid-column: 4; grid-row: 1; color: #fff1c5; font: 800 8px var(--app-font-mono,monospace); text-align: right; }
+.decathlon-course-lane.is-mine .decathlon-course-rank { border-color: #ffe27d; color: #2d250f; background: #f1d77b; }
+.decathlon-course-note { color: #d0ddcb; font-size: 8px; line-height: 1.3; text-align: center; }
+
+.decathlon-racer-list {
+  display: grid;
+  gap: 5px;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  margin: 0;
+  padding: 1px 3px 1px 0;
+  list-style: none;
+  scrollbar-color: #b6a256 #183a2d;
+  scrollbar-width: thin;
+}
+.decathlon-racer {
+  display: grid;
+  grid-template-columns: 32px 50px minmax(0,1fr) 84px;
+  align-items: center;
+  gap: 6px;
+  min-height: 62px;
+  padding: 4px 6px;
+  border: 1px solid #d9e0c722;
+  border-radius: 10px;
+  background: #0b281f36;
+}
+.decathlon-racer.is-mine { border-color: #f1d57b; background: #294a3752; box-shadow: 0 0 0 1px #e9d2783b; }
+.decathlon-rank { color: #e5d99e; font: 900 8px var(--app-font-mono, monospace); text-align: center; white-space: nowrap; }
+.decathlon-racer-art { width: 50px; height: 50px; border-radius: 9px; }
+.decathlon-racer-details { display: grid; min-width: 0; gap: 2px; }
+.decathlon-racer-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  color: #fff9e9;
+  font-size: 10px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.decathlon-racer-name b { flex: none; padding: 1px 3px; border-radius: 4px; color: #2a210d; background: #f2d87e; font: 900 7px var(--app-font-mono, monospace); }
+.decathlon-racer-meta { overflow: hidden; color: #c2d2c0; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.decathlon-progress { display: block; width: 100%; height: 4px; overflow: hidden; border-radius: 5px; background: #42604c; }
+.decathlon-progress i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#7fc48e,#ffe27d); transition: width .7s ease; }
+.decathlon-racer-result { display: grid; justify-items: end; gap: 2px; font-variant-numeric: tabular-nums; }
+.decathlon-racer-result strong { color: #f2e3a9; font: 900 10px var(--app-font-mono, monospace); }
+.decathlon-racer-result small { color: #cad6c5; font-size: 8px; }
+.decathlon-race-footnote { color: #d2dec9; font-size: 9px; line-height: 1.35; text-align: center; }
+.decathlon-race-card > .decathlon-play-button { min-height: 38px; }
+
+.decathlon-error,
+.decathlon-loading {
+  padding: 9px 11px;
+  border: 1px solid #d68a80;
+  border-radius: 11px;
+  color: #fff0e9;
+  background: #5a2c2be8;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.decathlon-loading { display: flex; align-items: center; justify-content: center; gap: 8px; border-color: #d7cc93; background: #16372be8; }
+.decathlon-spinner { animation: decathlon-spin 1s linear infinite; }
+@keyframes decathlon-spin { to { transform: rotate(360deg); } }
+
+.decathlon-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex: none;
+  padding-top: 7px;
+  border-top: 1px solid #e7dba150;
+}
+.decathlon-bottom-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid #d8d19a87;
+  border-radius: 10px;
+  color: #f7edcc;
+  background: #173a2fe8;
+  font-size: 9px;
+  font-weight: 800;
+}
+.decathlon-bottom-bar button svg { width: 14px; height: 14px; color: #f2d77e; }
+.decathlon-bottom-bar > span { color: #d5dfce; font-size: 8px; text-align: center; }
+
+.decathlon-modal-scrim {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 14px;
+  background: #07150fbd;
+  backdrop-filter: blur(5px);
+}
+.decathlon-art-preview-scrim {
+  position: absolute;
+  z-index: 12;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: #07150fce;
+  backdrop-filter: blur(5px);
+}
+.decathlon-art-preview {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(440px,100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid #e8d588;
+  border-radius: 20px;
+  color: #f4f3e5;
+  background: #17392def;
+  box-shadow: 0 14px 35px #06130e;
+}
+.decathlon-art-preview-image { width: min(70vw,320px); aspect-ratio: 1; overflow: hidden; border: 2px solid #f0d98e; border-radius: 18px; background: #263e31; box-shadow: 0 8px 24px #07170f99; }
+.decathlon-art-preview-image > * { width: 100% !important; height: 100% !important; }
+.decathlon-art-preview h3 { margin: 2px 28px 0; color: #fff2d3; text-align: center; }
+.decathlon-art-preview p { margin: 0; color: #d3dfd1; font-size: 11px; text-align: center; }
+.decathlon-modal {
+  position: relative;
+  width: min(420px,100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 19px;
+  border: 1px solid #e8d588;
+  border-radius: 18px;
+  color: #f4f3e5;
+  background: #17392deF;
+  box-shadow: 0 14px 35px #06130e;
+}
+.decathlon-modal-close {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid #e3d3967a;
+  border-radius: 10px;
+  color: #f6f0dd;
+  background: #294939;
+}
+.decathlon-modal-close.btn { width: auto; height: auto; min-height: 32px; }
+.decathlon-modal-close svg { width: 17px; height: 17px; }
+.decathlon-modal-icon { width: 43px; height: 43px; margin-bottom: 12px; }
+.decathlon-modal-icon svg { width: 22px; height: 22px; }
+.decathlon-modal h3 { margin: 4px 35px 7px 0; color: #fff3d3; font-size: 21px; }
+.decathlon-modal p { color: #d3dfd1; font-size: 11px; line-height: 1.55; }
+.decathlon-prize-table { display: grid; gap: 4px; margin: 12px 0; }
+.decathlon-prize-table > div { display: flex; justify-content: space-between; gap: 8px; padding: 7px 9px; border: 1px solid #e4d48d55; border-radius: 8px; background: #0d2d23; font-size: 10px; }
+.decathlon-prize-table strong { color: #f1d983; font-variant-numeric: tabular-nums; }
+.decathlon-modal-done {
+  width: 100%;
+  min-height: 39px;
+  border: 1px solid #8ed3a1;
+  border-radius: 11px;
+  color: #092118;
+  background: #84c493;
+  font-size: 12px;
+  font-weight: 900;
+}
+@media (max-width: 520px) {
+  .playpen-yard-page-compete .playpen-activity-page-compete { padding: 0; border-radius: 0; }
+  .playpen-decathlon { min-height: 0; border-radius: 0; }
+  .decathlon-screen-content { min-height: 0; gap: 7px; padding: max(8px,env(safe-area-inset-top)) 9px max(7px,env(safe-area-inset-bottom)); }
+  .decathlon-topbar { gap: 6px; }
+  .decathlon-medal-balance { min-width: 66px; padding-inline: 6px; }
+  .decathlon-racer { grid-template-columns: 18px 44px minmax(0,1fr) 43px; gap: 5px; min-height: 56px; }
+  .decathlon-racer-art { width: 44px; height: 44px; }
+  .decathlon-event-scrim { inset: 52px 0 45px; padding: 7px; }
+  .decathlon-event-panel { width: 100%; height: min(740px,calc(100dvh - 105px)); padding: 9px; border-radius: 14px; }
+  .decathlon-event-panel > .decathlon-main { padding-top: 27px; }
+  .decathlon-map-landing { inset: 50px 2px 72px; padding: 8px 10px 0; }
+  .decathlon-map-copy { gap: 3px; }
+  .decathlon-map-eyebrow { font-size: 8px; }
+  .decathlon-map-landing h3 { font-size: clamp(18px,5vw,25px); }
+  .decathlon-map-landing p { max-width: 290px; font-size: 9px; }
+  .decathlon-map-compete { min-height: 42px; font-size: 13px; }
+  .decathlon-bottom-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 6px 10px max(6px,env(safe-area-inset-bottom)); background: linear-gradient(180deg,transparent,#092219b8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decathlon-spinner { animation: none; }
+}
+html[data-motion-effects="reduced"] .decathlon-course-progress,
+html[data-motion-effects="reduced"] .decathlon-course-runner,
+html[data-motion-effects="reduced"] .decathlon-progress i { transition: none !important; }
+
+/* Keep event labels readable over the map and the transparent race panel. */
+.playpen-shell :where(
+  .decathlon-brand > span,
+  .decathlon-eyebrow,
+  .decathlon-medal-balance span,
+  .decathlon-map-eyebrow,
+  .decathlon-map-landing p,
+  .decathlon-map-slots,
+  .decathlon-pet-info > span:last-child,
+  .decathlon-select-button,
+  .decathlon-pet-picker strong,
+  .decathlon-pet-picker small,
+  .decathlon-intro-card p,
+  .decathlon-entry-note,
+  .decathlon-race-heading p,
+  .decathlon-countdown span,
+  .decathlon-result-banner strong,
+  .decathlon-result-banner small,
+  .decathlon-course-heading,
+  .decathlon-course-heading strong,
+  .decathlon-course-rank,
+  .decathlon-course-name,
+  .decathlon-course-percent,
+  .decathlon-course-note,
+  .decathlon-rank,
+  .decathlon-racer-name,
+  .decathlon-racer-meta,
+  .decathlon-racer-result strong,
+  .decathlon-racer-result small,
+  .decathlon-race-footnote,
+  .decathlon-bottom-bar button,
+  .decathlon-bottom-bar > span,
+  .decathlon-art-preview p,
+  .decathlon-modal p,
+  .decathlon-prize-table > div
+) {
+  font-size: 11px !important;
+  line-height: 1.35;
+}
+
+.playpen-shell :where(.decathlon-racer-name b) {
+  font-size: 10px !important;
+}
+
+@media (max-width: 520px) {
+  .decathlon-medal-balance { min-width: 110px; }
+  .decathlon-racer { grid-template-columns: 34px 44px minmax(0,1fr) 60px; }
+}

@@ -1,0 +1,1635 @@
+.fusion-lab-redesigned {
+  --lab-ink: #e4f4ed;
+  --lab-muted: #b5d2c8;
+  --lab-line: #68a89b;
+  position: relative;
+  isolation: isolate;
+  min-height: calc(100dvh - 24px);
+  max-width: none;
+  overflow: hidden;
+  margin: -34px calc(0px - clamp(20px, 4vw, 64px)) -70px;
+  padding: clamp(20px, 2.8vw, 38px) clamp(18px, 3.4vw, 48px) 90px;
+  color: var(--lab-ink);
+  background:
+    linear-gradient(90deg, #061311bd 0%, #071b1bd9 27%, #0921229c 58%, #071717cf 100%),
+    linear-gradient(0deg, #061310e8 0%, transparent 44%, #06131276 100%),
+    url("./fusion-lab-background.jpg") center 47% / cover no-repeat,
+    #071615;
+}
+
+.fusion-lab-redesigned::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0 11%, #87e8d51a 11.1%, transparent 11.3% 88%, #71e4d01a 88.1%, transparent 88.3%),
+    repeating-linear-gradient(0deg, transparent 0 54px, #83d9cf0a 55px, transparent 56px);
+  mask-image: linear-gradient(180deg, #000 0%, #000a 72%, transparent 100%);
+}
+
+.fusion-lab-redesigned > :not(.overlay) {
+  position: relative;
+  z-index: 1;
+}
+
+.fusion-lab-modal-overlay {
+  z-index: 1200 !important;
+  background: #07120fe0 !important;
+}
+
+.fusion-lab-dialog {
+  z-index: 1201 !important;
+  width: min(540px, calc(100vw - 24px)) !important;
+  max-width: min(540px, calc(100vw - 24px)) !important;
+  max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  padding: clamp(16px, 4vw, 25px) !important;
+}
+
+.fusion-lab-result-dialog {
+  width: min(560px, calc(100vw - 24px)) !important;
+  max-width: min(560px, calc(100vw - 24px)) !important;
+}
+
+.fusion-lab-result-header {
+  min-width: 0;
+  min-height: 44px;
+  padding-right: 96px;
+  justify-content: center;
+}
+
+.fusion-lab-result-dialog > button:last-child {
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  min-height: 40px;
+  padding: 8px 10px;
+  white-space: nowrap;
+}
+
+.complex-fusion-ability-choice {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid rgba(136, 177, 139, .45);
+  border-radius: 16px;
+  background: rgba(22, 57, 43, .72);
+}
+.complex-fusion-ability-choice h3 {
+  margin: 6px 0;
+  font-size: 1.05rem;
+}
+.complex-fusion-ability-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.complex-fusion-ability-option {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 11px 12px;
+  border: 1px solid rgba(192, 212, 189, .24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .045);
+  cursor: pointer;
+}
+.complex-fusion-ability-option.selected {
+  border-color: #a6d28d;
+  background: rgba(94, 157, 103, .2);
+  box-shadow: 0 0 0 1px rgba(166, 210, 141, .2);
+}
+.complex-fusion-ability-option input {
+  margin-top: 3px;
+  accent-color: #a6d28d;
+}
+.complex-fusion-ability-option > span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.complex-fusion-ability-option small {
+  color: inherit;
+  opacity: .75;
+}
+.fusion-reveal-ability {
+  margin: 8px auto 0;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.fusion-lab-result-card {
+  display: flex;
+  justify-content: center;
+  padding-block: 6px;
+}
+
+.fusion-lab-result-card .specimen {
+  width: min(100%, 340px);
+  max-width: 340px;
+  margin-inline: auto;
+  animation: none;
+}
+
+.fusion-lab-result-card .creature-art {
+  height: auto !important;
+  aspect-ratio: 1;
+}
+
+.fusion-reveal-ingredients {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.fusion-reveal-ingredients-title {
+  color: var(--lab-muted);
+  font: 600 10px var(--app-font-mono);
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.fusion-reveal-ingredients-list {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.fusion-reveal-ingredient {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 150px;
+  padding: 5px 8px 5px 5px;
+  border: 1px solid #a9d4c35c;
+  border-radius: 12px;
+  background: #102b277a;
+  color: var(--lab-ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.fusion-reveal-ingredient-art {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #213b35;
+}
+
+.fusion-reveal-ingredient-art img,
+.fusion-reveal-ingredient-art > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fusion-reveal-ingredient > span {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+.fusion-lab-uploaded-art-preview {
+  width: min(100%, 320px);
+  height: auto !important;
+  aspect-ratio: 1;
+  margin: 12px auto;
+  border-radius: 15px;
+}
+
+.fusion-lab-uploaded-art-preview > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fusion-lab-result-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.fusion-result-art-upload {
+  min-width: 0;
+}
+
+.fusion-result-art-upload > .btn,
+.fusion-lab-result-actions > .btn {
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+}
+
+.fusion-result-art-upload > .notice {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+}
+
+.fusion-lab-result-dialog .row-sub[role="status"] {
+  margin: 0;
+  line-height: 1.35;
+}
+
+@media (max-width: 600px) {
+  .fusion-lab-result-dialog {
+    gap: 7px;
+    padding: 12px !important;
+  }
+
+  .fusion-lab-result-dialog .fusion-lab-result-card {
+    padding-block: 0;
+  }
+
+  .fusion-lab-result-dialog .fusion-lab-result-card .specimen {
+    width: min(100%, 260px);
+    max-width: 260px;
+  }
+
+  .fusion-lab-result-header {
+    padding-right: 88px;
+  }
+
+  .fusion-lab-result-dialog > button:last-child {
+    top: 10px;
+    right: 10px;
+  }
+
+  .fusion-reveal-ingredients-list {
+    flex-wrap: wrap;
+  }
+
+  .fusion-lab-result-actions {
+    gap: 6px;
+    margin-top: 3px;
+  }
+
+  .fusion-lab-result-actions .btn {
+    min-height: 42px;
+    padding: 8px 6px;
+    font-size: 12px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+}
+
+.fusion-evolution {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.fusion-evolution-field {
+  position: relative;
+  isolation: isolate;
+  height: clamp(245px, 62vw, 330px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--lab-line, #68a89b) 55%, transparent);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 54%, #123b35 0, #0c2826 42%, #071715 100%);
+  box-shadow: inset 0 0 40px #03100eaa, 0 10px 30px #03120f55;
+}
+
+.fusion-evolution-field::before,
+.fusion-evolution-field::after {
+  position: absolute;
+  z-index: 0;
+  inset: 9%;
+  border: 1px solid #a9ffe22c;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  transform: rotate(-18deg) scaleY(.68);
+}
+
+.fusion-evolution-field::after {
+  inset: 16%;
+  border-color: #bb89ff26;
+  transform: rotate(33deg) scaleY(.72);
+}
+
+.fusion-evolution-energy {
+  position: absolute;
+  z-index: 1;
+  inset: -30%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 17%, #3af4c733 22%, transparent 30% 47%, #e668ff38 52%, transparent 60% 72%, #6b9eff33 78%, transparent 85%);
+  filter: blur(16px);
+  opacity: 0;
+  animation: fusion-energy-orbit 5.2s cubic-bezier(.5,.05,.85,.45) both;
+  pointer-events: none;
+}
+
+.fusion-evolution-ingredient {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: clamp(92px, 25vw, 136px);
+  border-radius: 16px;
+  isolation: isolate;
+  transform-origin: center;
+  filter: drop-shadow(0 7px 16px #000a);
+  animation:
+    fusion-ingredient-figure-eight 2.8s linear infinite,
+    fusion-ingredient-pulse 2s ease-in-out infinite,
+    fusion-ingredient-merge 5.2s ease both;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+
+.fusion-evolution-ingredient::before,
+.fusion-evolution-ingredient::after {
+  position: absolute;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.fusion-evolution-ingredient::before {
+  z-index: -1;
+  inset: -14px;
+  background: conic-gradient(
+    from 22deg,
+    #ff52c9, #ffb94e, #b9f35d, #38ebcb, #4c91ff, #c84cff, #ff52c9
+  );
+  filter: blur(17px);
+  opacity: 0;
+  animation:
+    fusion-ingredient-aura-spin 5s linear infinite,
+    fusion-ingredient-aura-reveal 5.2s ease both;
+}
+
+.fusion-evolution-ingredient::after {
+  z-index: 1;
+  inset: 0;
+  background:
+    linear-gradient(130deg, #ff69c82e 0%, #b45cff30 22%, #648cff2c 43%, #38d9ef32 64%, #54e9b82c 82%, #ffdd6a28 100%),
+    linear-gradient(108deg, transparent 35%, #fff7 45%, #b4f6ffad 50%, #ff8add8c 56%, transparent 68%);
+  background-size: 100% 100%, 230% 100%;
+  background-position: 0 0, -130% 0;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation:
+    fusion-ingredient-rainbow-sheen 2.8s linear infinite,
+    fusion-ingredient-sheen-reveal 5.2s ease both;
+}
+
+.fusion-evolution-ingredient .specimen {
+  position: relative;
+  z-index: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  animation: none !important;
+  filter: saturate(1.55) brightness(1.15) contrast(1.03);
+}
+
+.fusion-evolution-field.has-two .ingredient-1 { animation-delay: -2.1s, 0s, 0s; }
+.fusion-evolution-field.has-two .ingredient-2 { animation-delay: -.7s, -.45s, 0s; }
+.fusion-evolution-field.has-three .ingredient-1 { animation-delay: 0s, 0s, 0s; }
+.fusion-evolution-field.has-three .ingredient-2 { animation-delay: -.933s, -.48s, 0s; }
+.fusion-evolution-field.has-three .ingredient-3 { animation-delay: -1.867s, -.96s, 0s; }
+
+.fusion-evolution-core {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: 132px;
+  height: 188px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid #fff8;
+  border-radius: 17px;
+  background: conic-gradient(from 30deg, #23f3d2, #2780ff, #a451ff, #fc49c9, #ffb840, #9ded5c, #23f3d2);
+  box-shadow: 0 0 0 5px #8efae44a, 0 0 22px #44f8e6, 0 0 52px #b94dffb0;
+  opacity: .03;
+  transform: translate(-50%, -50%) scale(.08);
+  animation: fusion-chromatic-core 5.2s cubic-bezier(.16,.74,.25,1) both;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+
+.fusion-evolution-core::after {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid #fff9;
+  border-radius: 11px;
+  content: "";
+  box-shadow: inset 0 0 24px #fff8;
+}
+
+.fusion-evolution-core-mark {
+  z-index: 1;
+  color: #fff;
+  font: 800 31px/1 var(--app-font-serif, sans-serif);
+  letter-spacing: -.1em;
+  text-shadow: 0 2px 12px #0b163d;
+}
+
+.fusion-evolution-core-caption {
+  z-index: 1;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: #09191dbd;
+  color: #fff;
+  font: 700 7px/1 var(--app-font-mono, monospace);
+  letter-spacing: .12em;
+}
+
+.fusion-evolution-status {
+  margin: 0;
+  color: var(--lab-muted, #b5d2c8);
+  font-size: 12px;
+  text-align: center;
+}
+
+.fusion-evolution-rarity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid color-mix(in srgb, hsl(var(--border)) 75%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, hsl(var(--card)) 78%, transparent);
+  color: hsl(var(--foreground));
+  text-align: center;
+}
+
+.fusion-evolution-rarity strong { font-size: 13px; }
+
+@keyframes fusion-ingredient-figure-eight {
+  0%, 50%, 100% { transform: translate(-50%, -50%) translate(0, 0) scale(.96); }
+  6.25% { transform: translate(-50%, -50%) translate(24px, 22px) scale(.98); }
+  12.5% { transform: translate(-50%, -50%) translate(44px, 31px) scale(1); }
+  18.75% { transform: translate(-50%, -50%) translate(57px, 22px) scale(.99); }
+  25% { transform: translate(-50%, -50%) translate(62px, 0) scale(.98); }
+  31.25% { transform: translate(-50%, -50%) translate(57px, -22px) scale(.99); }
+  37.5% { transform: translate(-50%, -50%) translate(44px, -31px) scale(1); }
+  43.75% { transform: translate(-50%, -50%) translate(24px, -22px) scale(.98); }
+  56.25% { transform: translate(-50%, -50%) translate(-24px, 22px) scale(.98); }
+  62.5% { transform: translate(-50%, -50%) translate(-44px, 31px) scale(1); }
+  68.75% { transform: translate(-50%, -50%) translate(-57px, 22px) scale(.99); }
+  75% { transform: translate(-50%, -50%) translate(-62px, 0) scale(.98); }
+  81.25% { transform: translate(-50%, -50%) translate(-57px, -22px) scale(.99); }
+  87.5% { transform: translate(-50%, -50%) translate(-44px, -31px) scale(1); }
+  93.75% { transform: translate(-50%, -50%) translate(-24px, -22px) scale(.98); }
+}
+
+@keyframes fusion-ingredient-pulse {
+  0%, 100% { filter: brightness(1.02) saturate(1.12) drop-shadow(0 7px 16px #000a); }
+  50% { filter: brightness(1.22) saturate(1.45) drop-shadow(0 7px 16px #000a); }
+}
+
+@keyframes fusion-ingredient-merge {
+  0%, 76% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes fusion-ingredient-aura-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fusion-ingredient-aura-reveal {
+  0%, 8% { opacity: 0; }
+  34% { opacity: .1; }
+  68% { opacity: .42; }
+  100% { opacity: .78; }
+}
+
+@keyframes fusion-ingredient-rainbow-sheen {
+  to { background-position: 0 0, 130% 0; }
+}
+
+@keyframes fusion-ingredient-sheen-reveal {
+  0%, 8% { opacity: 0; }
+  34% { opacity: .08; }
+  68% { opacity: .38; }
+  100% { opacity: .76; }
+}
+
+@keyframes fusion-chromatic-core {
+  0%, 78% { opacity: .02; transform: translate(-50%, -50%) scale(.08); filter: brightness(.8); }
+  88% { opacity: .96; transform: translate(-50%, -50%) scale(1.08); filter: brightness(1.65); }
+  94% { opacity: 1; transform: translate(-50%, -50%) scale(.98); filter: brightness(1.25); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: brightness(1); }
+}
+
+@keyframes fusion-energy-orbit {
+  0% { opacity: 0; transform: rotate(0) scale(.65); }
+  24% { opacity: .08; transform: rotate(28deg) scale(.78); }
+  62% { opacity: .48; transform: rotate(330deg) scale(1.1); }
+  100% { opacity: .9; transform: rotate(740deg) scale(1.36); }
+}
+
+.fusion-art-progress-status {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #6d927e;
+  border-radius: 14px;
+  background: linear-gradient(140deg, #1a433a, #0e261f);
+  color: #f0f4e5;
+}
+
+.fusion-art-progress-status strong {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.fusion-art-progress-status small {
+  color: #b9d0c3;
+  font-size: 11px;
+}
+
+.fusion-art-progress-track {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border: 1px solid #7ca18e;
+  border-radius: 999px;
+  background: #071d18;
+}
+
+.fusion-art-progress-indicator {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3e9c79, #d1e991, #8bd8ae);
+  box-shadow: 0 0 10px #b7e78d85;
+  animation: fusion-art-progress-sweep 1.5s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes fusion-art-progress-sweep {
+  0% { transform: translateX(-110%); }
+  50% { transform: translateX(90%); }
+  100% { transform: translateX(280%); }
+}
+
+:root[data-hub-appearance="seasonal"] .fusion-lab-modal-overlay {
+  background: color-mix(in srgb, var(--site-forest-deep) 82%, transparent) !important;
+}
+
+:root[data-hub-appearance="seasonal"] .fusion-lab-dialog {
+  border: 1px solid color-mix(in srgb, var(--site-season) 56%, var(--site-line));
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--site-season) 9%, transparent), transparent 34%),
+    var(--site-paper-raised);
+  color: var(--site-ink);
+}
+
+:root[data-hub-appearance="seasonal"] .fusion-lab-dialog .row-sub,
+:root[data-hub-appearance="seasonal"] .fusion-lab-dialog .text-muted-foreground {
+  color: var(--site-muted);
+}
+
+.fusion-lab-redesigned .page-heading {
+  position: relative;
+  margin: 0 auto 24px;
+  padding: 8px 14px 17px;
+  border-bottom: 1px solid #73cdb34d;
+}
+
+.fusion-lab-redesigned .page-heading::after {
+  position: absolute;
+  right: 14px;
+  bottom: 18px;
+  content: "BIO-SYNTHESIS ARRAY  /  SECTOR 04";
+  color: #8bd7c38c;
+  font: 9px ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: 1.1px;
+}
+
+.fusion-lab-redesigned .eyebrow {
+  color: #8dd8c8;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.fusion-lab-redesigned h1,
+.fusion-lab-redesigned h2,
+.fusion-lab-redesigned h3 {
+  color: #e5f4e9;
+  text-shadow: 0 2px 16px #58dbc344;
+}
+
+.fusion-lab-redesigned .subhead,
+.fusion-lab-redesigned .row-sub {
+  color: var(--lab-muted);
+}
+
+.fusion-lab-redesigned h1 {
+  font-size: clamp(35px, 5vw, 58px);
+  line-height: .98;
+  letter-spacing: -.055em;
+  margin: 10px 0 11px;
+}
+
+.fusion-lab-redesigned .subhead {
+  max-width: 650px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.fusion-lab-redesigned .fusion-layout {
+  grid-template-columns: minmax(390px, .96fr) minmax(315px, .78fr);
+  align-items: start;
+  gap: clamp(14px, 1.8vw, 24px);
+}
+
+.fusion-lab-redesigned .fusion-layout > section {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--lab-ink);
+  border: 1px solid #74b7a992;
+  border-radius: 6px;
+  background:
+    linear-gradient(145deg, #0b2322f2, #102a29ed 56%, #081a1af5);
+  box-shadow:
+    inset 0 0 0 5px #05151755,
+    inset 0 0 0 6px #9bc1b12a,
+    inset 0 15px 28px #c0fff009,
+    0 16px 40px #0009,
+    0 0 28px #28c5b11a;
+  backdrop-filter: blur(9px);
+}
+
+.fusion-lab-redesigned .fusion-layout > section::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 34px;
+  content: "";
+  border-bottom: 1px solid #61b5a44d;
+  background:
+    linear-gradient(90deg, transparent 5%, #65cfb121 27%, #48c9b014 72%, transparent 95%),
+    repeating-linear-gradient(90deg, transparent 0 23px, #9af4df1b 24px, transparent 25px);
+  opacity: .8;
+  pointer-events: none;
+}
+
+.fusion-lab-redesigned .fusion-layout > section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fusion-lab-redesigned .fusion-lab-console {
+  padding: 23px clamp(18px, 2vw, 28px) 24px;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen {
+  padding: 22px clamp(16px, 1.8vw, 24px) 24px;
+}
+
+.fusion-lab-redesigned .fusion-lab-ingredient-slots {
+  position: relative;
+  padding: 12px 10px;
+  border: 1px solid #5d958a;
+  background: linear-gradient(90deg, #0a2525d9, #102f2de8, #0a2525d9);
+  box-shadow: inset 0 0 18px #0008, 0 0 18px #4be4ca12;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen::after {
+  position: absolute;
+  z-index: 0;
+  top: 72px;
+  right: 0;
+  bottom: 18px;
+  left: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 33%, #60e3d119, transparent 52%),
+    repeating-linear-gradient(0deg, transparent 0 37px, #53d5bf0b 38px, transparent 39px);
+  animation: fusion-lab-monitor 7s linear infinite;
+}
+
+.fusion-lab-redesigned .fusion-lab-console label {
+  color: #c5e6dc;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .field {
+  gap: 6px;
+  margin-bottom: 13px;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .field > span {
+  color: #c3ded4;
+  font: 500 11px ui-monospace, SFMono-Regular, monospace;
+  letter-spacing: .35px;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .input,
+.fusion-lab-redesigned .fusion-lab-console .select {
+  min-height: 46px;
+  color: #e2f4ed;
+  border: 1px solid #568e84;
+  border-radius: 3px;
+  padding: 11px 13px;
+  background-color: #071717e8;
+  box-shadow: inset 0 1px 8px #0008, 0 0 0 1px #b4fff10a;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .input::placeholder {
+  color: #88aaa0;
+}
+
+.fusion-lab-redesigned .fusion-lab-console option {
+  color: #e2f4ed;
+  background: #0b201f;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .input:focus,
+.fusion-lab-redesigned .fusion-lab-console .select:focus {
+  border-color: #79e6cb;
+  box-shadow: 0 0 0 3px #39d4b52b, inset 0 1px 8px #0008;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .range {
+  accent-color: #69e1b6;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .btn {
+  min-height: 46px;
+  border-radius: 3px;
+  border-color: #a1c8b9;
+  color: #051e1d;
+  background: linear-gradient(180deg, #a5f7df, #5fcdb4 52%, #3aa38f);
+  box-shadow: inset 0 1px #ffffff88, 0 4px 0 #1d6359, 0 8px 16px #0004;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .25px;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .fusion-lab-auto {
+  color: #e9fff5;
+  border: 1px solid #8ce9cd;
+  background: linear-gradient(110deg, #176558, #1d8a70 54%, #124b47);
+  box-shadow: 0 0 20px #42daba30, inset 0 1px #effff144;
+}
+
+.fusion-lab-redesigned .fusion-lab-create {
+  min-height: 52px;
+  color: #f0fff6;
+  border: 1px solid #b5e8b8;
+  background: linear-gradient(105deg, #246b47, #388554 54%, #14584d);
+  box-shadow: 0 0 25px #65efb430, inset 0 1px #effff15c;
+}
+
+.fusion-lab-redesigned .fusion-lab-create:disabled,
+.fusion-lab-redesigned .fusion-lab-auto:disabled {
+  color: #a3bbb0;
+  border-color: #526e65;
+  background: #334840;
+  box-shadow: none;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .btn.secondary {
+  color: #d8f3e9;
+  border-color: #65877d;
+  background: linear-gradient(180deg, #315653, #1b3b3b);
+  box-shadow: inset 0 1px #ffffff20, 0 3px 0 #0b2424;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .creature-art {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 1;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid #8fe3ce;
+  border-radius: 3px !important;
+  background:
+    linear-gradient(145deg, #0e3e39, #0a1b22),
+    #0a211f;
+  box-shadow: inset 0 0 22px #61e9d51d, 0 0 16px #33c6aa24;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .creature-art .specimen-img {
+  object-fit: contain;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .specimen-slot {
+  color: #d9eee4;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .row-title,
+.fusion-lab-redesigned .fusion-lab-specimen .card-meta,
+.fusion-lab-redesigned .fusion-lab-specimen .card-meta strong {
+  color: #d9eee4;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .pill {
+  color: #c9e7dc;
+  border: 1px solid #7eb09f57;
+  background: #163735d9;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .rarity-badge {
+  color: #d5e8df;
+  border-color: #71877e;
+  background: #1a3535;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .card-meta strong {
+  color: #91f5db;
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging {
+  position: relative;
+  overflow: hidden;
+  padding: 17px;
+  border: 1px solid #53cbb380;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 82% 22%, #51edc31d, transparent 36%),
+    linear-gradient(145deg, #071817df, #0b2422ec);
+  box-shadow: inset 0 0 0 1px #b5fff20d, 0 8px 22px #0005;
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging {
+  border-top: 1px solid #53cbb380 !important;
+  border-radius: 3px;
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging::after {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 78px;
+  height: 28px;
+  content: "";
+  opacity: .65;
+  background:
+    linear-gradient(90deg, transparent 0 8%, #5fe1c4 9% 11%, transparent 12% 20%, #70e0c9 21% 23%, transparent 24% 47%, #8af4cc 48% 50%, transparent 51% 57%, #57cfc0 58% 60%, transparent 61%),
+    linear-gradient(180deg, transparent 48%, #5bd8c64f 49% 51%, transparent 52%);
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging h2 {
+  max-width: calc(100% - 86px);
+}
+
+.fusion-lab-redesigned .fusion-lab-console .notice {
+  color: #d7eee5;
+  border-color: #4f8b7d;
+  background: #17332fe8;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .notice.error {
+  color: #ffe1d7;
+  border-color: #be725e;
+  background: #452824e8;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .deck-row {
+  border-color: #4e786e;
+  background: #102522d9;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .btn.secondary,
+.fusion-lab-redesigned .fusion-lab-console .btn.ghost {
+  color: #e0f3ea;
+  border-color: #668e82;
+  background: #142d29;
+}
+
+@keyframes fusion-lab-monitor {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 0, 0 78px; }
+}
+
+@media (max-width: 860px) {
+  .fusion-lab-redesigned {
+    margin: -27px -22px -50px;
+    padding: 23px 20px 88px;
+  }
+  .fusion-lab-redesigned .fusion-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fusion-lab-redesigned .fusion-lab-specimen {
+    order: -1;
+  }
+  .fusion-lab-redesigned .page-heading::after {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .fusion-lab-redesigned {
+    margin: -15px -16px -92px;
+    padding: 19px 14px 112px;
+    background-position: center, center, 64% center;
+  }
+  .fusion-lab-redesigned .fusion-layout > section {
+    border-radius: 13px;
+  }
+  .fusion-lab-redesigned .fusion-lab-console,
+  .fusion-lab-redesigned .fusion-lab-specimen {
+    padding: 18px 14px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .fusion-evolution-field { height: 265px; }
+  .fusion-evolution-ingredient { width: 92px; }
+}
+
+html[data-motion-effects="reduced"] .fusion-evolution-energy,
+html[data-motion-effects="reduced"] .fusion-evolution-ingredient,
+html[data-motion-effects="reduced"] .fusion-evolution-ingredient::before,
+html[data-motion-effects="reduced"] .fusion-evolution-ingredient::after {
+  animation: none;
+}
+
+html[data-motion-effects="reduced"] .fusion-evolution-ingredient { opacity: 0; }
+
+html[data-motion-effects="reduced"] .fusion-evolution-core {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fusion-lab-redesigned .fusion-lab-specimen::after {
+    animation: none;
+  }
+}
+
+/* Seasonal containment-console skin. Keep every rule on this page behind the
+   seasonal class so the Admin Catalog appearance switch can remove it cleanly. */
+.fusion-lab-redesigned {
+  --containment-green: #10b981;
+  --containment-amber: #f59e0b;
+  --containment-cyan: #06b6d4;
+  --containment-gunmetal: #1e293b;
+  background:
+    linear-gradient(90deg, #061016e8 0%, #07161bc9 20%, #07161b58 48%, #07161bc7 77%, #061016e8 100%),
+    linear-gradient(0deg, #050c11f2 0%, #07121526 38%, #071116a8 100%),
+    url("./fusion-lab-background.jpg") center 48% / cover no-repeat,
+    #071116;
+}
+
+.fusion-lab-redesigned::before {
+  background:
+    radial-gradient(ellipse at 52% 48%, #10b98112, transparent 36%),
+    linear-gradient(90deg, transparent 0 11%, #06b6d41a 11.1%, transparent 11.3% 88%, #06b6d41a 88.1%, transparent 88.3%),
+    repeating-linear-gradient(0deg, transparent 0 54px, #b4f5e10b 55px, transparent 56px);
+}
+
+/* If an administrator has chosen a hub background, let that image replace this
+   built-in scene while retaining the containment-console lighting treatment. */
+.main[data-hub-background-target="hub_fusion_lab"]:has(.hub-page-background img.on) .fusion-lab-redesigned {
+  background:
+    linear-gradient(90deg, #061016b8 0%, #07161b98 20%, #07161b3d 48%, #07161b98 77%, #061016b8 100%),
+    linear-gradient(0deg, #050c11b8 0%, #07121512 38%, #07111669 100%),
+    transparent;
+}
+
+.fusion-lab-redesigned .page-heading {
+  max-width: 1160px;
+  border-bottom-color: #10b98161;
+  background: linear-gradient(90deg, #071217cf, #0a1b1cd1 56%, transparent);
+  box-shadow: 0 13px 26px -24px #10b981;
+}
+
+.fusion-lab-redesigned .eyebrow {
+  color: #7fe5c5;
+  text-shadow: 0 0 12px #10b98138;
+}
+
+.fusion-lab-redesigned .page-heading h1 {
+  color: #f2f7f4;
+  text-shadow: 0 2px 2px #020608, 0 0 24px #06b6d44a;
+}
+
+.fusion-lab-redesigned .page-heading .subhead {
+  color: #bbd0d0;
+}
+
+.fusion-lab-redesigned .fusion-layout {
+  max-width: 1160px;
+  margin-inline: auto;
+  gap: clamp(16px, 2vw, 28px);
+  grid-template-columns: minmax(0, 1.03fr) minmax(300px, .83fr);
+}
+
+.fusion-lab-redesigned .fusion-layout > section {
+  border: 1px solid #8395a087;
+  border-radius: 5px;
+  background:
+    linear-gradient(135deg, #18232cf2 0%, #101c22ec 47%, #101d20f5 100%);
+  box-shadow:
+    inset 0 0 0 2px #070d12c9,
+    inset 0 0 0 4px #92a2a31c,
+    inset 0 20px 34px #d9ffff08,
+    0 18px 45px #000c,
+    0 0 32px #10b98115;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.fusion-lab-redesigned .fusion-layout > section::before {
+  height: 38px;
+  border-bottom-color: #9eafae43;
+  background:
+    linear-gradient(90deg, #f59e0b0b, transparent 22% 76%, #06b6d40b),
+    repeating-linear-gradient(90deg, transparent 0 24px, #c5d5d31a 25px, transparent 26px);
+}
+
+.fusion-lab-redesigned .fusion-layout > section::after {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fusion-lab-redesigned .fusion-lab-console,
+.fusion-lab-redesigned .fusion-lab-specimen {
+  position: relative;
+  overflow: hidden;
+}
+
+.fusion-lab-redesigned .fusion-lab-console {
+  padding-top: 30px;
+  background-image:
+    radial-gradient(circle at 11px 11px, #a8b3ad 0 2px, #44515a 2.6px 4px, transparent 4.6px),
+    radial-gradient(circle at calc(100% - 11px) 11px, #a8b3ad 0 2px, #44515a 2.6px 4px, transparent 4.6px),
+    linear-gradient(135deg, #18232cf2 0%, #101c22ec 47%, #101d20f5 100%);
+  background-repeat: no-repeat;
+}
+
+.fusion-lab-redesigned .fusion-lab-console > .eyebrow,
+.fusion-lab-redesigned .fusion-lab-specimen > .eyebrow {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+  letter-spacing: .14em;
+}
+
+.fusion-lab-redesigned .fusion-lab-console > .eyebrow::before,
+.fusion-lab-redesigned .fusion-lab-specimen > .eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--containment-green);
+  box-shadow: 0 0 9px #10b981, 0 0 17px #10b9817a;
+}
+
+.fusion-lab-redesigned .fusion-lab-console h2 {
+  color: #edf4f1;
+  letter-spacing: -.035em;
+  text-shadow: 0 2px 12px #000b;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .field {
+  gap: 7px;
+  margin-bottom: 13px;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .field > span {
+  color: #a9bdc0;
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .input,
+.fusion-lab-redesigned .fusion-lab-console .select {
+  min-height: 44px;
+  color: #d9f5eb;
+  border: 1px solid #55736e;
+  border-radius: 3px;
+  background-color: #061413e8;
+  box-shadow:
+    inset 0 2px 9px #000c,
+    inset 0 0 0 1px #10b98112,
+    0 1px #d5fff016;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .input:focus,
+.fusion-lab-redesigned .fusion-lab-console .select:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px #10b98137, inset 0 2px 9px #000b;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .input[type="file"] {
+  padding: 7px;
+  color: #a9c4bb;
+  font-size: 11px;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 7px 10px;
+  color: #d8eee4;
+  border: 1px solid #647a75;
+  border-radius: 2px;
+  background: linear-gradient(#3b4850, #222e35);
+}
+
+.fusion-lab-redesigned .fusion-lab-console .range {
+  height: 23px;
+  accent-color: var(--containment-green);
+  cursor: ew-resize;
+}
+
+.fusion-lab-redesigned .fusion-lab-console input[type="range"]::-webkit-slider-runnable-track {
+  height: 7px;
+  border: 1px solid #5b756d;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #c6ffea70 calc(10% - 1px) 10%),
+    linear-gradient(90deg, #07523c, #10b981 52%, #273a38);
+  box-shadow: inset 0 1px 4px #000c, 0 0 9px #10b98130;
+}
+
+.fusion-lab-redesigned .fusion-lab-console input[type="range"]::-webkit-slider-thumb {
+  width: 19px;
+  height: 19px;
+  margin-top: -8px;
+  border: 1px solid #f4c76a;
+  border-radius: 50%;
+  appearance: none;
+  background: radial-gradient(circle at 35% 30%, #fff0ad, #f4c76a 35%, #8d661e 72%, #352916);
+  box-shadow: inset 0 0 0 2px #f8d78176, 0 0 10px #f59e0b85;
+}
+
+.fusion-lab-redesigned .fusion-lab-console input[type="range"]::-moz-range-track {
+  height: 7px;
+  border: 1px solid #5b756d;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #c6ffea70 calc(10% - 1px) 10%),
+    linear-gradient(90deg, #07523c, #10b981 52%, #273a38);
+  box-shadow: inset 0 1px 4px #000c, 0 0 9px #10b98130;
+}
+
+.fusion-lab-redesigned .fusion-lab-console input[type="range"]::-moz-range-thumb {
+  width: 19px;
+  height: 19px;
+  border: 1px solid #f4c76a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff0ad, #f4c76a 35%, #8d661e 72%, #352916);
+  box-shadow: inset 0 0 0 2px #f8d78176, 0 0 10px #f59e0b85;
+}
+
+.fusion-lab-redesigned .fusion-lab-auto {
+  min-height: 44px;
+  color: #d8f8e9;
+  border: 1px solid #6cc7a5;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, transparent 0 6px, #10b98122 6px 8px, transparent 8px),
+    linear-gradient(180deg, #30434a, #1b2c31);
+  box-shadow: inset 0 1px #ffffff35, inset 0 -3px #07111380, 0 3px 0 #0a1618;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .fusion-lab-auto:hover:not(:disabled) {
+  color: #effff8;
+  border-color: #10b981;
+  background-color: #244b40;
+  box-shadow: inset 0 1px #ffffff3b, 0 0 17px #10b98139;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .row-sub {
+  color: #a9b9bb;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .deck-row {
+  border: 1px solid #5a6a70;
+  border-radius: 3px;
+  padding: 12px;
+  background:
+    linear-gradient(90deg, #f59e0b0b, transparent 20%),
+    linear-gradient(180deg, #27363d, #17252a);
+  box-shadow: inset 0 1px #ffffff13, 0 3px 10px #0003;
+}
+
+.fusion-random-recipe-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.fusion-random-recipe-copy {
+  width: 100%;
+  min-width: 0;
+}
+
+.fusion-random-recipe-copy .row-title,
+.fusion-random-recipe-copy .row-sub {
+  display: block;
+}
+
+.fusion-random-recipe-copy .row-title {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.fusion-random-recipe-copy .row-sub {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: normal;
+}
+
+.fusion-random-recipe-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.fusion-random-recipe-actions .btn {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 8px;
+  white-space: normal;
+  min-height: 44px;
+  line-height: 1.2;
+  text-align: center;
+  justify-content: center;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .deck-row > svg {
+  color: #f7bc47;
+  flex: 0 0 auto;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .btn.secondary,
+.fusion-lab-redesigned .fusion-lab-console .btn.ghost {
+  color: #dce9e6;
+  border: 1px solid #718087;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #3a4850, #232f36);
+  box-shadow: inset 0 1px #ffffff28, 0 3px 0 #111a1e;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .btn.secondary:hover:not(:disabled),
+.fusion-lab-redesigned .fusion-lab-console .btn.ghost:hover:not(:disabled) {
+  border-color: #9aaeb0;
+  background: linear-gradient(180deg, #495961, #29383e);
+}
+
+.fusion-lab-redesigned .fusion-lab-create {
+  position: relative;
+  min-height: 56px;
+  overflow: hidden;
+  color: #fff1bf;
+  border: 2px solid #f3bd45;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(135deg, #f59e0b 0 8px, #d98c08 8px 15px);
+  box-shadow: inset 0 1px #fff8c6a8, inset 0 -4px #7b470a70, 0 4px 0 #654513, 0 8px 18px #0007;
+  text-shadow: 0 1px 2px #142019, 0 0 8px #10b981;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.fusion-lab-redesigned .fusion-lab-create::before {
+  position: absolute;
+  inset: 5px;
+  content: "";
+  pointer-events: none;
+  border: 1px solid #fce49d70;
+  background: linear-gradient(90deg, #13231bc9, #174937e8 48%, #13231bc9);
+  box-shadow: inset 0 0 18px #10b9814d;
+}
+
+.fusion-lab-redesigned .fusion-lab-create > * {
+  position: relative;
+  z-index: 1;
+}
+
+.fusion-lab-redesigned .fusion-lab-create:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #ffdb74;
+  background:
+    repeating-linear-gradient(135deg, #ffb623 0 8px, #e69b0d 8px 15px);
+  box-shadow: inset 0 1px #fff8c6, inset 0 -4px #7b470a70, 0 5px 0 #654513, 0 0 22px #10b9814c;
+}
+
+.fusion-lab-redesigned .fusion-lab-create:disabled,
+.fusion-lab-redesigned .fusion-lab-auto:disabled {
+  color: #b0c0b9;
+  border-color: #687678;
+  background: #364247;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.fusion-lab-redesigned .fusion-lab-create:disabled::before {
+  background: linear-gradient(90deg, #17221f, #263a34, #17221f);
+  box-shadow: none;
+}
+
+.fusion-lab-redesigned .fusion-lab-ingredient-slots {
+  padding: 16px 12px;
+  border: 1px solid #77928c;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 50% 50%, #06b6d41a, transparent 68%),
+    linear-gradient(140deg, #111c23f2, #0a1a1cf2 60%, #14272af0);
+  box-shadow: inset 0 0 0 4px #091116a8, inset 0 0 22px #000e, 0 0 19px #06b6d417;
+}
+
+.fusion-lab-redesigned .fusion-lab-ingredient-slots::before,
+.fusion-lab-redesigned .fusion-lab-ingredient-slots::after {
+  position: absolute;
+  z-index: 3;
+  width: 15px;
+  height: 15px;
+  content: "";
+  pointer-events: none;
+  border-color: #72dfc4;
+  border-style: solid;
+  opacity: .8;
+}
+
+.fusion-lab-redesigned .fusion-lab-ingredient-slots::before {
+  top: 7px;
+  left: 7px;
+  border-width: 1px 0 0 1px;
+}
+
+.fusion-lab-redesigned .fusion-lab-ingredient-slots::after {
+  right: 7px;
+  bottom: 7px;
+  border-width: 0 1px 1px 0;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen {
+  min-height: 100%;
+  padding-top: 29px;
+  background-image:
+    radial-gradient(circle at 11px 11px, #a8b3ad 0 2px, #44515a 2.6px 4px, transparent 4.6px),
+    radial-gradient(circle at calc(100% - 11px) 11px, #a8b3ad 0 2px, #44515a 2.6px 4px, transparent 4.6px),
+    linear-gradient(145deg, #18232cf2, #101c22ed 56%, #101d20f5);
+  background-repeat: no-repeat;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen::after {
+  top: 62px;
+  right: 0;
+  bottom: 12px;
+  left: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 28%, #10b98119, transparent 45%),
+    repeating-linear-gradient(0deg, transparent 0 35px, #06b6d410 36px, transparent 37px),
+    linear-gradient(90deg, transparent 49.8%, #06b6d414 50%, transparent 50.2%);
+  animation: fusion-lab-monitor 9s linear infinite;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .specimen-slot {
+  position: relative;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid #52a999;
+  border-radius: 3px;
+  background: #0b201fd9;
+  box-shadow: inset 0 0 12px #10b98118, 0 0 10px #06b6d414;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .creature-art {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 1;
+  flex: none;
+  border: 1px solid #64cbb2;
+  background:
+    radial-gradient(ellipse at 50% 44%, #10b98124, transparent 66%),
+    linear-gradient(145deg, #13292d, #091316);
+  box-shadow: inset 0 0 20px #10b98122, 0 0 14px #06b6d41c;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .creature-art::before,
+.fusion-lab-redesigned .fusion-lab-specimen .creature-art::after {
+  content: none;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .creature-art img {
+  position: relative;
+  z-index: 1;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .specimen-slot:has(.specimen-art > .row-sub)::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border: 1px solid #10b98166;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 49.5%, #10b98148 50%, transparent 50.5%),
+    linear-gradient(0deg, transparent 49.5%, #10b98148 50%, transparent 50.5%);
+  box-shadow: 0 0 15px #10b98120, inset 0 0 13px #10b98114;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .pill {
+  border-color: #579e8b70;
+  color: #bce9db;
+  background: #153630e8;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .pill.air {
+  color: #b9f4f4;
+  border-color: #06b6d46e;
+  background: #07343bd9;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .pill.water {
+  color: #adf4ff;
+  border-color: #06b6d46e;
+  background: #07343bd9;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .row-title,
+.fusion-lab-redesigned .fusion-lab-specimen .card-meta,
+.fusion-lab-redesigned .fusion-lab-specimen .card-meta strong {
+  color: #d8e9e4;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .card-meta strong {
+  color: #89f0c7;
+}
+
+.fusion-lab-redesigned .fusion-lab-specimen .row-sub {
+  color: #a9bfbd;
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging {
+  border: 1px solid #4cb59b8c !important;
+  border-top: 1px solid #76e3c4 !important;
+  border-radius: 3px;
+  background:
+    radial-gradient(ellipse at 80% 22%, #10b98120, transparent 38%),
+    linear-gradient(145deg, #081518ed, #0c2022f2);
+  box-shadow: inset 0 0 0 3px #050d11a8, inset 0 0 28px #06b6d414, 0 8px 20px #0007;
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging::before {
+  position: absolute;
+  top: 46px;
+  right: 18px;
+  bottom: 18px;
+  width: 36%;
+  content: "";
+  pointer-events: none;
+  opacity: .38;
+  background:
+    radial-gradient(ellipse at 50% 50%, #10b98125, transparent 62%),
+    repeating-linear-gradient(0deg, transparent 0 16px, #06b6d42b 17px, transparent 18px);
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging::after {
+  top: 13px;
+  right: 14px;
+  width: 77px;
+  height: 26px;
+  opacity: .76;
+  background:
+    linear-gradient(90deg, transparent 0 8%, #10b981 9% 11%, transparent 12% 20%, #06b6d4 21% 23%, transparent 24% 47%, #10b981 48% 50%, transparent 51% 57%, #06b6d4 58% 60%, transparent 61%),
+    linear-gradient(180deg, transparent 48%, #10b98165 49% 51%, transparent 52%);
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging h2 {
+  color: #ecf8f1;
+  text-shadow: 0 0 15px #10b98145;
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging [data-testid="fusion-rarity-options"] > span {
+  color: #d0e6dc;
+  border: 1px solid #638d7e;
+  border-radius: 3px !important;
+  background: #162b2be8 !important;
+}
+
+.fusion-lab-redesigned .fusion-lab-emerging [data-testid="fusion-rarity-options"] .rarity-badge {
+  color: #f4e0a4;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .notice {
+  color: #d3e8df;
+  border: 1px solid #4d8c7b;
+  border-radius: 3px;
+  background: #12312de8;
+}
+
+.fusion-lab-redesigned .fusion-lab-console .notice.error {
+  color: #ffe3d3;
+  border-color: #b77947;
+  background: #40271fe8;
+}
+
+.fusion-lab-redesigned :focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .fusion-lab-redesigned .fusion-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fusion-lab-redesigned .fusion-lab-specimen {
+    order: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .fusion-lab-redesigned {
+    margin: -15px -16px -92px;
+    padding: 19px 14px 112px;
+    background-position: center, center, 64% center;
+  }
+  .fusion-lab-redesigned .page-heading {
+    padding: 7px 9px 17px;
+    margin-bottom: 17px;
+  }
+  .fusion-lab-redesigned .page-heading h1 {
+    font-size: clamp(35px, 11vw, 48px);
+  }
+  .fusion-lab-redesigned .fusion-layout {
+    gap: 14px;
+  }
+  .fusion-lab-redesigned .fusion-layout > section {
+    border-radius: 4px;
+  }
+  .fusion-lab-redesigned .fusion-lab-console,
+  .fusion-lab-redesigned .fusion-lab-specimen {
+    padding: 25px 14px 18px;
+  }
+  .fusion-lab-redesigned .fusion-lab-ingredient-slots {
+    gap: 7px !important;
+    padding: 13px 8px;
+  }
+}
+
+/* Reveal more of the scene in compact desktop layouts (including mobile
+   browsers requesting the desktop site) without making console copy float
+   directly over the artwork. */
+@media (max-width: 1120px) {
+  .fusion-lab-redesigned {
+    background:
+      linear-gradient(90deg, #061016a8 0%, #07161b91 20%, #07161b25 48%, #07161b78 77%, #061016a3 100%),
+      linear-gradient(0deg, #050c1193 0%, #07121512 38%, #07111658 100%),
+      url("./fusion-lab-background.jpg") center 48% / cover no-repeat,
+      #071116;
+  }
+  .fusion-lab-redesigned .page-heading {
+    background:linear-gradient(90deg,#071217a6,#0a1b1cb3 56%,transparent);
+  }
+  .fusion-lab-redesigned .fusion-layout > section {
+    background:linear-gradient(135deg,#18232cce 0%,#101c22c9 47%,#101d20d8 100%);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+  }
+  .fusion-lab-redesigned .fusion-lab-console {
+    background-image:
+      radial-gradient(circle at 11px 11px,#a8b3ad 0 2px,#44515a 2.6px 4px,transparent 4.6px),
+      radial-gradient(circle at calc(100% - 11px) 11px,#a8b3ad 0 2px,#44515a 2.6px 4px,transparent 4.6px),
+      linear-gradient(135deg,#18232ccc 0%,#101c22c5 47%,#101d20d4 100%);
+  }
+  .main[data-hub-background-target="hub_fusion_lab"]:has(.hub-page-background img.on) .fusion-lab-redesigned {
+    background:
+      linear-gradient(90deg,#0610168c 0%,#07161b7d 20%,#07161b20 48%,#07161b66 77%,#06101688 100%),
+      linear-gradient(0deg,#050c1180 0%,#0712150d 38%,#07111648 100%),
+      transparent;
+  }
+}

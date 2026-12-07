@@ -1,0 +1,17 @@
+CARE DEN PET SELECTION — READY FOR THE NEXT SITE BUILD
+• When you choose Change pet, the selection opens directly beneath that pet's slot. Empty-slot selection also opens beneath its slot.
+• Sort pets by Care Den level, rarity, element, or most recent. Filter by rarity and element, including a fusion's additional elements, and search by creature name or pet nickname.
+• Pet choices show their Care Den level, rarity, elements, and Power.
+• Card effects stay off while selecting a pet. Artwork and static cosmetics remain visible, without changing your saved effects preference or effects elsewhere.
+
+MOBILE NAVIGATION — READY FOR THE NEXT SITE BUILD
+• Bible now occupies the former Care Den position in the main mobile navigation; Care Den is available in the additional navigation row.
+• Bible has glowing rays, Care Den has a clearer white paw over a pink heart, and Fusion uses a rainbow DNA helix.
+• Home has teal, green, and blue colors; Minigames uses red, blue, and white; Progress is yellow.
+• Battle swords have brown hilts. The Raid crown has a separated red-orange flame outline, and Match log has an orange clock with brown hands.
+
+MYTHICAL ANIMAL RAID BONUS — LIVE
+• Mythical Animal cards deal 50% additional damage (1.5×) in both weekly Boss Raids and Room Raids, including summoned raids.
+• The bonus stacks with elemental boosts and covers manual and automatic Room Raid strikes. Fractional totals are rounded down once per hourly strike.
+• Existing raid pets receive the bonus for future strikes without needing to be reassigned. Past damage and reward claims are not changed. Mythical Fusion cards do not receive this Animal-only bonus.
+• The raid damage bonus is now enabled. Updated on-screen previews and rules appear after the latest site build is published.

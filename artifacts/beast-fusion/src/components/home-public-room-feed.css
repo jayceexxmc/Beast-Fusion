@@ -1,0 +1,30 @@
+.home-public-rooms { min-width: 0; }
+.home-public-rooms-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.home-public-rooms-head h2 { margin: 5px 0 0; font-size: 19px; line-height: 1.2; }
+.home-public-rooms-kicker { display: flex; align-items: center; gap: 7px; color: var(--muted, #aebcae); font-size: 10px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.home-public-rooms-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #5ce1a0; box-shadow: 0 0 0 4px #5ce1a01c, 0 0 12px #5ce1a0a0; }
+.home-public-rooms-note { margin: 8px 0 12px; color: var(--muted, #aebcae); font-size: 12px; line-height: 1.5; }
+.home-public-rooms-deck { margin: 0 0 12px; }
+.home-public-rooms-deck .row-sub { margin-top: 5px; }
+.home-public-rooms-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.home-public-room-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-width: 0; padding: 10px; border: 1px solid color-mix(in srgb, currentColor 14%, transparent); border-radius: 13px; background: color-mix(in srgb, currentColor 4%, transparent); }
+.home-public-room-icon { display: grid; width: 34px; height: 34px; place-items: center; color: #f4d586; border: 1px solid #e5c56e45; border-radius: 11px; background: #b68d351a; }
+.home-public-room-icon.youknow { color: #8ed9ff; border-color: #69b8ee45; background: #429bd21a; }
+.home-public-room-icon.blackjack { color: #d3b4ff; border-color: #b08bed45; background: #9466d21a; }
+.home-public-room-icon.raid { color: #f5a28b; border-color: #e9836945; background: #ca52391a; }
+.home-public-room-copy { display: grid; min-width: 0; gap: 4px; }
+.home-public-room-copy strong { overflow: hidden; color: var(--ink, inherit); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.home-public-room-copy > span { color: var(--muted, #aebcae); font-size: 10px; line-height: 1.45; }
+.home-public-room-row .btn { min-height: 36px; padding: 7px 11px; white-space: nowrap; }
+.home-public-rooms-loading,.home-public-rooms-empty,.home-public-rooms-warning { padding: 12px; border-radius: 12px; background: color-mix(in srgb, currentColor 5%, transparent); color: var(--muted, #aebcae); font-size: 12px; line-height: 1.5; }
+.home-public-rooms-warning { margin-bottom: 8px; color: #f1d295; }
+.home-public-rooms-error { margin: 8px 0; font-size: 12px; }
+.home-public-rooms .text-link { display: inline; padding: 0; border: 0; background: none; color: #f0d37f; font: inherit; cursor: pointer; }
+.home-public-rooms .is-spinning { animation: home-public-spin .8s linear infinite; }
+@keyframes home-public-spin { to { transform: rotate(360deg); } }
+@media (max-width: 560px) {
+  .home-public-room-row { grid-template-columns: 32px minmax(0, 1fr) auto; gap: 8px; padding: 8px; }
+  .home-public-room-icon { width: 32px; height: 32px; }
+  .home-public-room-copy strong { white-space: normal; }
+  .home-public-room-row .btn { min-height: 36px; padding: 7px 9px; }
+}

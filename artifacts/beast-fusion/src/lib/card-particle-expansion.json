@@ -1,0 +1,182 @@
+[
+  {
+    "key": "particles-feathers",
+    "kind": "particle",
+    "name": "Drifting Feathers",
+    "animated": true
+  },
+  {
+    "key": "particles-pawprints",
+    "kind": "particle",
+    "name": "Pawprint Trail",
+    "animated": true
+  },
+  {
+    "key": "particles-scales",
+    "kind": "particle",
+    "name": "Shimmering Scales",
+    "animated": true
+  },
+  {
+    "key": "particles-moonmoths",
+    "kind": "particle",
+    "name": "Moon Moths",
+    "animated": true
+  },
+  {
+    "key": "particles-pollen",
+    "kind": "particle",
+    "name": "Golden Pollen",
+    "animated": true
+  },
+  {
+    "key": "particles-raindrops",
+    "kind": "particle",
+    "name": "Soft Rain",
+    "animated": true
+  },
+  {
+    "key": "particles-sakura",
+    "kind": "particle",
+    "name": "Sakura Spin",
+    "animated": true
+  },
+  {
+    "key": "particles-runes",
+    "kind": "particle",
+    "name": "Glowing Runes",
+    "animated": true
+  },
+  {
+    "key": "particles-dewdrops",
+    "kind": "particle",
+    "name": "Morning Dew",
+    "animated": true
+  },
+  {
+    "key": "particles-sparks",
+    "kind": "particle",
+    "name": "Forge Sparks",
+    "animated": true
+  },
+  {
+    "key": "particles-seashells",
+    "kind": "particle",
+    "name": "Tide Shells",
+    "animated": true
+  },
+  {
+    "key": "particles-dandelion",
+    "kind": "particle",
+    "name": "Dandelion Seeds",
+    "animated": true
+  },
+  {
+    "key": "particles-musicnotes",
+    "kind": "particle",
+    "name": "Songbird Notes",
+    "animated": true
+  },
+  {
+    "key": "particles-frostflakes",
+    "kind": "particle",
+    "name": "Hexa Frost",
+    "animated": true
+  },
+  {
+    "key": "particles-ripples",
+    "kind": "particle",
+    "name": "Pond Ripples",
+    "animated": true
+  },
+  {
+    "key": "particles-comets",
+    "kind": "particle",
+    "name": "Tiny Comets",
+    "animated": true
+  },
+  {
+    "key": "particles-spores",
+    "kind": "particle",
+    "name": "Glowcap Spores",
+    "animated": true
+  },
+  {
+    "key": "particles-crescents",
+    "kind": "particle",
+    "name": "Crescent Moons",
+    "animated": true
+  },
+  {
+    "key": "particles-embertails",
+    "kind": "particle",
+    "name": "Phoenix Plumes",
+    "animated": true
+  },
+  {
+    "key": "particles-vines",
+    "kind": "particle",
+    "name": "Curling Tendrils",
+    "animated": true
+  },
+  {
+    "key": "particles-glyphrings",
+    "kind": "particle",
+    "name": "Arcane Rings",
+    "animated": true
+  },
+  {
+    "key": "particles-sandgrains",
+    "kind": "particle",
+    "name": "Desert Sand",
+    "animated": true
+  },
+  {
+    "key": "particles-clovers",
+    "kind": "particle",
+    "name": "Lucky Clovers",
+    "animated": true
+  },
+  {
+    "key": "particles-prismshards",
+    "kind": "particle",
+    "name": "Prism Shards",
+    "animated": true
+  },
+  {
+    "key": "particles-wisps",
+    "kind": "particle",
+    "name": "Spirit Wisps",
+    "animated": true
+  },
+  {
+    "key": "particles-snowstars",
+    "kind": "particle",
+    "name": "Polar Glints",
+    "animated": true
+  },
+  {
+    "key": "particles-honeydrops",
+    "kind": "particle",
+    "name": "Honey Drips",
+    "animated": true
+  },
+  {
+    "key": "particles-auroraflecks",
+    "kind": "particle",
+    "name": "Aurora Flecks",
+    "animated": true
+  },
+  {
+    "key": "particles-bubblekisses",
+    "kind": "particle",
+    "name": "Coral Blooms",
+    "animated": true
+  },
+  {
+    "key": "particles-starfall",
+    "kind": "particle",
+    "name": "Wishing Starfall",
+    "animated": true
+  }
+]

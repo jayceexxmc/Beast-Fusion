@@ -1,0 +1,326 @@
+.seasonal-market {
+  --wood-deep:#352b20;
+  --wood-mid:#79533a;
+  --wood-light:#c99a5c;
+  --habitat-text:#f8ecd1;
+  --habitat-muted:#d7c6a7;
+  --habitat-edge:#bd8a4d;
+  min-height:100vh;
+  padding:clamp(10px,2.2vw,28px);
+  color:var(--habitat-text);
+  font-family:"Manrope",sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 9%,#d69a4a33 0 2%,transparent 28%),
+    radial-gradient(ellipse at 88% 32%,#72804742 0 8%,transparent 34%),
+    radial-gradient(ellipse at 38% 100%,#8e553a40 0 12%,transparent 40%),
+    linear-gradient(145deg,#17251d,#25372a 48%,#18241e);
+  transition:background .5s ease;
+}
+.seasonal-market * { box-sizing:border-box; }
+.seasonal-market .market-hub {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  width:min(1180px,100%);
+  margin:0 auto;
+  padding:clamp(14px,2.2vw,28px);
+  border:1px solid color-mix(in srgb,var(--habitat-edge) 62%,transparent);
+  border-radius:28px;
+  background:
+    radial-gradient(ellipse at 10% 0%,color-mix(in srgb,var(--habitat-edge) 22%,transparent),transparent 34%),
+    linear-gradient(155deg,#344334ed,#27372bed 55%,#202e25f5);
+  box-shadow:0 24px 70px #0b1711a6,inset 0 0 0 2px color-mix(in srgb,var(--habitat-edge) 15%,transparent);
+}
+.seasonal-market .market-hub::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:7px;
+  border:1px solid color-mix(in srgb,var(--habitat-edge) 34%,transparent);
+  border-radius:22px;
+  pointer-events:none;
+}
+.seasonal-market .habitat-canopy {
+  position:absolute;
+  z-index:-1;
+  top:-75px;
+  left:27%;
+  width:60%;
+  height:150px;
+  opacity:.26;
+  pointer-events:none;
+}
+.seasonal-market .habitat-canopy i {
+  position:absolute;
+  top:0;
+  width:120px;
+  height:120px;
+  border:1px solid var(--habitat-edge);
+  border-radius:100% 0 100% 0;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--habitat-edge) 44%,transparent),transparent 72%);
+  transform:rotate(24deg);
+}
+.seasonal-market .habitat-canopy i:nth-child(2) { left:15%;top:24px;transform:rotate(67deg) scale(.76); }
+.seasonal-market .habitat-canopy i:nth-child(3) { left:36%;top:8px;transform:rotate(12deg) scale(.9); }
+.seasonal-market .habitat-canopy i:nth-child(4) { left:57%;top:27px;transform:rotate(70deg) scale(.8); }
+.seasonal-market .habitat-canopy i:nth-child(5) { left:75%;top:12px;transform:rotate(24deg) scale(.7); }
+.seasonal-market .market-heading {
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+  padding:18px 18px 20px;
+  border-bottom:1px solid color-mix(in srgb,var(--habitat-edge) 32%,transparent);
+  background:transparent;
+}
+.seasonal-market .market-heading h2 {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:5px 0 8px;
+  color:#f8e5be;
+  font:700 clamp(28px,4vw,42px)/1.05 "Space Grotesk",sans-serif;
+  letter-spacing:-.045em;
+}
+.seasonal-market .market-heading h2 svg { color:var(--habitat-edge); }
+.seasonal-market .eyebrow {
+  color:var(--habitat-muted);
+  font:500 10px "DM Mono",monospace;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+}
+.seasonal-market .market-heading p {
+  max-width:660px;
+  margin:0;
+  color:#ddceb2;
+  font-size:13px;
+  line-height:1.6;
+}
+.seasonal-market .market-refresh { display:flex;align-items:center;gap:8px;flex:0 0 auto; }
+.seasonal-market .market-time,.seasonal-market .market-season-mark {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:9px 12px;
+  border:1px solid color-mix(in srgb,var(--habitat-edge) 58%,transparent);
+  border-radius:999px;
+  color:#f4e6cc;
+  font:700 10px "DM Mono",monospace;
+  white-space:nowrap;
+}
+.seasonal-market .market-time { background:#17251dab; }
+.seasonal-market .market-season-mark {
+  background:color-mix(in srgb,var(--habitat-edge) 25%,#202a21);
+  color:#ffe0a8;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.seasonal-market .market-prices { display:flex;flex-wrap:wrap;gap:7px;margin:17px 0 10px; }
+.seasonal-market .market-price {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 8px;
+  border:1px solid #d8c29228;
+  border-radius:999px;
+  background:#141f19a8;
+  color:#e6d8bc;
+  font:700 9px "DM Mono",monospace;
+  white-space:nowrap;
+}
+.seasonal-market .market-price .rarity-badge { display:none; }
+.seasonal-market .market-balance { display:flex;align-items:center;gap:7px;margin:12px 0 14px;color:#d8c7a7;font-size:12px; }
+.seasonal-market .market-balance svg,.seasonal-market .market-slot-price svg { color:#e5bc67; }
+.seasonal-market .market-balance strong { color:#f4da9c;font-variant-numeric:tabular-nums; }
+.seasonal-market .market-slots { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+.seasonal-market .market-slot {
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  align-items:stretch;
+  gap:9px;
+  padding:12px;
+  border:1px solid color-mix(in srgb,var(--habitat-edge) 45%,#302e26);
+  border-radius:19px;
+  background:linear-gradient(150deg,#ead9b51c,#18261e9c);
+  box-shadow:inset 0 1px #fff1d10d,0 8px 22px #101b1433;
+  transition:transform .22s ease,border-color .22s ease;
+}
+.seasonal-market .market-slot:hover { transform:translateY(-3px);border-color:color-mix(in srgb,var(--habitat-edge) 78%,transparent); }
+.seasonal-market .market-slot-title { display:flex;align-items:center;justify-content:space-between;gap:8px;color:#f2e3c7;font-size:12px;font-weight:800; }
+.seasonal-market .market-slot-price { display:inline-flex;align-items:center;gap:4px;color:#dfcda9;font:700 10px "DM Mono",monospace; }
+.seasonal-market .specimen {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  min-width:0;
+  aspect-ratio:.78;
+  border:0;
+  border-radius:15px;
+  background:#e5e9d8;
+  box-shadow:0 8px 18px #0c17124a;
+}
+/* Rarity-specific carved starter frame sits above the art, beneath cosmetic borders. */
+.seasonal-market .specimen::before {
+  content:"";
+  position:absolute;
+  z-index:3;
+  inset:0;
+  border:5px solid var(--demo-frame);
+  border-radius:inherit;
+  box-shadow:inset 0 0 0 2px #fff5d17d,inset 0 0 0 5px #281b1233;
+  pointer-events:none;
+}
+.seasonal-market .specimen::after {
+  content:"";
+  position:absolute;
+  z-index:5;
+  inset:5px;
+  border:1px solid #fff4d18a;
+  border-radius:11px;
+  pointer-events:none;
+}
+.seasonal-market .specimen.cos-border::after {
+  inset:0;
+  border:0;
+  border-radius:inherit;
+  padding:5px;
+  background:var(--cos-ring);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+.seasonal-market .card-rarity-corner { position:absolute;z-index:4;top:11px;left:11px; }
+.seasonal-market .rarity-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 7px;
+  border:1px solid #8b7656;
+  border-radius:99px;
+  background:#f8eed9;
+  color:#493d2b;
+  font:600 8px "DM Mono",monospace;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.seasonal-market .specimen .power { position:absolute;z-index:4;top:11px;right:11px;padding:5px 8px;border-radius:9px;background:#f8eed9;color:#344137;font:800 11px "DM Mono",monospace; }
+.seasonal-market .creature-art {
+  position:relative;
+  display:grid;
+  min-height:0;
+  place-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 74%,#f8f0d5a3 0 18%,transparent 50%),
+    linear-gradient(145deg,#a4b29a,#e2d8b2);
+}
+.seasonal-market .creature-art::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.37;
+  background:radial-gradient(ellipse at 15% 85%,#435d3a 0 10%,transparent 11%),radial-gradient(ellipse at 84% 82%,#4c633d 0 13%,transparent 14%),linear-gradient(165deg,transparent 53%,#687650 54% 58%,transparent 59%);
+}
+.seasonal-market .creature-art.earth { background:linear-gradient(145deg,#b2ae83,#ecdfbd); }
+.seasonal-market .creature-art.water { background:linear-gradient(145deg,#97b9b5,#d8e8d7); }
+.seasonal-market .creature-art.air { background:linear-gradient(145deg,#a9c2bf,#e8e4c9); }
+.seasonal-market .habitat-halo { position:absolute;width:63%;aspect-ratio:1;border:1px solid #fff5d355;border-radius:50%;box-shadow:0 0 0 12px #fff4d018,0 0 0 25px #fff4d00d; }
+.seasonal-market .sample-animal { position:relative;z-index:1;width:69%;height:69%;filter:drop-shadow(0 10px 12px #162a2640); }
+.seasonal-market .sample-animal svg { width:100%;height:100%; }
+.seasonal-market .card-copy { position:relative;z-index:2;padding:10px 12px 9px;background:var(--rarity-copy-bg);color:var(--rarity-copy-ink); }
+.seasonal-market .card-name { overflow:hidden;font-size:12px;font-weight:850;text-overflow:ellipsis;white-space:nowrap; }
+.seasonal-market .specimen-meta { display:flex;flex-wrap:wrap;gap:5px;margin-top:6px; }
+.seasonal-market .specimen-meta>span { padding:3px 6px;border:1px solid #ffffff40;border-radius:99px;background:#203a3216;font:700 8px "DM Mono",monospace;text-transform:uppercase; }
+.seasonal-market .specimen-status { margin-top:7px;color:var(--rarity-copy-muted);font:500 8px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.06em; }
+.seasonal-market .market-ownership { display:flex;align-items:center;gap:6px;min-height:34px;padding:7px 8px;border:1px solid #d7c79b48;border-radius:10px;background:#141f197a;color:#f0e1c6;font-size:10px;font-weight:750; }
+.seasonal-market .market-ownership svg { flex-shrink:0; }
+.seasonal-market .market-ownership.is-owned { border-color:#83ad7b8c;color:#d6edc8; }
+.seasonal-market .market-ownership.is-new { border-color:#d6a85b8c;color:#f3d59b; }
+.seasonal-market .market-buy {
+  min-height:40px;
+  border:1px solid #d8b8799c;
+  border-radius:11px;
+  background:linear-gradient(180deg,#c99551,#9e6638);
+  color:#fff4da;
+  font:800 10px "Manrope",sans-serif;
+  cursor:pointer;
+  transition:filter .18s ease,transform .18s ease;
+}
+.seasonal-market .market-buy:not(:disabled):hover { filter:brightness(1.12);transform:translateY(-1px); }
+.seasonal-market .market-buy:disabled { background:#344239;color:#c4c0a8;border-color:#90927866;cursor:default; }
+.seasonal-market .market-note { margin:15px 2px 0;color:#c6b999;font-size:10px;line-height:1.55; }
+.seasonal-market .specimen.rarity-common { --rarity-copy-bg:#eadbc9;--rarity-copy-ink:#533922;--rarity-copy-muted:#70563f;--demo-frame:#9c724a; }
+.seasonal-market .specimen.rarity-uncommon { --rarity-copy-bg:#dcebd7;--rarity-copy-ink:#274a31;--rarity-copy-muted:#45694b;--demo-frame:#619365; }
+.seasonal-market .specimen.rarity-rare { --rarity-copy-bg:#dbe8f8;--rarity-copy-ink:#23446f;--rarity-copy-muted:#3b5d88;--demo-frame:#638dc2; }
+.seasonal-market .specimen.rarity-epic { --rarity-copy-bg:#e8dcf3;--rarity-copy-ink:#4b2f67;--rarity-copy-muted:#674d82;--demo-frame:#9474b5; }
+.seasonal-market .specimen.rarity-legendary { --rarity-copy-bg:#f3e5b7;--rarity-copy-ink:#584510;--rarity-copy-muted:#766126;--demo-frame:#c09131; }
+.seasonal-market .specimen.rarity-mythical { --rarity-copy-bg:linear-gradient(105deg,#f1d9d8,#f2e2be,#f2edc8,#d9ebdc,#dce8f7,#e9ddf4);--rarity-copy-ink:#3e3150;--rarity-copy-muted:#5e506d;--demo-frame:#9a75ad; }
+.seasonal-market .cos-border { isolation:isolate; }
+.seasonal-market .cos-b-opal { --cos-ring:conic-gradient(#f4eef8,#bfe6e0,#f6d8e8,#d8e8fa,#fbf0cc,#f4eef8); }
+
+.seasonal-market[data-season="winter"] {
+  --habitat-edge:#9bcbd0;
+  --habitat-muted:#c4dce0;
+  background:radial-gradient(ellipse at 12% 4%,#d8f3f28c 0 7%,transparent 28%),radial-gradient(ellipse at 90% 24%,#74b7c255 0 12%,transparent 35%),linear-gradient(145deg,#142c37,#315465 50%,#172d36);
+}
+.seasonal-market[data-season="winter"] .market-hub { background:radial-gradient(ellipse at 10% 0%,#a3d8df25,transparent 36%),linear-gradient(155deg,#304c54f2,#243d46ed 55%,#1e343c); }
+.seasonal-market[data-season="winter"] .habitat-canopy i { border-radius:50% 50% 6% 50%;background:linear-gradient(140deg,#d7f3f24f,transparent 75%); }
+.seasonal-market[data-season="winter"] .creature-art { background:radial-gradient(ellipse at 50% 76%,#f4fbf1 0 18%,transparent 50%),linear-gradient(145deg,#9fc2c6,#e5eee4); }
+.seasonal-market[data-season="spring"] {
+  --habitat-edge:#a8cf86;
+  --habitat-muted:#d0e2bb;
+  background:radial-gradient(ellipse at 9% 4%,#e6ef9f75 0 7%,transparent 29%),radial-gradient(ellipse at 91% 26%,#73bd7770 0 12%,transparent 36%),linear-gradient(145deg,#173328,#365d3b 50%,#1b342c);
+}
+.seasonal-market[data-season="spring"] .market-hub { background:radial-gradient(ellipse at 10% 0%,#b4d87825,transparent 35%),linear-gradient(155deg,#38513bf2,#294331ed 55%,#20372b); }
+.seasonal-market[data-season="spring"] .habitat-canopy i { border-radius:70% 0 70% 0;background:linear-gradient(140deg,#c6e98a55,transparent 72%); }
+.seasonal-market[data-season="spring"] .creature-art { background:radial-gradient(ellipse at 50% 74%,#f8f2ce 0 18%,transparent 50%),linear-gradient(145deg,#a7c695,#e7e7bd); }
+.seasonal-market[data-season="summer"] {
+  --habitat-edge:#d4b766;
+  --habitat-muted:#e4d7ad;
+  background:radial-gradient(ellipse at 10% 4%,#f1d0847a 0 8%,transparent 30%),radial-gradient(ellipse at 90% 22%,#b2aa5680 0 12%,transparent 37%),linear-gradient(145deg,#263424,#58613a 49%,#29382b);
+}
+.seasonal-market[data-season="summer"] .market-hub { background:radial-gradient(ellipse at 10% 0%,#efd18125,transparent 36%),linear-gradient(155deg,#47513af2,#36432fed 55%,#27382a); }
+.seasonal-market[data-season="summer"] .habitat-canopy i { border-radius:100% 0 100% 0;background:linear-gradient(140deg,#e8ce7755,transparent 72%); }
+.seasonal-market[data-season="summer"] .creature-art { background:radial-gradient(ellipse at 50% 75%,#fff3cf 0 18%,transparent 50%),linear-gradient(145deg,#c1b77a,#efdfb1); }
+.seasonal-market[data-season="fall"] {
+  --habitat-edge:#c38e50;
+  --habitat-muted:#d7c6a7;
+  background:radial-gradient(ellipse at 9% 5%,#edbb6077 0 9%,transparent 29%),radial-gradient(ellipse at 89% 23%,#9f633e88 0 12%,transparent 36%),radial-gradient(ellipse at 35% 95%,#71834666 0 14%,transparent 35%),linear-gradient(140deg,#302b22 0%,#674631 48%,#27382b 100%);
+}
+
+@media(max-width:900px) {
+  .seasonal-market .market-slots { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:640px) {
+  .seasonal-market .market-heading { flex-direction:column;padding:13px 8px 16px; }
+  .seasonal-market .market-refresh { flex-wrap:wrap; }
+  .seasonal-market .market-slots { grid-template-columns:repeat(2,minmax(0,1fr));gap:9px; }
+  .seasonal-market .market-slot { padding:8px;gap:7px;border-radius:15px; }
+  .seasonal-market .market-slot-title { font-size:11px; }
+  .seasonal-market .market-slot-price { font-size:9px; }
+  .seasonal-market .specimen { border-radius:12px; }
+  .seasonal-market .specimen::before { border-width:4px; }
+  .seasonal-market .specimen::after { inset:4px; }
+  .seasonal-market .specimen.cos-border::after { inset:0; }
+  .seasonal-market .card-rarity-corner { top:8px;left:8px; }
+  .seasonal-market .specimen .power { top:8px;right:8px; }
+  .seasonal-market .card-copy { padding:8px 9px; }
+  .seasonal-market .card-name { font-size:10px; }
+  .seasonal-market .specimen-meta { margin-top:4px; }
+  .seasonal-market .specimen-status { margin-top:5px;font-size:7px; }
+  .seasonal-market .market-ownership { padding:6px;font-size:9px;line-height:1.2; }
+  .seasonal-market .market-buy { min-height:38px;padding:5px;font-size:9px;line-height:1.2; }
+}
+@media(max-width:370px) {
+  .seasonal-market .market-slots { grid-template-columns:1fr; }
+  .seasonal-market .market-slot { width:min(100%,310px);margin-inline:auto;padding:11px; }
+  .seasonal-market .market-prices { gap:5px; }
+  .seasonal-market .market-price { font-size:8px;padding:5px 6px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .seasonal-market,.seasonal-market .market-slot,.seasonal-market .market-buy { transition:none; }
+}

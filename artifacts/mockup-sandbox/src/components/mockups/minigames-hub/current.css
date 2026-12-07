@@ -1,0 +1,90 @@
+.current-minigames {
+  min-height:100vh;
+  padding:30px;
+  background:#f0eee4;
+  color:#26392f;
+  font-family:var(--app-font-sans);
+}
+.mg-current { max-width:1240px;margin:0 auto; }
+.mg-current h1,.mg-current h2,.mg-current h3 { color:#26392f; }
+.mg-current .mg-hero { margin-bottom:20px; }
+.mg-current .mg-hero h1 { margin:9px 0 12px;font:700 clamp(32px,5vw,54px)/1 var(--app-font-serif);letter-spacing:-2px; }
+.mg-current .mg-hero h1 span { color:#286b4d; }
+.mg-current .subhead { max-width:680px;color:#6f746d;font-size:14px;line-height:1.65; }
+.mg-current .panel { padding:20px;background:#f9f7ee;border:1px solid #dedacd;border-radius:20px;box-shadow:0 5px 18px #253b2d08; }
+.mg-current .mg-current-room { display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px; }
+.mg-current-room h2,.mg-join h2,.mg-leagues h2 { margin:5px 0 7px;font:700 22px/1.12 var(--app-font-serif); }
+.mg-current-room p,.mg-join p,.mg-leagues p { margin:0;color:#6c766e;font-size:13px;line-height:1.5; }
+.mg-current .eyebrow { color:#668173;font:500 10px var(--app-font-mono);letter-spacing:1.4px;text-transform:uppercase; }
+.mg-current .mg-games { display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin:18px 0 30px; }
+.mg-current .mg-game { min-width:0;display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #ffffff1b;border-radius:22px;color:#f8f3e3;background:radial-gradient(circle at 80% 0%,#466c52,#203c30 72%);box-shadow:0 12px 26px #213b2b22; }
+.mg-current .mg-game.g-youknow { background:radial-gradient(circle at 80% 0%,#ad714c,#613a2d 72%); }
+.mg-current .mg-game.g-blackjack { background:radial-gradient(circle at 80% 0%,#405c79,#202d43 72%); }
+.mg-current .mg-game h2 { margin:2px 0 0;color:#fff7e6;font:700 25px/1.1 var(--app-font-serif); }
+.mg-current .mg-game p { margin:0;color:#f2ead8;font-size:13px;line-height:1.55; }
+.mg-current .mg-game .eyebrow { color:#ead08a; }
+.mg-current .mg-game-top { display:flex;gap:12px;align-items:center; }
+.mg-current .mg-icon { width:40px;height:40px;flex:0 0 auto;display:grid;place-items:center;border-radius:13px;background:#ffffff1f;color:#ffe2a0; }
+.mg-current .mg-seg { display:inline-flex;align-self:flex-start;gap:2px;padding:3px;border:1px solid #ffffff22;border-radius:999px;background:#0003; }
+.mg-current .mg-seg button { border:0;border-radius:999px;padding:7px 12px;background:transparent;color:#f4ead7;font:700 11px var(--app-font-sans); }
+.mg-current .mg-seg button.on { background:#e7c36f;color:#2f352b; }
+.mg-current .field { display:grid;gap:7px;margin:0; }
+.mg-current .field>span { color:#fff3dd;font-size:11px;font-weight:800; }
+.mg-current .input,.mg-current .select { width:100%;min-height:39px;padding:9px 11px;border:1px solid #ffffff35;border-radius:10px;background:#1b2c28;color:#fff6e7;font:500 12px var(--app-font-sans); }
+.mg-current .row-sub { color:#dbd3c1;font-size:10px;line-height:1.45; }
+.mg-current .notice { padding:11px 12px;border:1px solid #ffffff27;border-radius:12px;background:#171f1b42;color:#f5e9d2;font-size:11px;line-height:1.5; }
+.mg-current .notice summary { cursor:pointer;font-weight:800; }
+.mg-current .notice p { margin-top:8px;font-size:11px; }
+.mg-current .mg-actions { display:flex;gap:7px;flex-wrap:wrap;margin-top:3px; }
+.mg-current .btn { display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:39px;padding:9px 12px;border:1px solid #e7c36f;border-radius:11px;background:#d9b35c;color:#302d24;font:800 11px var(--app-font-sans); }
+.mg-current .btn.secondary { border-color:#ffffff35;background:#ffffff12;color:#fff5e2; }
+.mg-current .mg-weekly-link,.mg-current .ykl-menu-link { display:flex;align-items:center;gap:9px;padding:10px 11px;border:1px solid #f0d28a5c;border-radius:12px;background:#211d1833;color:#ffe3a1;text-decoration:none;font-size:11px; }
+.mg-current .mg-weekly-link svg:last-child,.mg-current .ykl-menu-link svg:last-child { margin-left:auto; }
+.mg-current .ykl-menu-link .row-main { display:grid;gap:3px; }
+.mg-current .ykl-menu-link strong { font-size:12px; }
+.mg-current .ykl-menu-link .row-main>span { color:#e8dfca;font-size:10px;line-height:1.4; }
+.mg-current .mg-public-rooms { display:grid;gap:7px;margin-top:3px;padding-top:11px;border-top:1px solid #ffffff25; }
+.mg-current .mg-public-rooms>.eyebrow { font-size:9px; }
+.mg-current .mg-public-room { display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border:1px solid #ffffff24;border-radius:10px;background:#111b1830;color:#f7ecd7;font-size:10px; }
+.mg-current .mg-public-room>span { display:flex;align-items:center;gap:7px; }
+.mg-current .mg-public-room button { border:1px solid #ffffff35;border-radius:8px;padding:5px 9px;background:#ffffff13;color:#fff2dd;font-size:10px;font-weight:800; }
+.mg-open-dot { width:7px;height:7px;border-radius:50%;background:#68d295;box-shadow:0 0 0 3px #68d29528; }
+.mg-current .mg-solo-section { margin:22px 0 26px; }
+.mg-current .mg-section-head { display:flex;justify-content:space-between;align-items:end;gap:14px;margin:0 0 13px; }
+.mg-current .mg-section-head h2 { margin:4px 0 0;font:700 25px/1.1 var(--app-font-serif); }
+.mg-current .mg-section-note { display:flex;align-items:center;gap:6px;color:#64786a;font-size:11px; }
+.mg-current .mg-solo-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+.mg-current .mg-care-link { display:flex;align-items:center;gap:12px;min-width:0;padding:15px 16px;border:1px solid #dfdacb;border-radius:16px;background:#fbf8ee;color:#25382f;text-decoration:none;box-shadow:0 4px 14px #203a3210; }
+.mg-current .mg-care-link:hover { border-color:#b69a5f;transform:translateY(-1px); }
+.mg-current .mg-care-link .mg-icon { width:36px;height:36px;background:#e8eddf;color:#3b7351; }
+.mg-current .mg-care-link .row-main { display:grid;gap:3px; }
+.mg-current .mg-care-link .eyebrow { color:#668173;font-size:8px;letter-spacing:1px; }
+.mg-current .mg-care-link strong { font:700 16px/1.1 var(--app-font-serif); }
+.mg-current .mg-care-link .row-main>span:not(.eyebrow):not(.mg-reward-link) { color:#6e776f;font-size:10px;line-height:1.45; }
+.mg-current .mg-care-link>svg:last-child { flex:0 0 auto;color:#68806d; }
+.mg-current .mg-reward-link { display:inline-flex;align-items:center;gap:4px;color:#8b6d2e;font-size:9px;font-weight:800; }
+.mg-current .mg-bottom-grid { display:grid;grid-template-columns:1fr 1fr;gap:13px; }
+.mg-current .mg-join { display:grid;gap:13px; }
+.mg-current .mg-join-row { display:flex;gap:8px; }
+.mg-current .mg-join-row .input { color:#25382f;background:#fffdf6;border-color:#d3d0c2; }
+.mg-current .mg-join-row .btn { flex:0 0 auto; }
+.mg-current .mg-leagues { display:grid;align-content:start;gap:10px; }
+.mg-current .mg-league-summary { display:flex;gap:6px;flex-wrap:wrap; }
+.mg-current .mg-league-summary span { padding:6px 8px;border:1px solid #dcd6c5;border-radius:999px;background:#f0ecde;color:#67736a;font-size:9px; }
+.mg-current .mg-league-summary strong { margin-left:3px;color:#435d49; }
+.mg-current .mg-leagues .btn.secondary { width:max-content;background:#e7e4d7;color:#273a31;border-color:#d5d0c1; }
+.mg-current .mg-odds { margin:16px 0 0;color:#737b71;font-size:11px; }
+.mg-current .text-link { color:#286b4d;font-weight:800; }
+@media(max-width:900px) {
+  .current-minigames { padding:22px; }
+  .mg-current .mg-games { grid-template-columns:1fr; }
+}
+@media(max-width:620px) {
+  .current-minigames { padding:14px; }
+  .mg-current .mg-current-room { align-items:flex-start;flex-direction:column; }
+  .mg-current .mg-solo-grid,.mg-current .mg-bottom-grid { grid-template-columns:1fr; }
+  .mg-current .mg-section-head { align-items:flex-start;flex-direction:column; }
+  .mg-current .mg-game { padding:15px; }
+  .mg-current .mg-actions .btn { flex:1 1 auto; }
+  .mg-current .mg-care-link { padding:12px; }
+}

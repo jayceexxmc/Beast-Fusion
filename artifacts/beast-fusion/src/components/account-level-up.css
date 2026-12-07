@@ -1,0 +1,447 @@
+.account-levelup-overlay {
+  z-index: 5100 !important;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(82 58 12 / 40%), rgb(3 15 12 / 88%) 78%),
+    rgb(3 15 12 / 72%) !important;
+  backdrop-filter: blur(5px);
+}
+
+.account-levelup-dialog {
+  z-index: 5102 !important;
+  left: 50% !important;
+  top: 50% !important;
+  translate: none !important;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: min(92vw, 510px) !important;
+  max-width: 510px !important;
+  max-height: min(690px, calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom))) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-block: 16px;
+  justify-items: center;
+  gap: 12px !important;
+  padding: clamp(26px, 7vw, 48px) clamp(20px, 6vw, 42px) !important;
+  border: 1px solid rgb(255 225 132 / 72%) !important;
+  border-radius: 30px !important;
+  color: #fff6d4 !important;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(242 197 75 / 25%), transparent 55%),
+    linear-gradient(155deg, #2b2a1e, #10251d 72%) !important;
+  box-shadow: 0 26px 100px rgb(0 0 0 / 65%), 0 0 52px rgb(241 191 55 / 20%) !important;
+  animation: account-levelup-arrive 700ms cubic-bezier(.2,.9,.25,1.2) both;
+}
+
+.account-levelup-dialog > button:last-child {
+  top: 13px !important;
+  right: 13px !important;
+  z-index: 2;
+  display: inline-flex;
+  min-width: 68px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 236 181 / 45%);
+  border-radius: 999px;
+  color: #fff4cb !important;
+  background: rgb(255 255 255 / 8%);
+  opacity: 1 !important;
+  white-space: nowrap;
+}
+
+.account-levelup-medallion {
+  position: relative;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 1px solid rgb(255 234 163 / 88%);
+  border-radius: 50%;
+  color: #fff3b1;
+  background: radial-gradient(circle at 35% 25%, #ffe995, #bd811b 72%);
+  box-shadow: 0 0 0 8px rgb(244 207 89 / 11%), 0 0 35px rgb(247 202 71 / 45%);
+  animation: account-levelup-pulse 1.8s ease-in-out infinite alternate;
+}
+
+.account-levelup-medallion::before,
+.account-levelup-medallion::after {
+  position: absolute;
+  color: #fff4b6;
+  content: "✦";
+  text-shadow: 0 0 12px #ffe385;
+  animation: account-levelup-twinkle 1.35s ease-in-out infinite alternate;
+}
+
+.account-levelup-medallion::before {
+  top: -15px;
+  left: -12px;
+  font-size: 21px;
+}
+
+.account-levelup-medallion::after {
+  right: -13px;
+  bottom: -10px;
+  font-size: 17px;
+  animation-delay: .45s;
+}
+
+.account-levelup-eyebrow {
+  margin: 4px 0 0;
+  color: #f5d984;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.account-levelup-title {
+  margin: 0 !important;
+  color: transparent !important;
+  font: 950 clamp(2.8rem, 12vw, 4.7rem)/.98 var(--app-font-serif, Georgia, serif) !important;
+  letter-spacing: -.045em;
+  background: linear-gradient(180deg, #fff9dc, #ffe47d 42%, #d99624 74%, #fff0a3) !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-stroke: 1px rgb(255 246 207 / 36%);
+  filter: drop-shadow(0 3px 0 #694814) drop-shadow(0 12px 25px rgb(221 154 23 / 26%));
+}
+
+.account-levelup-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(9px, 3vw, 20px);
+  width: 100%;
+  margin: 6px 0;
+  padding: 14px 12px;
+  border: 1px solid rgb(249 220 137 / 45%);
+  border-radius: 18px;
+  color: #ffeaa2;
+  background: linear-gradient(90deg, rgb(248 214 119 / 6%), rgb(248 214 119 / 17%), rgb(248 214 119 / 6%));
+}
+
+.account-levelup-count span {
+  color: rgb(255 246 211 / 76%);
+  font-size: clamp(.75rem, 3vw, .95rem);
+  font-weight: 850;
+  letter-spacing: .08em;
+}
+
+.account-levelup-count svg {
+  flex: 0 0 auto;
+  color: #ffd45d;
+}
+
+.account-levelup-count strong {
+  display: inline-block;
+  min-width: 1.1em;
+  color: #fff4c4;
+  font: 950 clamp(2.6rem, 13vw, 4.1rem)/1 var(--app-font-serif, Georgia, serif);
+  text-shadow: 0 3px 0 #835515, 0 0 24px rgb(255 215 91 / 62%);
+  animation: account-levelup-number 650ms 160ms cubic-bezier(.2,.9,.25,1.25) both;
+}
+
+.account-levelup-copy {
+  max-width: 36ch;
+  overflow-wrap: anywhere;
+  color: #ede8d4 !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
+
+.account-levelup-copy strong {
+  color: #ffe58c;
+}
+
+.account-levelup-rewards {
+  width: 100%;
+  display: grid;
+  gap: 7px;
+}
+
+.account-levelup-rewards-title {
+  margin: 0;
+  color: #f5d984;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .17em;
+}
+
+.account-levelup-rewards-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.account-levelup-reward {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: 30px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid rgb(255 224 138 / 45%);
+  border-radius: 999px;
+  color: #fff5d4;
+  background: rgb(255 230 159 / 9%);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.account-levelup-reward svg {
+  flex: 0 0 auto;
+  color: #ffdf7b;
+}
+
+.account-levelup-reward.coins {
+  color: #fff0a7;
+  background: rgb(255 207 74 / 15%);
+}
+
+.account-levelup-reward.card {
+  border-color: rgb(177 222 174 / 42%);
+}
+
+.account-levelup-reward.cosmetic {
+  border-color: rgb(214 181 255 / 48%);
+}
+
+.account-levelup-earned {
+  display: grid;
+  width: 100%;
+  gap: 8px;
+  padding-top: 3px;
+}
+
+.account-levelup-earned-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
+  align-items: start;
+  gap: 10px;
+  width: 100%;
+}
+
+.account-levelup-earned-card {
+  display: grid;
+  width: min(100%, 144px);
+  justify-items: center;
+  gap: 5px;
+  margin-inline: auto;
+  color: #fff5d4;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.account-levelup-card-preview-trigger {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 5px;
+  text-align: left;
+}
+
+.account-levelup-card-preview-trigger .specimen {
+  width: 100%;
+}
+
+.account-levelup-earned-card > span {
+  text-align: center;
+}
+
+.account-levelup-earned-cosmetic {
+  display: flex;
+  min-width: 0;
+  min-height: 72px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid rgb(214 181 255 / 48%);
+  border-radius: 15px;
+  background: rgb(214 181 255 / 9%);
+  text-align: left;
+}
+
+.account-levelup-earned-cosmetic > div {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.account-levelup-earned-cosmetic strong {
+  overflow-wrap: anywhere;
+  color: #fff5d4;
+  font-size: 12px;
+}
+
+.account-levelup-earned-cosmetic span {
+  color: #d6d0bc;
+  font-size: 10px;
+}
+
+.account-levelup-earned-placeholder {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  border: 1px solid rgb(177 222 174 / 42%);
+  border-radius: 17px;
+  color: #eaf5d5;
+  background: rgb(177 222 174 / 8%);
+  text-align: center;
+}
+
+.account-levelup-visual-error {
+  max-width: 100%;
+  margin: 0;
+  color: #f1db9d;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.account-levelup-visual-error a {
+  color: #e4f4a4;
+  font-weight: 800;
+}
+
+.account-levelup-continue {
+  min-width: 150px;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 11px 24px;
+  border: 1px solid #ffe8a1;
+  border-radius: 999px;
+  color: #33270f;
+  background: linear-gradient(180deg, #ffed9e, #e4ad37);
+  box-shadow: 0 5px 0 #93661e, 0 10px 26px rgb(0 0 0 / 24%);
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform .16s ease, filter .16s ease;
+}
+
+.account-levelup-continue:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+
+.account-levelup-continue:focus-visible {
+  outline: 3px solid #fff5cf;
+  outline-offset: 4px;
+}
+
+.account-levelup-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 5101;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.account-levelup-confetti i {
+  position: absolute;
+  top: -24px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  box-shadow: 0 0 8px rgb(255 224 126 / 30%);
+  animation: account-levelup-fall linear both;
+}
+
+.account-levelup-confetti i.wide {
+  width: 13px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+@keyframes account-levelup-fall {
+  0% { opacity: 0; transform: translate3d(0, -30px, 0) rotate(0); }
+  8% { opacity: .96; }
+  100% { opacity: .88; transform: translate3d(var(--level-drift), 110dvh, 0) rotate(var(--level-spin)); }
+}
+
+@keyframes account-levelup-arrive {
+  from { opacity: 0; transform: translate(-50%, -46%) scale(.84); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes account-levelup-pulse {
+  from { transform: scale(.96) rotate(-3deg); }
+  to { transform: scale(1.04) rotate(3deg); }
+}
+
+@keyframes account-levelup-twinkle {
+  from { opacity: .45; transform: scale(.72) rotate(-10deg); }
+  to { opacity: 1; transform: scale(1.15) rotate(13deg); }
+}
+
+@keyframes account-levelup-number {
+  from { opacity: 0; transform: translateY(18px) scale(.65); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 460px) {
+  .account-levelup-dialog { border-radius: 25px !important; padding: 22px 18px !important; }
+  .account-levelup-title { font-size: clamp(2.35rem, 12vw, 3.35rem) !important; }
+  .account-levelup-copy { font-size: 14px !important; line-height: 1.45 !important; }
+  .account-levelup-rewards { gap: 5px; }
+  .account-levelup-rewards-list { gap: 5px; }
+  .account-levelup-reward { min-height: 28px; padding: 4px 8px; font-size: 10px; }
+}
+
+@media (max-height: 600px) {
+  .account-levelup-dialog { gap: 8px !important; padding-block: 14px !important; }
+  .account-levelup-medallion { width: 60px; height: 60px; }
+  .account-levelup-count { margin: 2px 0; padding-block: 8px; }
+  .account-levelup-copy { line-height: 1.35 !important; }
+  .account-levelup-rewards { gap: 4px; }
+  .account-levelup-rewards-list { gap: 4px; }
+  .account-levelup-reward { min-height: 26px; padding: 3px 7px; font-size: 10px; }
+  .account-levelup-continue { min-height: 42px; margin-top: 0; }
+}
+
+@media (max-height: 520px) {
+  .account-levelup-dialog { gap: 7px !important; padding-block: 14px !important; }
+  .account-levelup-medallion { width: 56px; height: 56px; }
+  .account-levelup-count { margin: 2px 0; padding-block: 8px; }
+  .account-levelup-rewards { gap: 4px; }
+  .account-levelup-rewards-list { gap: 4px; }
+  .account-levelup-reward { min-height: 26px; padding: 3px 7px; font-size: 10px; }
+  .account-levelup-continue { min-height: 42px; margin-top: 0; }
+}
+
+@media (max-height: 460px) {
+  .account-levelup-dialog { gap: 5px !important; padding-block: 10px !important; }
+  .account-levelup-medallion { width: 36px; height: 36px; }
+  .account-levelup-medallion svg { width: 23px; height: 23px; }
+  .account-levelup-eyebrow { display: none; }
+  .account-levelup-title { font-size: 2rem !important; }
+  .account-levelup-count { padding-block: 6px; }
+  .account-levelup-count strong { font-size: 2.05rem; }
+  .account-levelup-copy { font-size: 13px !important; line-height: 1.3 !important; }
+  .account-levelup-rewards-title { font-size: 9px; }
+  .account-levelup-continue { min-height: 40px; padding-block: 8px; font-size: 14px; }
+}
+
+html[data-motion-effects="reduced"] .account-levelup-dialog,
+html[data-motion-effects="reduced"] .account-levelup-medallion,
+html[data-motion-effects="reduced"] .account-levelup-medallion::before,
+html[data-motion-effects="reduced"] .account-levelup-medallion::after,
+html[data-motion-effects="reduced"] .account-levelup-count strong,
+html[data-motion-effects="reduced"] .account-levelup-confetti i { animation: none !important; }
+html[data-motion-effects="reduced"] .account-levelup-confetti { display: none; }
+html[data-motion-effects="reduced"] .account-levelup-continue { transition: none; }

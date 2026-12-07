@@ -1,0 +1,291 @@
+.rarity-svg { flex: none; display: block; }
+.rarity-badge { display:inline-flex;align-items:center;gap:5px;padding:4px 8px 4px 6px;border-radius:99px;background:#f6f0dc;border:1px solid #d8cfb2;font:600 10px var(--app-font-mono);text-transform:uppercase;letter-spacing:.7px;color:#4b4a3c;white-space:nowrap; }
+.rarity-badge.compact { padding:3px; }
+html .rarity-badge.compact { border:0;border-radius:0;background:transparent !important;box-shadow:none; }
+html .card-rarity-corner .rarity-badge.compact { padding:0;border:0;border-radius:0;background:transparent !important;box-shadow:none; }
+.rarity-svg { filter:drop-shadow(0 1px 1.5px #000b); }
+.rarity-badge.r-uncommon { border-color:#a7dbaa; } .rarity-badge.r-rare { border-color:#b3c7e3; } .rarity-badge.r-epic { border-color:#cfb6e6; }
+.rarity-badge.r-mythical { border-color:#cbb4ec; background:linear-gradient(120deg,#f5e3f2,#e9e1fb,#dceafa,#d8f1ee,#eee1fa); }
+.rarity-badge.r-one_of_one { border:1px solid transparent; background:linear-gradient(120deg,#fff,#f4eaff) padding-box,linear-gradient(120deg,#ff4a58,#ffb83e,#f6ed47,#42e38b,#44bfff,#bd58f6) border-box; color:#35244f; box-shadow:0 0 9px #ff76db66; }
+.el-pills { display:inline-flex;flex-wrap:wrap;gap:4px; }
+.element-symbol { display:block;flex:none; }
+.pill.sm { padding:4px 7px;font-size:9px;gap:4px; }
+.card-traits { display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px; }
+.card-rarity-corner { position:absolute;top:10px;left:10px;z-index:2; }
+.proc-art { width:100%;height:100%; }
+.rarity-badge.r-legendary { border-color:#d9a92e; background:#fbf1cf; color:#5e4210; }
+.dark .rarity-badge.r-legendary, [data-theme='dark'] .rarity-badge.r-legendary { background:#3a2e12; border-color:#c99a2a; color:#f6dc8a; }
+
+/* Rarity tint for the information panel below the art; element colors remain unchanged. */
+.creature-card.rarity-common,.specimen.rarity-common { --rarity-copy-bg:#eadbc9;--rarity-copy-ink:#533922;--rarity-copy-muted:#70563f;--card-stat-fill:#d09a67; }
+.creature-card.rarity-uncommon,.specimen.rarity-uncommon { --rarity-copy-bg:#356b43;--rarity-copy-ink:#f0f4e8;--rarity-copy-muted:#d6e6d2;--card-stat-fill:#55b96a; }
+.creature-card.rarity-rare,.specimen.rarity-rare { --rarity-copy-bg:#dbe8f8;--rarity-copy-ink:#23446f;--rarity-copy-muted:#3b5d88;--card-stat-fill:#6da7f2; }
+.creature-card.rarity-epic,.specimen.rarity-epic { --rarity-copy-bg:#e8dcf3;--rarity-copy-ink:#4b2f67;--rarity-copy-muted:#674d82;--card-stat-fill:#b17bdf; }
+.creature-card.rarity-legendary,.specimen.rarity-legendary { --rarity-copy-bg:#f3e5b7;--rarity-copy-ink:#584510;--rarity-copy-muted:#766126;--card-stat-fill:#ffd34f; }
+.creature-card.rarity-mythical,.specimen.rarity-mythical { --rarity-copy-bg:linear-gradient(105deg,#f2a5cb 0%,#d5a0ef 18%,#afa5f5 34%,#91bdf0 50%,#7acde7 66%,#7ed4c0 82%,#9fd69b 92%,#dba4db 100%);--rarity-copy-ink:#382b4b;--rarity-copy-muted:#514364; }
+.specimen.rarity-one_of_one { --rarity-copy-bg:linear-gradient(115deg,#f9e2f4,#f9edcf,#e3f5df,#dceefb,#f0e1fc);--rarity-copy-ink:#3f2c50;--rarity-copy-muted:#5e4a71; }
+.creature-card > .card-stat-number,
+.specimen > .card-stat-number {
+  color:#fff;
+  -webkit-text-fill-color:#fff;
+  -webkit-text-stroke:.65px #111;
+  paint-order:stroke fill;
+}
+.creature-card > .card-copy,.specimen > .card-copy { background:var(--rarity-copy-bg,#e5e9d8);color:var(--rarity-copy-ink,#203a32); }
+.creature-card .card-meta { color:var(--rarity-copy-muted,#6b746b); }
+.specimen .specimen-status,.specimen .specimen-credits { color:var(--rarity-copy-muted,#6b746b); }
+
+/* Keep Mythic foil strongest across the full information panel, with only a faint tint on art. */
+.creature-card.rarity-mythical > .card-copy,
+.specimen.rarity-mythical > .card-copy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.specimen[data-rarity-effects="off"].rarity-mythical > .card-copy::before,
+.specimen[data-rarity-effects="off"].rarity-mythical > .card-copy::after {
+  display: none !important;
+}
+
+.specimen[data-rarity-effects="off"].rarity-mythical::after {
+  animation: none !important;
+}
+
+.specimen[data-rarity-effects="off"].fakimal-one-of-one .fakimal-one-of-one-effects {
+  display: none !important;
+}
+
+.creature-card.rarity-mythical > .card-copy::after,
+.specimen.rarity-mythical > .card-copy::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(132deg, #fff5 0 1px, transparent 1px 7px),
+    radial-gradient(ellipse at 18% 26%, #fff9 0, #fff0 38%),
+    conic-gradient(from 135deg at 50% 50%, #ed70c52b, #a86cff32, #5c9cff35, #48d6d132, #70d5bb2b, #a06bff32, #ed70c52b);
+  mix-blend-mode: soft-light;
+  opacity: .22;
+  animation: mythical-copy-sheen 6s ease-in-out infinite;
+}
+
+.creature-card.rarity-mythical:not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) > .card-copy::before,
+.specimen.rarity-mythical:not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) > .card-copy::before {
+  content: "";
+  position: absolute;
+  inset: -12% -45%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    108deg,
+    transparent 28%,
+    #ef70c833 38%,
+    #b16cffb8 45%,
+    #67baffdf 50%,
+    #62e3d5d4 55%,
+    #fffaffd9 58%,
+    #b16cff94 65%,
+    transparent 78%
+  );
+  mix-blend-mode: screen;
+  filter: blur(9px);
+  opacity: .64;
+  transform: translateX(-62%) skewX(-14deg);
+  animation: mythical-footer-wipe 5.6s ease-in-out infinite;
+}
+
+.creature-card.rarity-mythical > .card-copy > *,
+.specimen.rarity-mythical > .card-copy > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes mythical-copy-sheen {
+  0%, 100% { opacity: .2; }
+  50% { opacity: .3; }
+}
+
+@keyframes mythical-footer-wipe {
+  0%, 100% { transform: translateX(-62%) skewX(-14deg); opacity: .22; }
+  50% { transform: translateX(62%) skewX(-14deg); opacity: .74; }
+}
+
+html[data-motion-effects="reduced"] .creature-card.rarity-mythical > .card-copy::after,
+html[data-motion-effects="reduced"] .specimen.rarity-mythical > .card-copy::after {
+  animation: none;
+  opacity: .22;
+}
+
+html[data-motion-effects="reduced"] .creature-card.rarity-mythical:not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) > .card-copy::before,
+html[data-motion-effects="reduced"] .specimen.rarity-mythical:not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) > .card-copy::before {
+  animation: none;
+  opacity: .42;
+  transform: none;
+}
+
+.specimen.fakimal-one-of-one {
+  box-shadow: 0 0 15px #bb58ff50;
+}
+@property --one-of-one-frame-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 15deg;
+}
+@property --one-of-one-footer-offset {
+  /* A registered offset still animates when a finish locks its background
+     with !important, unlike animating background-position directly. */
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+/* Draw one ring against the real card bounds, not an inset second frame.
+   Equipped frames and the player's explicit border opt-out still take priority. */
+.specimen.fakimal-one-of-one.rarity-one_of_one:not(.cos-border):not(.rarity-border-hidden) {
+  border-width: 0 !important;
+  border-color: transparent !important;
+}
+.specimen.fakimal-one-of-one.rarity-one_of_one:not(.cos-border):not(.rarity-border-hidden)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  box-sizing: border-box;
+  border-radius: inherit;
+  border: 3px solid #dc81ed;
+  pointer-events: none;
+}
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .specimen.fakimal-one-of-one.rarity-one_of_one:not(.cos-border):not(.rarity-border-hidden)::after {
+    border-color: transparent;
+    background: conic-gradient(from var(--one-of-one-frame-angle,15deg),#ff4a58,#ffb83e,#f6ed47,#42e38b,#44bfff,#8262ff,#dc58f6,#ff4a58) border-box;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: one-of-one-frame-turn 7s linear infinite;
+  }
+}
+/* A spectrum spans three card widths: broad, richer color rather than pale
+   stripes. Finishes retain their own metallic footer backgrounds and ink. */
+.specimen.fakimal-one-of-one.rarity-one_of_one:not(.is-golden):not(.is-monochrome) > .card-copy {
+  position: relative;
+  isolation: auto;
+  background: linear-gradient(90deg,#ef6281 0%,#e49335 7.143%,#d0b933 14.286%,#47b97e 21.429%,#489fdb 28.571%,#9180df 35.714%,#c06fc9 42.857%,#ef6281 50%,#e49335 57.143%,#d0b933 64.286%,#47b97e 71.429%,#489fdb 78.571%,#9180df 85.714%,#c06fc9 92.857%,#ef6281 100%) !important;
+  background-size: 600% 100% !important;
+  background-position: var(--one-of-one-footer-offset,0%) 50% !important;
+  color: #172338 !important;
+  --rarity-copy-ink: #172338;
+  --rarity-copy-muted: #172338;
+  animation: one-of-one-footer-flow 7s linear infinite;
+}
+/* Let gloss cross the colored panel without washing out its lettering. */
+.specimen.fakimal-one-of-one.rarity-one_of_one:not(.is-golden):not(.is-monochrome) > .card-copy > * {
+  position: relative;
+  z-index: 7;
+}
+.specimen.fakimal-one-of-one.rarity-one_of_one:not(.is-golden):not(.is-monochrome) > .card-copy > .card-name {
+  color: #172338 !important;
+  -webkit-text-fill-color: #172338 !important;
+  background: none !important;
+  text-shadow: none !important;
+  opacity: 1;
+}
+.specimen.fakimal-one-of-one.rarity-one_of_one:not(.is-golden):not(.is-monochrome) > .card-copy :is(.specimen-detail,.specimen-status,.specimen-credits) {
+  color: #172338 !important;
+}
+.one-of-one-symbol-gradient stop { animation: one-of-one-symbol-colors 7s linear infinite; }
+@keyframes one-of-one-frame-turn { to { --one-of-one-frame-angle: 375deg; } }
+/* 60% of the 500%-wide travel is one complete 300%-wide spectrum. */
+@keyframes one-of-one-footer-flow { from { --one-of-one-footer-offset: 0%; } to { --one-of-one-footer-offset: 60%; } }
+@keyframes one-of-one-symbol-colors {
+  0%,100% { stop-color: #ff4a58; }
+  14.286% { stop-color: #ffb83e; }
+  28.571% { stop-color: #f6ed47; }
+  42.857% { stop-color: #42e38b; }
+  57.143% { stop-color: #44bfff; }
+  71.429% { stop-color: #8262ff; }
+  85.714% { stop-color: #dc58f6; }
+}
+.specimen.fakimal-one-of-one:is([data-card-effects-visible="false"],[data-card-effects-enabled="false"])::after,
+.specimen.fakimal-one-of-one:is([data-card-effects-visible="false"],[data-card-effects-enabled="false"]) > .card-copy,
+.specimen.fakimal-one-of-one:is([data-card-effects-visible="false"],[data-card-effects-enabled="false"]) .one-of-one-symbol-gradient stop {
+  animation-play-state: paused !important;
+}
+html[data-motion-effects="reduced"] .specimen.fakimal-one-of-one::after,
+html[data-motion-effects="reduced"] .specimen.fakimal-one-of-one > .card-copy,
+html[data-motion-effects="reduced"] .one-of-one-symbol-gradient stop {
+  animation: none !important;
+}
+.specimen > .fakimal-one-of-one-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.fakimal-one-of-one-sheen {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  opacity: .4;
+}
+.fakimal-one-of-one-sheen::before,
+.fakimal-one-of-one-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg,transparent 30%,#fff0 37%,#ffffff55 41%,#ffffff99 44%,#ffb0ec66 47%,#9cefff66 51%,#ffffff77 54%,#fff0 61%,transparent 70%);
+  background-size: 230% 230%;
+  opacity: 0;
+  animation: one-of-one-holo 4.8s ease-in-out infinite;
+}
+.fakimal-one-of-one-sheen::after {
+  animation-delay: -2.4s;
+}
+.fakimal-one-of-one-sparkle {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 2px currentColor;
+  opacity: 0;
+  animation: one-of-one-glitter 8s linear infinite;
+}
+
+@keyframes one-of-one-holo {
+  /* Each sweep is fully invisible while resetting. The offset second sweep
+     keeps a highlight moving while the first fades out, without a loop flash. */
+  0% { background-position: 100% 50%; opacity: 0; }
+  18% { opacity: .75; }
+  48% { opacity: 1; }
+  78% { opacity: .75; }
+  100% { background-position: 0% 50%; opacity: 0; }
+}
+@keyframes one-of-one-glitter {
+  /* Relocate only while invisible; staggered, lingering twinkles look scattered
+     rather than a synchronized shower. No particle emitters or JS timers. */
+  0%,12% { left: var(--dot-x1); top: var(--dot-y1); opacity: 0; }
+  15%,27% { left: var(--dot-x1); top: var(--dot-y1); opacity: .9; }
+  31%,32% { left: var(--dot-x1); top: var(--dot-y1); opacity: 0; }
+  33%,45% { left: var(--dot-x2); top: var(--dot-y2); opacity: 0; }
+  48%,61% { left: var(--dot-x2); top: var(--dot-y2); opacity: .9; }
+  66%,69% { left: var(--dot-x2); top: var(--dot-y2); opacity: 0; }
+  70%,82% { left: var(--dot-x3); top: var(--dot-y3); opacity: 0; }
+  85%,95% { left: var(--dot-x3); top: var(--dot-y3); opacity: .95; }
+  99%,100% { left: var(--dot-x3); top: var(--dot-y3); opacity: 0; }
+}
+
+html[data-motion-effects="reduced"] .fakimal-one-of-one-sheen,
+html[data-motion-effects="reduced"] .fakimal-one-of-one-sheen::before,
+html[data-motion-effects="reduced"] .fakimal-one-of-one-sheen::after,
+html[data-motion-effects="reduced"] .fakimal-one-of-one-sparkle {
+  animation: none;
+}
+html[data-motion-effects="reduced"] .fakimal-one-of-one-sheen { opacity: .14; background-position: 50% 50%; }
+html[data-motion-effects="reduced"] .fakimal-one-of-one-sheen::before { opacity: .55; background-position: 50% 50%; }
+html[data-motion-effects="reduced"] .fakimal-one-of-one-sheen::after { opacity: 0; }
+html[data-motion-effects="reduced"] .fakimal-one-of-one-sparkle { opacity: 0; }

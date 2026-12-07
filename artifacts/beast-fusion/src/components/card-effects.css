@@ -1,0 +1,646 @@
+/* ---- Automatic rarity and variant overlays (Uncommon falling particles and green foil,
+   Epic prismatic lattice, Legendary hologram and tiny gold sparkles, Mythic rainbow sparkles,
+   triple-Fusion sparkle, variant holofoil).
+   Every effect remains within the card; card text and artwork stay clear. ---- */
+.creature-card:has(> .cfx),.specimen:has(> .cfx),.bt-card:has(> .cfx),.care-art:has(> .cfx),.creature-art:has(> .cfx){position:relative;}
+.cfx{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:5;contain:paint;}
+.cfx-layer{position:absolute;inset:0;border-radius:inherit;pointer-events:none;}
+.cfx-hologram{
+  background:
+    linear-gradient(112deg,transparent 18%,#fff8 31%,#91efff70 38%,#ffbff56e 45%,#fff1a85e 52%,#c8ffdf64 60%,transparent 72%) -150% 0/250% 100%,
+    repeating-linear-gradient(132deg,#ffffff20 0 1px,transparent 1px 6px),
+    linear-gradient(145deg,#5fd8ff16,#e8a8ff20 45%,#fff0a51c);
+  mix-blend-mode:screen;opacity:.42;
+}
+.cfx-verdant-particles{mix-blend-mode:screen;}
+.cfx-verdant-particles i{
+  position:absolute;display:block;border-radius:50%;
+  background:radial-gradient(circle at 32% 30%,#f4ffd8 0 16%,#a8ff8e 40%,#53d999 100%);
+  clip-path:polygon(50% 0,76% 24%,100% 46%,72% 72%,50% 100%,28% 72%,0 46%,24% 24%);
+  transform:translate(-50%,-50%);opacity:0;
+  filter:drop-shadow(0 0 2px #88f5a8aa) drop-shadow(0 0 4px #7affad55);
+}
+.cfx-verdant-particles i:nth-child(4n + 1){clip-path:circle(42% at 50% 50%);}
+.cfx-verdant-particles i.cfx-particle-shape-star{clip-path:polygon(50% 0,76% 24%,100% 46%,72% 72%,50% 100%,28% 72%,0 46%,24% 24%);}
+.cfx-verdant-particles i.cfx-particle-shape-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+.cfx-verdant-particles i.cfx-particle-shape-circle{clip-path:circle(45% at 50% 50%);}
+.cfx-verdant-particles i.cfx-particle-shape-cross{clip-path:polygon(38% 0,62% 0,62% 38%,100% 38%,100% 62%,62% 62%,62% 100%,38% 100%,38% 62%,0 62%,0 38%,38% 38%);}
+.cfx-verdant-sheen{mix-blend-mode:soft-light;overflow:hidden;}
+.cfx-verdant-sheen::before{
+  content:"";position:absolute;top:-18%;bottom:-18%;left:-65%;width:60%;
+  background:linear-gradient(108deg,transparent 0%,#83e89608 31%,#9cf3aa38 44%,#e2ffe560 50%,#80e4922b 58%,transparent 100%);
+  filter:blur(5px);opacity:.54;transform:skewX(-18deg);
+  animation:cfxVerdantFoil 7.2s ease-in-out infinite;
+}
+/* Fusion cards already have orbit overlays; keep the Uncommon sweep restrained when they stack. */
+.cfx[data-effects~="fusion-swirl"] .cfx-verdant-sheen { opacity:.3; }
+.cfx[data-effects~="fusion-swirl"] .cfx-verdant-sheen::before {
+  left:-52%;width:42%;
+  background:linear-gradient(108deg,transparent 0%,#83e89605 31%,#9cf3aa1c 44%,#e2ffe532 50%,#80e49216 58%,transparent 100%);
+  filter:blur(3px);opacity:.42;
+}
+.cfx-rare-sheen{
+  overflow:hidden;mix-blend-mode:screen;opacity:.58;
+  background:
+    linear-gradient(122deg,#4c9eff10 0%,#cce8ff25 24%,#4d9dff0c 43%,#b8ddff25 62%,#397fe510 100%),
+    repeating-linear-gradient(126deg,#d9edff17 0 1px,transparent 1px 5px),
+    repeating-linear-gradient(24deg,#82bfff09 0 1px,transparent 1px 9px);
+}
+.cfx-rare-sheen::before{
+  content:"";position:absolute;top:-20%;bottom:-20%;left:-58%;width:48%;
+  background:linear-gradient(108deg,transparent 0%,#5a9fff08 28%,#74b5ff55 42%,#eaf6ffb8 49%,#80bdff8c 54%,#4c91ff28 62%,transparent 100%);
+  filter:blur(2px);opacity:.8;transform:skewX(-18deg);
+  animation:cfxRareFoil 5.8s ease-in-out infinite;
+}
+.cfx-rare-sheen::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(133deg,transparent 8%,#66aaff09 29%,#e1f2ff35 46%,#7cb8ff18 57%,transparent 82%),
+    repeating-linear-gradient(135deg,#f0f8ff12 0 1px,transparent 1px 6px),
+    radial-gradient(ellipse at 20% 28%,#9bd0ff1b,transparent 35%),
+    radial-gradient(ellipse at 78% 72%,#73acff18,transparent 38%);
+  mix-blend-mode:soft-light;opacity:.42;
+  animation:cfxRareFoilFlash 5.8s ease-in-out infinite;
+}
+.cfx-rare-triangles{mix-blend-mode:screen;}
+.cfx-rare-triangle{
+  position:absolute;display:block;overflow:visible;
+  fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;
+  transform:translate(-50%,-50%) scale(.62) rotate(var(--triangle-angle,0deg));
+  opacity:0;
+  filter:drop-shadow(0 0 1px currentColor) drop-shadow(0 0 3px #579fff);
+  animation:cfxRareTriangleTwinkle 5.6s ease-in-out infinite;
+}
+.cfx-epic-hologram{
+  background:
+    repeating-linear-gradient(45deg,#ffffff18 0 1px,transparent 1px 14px),
+    repeating-linear-gradient(-45deg,#93ecff14 0 1px,transparent 1px 14px),
+    conic-gradient(from 22deg at 50% 50%,#f58cff18,#79dfff20,#ffeb8c16,#91ffc420,#b18aff1e,#f58cff18);
+  mix-blend-mode:soft-light;opacity:.3;
+}
+.cfx-epic-hologram::before{
+  content:"";
+  position:absolute;
+  inset:-28% -52%;
+  background:linear-gradient(
+    112deg,
+    transparent 18%,
+    #fa8bff12 30%,
+    #7cddff25 40%,
+    #ffe6811b 49%,
+    #82ffc827 58%,
+    #77d8ff28 68%,
+    #b383ff20 78%,
+    transparent 92%
+  );
+  filter:blur(16px);
+  mix-blend-mode:screen;
+  opacity:.52;
+  transform:translateX(-32%) skewX(-14deg);
+  animation:cfxEpicWipe 8.2s ease-in-out infinite;
+}
+.cfx-epic-confetti{mix-blend-mode:screen;opacity:.9;}
+.cfx-epic-confetti i{
+  position:absolute;display:block;border-radius:2px;
+  background:linear-gradient(135deg,#f1c7ff,#c56cff 56%,#8536d6);
+  transform:translate(-50%,-50%) rotate(var(--confetti-angle,0deg));
+  opacity:.36;
+  filter:drop-shadow(0 0 3px #d8a0ff) drop-shadow(0 0 6px #8b35d1);
+  animation:cfxEpicConfetti 3.4s ease-in-out infinite;
+}
+.cfx-epic-confetti i:nth-child(4n + 1){border-radius:50%;}
+.cfx-epic-confetti i:nth-child(4n + 2){clip-path:polygon(10% 0,100% 15%,80% 100%,0 82%);}
+.cfx-epic-confetti i:nth-child(6n + 1){background:linear-gradient(135deg,#f5d0fe,#c026d3 62%,#86198f);}
+.cfx-epic-confetti i:nth-child(6n + 2){background:linear-gradient(135deg,#ede9fe,#a78bfa 58%,#6d28d9);}
+.cfx-epic-confetti i:nth-child(6n + 3){background:linear-gradient(135deg,#f0abfc,#c026d3 58%,#701a75);}
+.cfx-epic-confetti i:nth-child(6n + 4){background:linear-gradient(135deg,#ddd6fe,#8b5cf6 55%,#4c1d95);}
+.cfx-epic-confetti i:nth-child(6n + 5){background:linear-gradient(135deg,#e9d5ff,#9333ea 56%,#581c87);}
+.cfx-epic-confetti i:nth-child(6n){background:linear-gradient(135deg,#f3e8ff,#7e22ce 60%,#3b0764);}
+.cfx-epic-confetti i.cfx-particle-shape-star{border-radius:0;clip-path:polygon(50% 0,62% 34%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 34%);}
+.cfx-epic-confetti i.cfx-particle-shape-diamond{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+.cfx-epic-confetti i.cfx-particle-shape-circle{border-radius:50%;clip-path:circle(48% at 50% 50%);}
+.cfx-epic-confetti i.cfx-particle-shape-cross{border-radius:0;clip-path:polygon(38% 0,62% 0,62% 38%,100% 38%,100% 62%,62% 62%,62% 100%,38% 100%,38% 62%,0 62%,0 38%,38% 38%);}
+.cfx-mythic-rainbow-sheen{
+  inset:0;
+  border-radius:inherit;
+  overflow:hidden;
+  background:
+    linear-gradient(118deg,#ff4ab870 0%,#f348a578 14%,#a54bff72 29%,#526dff70 43%,#3ab6ff78 57%,#3fe7d880 71%,#ab48ff84 86%,#ff4ab870 100%),
+    repeating-linear-gradient(132deg,#ffffff38 0 1px,transparent 1px 5px),
+    radial-gradient(ellipse at 22% 26%,#ff64d640,transparent 42%),
+    radial-gradient(ellipse at 78% 72%,#52e5ff48,transparent 45%);
+  background-size:260% 260%,100% 100%,180% 180%,180% 180%;
+  mix-blend-mode:soft-light;
+  opacity:.1;
+  filter:saturate(1.15);
+  animation:cfxMythicRainbowFlow 5.4s ease-in-out infinite;
+}
+.cfx-mythic-rainbow-sheen::before{
+  content:"";position:absolute;inset:-20%;
+  background:
+    linear-gradient(135deg,transparent 31%,#ff4f9b88 38%,#ffb347a6 43%,#fff16ca8 47%,#5be69ab0 51%,#45cbffb8 55%,#8b70ffb0 60%,#e45bdfa0 65%,transparent 72%),
+    repeating-linear-gradient(132deg,#e8c5ff26 0 1px,transparent 1px 6px);
+   mix-blend-mode:screen;filter:blur(1.5px) drop-shadow(0 0 6px #bd50ff);
+  transform:translate(-36%,-36%) skewX(-14deg);
+  animation:cfxMythicRainbowSweep 6.2s linear infinite;
+}
+.cfx-mythic-rainbow-sweep{
+  position:absolute;inset:-20%;
+  border-radius:inherit;pointer-events:none;
+  z-index:1;mix-blend-mode:screen;
+  filter:blur(2px) drop-shadow(0 0 7px #985cff);
+  transform:translate(-36%,-36%);
+  animation:cfxMythicVisibleSweep 7s linear infinite;
+}
+.cfx-mythic-rainbow-sweep-1{
+  background:linear-gradient(135deg,transparent 32%,#fa4e9c70 39%,#ffb94a88 44%,#fff06d88 48%,#61e59e90 52%,#56cbff98 56%,#8b74ff90 61%,#ea63d980 66%,transparent 73%);
+  opacity:.78;
+  animation-duration:6.8s;animation-delay:0s;
+}
+.cfx-mythic-rainbow-sweep-2{
+  background:linear-gradient(135deg,transparent 36%,#895dff72 43%,#548eff8a 47%,#45d4ffa0 51%,#63edc18c 56%,#d17bff78 63%,transparent 70%);
+  opacity:.72;
+  animation-duration:7.5s;animation-delay:-2.4s;
+  filter:blur(3px) drop-shadow(0 0 7px #5e8dff);
+}
+.cfx-mythic-rainbow-sweep-3{
+  background:linear-gradient(135deg,transparent 31%,#ff629b78 38%,#ffa34a88 44%,#f6e76e8e 48%,#62e5ad94 53%,#56b9ffa0 57%,#a46dff92 62%,#ed67d78a 67%,transparent 74%);
+  opacity:.72;
+  animation-duration:8s;animation-delay:-4.9s;
+  filter:blur(4px) drop-shadow(0 0 8px #ba65ff);
+}
+.cfx-no-mythic-sweep .cfx-mythic-rainbow-sheen::before{animation:none;opacity:0;}
+.cfx-no-mythic-sweep .cfx-mythic-rainbow-sweep{display:none!important;}
+.specimen.specimen-no-mythic-sweep.rarity-mythical > .card-copy::before{display:none!important;}
+.specimen.specimen-no-mythic-sweep.rarity-mythical > .card-copy::after{animation:none!important;}
+.cfx-mythic-rainbow-sheen::after{
+  content:"";position:absolute;inset:-8%;
+  background:
+    radial-gradient(ellipse at 18% 22%,#ff68ed70,transparent 38%),
+    radial-gradient(ellipse at 82% 30%,#875cff50,transparent 36%),
+    radial-gradient(ellipse at 72% 78%,#50e5ff70,transparent 42%),
+    radial-gradient(ellipse at 20% 76%,#8e63ff70,transparent 40%);
+  mix-blend-mode:screen;filter:blur(7px);
+  opacity:.2;
+  animation:cfxMythicRainbowGlow 4.6s ease-in-out infinite;
+}
+.cfx-mythic-sparkles{
+  mix-blend-mode:screen;
+}
+.cfx-mythic-sparkles i{
+  position:absolute;display:block;border-radius:50%;
+  background:currentColor;
+  clip-path:polygon(50% 0,59% 39%,100% 50%,59% 61%,50% 100%,41% 61%,0 50%,41% 39%);
+  transform:translate(-50%,-50%) scale(.62);opacity:.52;
+  filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor);
+}
+.cfx-mythic-sparkles i:nth-child(8n + 1){color:#ff5f83;}
+.cfx-mythic-sparkles i:nth-child(8n + 2){color:#ff78a8;}
+.cfx-mythic-sparkles i:nth-child(8n + 3){color:#a9ef70;}
+.cfx-mythic-sparkles i:nth-child(8n + 4){color:#73f79d;}
+.cfx-mythic-sparkles i:nth-child(8n + 5){color:#48e7e4;}
+.cfx-mythic-sparkles i:nth-child(8n + 6){color:#559cff;}
+.cfx-mythic-sparkles i:nth-child(8n + 7){color:#ad72ff;}
+.cfx-mythic-sparkles i:nth-child(8n + 8){color:#ff69d4;}
+.cfx-mythic-sparkles i.cfx-particle-shape-star{clip-path:polygon(50% 0,59% 39%,100% 50%,59% 61%,50% 100%,41% 61%,0 50%,41% 39%);}
+.cfx-mythic-sparkles i.cfx-particle-shape-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+.cfx-mythic-sparkles i.cfx-particle-shape-circle{clip-path:circle(43% at 50% 50%);}
+.cfx-mythic-sparkles i.cfx-particle-shape-cross{clip-path:polygon(38% 0,62% 0,62% 38%,100% 38%,100% 62%,62% 62%,62% 100%,38% 100%,38% 62%,0 62%,0 38%,38% 38%);}
+.cfx-legendary-sparkles{mix-blend-mode:screen;}
+.cfx-legendary-sparkles i{
+  position:absolute;display:block;border-radius:50%;
+  background:radial-gradient(circle,#fff8d9 0 18%,#ffd45f 38%,#ffc13d 72%,#ffb52a);
+  clip-path:polygon(50% 0,59% 39%,100% 50%,59% 61%,50% 100%,41% 61%,0 50%,41% 39%);
+  transform:translate(-50%,-50%) scale(.5);opacity:.18;
+  filter:drop-shadow(0 0 1px #fff2cb) drop-shadow(0 0 3px #ffc33f);
+}
+.cfx-legendary-sparkles i.cfx-particle-shape-star{clip-path:polygon(50% 0,59% 39%,100% 50%,59% 61%,50% 100%,41% 61%,0 50%,41% 39%);}
+.cfx-legendary-sparkles i.cfx-particle-shape-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+.cfx-legendary-sparkles i.cfx-particle-shape-circle{clip-path:circle(43% at 50% 50%);}
+.cfx-legendary-sparkles i.cfx-particle-shape-cross{clip-path:polygon(38% 0,62% 0,62% 38%,100% 38%,100% 62%,62% 62%,62% 100%,38% 100%,38% 62%,0 62%,0 38%,38% 38%);}
+.cfx-legendary-sparkles i.cfx-legendary-sunburst{
+  background:radial-gradient(circle,#fffde2 0 12%,#ffe45b 34%,#ffc72e 70%,#f5a900);
+  clip-path:polygon(50% 0,56% 36%,75% 12%,63% 40%,100% 50%,63% 60%,75% 88%,56% 64%,50% 100%,44% 64%,25% 88%,37% 60%,0 50%,37% 40%,25% 12%,44% 36%);
+  transform:translate(-50%,-50%) scale(.2) rotate(var(--sunburst-rotation,0deg));
+  opacity:.05;
+  filter:drop-shadow(0 0 1px #fff4ac) drop-shadow(0 0 2px #ffc928);
+  animation:cfxLegendarySunburst 2.2s ease-in-out infinite;
+}
+.cfx-sparkle{
+  background:
+    radial-gradient(circle,#fffef0 0 1px,transparent 1.8px) 0 0/37px 41px,
+    radial-gradient(circle,#ffe9a8 0 1.2px,transparent 2.2px) 11px 17px/53px 47px,
+    conic-gradient(from 45deg at 50% 50%,transparent 0 22%,#fff8 24%,transparent 26% 47%,#fff8 49%,transparent 51% 72%,#fff8 74%,transparent 76% 97%,#fff8 99%) 23px 29px/61px 59px;
+  mix-blend-mode:screen;opacity:.36;
+}
+.cfx-variant-particles { position:absolute;inset:0;overflow:hidden;pointer-events:none; }
+.cfx-variant-v {
+  position:absolute;display:block;
+  color:var(--cfx-variant-v-color,#a8744d);-webkit-text-fill-color:currentColor;
+  font:900 10px/1 var(--app-font-mono);
+  text-shadow:0 0 1px #17120f,0 0 3px #fff,0 0 5px currentColor;
+  filter:drop-shadow(0 0 2px #111b) drop-shadow(0 0 3px currentColor);
+  transform:translate(-50%,-50%) scale(.45) rotate(var(--variant-angle,0deg));
+  opacity:.64;
+  animation:cfxVariantV 3.2s ease-in-out infinite;
+}
+.cfx[data-effects~="variant"][data-rarity="common"] .cfx-variant-v { --cfx-variant-v-color:#a8744d; }
+.cfx[data-effects~="variant"][data-rarity="uncommon"] .cfx-variant-v { --cfx-variant-v-color:#61b875; }
+.cfx[data-effects~="variant"][data-rarity="rare"] .cfx-variant-v { --cfx-variant-v-color:#5d9fe6; }
+.cfx[data-effects~="variant"][data-rarity="epic"] .cfx-variant-v { --cfx-variant-v-color:#a56bd4; }
+.cfx[data-effects~="variant"][data-rarity="legendary"] .cfx-variant-v { --cfx-variant-v-color:#d4a52e; }
+.cfx[data-effects~="variant"]:is([data-rarity="mythical"],[data-rarity="one_of_one"]) .cfx-variant-v {
+  color:transparent;-webkit-text-fill-color:transparent;
+  background:linear-gradient(118deg,#ff5c9b 0%,#ffca4b 24%,#8cdd75 45%,#4fd5e6 65%,#9d70ed 83%,#ff5c9b 100%);
+  background-size:180% 180%;background-position:center;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 2px #b66be9);
+}
+@property --cfx-variant-footer-hue{
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:190deg;
+}
+
+/* Map each variant identity to a stable starting point in the 8-color foil cycle. */
+:is(.creature-card,.specimen,.bt-card,.care-art,.creature-art):has(> .cfx[data-variant-phase="0"]){--cfx-variant-delay:0s;}
+:is(.creature-card,.specimen,.bt-card,.care-art,.creature-art):has(> .cfx[data-variant-phase="1"]){--cfx-variant-delay:-1.2s;}
+:is(.creature-card,.specimen,.bt-card,.care-art,.creature-art):has(> .cfx[data-variant-phase="2"]){--cfx-variant-delay:-2.4s;}
+:is(.creature-card,.specimen,.bt-card,.care-art,.creature-art):has(> .cfx[data-variant-phase="3"]){--cfx-variant-delay:-3.6s;}
+:is(.creature-card,.specimen,.bt-card,.care-art,.creature-art):has(> .cfx[data-variant-phase="4"]){--cfx-variant-delay:-4.8s;}
+:is(.creature-card,.specimen,.bt-card,.care-art,.creature-art):has(> .cfx[data-variant-phase="5"]){--cfx-variant-delay:-6s;}
+:is(.creature-card,.specimen,.bt-card,.care-art,.creature-art):has(> .cfx[data-variant-phase="6"]){--cfx-variant-delay:-7.2s;}
+:is(.creature-card,.specimen,.bt-card,.care-art,.creature-art):has(> .cfx[data-variant-phase="7"]){--cfx-variant-delay:-8.4s;}
+
+/* Keep the animated edge on the card while preserving any personally equipped border. */
+:is(.creature-card,.specimen,.bt-card):has(> .cfx[data-effects~="variant"]):not(.cos-border):not(.rarity-border-hidden) {
+  border-width:0!important;
+  border-color:transparent!important;
+}
+.cfx-variant-frame {
+  position:absolute;inset:0;z-index:8;box-sizing:border-box;border:3px solid #43d8ff;
+  border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffffa8,inset 0 0 13px #43d8ff9c;
+  pointer-events:none;animation:cfxVariantFrame 9.6s steps(1,end) infinite;
+  animation-delay:var(--cfx-variant-delay,0s);
+}
+.cos-border > .cfx[data-effects~="variant"] > .cfx-variant-frame { inset:var(--cos-w,4px);border-width:2px; }
+:is(.care-art,.creature-art) > .cfx[data-effects~="variant"] > .cfx-variant-frame {
+  border-width:1px;box-shadow:inset 0 0 0 1px #ffffff88,inset 0 0 9px #43d8ff88;
+}
+
+/* Card-art thumbnails stay natural; the foil itself belongs on the card's colored info panel. */
+.specimen:has(> .cfx[data-effects~="variant"]) > .card-copy,
+.creature-card:has(> .cfx[data-effects~="variant"]) > .card-copy{
+  position:relative;isolation:isolate;overflow:hidden;
+}
+.specimen:has(> .cfx[data-effects~="variant"]) > .card-copy::before,
+.creature-card:has(> .cfx[data-effects~="variant"]) > .card-copy::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(108deg,transparent 30%,#ffffff08 39%,#ffffffb8 48%,#d9ffffa6 51%,#ffffff68 55%,transparent 66%),
+    repeating-linear-gradient(132deg,#ffffff30 0 1px,transparent 1px 7px),
+    radial-gradient(ellipse at 18% 24%,#ffffff78 0,#ffffff00 42%),
+    linear-gradient(118deg,hsl(var(--cfx-variant-footer-hue) 100% 68% / .38) 0%,hsl(calc(var(--cfx-variant-footer-hue) + 48deg) 100% 68% / .32) 48%,hsl(calc(var(--cfx-variant-footer-hue) + 118deg) 100% 72% / .26) 100%);
+  background-size:220% 100%,100% 100%,180% 180%,100% 100%;
+  background-position:-130% 0,0 0,18% 24%,0 0;
+  mix-blend-mode:soft-light;opacity:.56;
+  animation:cfxVariantFooterColor 9.6s steps(1,end) infinite,cfxVariantFooterGlint 6.2s ease-in-out infinite;
+  animation-delay:var(--cfx-variant-delay,0s),-1.1s;
+}
+.specimen:has(> .cfx[data-effects~="variant"]) > .card-copy > *,
+.creature-card:has(> .cfx[data-effects~="variant"]) > .card-copy > *{position:relative;z-index:1;}
+.cfx-fusion-swirl{mix-blend-mode:screen;opacity:.58;}
+.cfx-fusion-orbit{
+  position:absolute;left:50%;top:50%;width:84%;height:52%;display:block;
+  border:1px solid transparent;border-top-color:#73e8ffb5;border-right-color:#bf79ff9a;
+  border-bottom-color:#62eab66e;border-left-color:#ff9b635e;border-radius:50%;
+  box-shadow:0 0 7px #68dfff36,inset 0 0 6px #8b75ff28;
+  transform:translate(-50%,-50%);opacity:.68;
+}
+.cfx-fusion-orbit.orbit-2{width:94%;height:38%;border-top-color:#ffe267a6;border-right-color:#ff65c49c;border-bottom-color:#6de1ff70;border-left-color:#8cffb26e;}
+.cfx-fusion-orbit.orbit-3{width:70%;height:66%;border-top-color:#79a6ff9c;border-right-color:#8affd37a;border-bottom-color:#ff79d78c;border-left-color:#ffbd5b63;}
+.cfx-fusion-orbit::after{
+  content:"";position:absolute;left:50%;top:-3px;width:5px;height:5px;border-radius:50%;
+  background:#c9fbff;box-shadow:0 0 5px 2px #78dfffaa;transform:translateX(-50%);
+}
+.cfx-fusion-particles{
+  inset:0 0 34%;overflow:hidden;mix-blend-mode:screen;opacity:.62;
+}
+.cfx-golden{
+  inset:0;border-radius:inherit;mix-blend-mode:color;opacity:.42;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 49%,transparent 55%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 49%,transparent 55%);
+  background:linear-gradient(132deg,#c58a27d9 0%,#ffdf78e6 18%,#ae731cde 38%,#ffe8a0e8 56%,#b27b20e3 75%,#ffdf78dc 100%);
+}
+.cfx-golden::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(106deg,transparent 38%,#fff4b566 47%,#fffde888 50%,#e7b84480 53%,transparent 62%);
+  mix-blend-mode:screen;transform:translateX(-16%);animation:golden-card-sheen 5.8s ease-in-out infinite;
+}
+.specimen.is-golden .creature-art > .cfx-artwork-finish .cfx-golden::before,
+.specimen.is-monochrome .creature-art > .cfx-artwork-finish .cfx-monochrome::before {
+  animation:none;
+  transform:none;
+  opacity:.24;
+}
+.cfx-golden::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 14% 16%,#fffbd6 0 1px,transparent 2px),
+    radial-gradient(circle at 80% 28%,#fff2a8 0 1.2px,transparent 2.4px),
+    radial-gradient(circle at 55% 82%,#fff9d1 0 1px,transparent 2px);
+  filter:drop-shadow(0 0 2px #ffdc6b);mix-blend-mode:screen;
+  animation:golden-glints 2.8s ease-in-out infinite alternate;
+}
+.cfx-golden .cfx-golden-pop-sparkle{
+  position:absolute;display:block;border-radius:50%;
+  background:radial-gradient(circle,#fffbe2 0 16%,#ffe17a 42%,#d39a2a 100%);
+  clip-path:polygon(50% 0,61% 37%,100% 50%,61% 63%,50% 100%,39% 63%,0 50%,39% 37%);
+  transform:translate(-50%,-50%) scale(.2);opacity:0;mix-blend-mode:screen;
+  filter:drop-shadow(0 0 1px #fff7cb) drop-shadow(0 0 3px #e8b640);
+  animation:golden-sparkle-pop .9s ease-out infinite;
+}
+@keyframes golden-sparkle-pop{
+  0%,100%{opacity:0;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.18) rotate(0deg);}
+  10%{opacity:.92;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(1.08) rotate(24deg);}
+  22%{opacity:.45;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.66) rotate(48deg);}
+  30%{opacity:0;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.28) rotate(60deg);}
+}
+.cfx-monochrome{
+  inset:0;border-radius:inherit;mix-blend-mode:screen;opacity:.46;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 49%,transparent 56%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 49%,transparent 56%);
+  background:linear-gradient(132deg,#d9dce2c9 0%,#fffefbdc 18%,#757b85c9 38%,#f7f9ffdf 56%,#8e949dc9 75%,#f5f6f9d8 100%);
+}
+/* Artwork-scoped finish layers fill every pixel, regardless of footer height or art aspect ratio. */
+.creature-art > .cfx-artwork-finish > :is(.cfx-golden,.cfx-monochrome) {
+  inset:0;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+.cfx-monochrome::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(106deg,transparent 38%,#ffffffa8 47%,#fff 50%,#b9c0cad9 53%,transparent 62%);
+  mix-blend-mode:screen;transform:translateX(-14%);animation:monochrome-card-sheen 6.2s ease-in-out infinite;
+}
+.cfx-monochrome::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 16% 19%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 78% 34%,#fff 0 1.2px,transparent 2.4px),
+    radial-gradient(circle at 56% 79%,#f7f9ff 0 1px,transparent 2px);
+  filter:drop-shadow(0 0 4px #dce3ef);mix-blend-mode:screen;
+  animation:monochrome-glints 3.1s ease-in-out infinite alternate;
+}
+@keyframes golden-card-sheen { 0%,100%{transform:translateX(-16%);opacity:.34;} 50%{transform:translateX(16%);opacity:.78;} }
+@keyframes golden-glints { from{opacity:.25;} to{opacity:.62;} }
+@keyframes monochrome-card-sheen { 0%,100%{transform:translateX(-14%);opacity:.3;} 50%{transform:translateX(14%);opacity:.84;} }
+@keyframes monochrome-glints { from{opacity:.25;} to{opacity:.82;} }
+:is(.specimen-finish-foil) {
+  position:absolute;inset:0;z-index:6;overflow:hidden;border-radius:inherit;
+  pointer-events:none;mix-blend-mode:screen;
+}
+.specimen-finish-foil i {
+  position:absolute;inset:-12% -45%;display:block;
+  background:linear-gradient(108deg,transparent 38%,#fff4 46%,#ffffffbf 50%,#cbd1dc88 53%,transparent 62%);
+  opacity:.58;transform:translateX(-38%) skewX(-12deg);
+  animation:specimen-finish-foil-sweep 6.2s ease-in-out infinite;
+}
+.specimen-finish-foil i:nth-child(2) {
+  background:linear-gradient(108deg,transparent 40%,#ffffff24 47%,#f4f7ffde 50%,#aeb7c588 53%,transparent 61%);
+  opacity:.42;animation-duration:8.1s;animation-delay:-4.05s;
+}
+.specimen-finish-foil.is-golden i {
+  background:linear-gradient(108deg,transparent 38%,#fff4b566 46%,#fffde8e0 50%,#e7b844bb 53%,transparent 62%);
+}
+.specimen-finish-foil.is-golden i:nth-child(2) {
+  background:linear-gradient(108deg,transparent 40%,#fff8d566 47%,#fff 50%,#d69c2bbb 53%,transparent 61%);
+}
+@keyframes specimen-finish-foil-sweep { 0%,100%{transform:translateX(-38%) skewX(-12deg);} 50%{transform:translateX(38%) skewX(-12deg);} }
+html[data-motion-effects="reduced"] .specimen-finish-foil i { animation:none;opacity:.2;transform:none; }
+:is(.creature-card,.specimen,.bt-card,.care-art):has(> .cfx[data-effects~="golden"]) {
+  border:3px solid #d5a62f!important;
+  box-shadow:0 0 0 1px #775411,inset 0 0 0 1px #fff5d2,0 0 15px #e0aa3c99;
+}
+:is(.creature-card,.specimen,.de-card,.de-viewer-card,.bt-card).is-golden {
+  border:3px solid #d5a62f!important;
+  box-shadow:0 0 0 1px #775411,0 0 15px #e0aa3c99!important;
+}
+:is(.creature-card,.specimen):has(> .cfx[data-effects~="golden"]) > .card-copy {
+  background:linear-gradient(116deg,#fff4bb 0%,#e7bf59 15%,#ffe8a0 25%,#c58e27 42%,#fbe49a 56%,#d9aa43 76%,#fff2b2 100%);
+  color:#382406;
+}
+:is(.creature-card,.specimen,.bt-card,.care-art):has(> .cfx[data-effects~="monochrome"]) {
+  border:3px solid #050607!important;
+  box-shadow:0 0 0 1px #34383e,0 0 15px #0009;
+}
+:is(.creature-card,.specimen,.de-card,.de-viewer-card,.bt-card).is-monochrome {
+  border:3px solid #050607!important;
+  box-shadow:0 0 0 1px #34383e,0 0 14px #0009!important;
+}
+:is(.creature-card,.specimen,.bt-card,.care-art):has(> .cfx[data-effects~="monochrome"]) img {
+  filter:grayscale(1) contrast(1.08);
+}
+:is(.creature-card,.specimen):has(> .cfx[data-effects~="monochrome"]) > .card-copy {
+  background:linear-gradient(140deg,#15171a 0%,#050607 46%,#111317 100%);
+  color:#f1f2f4;
+}
+:is(.creature-card,.specimen):has(> .cfx[data-effects~="monochrome"]) .card-name {
+  color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important;
+  text-shadow:0 1px 3px #000;
+}
+/* Monochrome finish uses a black frame, footer and badges across card surfaces. */
+:is(.de-card,.de-viewer-card,.bt-card).is-monochrome {
+  border:3px solid #050607!important;
+  background:#08090b!important;
+  color:#f1f2f4!important;
+  box-shadow:0 0 0 1px #34383e,0 0 14px #0009!important;
+}
+:is(.de-card,.de-viewer-card).is-monochrome :is(.de-info,.de-viewer-info) {
+  background:linear-gradient(140deg,#15171a 0%,#050607 46%,#111317 100%)!important;
+  color:#f1f2f4!important;
+}
+:is(.de-card,.de-viewer-card).is-monochrome :is(.de-name,.de-viewer-name,.de-meta,.de-copies,.de-cat,.de-pw) {
+  color:#e1e3e7!important;
+}
+:is(.bt-card,.de-card,.de-viewer-card).is-monochrome :is(.bt-el,.de-flag,.bt-card-rar,.bt-card-pow,.de-pw) {
+  border:1px solid #737982!important;
+  border-radius:999px!important;
+  background:linear-gradient(145deg,#17191d 0%,#030405 55%,#202329 100%)!important;
+  color:#f5f6f8!important;
+  -webkit-text-fill-color:#f5f6f8!important;
+  box-shadow:inset 0 1px #ffffff24,0 1px 3px #0009;
+}
+:is(.bt-card,.de-card,.de-viewer-card).is-monochrome :is(.bt-card-name,.bt-card-foot,.bt-card-foot b,.de-name,.de-viewer-name) {
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+html[data-motion-effects="reduced"] .cfx-golden { animation:none;opacity:.34; }
+html[data-motion-effects="reduced"] .cfx-golden::before,
+html[data-motion-effects="reduced"] .cfx-golden::after { animation:none;opacity:.42; }
+html[data-motion-effects="reduced"] .cfx-monochrome,
+html[data-motion-effects="reduced"] .cfx-monochrome::before,
+html[data-motion-effects="reduced"] .cfx-monochrome::after { animation:none!important;opacity:.42; }
+.cfx-fusion-particle{
+  position:absolute;display:block;width:3px;height:3px;border-radius:50%;
+  background:hsl(var(--fusion-hue) 100% 76%);box-shadow:0 0 5px 1px hsl(var(--fusion-hue) 100% 67% / .76);
+  transform:translate(-50%,-50%);opacity:.78;
+}
+.cfx-fusion-particle.cfx-particle-shape-star{clip-path:polygon(50% 0,62% 34%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 34%);}
+.cfx-fusion-particle.cfx-particle-shape-diamond{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);}
+.cfx-fusion-particle.cfx-particle-shape-circle{clip-path:circle(48% at 50% 50%);}
+.cfx-fusion-particle.cfx-particle-shape-cross{clip-path:polygon(38% 0,62% 0,62% 38%,100% 38%,100% 62%,62% 62%,62% 100%,38% 100%,38% 62%,0 62%,0 38%,38% 38%);}
+html:not([data-motion-effects="reduced"]) .cfx-hologram{animation:cfxHologram 6.6s ease-in-out infinite;}
+html:not([data-motion-effects="reduced"]) .cfx-verdant-particles i{animation:cfxVerdantFall 4s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cfx-epic-hologram{animation:cfxEpicHologram 8.2s ease-in-out infinite;}
+html:not([data-motion-effects="reduced"]) .cfx-mythic-sparkles i{animation:cfxMythicStar 2.8s ease-in-out infinite;}
+html:not([data-motion-effects="reduced"]) .cfx-legendary-sparkles i{animation:cfxLegendaryStar 3.4s ease-in-out infinite;}
+html:not([data-motion-effects="reduced"]) .cfx-sparkle{animation:cfxTwinkle 2.8s ease-in-out infinite;}
+html:not([data-motion-effects="reduced"]) .cfx-fusion-orbit.orbit-1{animation:cfxFusionOrbit1 9s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cfx-fusion-orbit.orbit-2{animation:cfxFusionOrbit2 7.4s linear infinite reverse;}
+html:not([data-motion-effects="reduced"]) .cfx-fusion-orbit.orbit-3{animation:cfxFusionOrbit3 11s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cfx-fusion-particle{animation:cfxFusionParticle 3.6s ease-in-out infinite;}
+@keyframes cfxHologram{0%{background-position:-150% 0,0 0,0 0;opacity:.28}50%{opacity:.58}100%{background-position:150% 0,0 0,0 0;opacity:.32}}
+@keyframes cfxVerdantFall{0%{transform:translate(-50%,-50%) translateY(-10px) rotate(-24deg);opacity:0}16%{opacity:.84}72%{opacity:.66}100%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),calc(52px + var(--cfx-particle-drift-y,0px))) rotate(150deg);opacity:0}}
+@keyframes cfxVerdantFoil{0%,100%{transform:translateX(0) skewX(-18deg);opacity:.24}50%{transform:translateX(270%) skewX(-18deg);opacity:.54}}
+@keyframes cfxEpicHologram{0%,100%{filter:saturate(1);opacity:.22}50%{filter:saturate(1.08);opacity:.32}}
+@keyframes cfxEpicWipe{0%,100%{transform:translateX(-32%) skewX(-14deg);opacity:.32}50%{transform:translateX(32%) skewX(-14deg);opacity:.58}}
+@keyframes cfxEpicConfetti{
+  0%,100%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),calc(var(--cfx-particle-drift-y,0px) - 2px)) rotate(var(--confetti-angle,0deg)) scale(.62);opacity:.3}
+  35%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),calc(var(--cfx-particle-drift-y,0px) + 2px)) rotate(calc(var(--confetti-angle,0deg) + 38deg)) scale(1);opacity:1}
+  68%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),calc(var(--cfx-particle-drift-y,0px) + 5px)) rotate(calc(var(--confetti-angle,0deg) - 28deg)) scale(.78);opacity:.66}
+}
+@keyframes cfxMythicRainbowFlow{
+  0%,100%{background-position:0% 50%,0 0,0% 40%,100% 60%;opacity:.08}
+  50%{background-position:100% 50%,18px -8px,100% 70%,0% 30%;opacity:.12}
+}
+@keyframes cfxMythicRainbowSweep{
+  0%{transform:translate(-36%,-36%) skewX(-14deg);opacity:.62}
+  52%{opacity:1}
+  100%{transform:translate(36%,36%) skewX(-14deg);opacity:.62}
+}
+@keyframes cfxMythicVisibleSweep{
+  0%{transform:translate(-36%,-36%);opacity:.18}
+  50%{transform:translate(0,0);opacity:.27}
+  100%{transform:translate(36%,36%);opacity:.18}
+}
+@keyframes cfxMythicRainbowGlow{
+  0%,100%{opacity:.12;transform:scale(.96)}
+  50%{opacity:.28;transform:scale(1.05)}
+}
+@keyframes cfxRareFoil{
+  0%,100%{transform:translateX(0) skewX(-18deg);opacity:0}
+  12%{opacity:.8}
+  55%{transform:translateX(285%) skewX(-18deg);opacity:.72}
+  70%{opacity:0}
+}
+@keyframes cfxRareFoilFlash{
+  0%,100%{opacity:.25}
+  42%{opacity:.56}
+  68%{opacity:.32}
+}
+@keyframes cfxRareDroplet{
+  0%,100%{transform:translate(-50%,-50%) scale(.44);opacity:.2}
+  28%{transform:translate(-50%,-50%) scale(.72);opacity:.72}
+  56%{transform:translate(-50%,-50%) scale(1.2);opacity:.86}
+  82%{transform:translate(-50%,-50%) scale(.7);opacity:.52}
+}
+@keyframes cfxMythicStar{0%,100%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.4) rotate(0deg);opacity:.24}44%,56%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(1.25) rotate(45deg);opacity:1}}
+@keyframes cfxLegendaryStar{0%,100%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.4) rotate(0deg);opacity:.16}46%,54%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(1.05) rotate(45deg);opacity:.96}}
+@keyframes cfxVariantV{
+  0%,100%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.48) rotate(var(--variant-angle,0deg));opacity:.12}
+  42%,58%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(1.12) rotate(calc(var(--variant-angle,0deg) + 10deg));opacity:.92}
+}
+@keyframes cfxLegendarySunburst{
+  0%,100%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.2) rotate(var(--sunburst-rotation,0deg));opacity:.04}
+  36%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.92) rotate(calc(var(--sunburst-rotation,0deg) + 18deg));opacity:.82}
+  57%{transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.42) rotate(calc(var(--sunburst-rotation,0deg) + 28deg));opacity:.12}
+}
+@keyframes cfxTwinkle{0%,100%{opacity:.16}50%{opacity:.44}}
+@keyframes cfxVariantFooterColor{
+  0%,100%{--cfx-variant-footer-hue:190deg}
+  12.5%{--cfx-variant-footer-hue:235deg}
+  25%{--cfx-variant-footer-hue:280deg}
+  37.5%{--cfx-variant-footer-hue:325deg}
+  50%{--cfx-variant-footer-hue:10deg}
+  62.5%{--cfx-variant-footer-hue:55deg}
+  75%{--cfx-variant-footer-hue:100deg}
+  87.5%{--cfx-variant-footer-hue:145deg}
+}
+@keyframes cfxVariantFooterGlint{
+  0%,100%{background-position:-130% 0,0 0,18% 24%,0 0;opacity:.38}
+  50%{background-position:130% 0,0 0,18% 24%,0 0;opacity:.62}
+}
+@keyframes cfxVariantFrame{
+  0%,100%{border-color:#43d8ff;box-shadow:inset 0 0 0 1px #ffffffa8,inset 0 0 13px #43d8ff9c,0 0 10px #43d8ff9c}
+  12.5%{border-color:#4b8dff;box-shadow:inset 0 0 0 1px #ffffffa8,inset 0 0 13px #4b8dff9c,0 0 10px #4b8dff9c}
+  25%{border-color:#795aff;box-shadow:inset 0 0 0 1px #ffffffa8,inset 0 0 13px #795aff9c,0 0 10px #795aff9c}
+  37.5%{border-color:#bd50ff;box-shadow:inset 0 0 0 1px #ffffffa8,inset 0 0 13px #bd50ff9c,0 0 10px #bd50ff9c}
+  50%{border-color:#f15bd1;box-shadow:inset 0 0 0 1px #ffffffa8,inset 0 0 13px #f15bd19c,0 0 10px #f15bd19c}
+  62.5%{border-color:#ff776d;box-shadow:inset 0 0 0 1px #ffffffa8,inset 0 0 13px #ff776d9c,0 0 10px #ff776d9c}
+  75%{border-color:#f2c94c;box-shadow:inset 0 0 0 1px #ffffffa8,inset 0 0 13px #f2c94c9c,0 0 10px #f2c94c9c}
+  87.5%{border-color:#66d878;box-shadow:inset 0 0 0 1px #ffffffa8,inset 0 0 13px #66d8789c,0 0 10px #66d8789c}
+}
+@keyframes cfxFusionOrbit1{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes cfxFusionOrbit2{to{transform:translate(-50%,-50%) rotate(360deg) scale(.92)}}
+@keyframes cfxFusionOrbit3{to{transform:translate(-50%,-50%) rotate(360deg) scaleX(.86)}}
+@keyframes cfxFusionParticle{0%,100%{opacity:.18;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.7)}45%{opacity:.92;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(1.4)}}
+@keyframes cfxRareTriangleTwinkle{
+  0%,100%{opacity:.06;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.55) rotate(var(--triangle-angle,0deg))}
+  23%{opacity:.72;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(1) rotate(calc(var(--triangle-angle,0deg) + 8deg))}
+  48%{opacity:.12;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.68) rotate(calc(var(--triangle-angle,0deg) - 5deg))}
+  72%{opacity:.64;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.92) rotate(calc(var(--triangle-angle,0deg) + 3deg))}
+  87%{opacity:.2;transform:translate(-50%,-50%) translate(var(--cfx-particle-drift-x,0px),var(--cfx-particle-drift-y,0px)) scale(.72) rotate(var(--triangle-angle,0deg))}
+}
+html[data-motion-effects="reduced"] .cfx-layer,html[data-motion-effects="reduced"] .cfx-layer::before,html[data-motion-effects="reduced"] .cfx-layer::after{animation:none!important;}
+html[data-motion-effects="reduced"] .cfx-verdant-particles i{animation:none;opacity:.38;transform:translate(-50%,-50%);}
+html[data-motion-effects="reduced"] .cfx-verdant-sheen::before{animation:none;left:22%;opacity:.22;transform:skewX(-18deg);}
+html[data-motion-effects="reduced"] .cfx-rare-sheen::before{animation:none;left:22%;opacity:.48;transform:skewX(-18deg);}
+html[data-motion-effects="reduced"] .cfx-rare-sheen::after{animation:none;opacity:.38;}
+html[data-motion-effects="reduced"] .cfx-rare-triangle{animation:none;opacity:.3;transform:translate(-50%,-50%) scale(.8) rotate(var(--triangle-angle,0deg));}
+html[data-motion-effects="reduced"] .cfx-epic-confetti i{animation:none;opacity:.72;transform:translate(-50%,-50%) rotate(var(--confetti-angle,0deg));}
+html[data-motion-effects="reduced"] .cfx-mythic-rainbow-sheen{animation:none;filter:saturate(1.15);opacity:.1;}
+html[data-motion-effects="reduced"] .cfx-mythic-rainbow-sheen::before{animation:none;filter:none;opacity:.3;transform:none;}
+html[data-motion-effects="reduced"] .cfx-mythic-rainbow-sweep{animation:none;filter:none;opacity:.16;transform:none;}
+html[data-motion-effects="reduced"] .cfx-mythic-rainbow-sheen::after{animation:none;filter:none;opacity:.18;}
+html[data-motion-effects="reduced"] .cfx-mythic-sparkles i{animation:none;opacity:.72;transform:translate(-50%,-50%) scale(.78);}
+html[data-motion-effects="reduced"] .cfx-legendary-sparkles i{animation:none;opacity:.58;transform:translate(-50%,-50%) scale(.9);}
+html[data-motion-effects="reduced"] .cfx-legendary-sparkles i.cfx-legendary-sunburst{animation:none;opacity:.28;transform:translate(-50%,-50%) scale(.7) rotate(var(--sunburst-rotation,0deg));}
+html[data-motion-effects="reduced"] .cfx-variant-v{animation:none;opacity:.58;transform:translate(-50%,-50%) scale(.82) rotate(var(--variant-angle,0deg));}
+html[data-motion-effects="reduced"] .cfx-fusion-orbit{animation:none;opacity:.45;}
+html[data-motion-effects="reduced"] .cfx-fusion-particle{animation:none;opacity:.48;}
+html[data-motion-effects="reduced"] .cfx-epic-hologram{filter:none;opacity:.28;}
+html[data-motion-effects="reduced"] .cfx-epic-hologram::before{animation:none;filter:blur(16px);opacity:.34;transform:none;}
+html[data-motion-effects="reduced"] .cfx-variant-frame,
+html[data-motion-effects="reduced"] .specimen:has(> .cfx[data-effects~="variant"]) > .card-copy::before,
+html[data-motion-effects="reduced"] .creature-card:has(> .cfx[data-effects~="variant"]) > .card-copy::before{animation:none!important;filter:none!important;}
+
+/* Keep dense card pages responsive by pausing offscreen rarity and cosmetic animations. */
+.specimen[data-card-effects-visible="false"],
+.specimen[data-card-effects-visible="false"] *,
+.specimen[data-card-effects-visible="false"]::before,
+.specimen[data-card-effects-visible="false"]::after,
+.specimen[data-card-effects-visible="false"] *::before,
+.specimen[data-card-effects-visible="false"] *::after {
+  animation-play-state:paused!important;
+}
+
+/* Collection and Bestiary keep their finish colors but avoid expensive animated detail. */
+.specimen.specimen-effect-grid { animation:none!important; }
+.cfx-grid .cfx-layer,
+.cfx-grid .cfx-layer::before,
+.cfx-grid .cfx-layer::after { animation:none!important; }
+.cfx-grid .cfx-fusion-swirl {
+  background:conic-gradient(from 35deg,#73e8ff24,#bf79ff28,#62eab620,#ff9b6320,#73e8ff24);
+  mix-blend-mode:soft-light;
+  opacity:.72;
+}
+:is(.creature-card,.specimen,.bt-card,.care-art,.creature-art) > .cfx.cfx-grid[data-effects~="variant"] > .cfx-variant-frame {
+  animation:none!important;
+  filter:none!important;
+}
+.specimen:has(> .cfx.cfx-grid[data-effects~="variant"]) > .card-copy::before {
+  animation:none!important;
+  filter:none!important;
+  background-position:center;
+}
+/* 1/1s keep a denser field of tiny, staggered rainbow dots in grids.
+   Their foil sweep is independent of the particle effect. */

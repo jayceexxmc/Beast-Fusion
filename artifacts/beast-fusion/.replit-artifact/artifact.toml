@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Beast Fusion"
+description = "A creature-collecting card game where players collect animal cards, fuse hybrids, build decks, and battle bots across Air, Water, and Earth."
+version = "1.0.0"
+id = "artifacts/beast-fusion"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19859
+
+[services.development]
+run = "pnpm --filter @workspace/beast-fusion run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/beast-fusion", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/beast-fusion/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19859"
+BASE_PATH = "/"

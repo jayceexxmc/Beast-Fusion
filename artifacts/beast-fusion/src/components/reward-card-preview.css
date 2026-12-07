@@ -1,0 +1,178 @@
+.reward-card-preview-trigger {
+  min-width: 0;
+  color: inherit;
+  cursor: zoom-in;
+  touch-action: manipulation;
+  border-radius: 14px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: inherit;
+  appearance: none;
+}
+.reward-card-preview-trigger:focus-visible {
+  outline: 3px solid var(--ring, #78d6a8);
+  outline-offset: 3px;
+}
+.reward-card-preview-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 25px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--muted-foreground, #68756d);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.reward-card-preview-trigger--stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+.reward-card-preview-trigger--stacked .reward-card-preview-hint { align-self: flex-end; }
+.reward-card-preview-trigger--care {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+}
+.reward-card-preview-trigger--completion {
+  display: flex;
+  flex: 1 1 250px;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.reward-card-preview-trigger--completion .reward-card-preview-hint { margin-left: auto; }
+.reward-card-preview-overlay { z-index: 12001 !important; }
+.reward-card-preview-dialog {
+  z-index: 12002 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(96vw, 620px) !important;
+  max-width: min(96vw, 620px) !important;
+  max-height: 96vh !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  gap: clamp(8px, 1.5vh, 14px) !important;
+  padding: clamp(12px, 2.8vw, 22px) !important;
+}
+/* Radix's default zoom/slide transform can make the composited Mythic frame
+   shimmer at fractional scales. Keep the modal transition opacity-only. */
+.reward-card-preview-dialog[data-state="open"] {
+  animation: reward-card-preview-fade-in 140ms ease-out both !important;
+}
+.reward-card-preview-dialog[data-state="closed"] {
+  animation: reward-card-preview-fade-out 110ms ease-in both !important;
+}
+@keyframes reward-card-preview-fade-in { from { opacity: .7; } to { opacity: 1; } }
+@keyframes reward-card-preview-fade-out { from { opacity: 1; } to { opacity: 0; } }
+html[data-motion-effects="reduced"] .reward-card-preview-dialog[data-state="open"],
+html[data-motion-effects="reduced"] .reward-card-preview-dialog[data-state="closed"] {
+  animation: none !important;
+}
+.reward-card-preview-header {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start !important;
+  gap: 10px;
+  min-width: 0;
+  text-align: left !important;
+}
+.reward-card-preview-heading { min-width: 0; }
+.reward-card-preview-title {
+  overflow-wrap: anywhere;
+  font-size: clamp(17px, 4.5vw, 22px) !important;
+  line-height: 1.2 !important;
+}
+.reward-card-preview-description { margin-top: 5px; line-height: 1.35; }
+.reward-card-preview-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid var(--border, #c9d4c8);
+  border-radius: 10px;
+  background: var(--background, #fff);
+  color: var(--foreground, #22352b);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.reward-card-preview-back:focus-visible { outline: 3px solid var(--ring, #78d6a8); outline-offset: 2px; }
+.reward-card-preview-large { width: 100%; min-width: 0; }
+.reward-card-preview-large .specimen {
+  box-sizing: border-box;
+  width: min(100%, 500px) !important;
+  margin-inline: auto;
+}
+/* Keep the full Mythic frame visible, but stationary at enlarged size. */
+.reward-card-preview-large .specimen.rarity-mythical::after { animation: none !important; }
+.reward-card-ability-name {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 3px;
+  color: var(--rarity-copy-muted, #566458);
+  font-size: clamp(10px, 2.7vw, 12px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.reward-card-ability-name span {
+  flex: 0 0 auto;
+  font-size: .78em;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.reward-card-ability-name strong {
+  min-width: 0;
+  color: var(--rarity-copy-ink, #203a32);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.reward-card-preview-large .creature-art { height: clamp(230px, 45vh, 420px) !important; }
+.reward-card-preview-ability {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--border, #879c8c) 72%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--muted, #829486) 12%, transparent);
+  text-align: left;
+}
+.reward-card-preview-ability-label {
+  color: var(--muted-foreground, #68756d);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.reward-card-preview-ability strong { color: var(--foreground, #22352b); font-size: 15px; }
+.reward-card-preview-ability p { margin: 0; color: var(--muted-foreground, #68756d); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+@supports (height: 100dvh) {
+  .reward-card-preview-dialog { max-height: 96dvh !important; gap: clamp(8px, 1.5dvh, 14px) !important; }
+  .reward-card-preview-large .creature-art { height: clamp(230px, 45dvh, 420px) !important; }
+}
+@media (max-width: 520px) {
+  .reward-card-preview-trigger--completion { flex-wrap: wrap; }
+  .reward-card-preview-trigger--completion .reward-card-preview-hint { margin-left: 74px; }
+  .reward-card-preview-header { gap: 7px; }
+  .reward-card-preview-back { min-height: 36px; padding-inline: 8px; font-size: 12px; }
+  .reward-card-preview-description { font-size: 12px !important; }
+  .reward-card-preview-ability { padding: 8px 10px; }
+  .reward-card-preview-ability p { font-size: 12px; }
+}

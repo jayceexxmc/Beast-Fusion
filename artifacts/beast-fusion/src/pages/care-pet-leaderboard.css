@@ -1,0 +1,48 @@
+.care-pet-leaderboard { max-width: 1120px; }
+.care-pet-leaderboard-heading { display:flex;align-items:flex-start;gap:16px;margin:0 0 20px; }
+.care-pet-leaderboard-title { flex:1;min-width:0; }
+.care-pet-leaderboard-title h1 { display:flex;align-items:center;gap:10px;margin:4px 0 8px;font-size:clamp(27px,4vw,42px); }
+.care-pet-leaderboard-title h1 svg { color:#eab94e;flex:none; }
+.care-pet-leaderboard-title p { max-width:760px;margin:0;color:var(--muted,#a7b8a9);line-height:1.55; }
+.care-pet-leaderboard-refresh { flex:none;margin-top:12px; }
+.care-pet-leaderboard-panel { padding:clamp(14px,2.5vw,24px); }
+.care-pet-leaderboard-panel-head { display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px; }
+.care-pet-leaderboard-panel-head h2 { margin:4px 0 0;font-size:clamp(20px,3vw,27px); }
+.care-pet-leaderboard-updated { color:var(--muted,#a7b8a9);font-size:13px;text-align:right; }
+.care-pet-leaderboard-list { display:grid;gap:8px;margin:0;padding:0;list-style:none; }
+.care-pet-leaderboard-row { display:grid;grid-template-columns:38px 38px minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;padding:10px 14px;border:1px solid rgba(176,199,177,.2);border-radius:14px;background:rgba(13,31,25,.72); }
+.care-pet-leaderboard-row.podium { border-color:rgba(234,185,78,.54);background:linear-gradient(100deg,rgba(100,75,29,.25),rgba(13,31,25,.82)); }
+.care-pet-leaderboard-rank { display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(207,222,196,.28);border-radius:50%;color:#e5ebdc;font:700 13px var(--app-font-mono,monospace); }
+.care-pet-leaderboard-row.podium .care-pet-leaderboard-rank { border-color:#eab94e;color:#ffe5a0; }
+.care-pet-leaderboard-mark { display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(170,190,173,.12);color:#d9e4cf; }
+.care-pet-leaderboard-mark.air { color:#a9d7e9;background:rgba(73,143,174,.16); }
+.care-pet-leaderboard-mark.water { color:#8cd7eb;background:rgba(30,120,160,.2); }
+.care-pet-leaderboard-mark.earth { color:#d6be78;background:rgba(135,102,45,.2); }
+.care-pet-leaderboard-identity { display:grid;gap:2px;min-width:0; }
+.care-pet-leaderboard-identity strong { overflow:hidden;color:var(--text,#f1f0e5);font-size:15px;text-overflow:ellipsis;white-space:nowrap; }
+.care-pet-leaderboard-identity span,.care-pet-leaderboard-identity small { overflow:hidden;color:var(--muted,#a7b8a9);font-size:12px;text-overflow:ellipsis;white-space:nowrap; }
+.care-pet-leaderboard-level { display:grid;gap:3px;text-align:right;white-space:nowrap; }
+.care-pet-leaderboard-level strong { color:#f3d27d;font-size:15px; }
+.care-pet-leaderboard-level span { color:var(--muted,#a7b8a9);font-size:12px; }
+.care-pet-leaderboard-state { display:grid;justify-items:center;gap:10px;padding:36px 16px;color:var(--muted,#a7b8a9);text-align:center; }
+.care-pet-leaderboard-state p { margin:0; }
+.care-pet-leaderboard-state.error { color:#ffb3a8; }
+.care-refresh-spin { animation:care-leaderboard-spin .8s linear infinite; }
+@keyframes care-leaderboard-spin { to { transform:rotate(360deg); } }
+.care-leaderboard-cta { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 16px;margin:0 0 14px; }
+.care-leaderboard-cta > div { display:grid;gap:3px; }
+.care-leaderboard-cta .row-sub { margin:0; }
+@media(max-width:640px) {
+  .care-pet-leaderboard-heading { flex-wrap:wrap;gap:12px; }
+  .care-pet-leaderboard-title { flex-basis:calc(100% - 52px); }
+  .care-pet-leaderboard-refresh { margin:0 0 0 52px; }
+  .care-pet-leaderboard-panel-head { align-items:flex-start;flex-direction:column;gap:6px; }
+  .care-pet-leaderboard-updated { text-align:left; }
+  .care-pet-leaderboard-row { grid-template-columns:30px 32px minmax(0,1fr) auto;gap:8px;padding:9px; }
+  .care-pet-leaderboard-rank { width:28px;height:28px;font-size:12px; }
+  .care-pet-leaderboard-mark { width:30px;height:30px; }
+  .care-pet-leaderboard-identity strong { font-size:14px; }
+  .care-pet-leaderboard-level strong { font-size:13px; }
+  .care-leaderboard-cta { align-items:flex-start;flex-direction:column; }
+  .care-leaderboard-cta .btn { width:100%;justify-content:center; }
+}

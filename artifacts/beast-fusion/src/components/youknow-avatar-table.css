@@ -1,0 +1,365 @@
+/* Layout toggle */
+.ykl-toggle { display:flex; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px; }
+.ykl-toggle.compact { justify-content:flex-end; }
+.ykl-label { font-weight:700; }
+.ykl-seg { display:inline-flex; padding:3px; border-radius:999px; background:hsl(0 0% 0% / .2); }
+.ykl-seg button { display:inline-flex; align-items:center; gap:5px; min-height:32px; border:0; background:none; color:inherit; padding:5px 12px; border-radius:999px; font:inherit; font-weight:600; cursor:pointer; }
+.ykl-seg button.on { background:hsl(var(--brass, 42 70% 58%)); color:hsl(224 31% 15%); }
+.ykl-seg button:focus-visible { outline:2px solid hsl(var(--brass, 42 70% 58%)); outline-offset:2px; }
+
+/* Avatar table */
+.ykat { position:relative; display:grid; gap:10px; min-width:0; max-width:100%; }
+.ykat-ring { display:grid; gap:8px; min-width:0; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);
+  grid-template-areas:". top ." "left center right"; align-items:center; }
+.ykat.n2 .ykat-ring { grid-template-columns:minmax(0,1fr); grid-template-areas:"top" "center"; justify-items:center; }
+.ykat.n2 .ykat-center { width:min(100%,520px); }
+.ykat-seat { position:relative; display:flex; align-items:center; gap:8px; min-width:0; padding:7px 9px; border-radius:16px; background:hsl(0 0% 0% / .22); border:2px solid hsl(0 0% 100% / .12); transition:border-color .25s ease, background-color .25s ease; }
+.ykat-seat.pos-top { grid-area:top; justify-self:center; max-width:100%; }
+.ykat-seat.pos-left { grid-area:left; }
+.ykat-seat.pos-right { grid-area:right; flex-direction:row-reverse; text-align:right; }
+.ykat-seat.pos-right .ykat-meta, .ykat-seat.pos-right .ykat-backs { justify-content:flex-end; }
+.ykat-seat.now { border-color:hsl(var(--brass)); background:hsl(var(--brass) / .22); box-shadow:0 0 0 3px hsl(var(--brass) / .3); }
+.ykat-seat.next { border-color:hsl(42 44% 94% / .65); border-style:dashed; }
+.ykat-seat.team-0 { --team:3 67% 60%; } .ykat-seat.team-1 { --team:210 60% 62%; }
+.ykat-av-wrap { position:relative; flex:0 0 auto; }
+.ykat-av { width:46px; height:46px; border-radius:50%; overflow:hidden; display:grid; place-items:center; background:hsl(42 38% 92%); color:hsl(224 31% 18%); font:700 16px var(--app-font-serif); border:3px solid hsl(var(--team, 42 30% 80%)); }
+.ykat-av img { width:100%; height:100%; object-fit:cover; }
+.ykat-av.bot { background:hsl(224 25% 30%); color:hsl(var(--brass)); border-style:dashed; }
+.ykat-seat.now .ykat-av { border-color:hsl(var(--brass)); }
+.ykat-count { position:absolute; right:-6px; bottom:-4px; min-width:22px; padding:1px 5px; border-radius:999px; text-align:center; font-size:11px; font-weight:800; background:hsl(224 31% 15%); color:hsl(42 44% 96%); border:2px solid hsl(var(--brass)); }
+.ykat-tag { position:absolute; left:50%; top:-9px; transform:translateX(-50%); padding:0 6px; border-radius:6px; font-size:9px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; background:hsl(var(--brass)); color:hsl(224 31% 15%); white-space:nowrap; }
+.ykat-info { display:grid; gap:3px; min-width:0; }
+.ykat-name { font-weight:800; font-size:13px; line-height:1.2; overflow-wrap:anywhere; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.ykat-meta { display:flex; flex-wrap:wrap; gap:3px; }
+.ykat-chip { font-size:10px; font-weight:700; padding:0 5px; border-radius:5px; background:hsl(0 0% 100% / .16); }
+.ykat-chip.team { background:hsl(var(--team, 0 0% 100%) / .35); }
+.ykat-chip.warn { background:hsl(16 70% 55%); color:hsl(224 31% 12%); }
+.ykat-backs { display:flex; height:16px; }
+.ykat-backs i { width:11px; height:16px; margin-right:-4px; border-radius:2px; border:1px solid hsl(var(--brass)); background:repeating-linear-gradient(45deg,hsl(224 31% 22%) 0 3px,hsl(224 31% 30%) 3px 6px); }
+.ykat-last { font-size:11px; padding:2px 6px; max-width:100%; overflow:hidden; }
+.ykat-last strong { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-transform:capitalize; }
+.ykat-skipped { position:absolute; left:6px; right:6px; bottom:-9px; display:grid; place-items:center; padding:3px 6px; border-radius:8px; font:900 13px/1 var(--app-font-serif); letter-spacing:.1em; color:hsl(42 44% 97%); background:hsl(3 67% 44%); border:2px solid hsl(42 44% 97%); box-shadow:0 3px 8px hsl(0 0% 0% / .3); transform:rotate(-2deg); pointer-events:none; }
+.ykat-seat.skip { margin-bottom:8px; }
+.ykat-seat.skip .ykat-av { opacity:.55; }
+.ykat-seat.skip-fx .ykat-skipped { animation:ykatStamp .45s cubic-bezier(.2,1.4,.4,1) both; }
+.ykat-center { --ac:42 30% 70%; grid-area:center; position:relative; display:grid; justify-items:center; gap:6px; padding:12px 8px; min-width:0; border-radius:50% / 38%; background:radial-gradient(ellipse at 50% 45%, hsl(var(--ac) / .34), hsl(0 0% 0% / .16) 72%); border:2px solid hsl(var(--ac) / .55); transition:background .35s ease, border-color .35s ease; }
+.ykat-landscape-meta { display:none; }
+.ykb-ac.c-red { background:#b42332; border-color:#f0a0a4; color:#fff; }
+.ykb-ac.c-yellow { background:#d7ad18; border-color:#ffe36c; color:#211d0f; }
+.ykb-ac.c-green { background:#20834c; border-color:#84e4ac; color:#fff; }
+.ykb-ac.c-blue { background:#2560b4; border-color:#8ebaff; color:#fff; }
+.ykb-ac.c-wild { background:#53368e; border-color:#c8adff; color:#fff; }
+.ykat-orbit { position:absolute; inset:6px; border-radius:inherit; border:1px dashed hsl(42 44% 94% / .25); pointer-events:none; }
+.ykat-piles { display:flex; align-items:center; justify-content:center; gap:10px; }
+.ykat-deck { display:grid; justify-items:center; gap:4px; border:0; background:none; color:inherit; font:inherit; padding:4px; border-radius:12px; cursor:pointer; transition:transform .15s ease, opacity .15s ease; }
+.ykat-deck:not(:disabled):hover { transform:translateY(-3px); }
+.ykat-deck:disabled { opacity:.55; cursor:default; }
+.ykat-deck:focus-visible, .ykat .mg-card:focus-visible { outline:3px solid hsl(var(--brass)); outline-offset:3px; }
+.ykat-deck-stack { position:relative; display:block; }
+.ykat-deck-stack::before, .ykat-deck-stack::after { content:''; position:absolute; inset:0; border-radius:12px; border:2px solid hsl(var(--brass)); background:hsl(224 31% 24%); }
+.ykat-deck-stack::before { transform:translate(4px,4px); } .ykat-deck-stack::after { transform:translate(2px,2px); }
+.ykat-deck-stack .mg-card { position:relative; z-index:1; width:62px; animation:none; }
+.ykat-deck-label { display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; }
+.ykat-deck.can-draw { position:relative; z-index:4; padding:8px; background:hsl(var(--brass) / .2); box-shadow:0 0 0 2px hsl(var(--brass) / .8),0 0 20px hsl(var(--brass) / .55); animation:ykatDrawPulse 1.15s ease-in-out infinite alternate; }
+.ykat-deck.can-draw .ykat-deck-stack { filter:drop-shadow(0 0 7px hsl(var(--brass) / .9)); }
+.ykat-deck.can-draw .ykat-deck-label { padding:3px 8px; border-radius:999px; background:hsl(var(--brass)); color:hsl(224 31% 15%); }
+@keyframes ykatDrawPulse { to { box-shadow:0 0 0 4px hsl(var(--brass)),0 0 28px hsl(var(--brass) / .8); transform:scale(1.06); } }
+.ykat-discard { position:relative; }
+.ykat-discard .ykb-frame .mg-card { width:92px; }
+.ykat .mg-art, .ykb .mg-art { margin-inline:-4px; }
+.ykat-turn-clock { display:grid; justify-items:center; align-content:center; gap:2px; min-width:62px; min-height:64px; padding:6px; border:2px solid hsl(var(--brass)); border-radius:15px; background:hsl(224 31% 15% / .94); color:hsl(42 44% 97%); box-shadow:0 3px 10px hsl(0 0% 0% / .28); font-size:11px; font-weight:800; }
+.ykat-turn-clock strong { font:900 20px/1 var(--app-font-serif); font-variant-numeric:tabular-nums; }
+.ykat-turn-clock.soon { border-color:hsl(35 92% 58%); color:hsl(42 44% 97%); }
+.ykat-turn-clock.urgent { border-color:hsl(3 80% 58%); background:hsl(3 67% 38%); animation:ykatClockPulse .65s ease-in-out infinite alternate; }
+.ykat-match-clock { position:absolute; top:5px; left:5px; z-index:8; display:flex; align-items:center; gap:5px; min-height:32px; padding:5px 9px; border:2px solid hsl(var(--brass)); border-radius:12px; background:hsl(224 31% 13% / .96); color:hsl(42 44% 97%); box-shadow:0 3px 10px hsl(0 0% 0% / .32); font-size:10px; font-weight:800; pointer-events:none; }
+.ykat-match-clock strong { font:900 15px/1 var(--app-font-mono); font-variant-numeric:tabular-nums; }
+.ykat-match-clock.urgent { border-color:#ff736b; background:hsl(3 67% 34% / .98); animation:ykatClockPulse .65s ease-in-out infinite alternate; }
+@keyframes ykatClockPulse { to { box-shadow:0 0 0 4px hsl(3 80% 58% / .28), 0 3px 12px hsl(0 0% 0% / .38); } }
+.ykat-motion-layer { position:absolute; inset:0; z-index:25; pointer-events:none; overflow:visible; }
+.ykat-moving-card { position:absolute; width:64px; pointer-events:none; transform-origin:0 0; animation:ykatSlide var(--motion-ms,1200ms) cubic-bezier(.35,.08,.3,1) both; filter:drop-shadow(0 6px 12px hsl(0 0% 0% / .65)); }
+.ykat-moving-card .mg-card { width:64px !important; animation:none; transform:translate(-50%,-50%); border-width:5px !important; }
+@keyframes ykatSlide {
+  0% { opacity:1; transform:translate(0,0) rotate(-8deg) scale(.94); }
+  90% { opacity:1; transform:translate(var(--dx),var(--dy)) rotate(0) scale(1); }
+  100% { opacity:0; transform:translate(var(--dx),var(--dy)) rotate(0) scale(1); }
+}
+.ykat-center-meta { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; font-size:12px; }
+.ykat-dir { display:inline-flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; font-weight:700; background:hsl(var(--brass)); color:hsl(224 31% 15%); }
+.ykat-orbit.rev ~ .ykat-center-meta .ykat-dir { background:hsl(16 70% 60%); }
+.ykat-notice { min-height:18px; font-size:12px; font-weight:700; text-align:center; padding:0 8px; }
+.ykat-hand-panel { display:grid; gap:6px; min-width:0; padding:10px; border-radius:18px; background:hsl(var(--card, 42 38% 97%)); color:hsl(var(--foreground)); border:2px solid hsl(var(--border)); }
+.ykat-hand-panel.is-own { border-color:hsl(var(--brass)); box-shadow:0 0 0 4px hsl(var(--brass) / .28); }
+.ykat-self { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.ykat-self .ykat-seat { background:hsl(var(--muted)); border-color:hsl(var(--border)); color:hsl(var(--foreground)); }
+.ykat-self .ykat-seat.now { border-color:hsl(var(--brass)); }
+.ykat-self .mg-last-play.empty { border-color:hsl(var(--border)); }
+.ykat-actions { display:flex; gap:8px; align-items:stretch; }
+.ykat-actions:empty { display:none; }
+.ykat-call { margin:0; min-height:48px; flex:1; padding:6px 10px; }
+.ykat-call strong { font-size:1rem; }
+.ykat-pass { min-height:48px; }
+.ykat-teammate-hand { display:grid; gap:3px; flex:1 1 auto; min-width:0; max-width:100%; }
+.ykat-teammate-hand-label { font-size:9px; line-height:1.15; font-weight:900; letter-spacing:.08em; text-transform:uppercase; opacity:.8; white-space:nowrap; }
+.ykat-teammate-hand-cards { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:3px; min-width:0; width:100%; max-width:100%; overflow:visible; padding:3px 2px 5px; direction:ltr; }
+.ykat-teammate-hand-card { flex:0 0 36px; width:36px; margin:0; }
+.ykat-teammate-hand-card .mg-card { width:36px !important; min-width:36px; padding:2px; gap:1px; border-width:1px; border-radius:5px; box-shadow:0 2px 5px hsl(0 0% 0% / .35); animation:none; }
+.ykat-teammate-hand-card .mg-badge { top:1px; left:1px; min-width:14px; padding:1px 3px; border-radius:4px; font-size:9px !important; }
+.ykat-teammate-hand-card .mg-art { margin:0; border-radius:2px; }
+.ykat-teammate-hand-card .mg-name, .ykat-teammate-hand-card .mg-card-coins { display:none; }
+.ykat-teammate-hand-status { font-size:10px; font-weight:700; opacity:.82; }
+.ykat-teammate-hand-status.error { color:#ffb0a8; }
+.ykat-hand { display:flex; align-items:start; gap:8px; overflow-x:auto; overflow-y:hidden; padding:22px 8px 4px; min-width:0; max-width:100%; overscroll-behavior-x:contain; scroll-snap-type:x proximity; touch-action:none; touch-action:pinch-zoom; cursor:grab; }
+.ykat-hand:active { cursor:grabbing; }
+.ykat-swipe-hint { display:block; margin:-2px 4px 0; color:hsl(224 18% 34%); font-size:11px; line-height:1.25; }
+.ykat-rule-hint { display:block; margin:0 4px; padding:6px 8px; border:1px solid hsl(37 60% 48% / .55); border-radius:8px; background:hsl(37 45% 86% / .16); color:hsl(38 95% 74%); font-size:11px; line-height:1.3; }
+.ykat-slot { user-select:none; -webkit-user-select:none; }
+.ykat-slot.is-dragging { z-index:60 !important; transform:translate(var(--yk-drag-x,0px),var(--yk-drag-y,0px)) rotate(-5deg) scale(1.08) !important; transition:none !important; }
+.ykat-slot.is-dragging .mg-card { box-shadow:0 12px 26px hsl(0 0% 0% / .45),0 0 0 3px hsl(var(--brass)); }
+.ykat-discard.is-swipe-ready { z-index:8; border-radius:18px; outline:4px solid hsl(var(--brass)); outline-offset:5px; filter:drop-shadow(0 0 12px hsl(var(--brass) / .9)); transform:scale(1.05); }
+.ykat-discard.is-swipe-ready::after { content:'RELEASE TO PLAY'; position:absolute; z-index:12; left:50%; bottom:-24px; transform:translateX(-50%); padding:3px 7px; border-radius:999px; background:hsl(var(--brass)); color:hsl(224 31% 15%); font-size:9px; font-weight:900; white-space:nowrap; }
+.ykat-slot { display:grid; flex:0 0 76px; width:76px; justify-items:center; align-content:start; gap:3px; scroll-snap-align:center; transition:transform .15s ease; }
+.ykat-slot.is-playable { transform:translateY(-10px); z-index:2; }
+.ykat-slot.is-unplayable { transform:translateY(7px); z-index:1; }
+.ykat-slot.is-playable:hover, .ykat-slot.is-playable:focus-within { transform:translateY(-15px); }
+.ykat-slot.is-playable.is-selected { transform:translateY(-18px); }
+.ykat-hand .mg-card { width:76px; border-width:5px !important; outline:none; animation:none; box-shadow:-4px 4px 10px hsl(160 40% 8% / .25); }
+.ykat-hand .mg-card.playable { transform:none; }
+.ykat-card-color { display:block; max-width:100%; overflow:hidden; padding:1px 5px; border:1px solid currentColor; border-radius:999px; background:hsl(var(--card)); color:hsl(var(--foreground)); font-size:10px; line-height:1.35; font-weight:800; text-align:center; text-overflow:ellipsis; white-space:nowrap; }
+.ykat-card-color.c-red { color:hsl(3 72% 38%); }
+.ykat-card-color.c-yellow { color:hsl(39 88% 31%); }
+.ykat-card-color.c-green { color:hsl(145 62% 29%); }
+.ykat-card-color.c-blue { color:hsl(215 72% 38%); }
+.ykat-card-color.c-wild { color:hsl(270 62% 38%); border-image:linear-gradient(90deg,#db3333,#e4bd25,#2b9e55,#367ad7) 1; }
+.ykat-empty { margin:auto; font-size:13px; opacity:.7; padding:12px; }
+.ykat-deck { position:relative; }
+.ykat-slot.fresh .mg-card { animation:ykatFresh 1.2s ease-out both; }
+@keyframes ykatFresh { from { box-shadow:0 0 0 4px hsl(var(--brass)),0 0 22px hsl(var(--brass) / .7); } to { box-shadow:-4px 4px 10px hsl(160 40% 8% / .25); } }
+@keyframes ykatStamp { from { opacity:0; transform:rotate(-4deg) scale(1.6); } to { opacity:1; transform:rotate(-4deg) scale(1); } }
+@media (max-width:640px) {
+  .ykat-ring { grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-areas:"left right" "top top" "center center"; }
+  .ykat.n4 .ykat-ring { grid-template-areas:"left top right" "center center center"; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .ykat.n4 .ykat-seat:not(.me) { flex-direction:column; text-align:center; padding:6px 4px; }
+  .ykat.n4 .ykat-seat:not(.me) .ykat-meta, .ykat.n4 .ykat-seat:not(.me) .ykat-backs { justify-content:center; }
+  .ykat.n4 .ykat-seat.pos-top { justify-self:stretch; }
+  .ykat-av { width:38px; height:38px; font-size:14px; }
+  .ykat-name { font-size:12px; }
+  .ykat-backs { display:none; }
+  .ykat-teammate-hand { max-width:100%; width:100%; justify-items:center; }
+  .ykat-teammate-hand-cards { gap:2px; }
+  .ykat-teammate-hand-card { flex-basis:30px; width:30px; margin:0; }
+  .ykat-teammate-hand-card .mg-card { width:30px !important; min-width:30px; }
+  .ykat-teammate-hand-card .mg-badge { min-width:12px; font-size:8px !important; }
+  .ykat-swipe-hint { font-size:10px; }
+  .ykat-discard .ykb-frame .mg-card { width:80px; }
+  .ykat-deck-stack .mg-card { width:54px; }
+  .ykat-slot { flex-basis:66px; width:66px; }
+  .ykat-hand .mg-card { width:66px; }
+  .ykat-hand .mg-card .mg-card-coins { display:none; }
+}
+@media (max-height:500px) and (orientation:landscape) {
+  .ykat { grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:start; }
+  .ykat-discard .ykb-frame .mg-card { width:66px; } .ykat-deck-stack .mg-card { width:46px; }
+  .ykat-hand .mg-card { width:56px; } .ykat-hand .mg-card .mg-name, .ykat-hand .mg-card .mg-card-coins { display:none; }
+  .ykat-self .mg-turn-badge small { display:none; }
+}
+@media (min-width:861px) { .ykat { max-width:1000px; margin-inline:auto; width:100%; } }
+html[data-motion-effects="reduced"] .ykat-motion-layer { display:none; }
+html[data-motion-effects="reduced"] .ykat-slot.fresh .mg-card { animation:none; }
+html[data-motion-effects="reduced"] .ykat-seat.skip-fx .ykat-skipped { animation:none; display:grid; }
+html[data-motion-effects="reduced"] .ykat-seat,html[data-motion-effects="reduced"] .ykat-center,html[data-motion-effects="reduced"] .ykat-deck,html[data-motion-effects="reduced"] .ykat-slot { transition:none; }
+html[data-motion-effects="reduced"] .ykat-deck.can-draw { animation:none; }
+html[data-motion-effects="reduced"] .ykat-hand .mg-card.playable,html[data-motion-effects="reduced"] .ykat-hand .mg-card.playable:hover,html[data-motion-effects="reduced"] .ykat-hand .mg-card.selected { transform:none; }
+
+/* ---- Avatar table focus (GameFullscreen) ---- */
+.ykat-focus { --felt:162 38% 22%; --felt-2:158 30% 30%; --brass:42 70% 58%; }
+.ykat-focus:not(.gsf-expanded) > .gsf-frame > .gsf-toolbar { margin-bottom:6px; color:hsl(42 44% 94%); }
+.ykat-focus:not(.gsf-expanded) > .gsf-frame > .gsf-toolbar .btn { min-height:36px; }
+.gsf-expanded.ykat-focus { isolation:isolate; background:radial-gradient(ellipse at 50% 30%, hsl(var(--felt-2)), hsl(var(--felt))); color:hsl(42 44% 94%); }
+.gsf-expanded.ykat-focus > .gsf-frame { position:relative; isolation:isolate; }
+.gsf-expanded.ykat-focus > .gsf-frame > .gbg { position:absolute; inset:0; z-index:0; border-radius:0; }
+.gsf-expanded.ykat-focus > .gsf-frame > :not(.gbg) { position:relative; z-index:1; }
+.gsf-expanded.ykat-focus > .gsf-frame > .gbg .gbg-scrim {
+  background:radial-gradient(ellipse at 50% 30%,#12302622 0%,#0f26203d 70%),linear-gradient(180deg,#0e221c12,#0e221c2b);
+}
+.gsf-expanded.ykat-focus > .gsf-frame > .gsf-toolbar { margin-bottom:6px; padding-bottom:6px; border-bottom-color:hsl(42 44% 94% / .2); }
+.gsf-expanded.ykat-focus > .gsf-frame > .gsf-toolbar .btn { min-height:36px; padding-block:4px; }
+.gsf-expanded.ykat-focus .ykat { max-width:1100px; margin-inline:auto; }
+.ykat-picker-host:empty { display:none; }
+/* Phone landscape focus: board left, hand right, everything on one screen */
+@media (max-height:520px) and (orientation:landscape) {
+  .gsf-expanded.ykat-focus { padding-top:max(6px,env(safe-area-inset-top)); padding-bottom:max(6px,env(safe-area-inset-bottom)); }
+  .gsf-expanded.ykat-focus > .gsf-frame > .gsf-toolbar { margin-bottom:4px; padding-bottom:4px; }
+  .gsf-expanded.ykat-focus > .gsf-frame > .gsf-toolbar strong { font-size:12px; }
+  .gsf-expanded.ykat-focus > .gsf-frame > .gsf-toolbar .btn { min-height:32px; font-size:12px; }
+  .gsf-expanded.ykat-focus .ykat { height:100%; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:8px; align-items:stretch; }
+  .gsf-expanded.ykat-focus .ykat-ring { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-areas:"left top right" "center center center"; gap:5px; align-content:start; }
+  .gsf-expanded.ykat-focus .ykat.n2 .ykat-ring { grid-template-columns:minmax(0,1fr); grid-template-areas:"top" "center"; }
+  .gsf-expanded.ykat-focus .ykat-ring .ykat-seat { padding:4px 6px; gap:6px; flex-direction:row; text-align:left; align-self:stretch; justify-self:stretch; }
+  .gsf-expanded.ykat-focus .ykat-ring .ykat-seat .ykat-meta { justify-content:flex-start; }
+  .gsf-expanded.ykat-focus .ykat-av { width:32px; height:32px; font-size:12px; border-width:2px; }
+  .gsf-expanded.ykat-focus .ykat-count { font-size:10px; min-width:18px; }
+  .gsf-expanded.ykat-focus .ykat-name { font-size:11px; -webkit-line-clamp:1; }
+  .gsf-expanded.ykat-focus .ykat-backs, .gsf-expanded.ykat-focus .ykat-chip:not(.team):not(.warn) { display:none; }
+  .gsf-expanded.ykat-focus .ykat-last { font-size:10px; padding:1px 4px; }
+  .gsf-expanded.ykat-focus .ykat-center { padding:6px; gap:3px; border-radius:22px; }
+  .gsf-expanded.ykat-focus .ykat-discard .ykb-frame { padding:4px; }
+  .gsf-expanded.ykat-focus .ykat-discard .ykb-frame .mg-card { width:74px; }
+  .gsf-expanded.ykat-focus .ykat-deck-stack .mg-card { width:50px; }
+  .gsf-expanded.ykat-focus .ykat-center-meta, .gsf-expanded.ykat-focus .ykat-notice { font-size:11px; }
+  .gsf-expanded.ykat-focus .ykat-hand-panel { min-height:0; padding:6px; gap:4px; align-content:start; overflow:auto; }
+  .gsf-expanded.ykat-focus .ykat-self .ykat-seat { padding:4px 6px; }
+  .gsf-expanded.ykat-focus .ykat-self .ykat-last { display:none; }
+  .gsf-expanded.ykat-focus .mg-turn-badge { padding:3px 8px; font-size:11px; }
+  .gsf-expanded.ykat-focus .mg-turn-badge small { display:none; }
+  .gsf-expanded.ykat-focus .ykat-call, .gsf-expanded.ykat-focus .ykat-pass { min-height:40px; }
+  .gsf-expanded.ykat-focus .ykat-call small { display:none; }
+  .gsf-expanded.ykat-focus .ykat-hand { padding:12px 8px 4px; }
+  .gsf-expanded.ykat-focus .ykat-hand .mg-card { width:58px; }
+  .gsf-expanded.ykat-focus .ykat-slot { flex-basis:58px; width:58px; }
+  .gsf-expanded.ykat-focus .ykat-slot { margin-left:-14px; }
+}
+
+/* ---- Turn arrow: current seat -> next seat, in actual direction ---- */
+.ykat-arrow { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; overflow:visible; }
+.ykat-arrow-shadow { fill:none; stroke:hsl(224 31% 10% / .45); stroke-width:9; stroke-linecap:round; stroke-linejoin:round; }
+.ykat-arrow-line { fill:none; stroke:hsl(42 44% 97%); stroke-width:5; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:14 7; animation:ykatMarch 1.1s linear infinite; }
+.ykat-arrow-head { fill:hsl(42 44% 97%); stroke:hsl(224 31% 10% / .5); stroke-width:1.5; }
+.ykat-arrow.rev .ykat-arrow-line { stroke:hsl(16 85% 72%); } .ykat-arrow.rev .ykat-arrow-head { fill:hsl(16 85% 72%); }
+.ykat-arrow.due .ykat-arrow-line { animation:none; stroke-dasharray:none; opacity:.8; }
+@keyframes ykatMarch { to { stroke-dashoffset:-21; } }
+.ykat-piles, .ykat-center-meta, .ykat-notice { position:relative; z-index:3; }
+html[data-motion-effects="reduced"] .ykat-arrow-line { animation:none; }
+
+/* ---- Orientation toggle (YouKnow full screen only) ---- */
+.gsf-extra { margin-left:auto; display:inline-flex; }
+.ykor-seg { display:inline-flex; padding:3px; border-radius:999px; background:hsl(0 0% 0% / .25); }
+.ykor-seg button { display:inline-flex; align-items:center; gap:4px; min-height:36px; min-width:44px; border:0; background:none; color:inherit; padding:4px 10px; border-radius:999px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.ykor-seg button.on { background:hsl(var(--brass)); color:hsl(224 31% 15%); }
+.ykor-seg button:focus-visible { outline:2px solid hsl(var(--brass)); outline-offset:2px; }
+
+/* Landscape mode: real rotation only while the viewport is portrait (natural landscape / native lock never double-rotates). */
+@media (orientation:portrait) {
+  .gsf-expanded.ykat-focus[data-yk-orient="landscape"] { padding:0; }
+  .gsf-expanded.ykat-focus[data-yk-orient="landscape"] > .gsf-frame {
+    position:absolute; top:0; left:0; box-sizing:border-box; width:100vh; width:100dvh; height:100vw; height:100dvw;
+    transform-origin:top left; transform:translateX(100vw) rotate(90deg); transform:translateX(100dvw) rotate(90deg);
+    padding: max(6px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom));
+  }
+  .gsf-expanded.ykat-focus[data-yk-orient="landscape"] .ykb-wild-scrim { position:absolute; inset:0; }
+  /* Browsers can choose the wrong native pan axis for this 90-degree fallback.
+     The hand maps pointer movement itself; native pinch zoom remains available. */
+  .gsf-expanded.ykat-focus[data-yk-orient="landscape"] .ykat-hand { scroll-snap-type:none; }
+}
+/* Desktop around-table arrangement in a short landscape box (rotated or real): top / left-centre-right / self + hand. */
+.gsf-expanded.ykat-focus[data-yk-orient] > .gsf-frame > .gsf-toolbar { margin-bottom:4px; padding-bottom:4px; }
+.gsf-expanded.ykat-focus[data-yk-orient] > .gsf-frame > .gsf-toolbar .btn { min-height:36px; font-size:12px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat { height:100%; max-width:none; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; gap:5px; align-items:stretch; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-landscape-meta { position:static; grid-column:1; grid-row:1; justify-self:stretch; align-self:center; display:flex; justify-content:flex-end; align-items:center; gap:6px; min-width:0; max-width:none; min-height:22px; pointer-events:none; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-ring { grid-column:1; grid-row:2; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-hand-panel { grid-column:1; grid-row:3; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-ring { grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr); grid-template-areas:". top ." "left center right"; grid-template-rows:auto minmax(0,1fr); gap:4px 8px; align-content:stretch; min-height:0; }
+/* Use the empty upper-right space for the teammate's face-up hand, without
+   changing the opponent seats or the discard area in the row below. */
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat.n4 .ykat-ring:has(.pos-top .ykat-teammate-hand) { grid-template-areas:". top top" "left center right"; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat.n2 .ykat-ring { grid-template-columns:minmax(0,1fr); grid-template-areas:"top" "center"; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-ring .ykat-seat { padding:3px 6px; gap:6px; flex-direction:row; text-align:left; align-self:center; justify-self:stretch; }
+  .gsf-expanded.ykat-focus[data-yk-orient] .ykat-ring .ykat-seat.pos-top { justify-self:stretch; width:100%; max-width:100%; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-ring .ykat-seat.pos-right { flex-direction:row-reverse; text-align:right; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-av { width:30px; height:30px; font-size:12px; border-width:2px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-count { font-size:10px; min-width:18px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-name { font-size:11px; -webkit-line-clamp:1; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-backs, .gsf-expanded.ykat-focus[data-yk-orient] .ykat-chip:not(.team):not(.warn) { display:none; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-last { font-size:10px; padding:1px 4px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-center { padding:4px 10px; gap:2px; align-self:stretch; min-height:0; border-radius:50% / 38%; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-discard .ykb-frame { padding:3px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-discard .ykb-frame .mg-card { width:60px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-deck-stack .mg-card { width:42px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-discard .mg-card .mg-name, .gsf-expanded.ykat-focus[data-yk-orient] .ykat-discard .mg-card .mg-card-coins { display:none; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-center-meta, .gsf-expanded.ykat-focus[data-yk-orient] .ykat-notice { font-size:10px; min-height:0; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-landscape-meta {
+  z-index:12;
+}
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-landscape-meta .ykb-ac,
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-landscape-meta .ykat-dir {
+  display:inline-flex; align-items:center; gap:5px; width:max-content; max-width:100%; padding:4px 8px;
+  border:1px solid hsl(42 44% 94% / .45); border-radius:9px; background:hsl(224 31% 12% / .9);
+  color:hsl(42 44% 97%); font-size:11px; font-weight:800; line-height:1.2; text-shadow:none;
+}
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-center-meta,
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-notice { display:none; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-seat .ykat-name { display:none; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat.n2 .ykat-ring .ykat-seat.pos-top .ykat-name { display:block; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat.n2 .ykat-ring .ykat-seat.pos-top .ykat-backs { display:flex; }
+  .gsf-expanded.ykat-focus[data-yk-orient] .ykat-teammate-hand { flex:1 1 0; width:auto; max-width:none; min-width:0; justify-items:stretch; }
+  .gsf-expanded.ykat-focus[data-yk-orient] .ykat-teammate-hand-cards { flex-wrap:nowrap; justify-content:flex-start; gap:3px; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; overscroll-behavior-x:contain; }
+  .gsf-expanded.ykat-focus[data-yk-orient] .ykat-teammate-hand-card { flex:0 0 32px; width:32px; margin:0; }
+  .gsf-expanded.ykat-focus[data-yk-orient] .ykat-teammate-hand-card .mg-card { width:32px !important; min-width:32px; }
+  .gsf-expanded.ykat-focus[data-yk-orient] .ykat-teammate-hand-label { font-size:8px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-seat.next { border-style:solid; border-color:hsl(0 0% 100% / .12); }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-seat.next .ykat-tag { display:none; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-hand-panel { grid-template-columns:auto minmax(0,1fr); grid-template-areas:"self hand" "act hand"; align-items:center; padding:5px 8px; gap:3px 8px; min-height:0; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-self { grid-area:self; flex-wrap:nowrap; gap:6px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-actions { grid-area:act; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-hand { grid-area:hand; padding:10px 6px 2px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-self .ykat-last, .gsf-expanded.ykat-focus[data-yk-orient] .mg-turn-badge small, .gsf-expanded.ykat-focus[data-yk-orient] .ykat-call small { display:none; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-self .ykat-seat { padding:3px 6px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .mg-turn-badge { padding:3px 8px; font-size:11px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-call, .gsf-expanded.ykat-focus[data-yk-orient] .ykat-pass { min-height:40px; padding-block:2px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-hand .mg-card { width:52px; }
+  .gsf-expanded.ykat-focus[data-yk-orient] .ykat-swipe-hint { display:none; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-slot { flex-basis:52px; width:52px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-hand .mg-card .mg-name, .gsf-expanded.ykat-focus[data-yk-orient] .ykat-hand .mg-card .mg-card-coins { display:none; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-slot { margin-left:-12px; }
+.gsf-expanded.ykat-focus .ykat-hand > .ykat-slot:first-child { margin-left:0; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykb-wild { max-width:calc(100% - 24px); max-height:calc(100% - 24px); overflow:auto; }
+
+/* Keep the center piles and clock compact in full-screen phone orientation so
+   they do not intrude on the player's hand. The draw cue stays visible without
+   scaling the whole pile or casting a large glow over nearby cards. */
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-center { padding:2px 5px; gap:1px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-piles { gap:4px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-deck { gap:1px; padding:3px; border-radius:8px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-deck-stack .mg-card { width:34px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-deck-label { gap:2px; font-size:9px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-deck.can-draw {
+  padding:3px; box-shadow:0 0 0 1px hsl(var(--brass) / .78),0 0 8px hsl(var(--brass) / .38);
+  animation:ykatDrawPulseCompact 1.4s ease-in-out infinite alternate;
+}
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-deck.can-draw .ykat-deck-stack { filter:drop-shadow(0 0 3px hsl(var(--brass) / .65)); }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-deck.can-draw .ykat-deck-label { padding:2px 4px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-discard .ykb-frame { padding:2px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-discard .ykb-frame .mg-card { width:44px; }
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-turn-clock {
+  min-width:42px; min-height:42px; gap:0; padding:2px; border-width:1px;
+  border-radius:9px; box-shadow:0 2px 5px hsl(0 0% 0% / .25); font-size:8px;
+}
+.gsf-expanded.ykat-focus[data-yk-orient] .ykat-turn-clock strong { font-size:14px; }
+@keyframes ykatDrawPulseCompact {
+  to { box-shadow:0 0 0 2px hsl(var(--brass)),0 0 10px hsl(var(--brass) / .55); }
+}
+
+/* Make each card movement easy to follow on the table, including on phones. */
+.ykat-motion-layer { z-index:40; overflow:visible; }
+.ykat-flight-trails { position:absolute; z-index:0; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.ykat-flight-trails marker path { fill:#ffe9a3; filter:drop-shadow(0 1px 3px #1b1710); }
+.ykat-flight-trail { fill:none; stroke:#ffe17a; stroke-width:5; stroke-linecap:round; stroke-dasharray:10 9; stroke-dashoffset:140; opacity:0; filter:drop-shadow(0 0 5px #f5cc52); animation:ykatTrailDraw var(--motion-ms,1450ms) ease-out both; vector-effect:non-scaling-stroke; }
+.ykat-flight-trail.is-draw { stroke:#72e5ee; filter:drop-shadow(0 0 6px #32cedd); }
+.ykat-moving-card { z-index:1; width:82px; animation:ykatCardFlight var(--motion-ms,1450ms) cubic-bezier(.23,.74,.29,1) both; }
+.ykat-moving-card .mg-card { width:82px !important; border-width:6px !important; outline:2px solid hsl(42 44% 96% / .92); outline-offset:1px; box-shadow:0 0 0 3px hsl(var(--brass) / .8),0 0 22px hsl(var(--brass) / .95),0 9px 16px hsl(0 0% 0% / .75); }
+.ykat-moving-card.is-draw .mg-card { border-color:#6ce5ed !important; box-shadow:0 0 0 3px hsl(185 78% 67% / .82),0 0 24px hsl(185 78% 67% / .95),0 9px 16px hsl(0 0% 0% / .75); }
+.ykat-motion-label { position:absolute; z-index:2; left:0; top:-80px; transform:translateX(-50%); padding:3px 8px; border:2px solid hsl(42 44% 96%); border-radius:999px; background:hsl(42 76% 57%); color:#1e241f; box-shadow:0 2px 9px hsl(0 0% 0% / .8); font:900 10px/1 var(--app-font-mono); letter-spacing:.1em; white-space:nowrap; }
+.ykat-moving-card.is-draw .ykat-motion-label { background:#a8f4f3; }
+@keyframes ykatTrailDraw { 0% { opacity:0; stroke-dashoffset:140; } 14% { opacity:1; } 84% { opacity:.85; } 100% { opacity:0; stroke-dashoffset:0; } }
+@keyframes ykatCardFlight {
+  0% { opacity:1; transform:translate(0,0) rotate(-13deg) scale(.94); }
+  78% { opacity:1; transform:translate(calc(var(--dx) * .78),calc(var(--dy) * .78)) rotate(4deg) scale(1.08); }
+  100% { opacity:0; transform:translate(var(--dx),var(--dy)) rotate(0) scale(.84); }
+}
+@media (max-width:640px) {
+  .ykat-moving-card, .ykat-moving-card .mg-card { width:72px !important; }
+  .ykat-motion-label { top:-73px; font-size:9px; padding:3px 6px; }
+}
+/* In reduced mode, retain a static card and route so the action remains understandable. */
+html[data-motion-effects="reduced"] .ykat-motion-layer { display:block; }
+html[data-motion-effects="reduced"] .ykat-moving-card { animation:none; opacity:1; transform:none; }
+html[data-motion-effects="reduced"] .ykat-flight-trail { animation:none; opacity:.82; stroke-dashoffset:0; }

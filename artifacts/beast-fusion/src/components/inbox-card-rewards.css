@@ -1,0 +1,78 @@
+.inbox-card-rewards {
+  margin-top: 14px;
+}
+
+.inbox-card-rewards__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 165px), 210px));
+  align-items: start;
+  gap: 12px;
+  margin-top: 9px;
+}
+
+.inbox-card-rewards__preview {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+
+.inbox-card-rewards__preview > .specimen {
+  width: 100%;
+  margin: 0;
+}
+
+.inbox-bfa-grade-result__preview .bfa-grade-seal {
+  flex: 0 0 auto;
+  width: min(100%, 210px);
+  max-width: 100%;
+}
+
+.inbox-card-rewards__preview .creature-art {
+  height: clamp(140px, 24vw, 190px);
+}
+
+.inbox-card-rewards__preview .reward-card-preview-hint {
+  align-self: flex-end;
+}
+
+.inbox-card-rewards__error {
+  color: var(--destructive, #a43f32);
+}
+
+.inbox-bfa-grade-result {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #52675a;
+  border-radius: 16px;
+  background: #203a32;
+  color: #f6f1e5;
+}
+
+.inbox-bfa-grade-result .eyebrow {
+  color: #a9c7b0;
+}
+
+.inbox-bfa-grade-result p {
+  margin: 0;
+  color: #c7d4ca;
+  line-height: 1.5;
+}
+
+.inbox-bfa-grade-result .inbox-card-rewards__grid {
+  margin-top: 0;
+}
+
+@media (max-width: 420px) {
+  .inbox-card-rewards__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .inbox-card-rewards__preview .creature-art {
+    height: 130px;
+  }
+}

@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+.market-preview {
+  --ink: #203a32;
+  --muted: #647266;
+  --panel: #f4f0df;
+  --line: #d5cfb7;
+  --accent: #d9f078;
+  min-height: 100vh;
+  padding: 26px;
+  color: var(--ink);
+  background: #14211c;
+  font-family: Manrope, sans-serif;
+}
+.market-preview * { box-sizing: border-box; }
+.market-preview .market-hub { width: min(1160px, 100%); margin: 0 auto; padding: 24px; border:1px solid #d5cfb7;border-radius:28px;background:#f4f0df;color:#203a32;box-shadow:0 16px 40px #07150f35; }
+.market-preview .market-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:18px 20px;border:1px solid #ded8c2;border-radius:19px;background:linear-gradient(135deg,#fbf8ed,#ebe7d5); }
+.market-preview .market-heading h2 { display:flex;align-items:center;gap:9px;margin:4px 0 7px;font:700 clamp(26px,4vw,40px)/1.1 "Space Grotesk",sans-serif; }
+.market-preview .eyebrow { color:var(--muted);font:500 10px "DM Mono",monospace;letter-spacing:.17em;text-transform:uppercase; }
+.market-preview .market-heading p { max-width:660px;margin:0;color:var(--muted);font-size:13px;line-height:1.55; }
+.market-preview .market-refresh { display:flex;align-items:center;gap:8px;flex:0 0 auto; }
+.market-preview .market-time,.market-preview .market-season-mark { display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #d9d2b9;border-radius:999px;background:#eee9d9;color:#293c30;font:700 11px "DM Mono",monospace;white-space:nowrap; }
+.market-preview .market-season-mark { background:#e4eadb; }
+.market-preview .market-prices { display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 13px; }
+.market-preview .market-price { display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid #ded8c2;border-radius:999px;background:#ebe8da;color:#293c30;font:800 10px "DM Mono",monospace;white-space:nowrap; }
+.market-preview .market-balance { display:flex;align-items:center;gap:7px;margin:10px 0 15px;color:var(--muted);font-size:13px; }
+.market-preview .market-slots { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px; }
+.market-preview .market-slot { display:flex;min-width:0;flex-direction:column;align-items:stretch;gap:10px;padding:13px;border:1px solid #d9d3bf;border-radius:21px;background:#f9f6eb;box-shadow:0 8px 18px #203a3212; }
+.market-preview .market-slot-title { display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:850; }
+.market-preview .market-slot-price { display:inline-flex;align-items:center;gap:4px;font:700 11px "DM Mono",monospace; }
+.market-preview .specimen { position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;min-width:0;aspect-ratio: .78;border:2px solid var(--demo-frame);border-radius:17px;background:#e5e9d8; }
+.market-preview .card-rarity-corner { position:absolute;z-index:2;top:9px;left:9px; }
+.market-preview .rarity-badge { display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #d8cfb2;border-radius:99px;background:#f6f0dc;color:#4b4a3c;font:600 9px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase; }
+.market-preview .specimen .power { position:absolute;z-index:2;top:9px;right:9px;padding:5px 8px;border-radius:10px;background:#f6f0dc;color:#203a32;font-weight:800; }
+.market-preview .creature-art { position:relative;display:grid;min-height:0;place-items:center;overflow:hidden;background:linear-gradient(145deg,#d9e9e6,#f1efd9); }
+.market-preview .creature-art.earth { background:linear-gradient(145deg,#e7dfbd,#f2e9d1); }
+.market-preview .creature-art.water { background:linear-gradient(145deg,#cce7e8,#e2f0e8); }
+.market-preview .sample-animal { width:74%;height:74%;filter:drop-shadow(0 10px 12px #162a2633); }
+.market-preview .sample-animal svg { width:100%;height:100%; }
+.market-preview .card-copy { padding:11px 12px 10px;background:var(--rarity-copy-bg);color:var(--rarity-copy-ink); }
+.market-preview .card-name { overflow:hidden;font-size:13px;font-weight:850;text-overflow:ellipsis;white-space:nowrap; }
+.market-preview .specimen-meta { display:flex;flex-wrap:wrap;gap:5px;margin-top:7px; }
+.market-preview .specimen-meta > span { padding:3px 7px;border:1px solid #ffffff25;border-radius:99px;background:#203a3216;font:700 8px "DM Mono",monospace;text-transform:uppercase; }
+.market-preview .specimen-status { margin-top:8px;color:var(--rarity-copy-muted);font:500 9px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.06em; }
+.market-preview .market-ownership { display:flex;align-items:center;gap:6px;padding:8px 9px;border:1px solid #d8d1ba;border-radius:11px;background:#f7f3e6;color:#293c30;font-size:11px;font-weight:750; }
+.market-preview .market-buy { min-height:43px;border:1px solid #ffffff48;border-radius:13px;background:#283f31;color:#fbf6e4;font:800 11px Manrope,sans-serif; }
+.market-preview .market-note { margin:15px 2px 0;color:var(--muted);font-size:11px;line-height:1.5; }
+.market-preview .specimen.rarity-common { --rarity-copy-bg:#eadbc9;--rarity-copy-ink:#533922;--rarity-copy-muted:#70563f;--demo-frame:#9c724a; }
+.market-preview .specimen.rarity-uncommon { --rarity-copy-bg:#dcebd7;--rarity-copy-ink:#274a31;--rarity-copy-muted:#45694b;--demo-frame:#619365; }
+.market-preview .specimen.rarity-rare { --rarity-copy-bg:#dbe8f8;--rarity-copy-ink:#23446f;--rarity-copy-muted:#3b5d88;--demo-frame:#638dc2; }
+.market-preview .specimen.rarity-epic { --rarity-copy-bg:#e8dcf3;--rarity-copy-ink:#4b2f67;--rarity-copy-muted:#674d82;--demo-frame:#9474b5; }
+.market-preview .specimen.rarity-legendary { --rarity-copy-bg:#f3e5b7;--rarity-copy-ink:#584510;--rarity-copy-muted:#766126;--demo-frame:#c09131; }
+.market-preview .specimen.rarity-mythical { --rarity-copy-bg:linear-gradient(105deg,#f1d9d8,#f2e2be,#f2edc8,#d9ebdc,#dce8f7,#e9ddf4);--rarity-copy-ink:#3e3150;--rarity-copy-muted:#5e506d;--demo-frame:#9a75ad; }
+.market-preview .cos-border { isolation:isolate; }
+.market-preview .cos-border::after { content:"";position:absolute;z-index:4;inset:0;border-radius:inherit;padding:4px;pointer-events:none;background:var(--cos-ring);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude; }
+.market-preview .cos-b-opal { --cos-ring:conic-gradient(#f4eef8,#bfe6e0,#f6d8e8,#d8e8fa,#fbf0cc,#f4eef8); }
+@media(max-width:900px) { .market-preview { padding:16px; }.market-preview .market-slots{grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media(max-width:560px) { .market-preview { padding:9px; }.market-preview .market-hub{padding:14px;border-radius:22px;}.market-preview .market-heading{flex-direction:column;padding:14px;}.market-preview .market-slots{grid-template-columns:1fr;}.market-preview .market-slot{max-width:390px;width:100%;margin-inline:auto;} }

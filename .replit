@@ -1,0 +1,51 @@
+modules = ["nodejs-24", "python-base-3.13", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[userenv]
+
+[userenv.shared]
+BEAST_STORE_RETURN_ORIGIN = "https://BeastFusion.replit.app"
+WHOP_COMPANY_ID = "biz_2NmNqI05MpBNNW"
+WHOP_STORE_PLANS = "{\"coins-20000\":[\"plan_S9UGAv2n2lUn0\",\"plan_o8op3Hl46gAk1\",\"plan_ScVGT2GgnwhK7\",\"plan_aQIqGIBhYAAqj\",\"plan_uvxVsjfrM2V7O\",\"plan_KQfJfwBSjS9SW\",\"plan_05aimkRL4zSpd\",\"plan_EJi1xPuIlGwYP\",\"plan_dW52iuXy5NOnr\",\"plan_ktDb0tWhDlKxJ\"],\"custom-voucher\":[\"plan_wY2ZXvi1fb2Fi\",\"plan_cK0L1fA2rMVPV\",\"plan_vewahH4GjgxfJ\",\"plan_Z9labFFGz8KDv\",\"plan_XXVgguInSHoNb\",\"plan_GsMw47FxAblXU\",\"plan_e4wsDg1x8iLBr\",\"plan_4gW75s6VmXR9v\",\"plan_bVpRZ7ZVCNdhe\",\"plan_p8KLZewYa6117\"],\"fusion-cells-5\":[\"plan_nIVLPCOGsgTC6\",\"plan_koN9ikuWhxVIC\",\"plan_ikq3HOdLVcK4e\",\"plan_ceLaPy2ArxG8X\",\"plan_CSF8eLbjN3XLP\",\"plan_eMcbM5Lae5Krf\",\"plan_debTvONhISlgc\",\"plan_Tdo1LEneJ9mKm\",\"plan_AFEZNhP1qyNhI\",\"plan_1nNBIBtOLbf9M\"],\"fusion-cells-20\":[\"plan_XM2OvP8dxfehC\",\"plan_KioUmz91HfX9c\",\"plan_DPayRahC1Vdga\",\"plan_IbXahEf9S1LaT\",\"plan_d5v15mJtOJr8w\",\"plan_AG1RMY1RVLR1q\",\"plan_PrbC47cPCG9DJ\",\"plan_C1g3ZvOREgMCk\",\"plan_Ndx64e5u9eC0P\",\"plan_5BeKqFL1sFIUB\"],\"fusion-cells-50\":[\"plan_lSPKNJpmUm7Bo\",\"plan_pNlb4ZZRyVDlL\",\"plan_fGLFHCIcenYw9\",\"plan_iPQB1xGrB8P8C\",\"plan_8SjveOMMvPBG1\",\"plan_6Q9tqGCc616oV\",\"plan_oyRcQgLXPURtw\",\"plan_8dRdyqIqkxNU6\",\"plan_nyM9Tk684dDFS\",\"plan_tBJ2ur9eHUEcI\"],\"coin-shield-1\":[\"plan_uZV1eEdQrQDSI\",\"plan_rR1NFDA92fFqx\",\"plan_QzoCPPZrNXPwH\",\"plan_BCWeiFVydEhlB\",\"plan_GeoRXWU1Dn61K\",\"plan_o23PWRvkqWoa8\",\"plan_UwvqBzf49qj5G\",\"plan_ig1R2oZrajxrn\",\"plan_9Q8s8axP3pgYK\",\"plan_k3EkWYUunyjmE\"],\"coin-shield-10\":[\"plan_04BOoG5R6BZ4U\",\"plan_1ieuJs5O838Mh\",\"plan_lO1WVXobJsZMy\",\"plan_gCsYjHMfocr1K\",\"plan_KLXaSrMlZVVpD\",\"plan_tnW5wu6y0RGS1\",\"plan_lPJDKOcVxPGdd\",\"plan_wbshsCG5TSBfJ\",\"plan_klcZrtUtHsJIw\",\"plan_n4HULjcQPnb3k\"],\"coin-shield-3\":[\"plan_ONNx9PcnFMYmA\",\"plan_phFsa5W03SFxj\",\"plan_uTKlXgTKa1MNt\",\"plan_BPQpOzeuBbXae\",\"plan_s4nFzOu86lSIP\",\"plan_QtX5EyynF4lfq\",\"plan_Nh1dRbDUAF8rz\",\"plan_4u5bkTvZH9Yf4\",\"plan_EDwl6EHBGXmDH\",\"plan_ZYUdVFmPETWNd\"],\"daily-spin-paid\":[\"plan_heaE81dWKoOhh\",\"plan_fth5T18TchAhI\",\"plan_FgROnuXUHaI0M\",\"plan_7oCVv57XJ3WYd\",\"plan_y7ktzdKaCGfCJ\",\"plan_S5s3uKsp7yrdd\",\"plan_NpQL2DKq8XOfy\",\"plan_RlFRmxDAHUh3q\",\"plan_XDnHALQnYHU7B\",\"plan_nkgtt3CXrcS1z\"],\"supporter-30\":[\"plan_68w9dgytbOakp\"],\"mythic-fusion\":[\"plan_7NaWAxPkN0vq1\"],\"cloudflare-art-retries\":[\"plan_xfK0GI8CJiMNm\",\"plan_ToQRZdMYZHSHz\",\"plan_yj6j6fQTPi6AW\",\"plan_IU6GoDOyWEdqk\",\"plan_DJiMPJKZcgcCI\",\"plan_AcPPyzZlMzWea\",\"plan_S2iXxBWi0bowO\",\"plan_j4WxxG9aYCzGH\",\"plan_H16raoiwPGyBU\",\"plan_Wruagm7f5KfNM\"]}"
+WHOP_STORE_PRODUCT_ID = "prod_DuK9l5ctPBj7J"
+BEAST_PAID_SPINNER_ENABLED = "true"
+BEAST_MYTHIC_FUSION_ENABLED = "true"
+BEAST_SUPPORTER_PACK_ENABLED = "true"
+WHOP_DEVOTIONAL_PACK_PLAN_ID = "plan_pTKiChcD7FrVj"
+WHOP_CUSTOM_TROPHY_PLAN_ID = "plan_inUNu1gci0E0G"
+
+[nix]
+channel = "stable-25_05"
+
+[[ports]]
+localPort = 8080
+externalPort = 80
+
+[[ports]]
+localPort = 8081
+externalPort = 8081
+
+[[ports]]
+localPort = 19859
+externalPort = 3001
+
+[objectStorage]
+defaultBucketID = "replit-objstore-8a48eebc-866d-4183-8fd9-bf0f01abcfec"

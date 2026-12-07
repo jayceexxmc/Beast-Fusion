@@ -1,0 +1,10 @@
+.release-update-dialog { z-index: 1200; }
+.release-update-content h3 { margin: 8px 0 12px; color: #24392f; font-size: 20px; }
+.release-update-date { color: #557462; }
+.release-update-copy { margin: 0; color: #344b3e; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.release-update-actions { align-items: center; }
+.release-update-actions .text-link { margin-right: auto; }
+.release-update-error { margin: 0 0 14px; }
+@media (max-width: 640px) {
+  .release-update-actions .text-link { flex-basis: 100%; margin: 0; }
+}

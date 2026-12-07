@@ -1,0 +1,19 @@
+.admin-discovery { display:flex;justify-content:center;margin:34px 0 8px;padding:12px 0 4px; }
+.admin-discovery-hidden { display:flex;align-items:center;flex-direction:column;gap:4px;min-height:58px; }
+.admin-discovery-cross-button { display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:14px;background:transparent;color:#7f9584;cursor:pointer;touch-action:manipulation; }
+.admin-discovery-cross-button:hover { background:#e9eee4;color:#3e7959; }
+.admin-discovery-cross-button:focus-visible { outline:3px solid #6fa07c;outline-offset:2px; }
+.admin-discovery-cross-button:disabled { cursor:default;opacity:.65; }
+.admin-discovery-cross { display:block;font-family:serif;font-size:29px;line-height:1; }
+.admin-discovery-open { display:flex;align-items:center;gap:12px;width:min(620px,100%);padding:12px 14px;border:1px solid #cddacb;border-radius:16px;background:#eef4eb; }
+.admin-discovery-open .admin-discovery-cross { color:#377b54; }
+.admin-discovery-copy { display:grid;gap:3px;flex:1;min-width:0;color:#234631; }
+.admin-discovery-copy small { color:#647b68;font-size:11px; }
+@media (max-width:520px) {
+  .admin-discovery-open { align-items:flex-start;flex-wrap:wrap; }
+  .admin-discovery-open .btn { flex:1; }
+}
+html[data-theme="dark"] .admin-discovery-cross-button:hover { background:#243a2d;color:#a9d8b2; }
+html[data-theme="dark"] .admin-discovery-open { background:#1b3026;border-color:#476650; }
+html[data-theme="dark"] .admin-discovery-copy { color:#ecf5e8; }
+html[data-theme="dark"] .admin-discovery-copy small { color:#b8cbb9; }

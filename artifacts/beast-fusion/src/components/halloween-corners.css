@@ -1,0 +1,30 @@
+.halloween-corners {
+  position: fixed;
+  inset: 0;
+  z-index: 31;
+  pointer-events: none;
+  user-select: none;
+}
+.app-shell:has(.sidebar) .halloween-corners { left: 246px; }
+.halloween-corner {
+  position: absolute;
+  display: block;
+  width: clamp(38px, 5vw, 64px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 5px #0008);
+}
+.halloween-corner.top-left { top: max(3px, env(safe-area-inset-top)); left: 3px; }
+.halloween-corner.top-right { top: max(3px, env(safe-area-inset-top)); right: 3px; }
+.halloween-corner.bottom-left { bottom: max(3px, env(safe-area-inset-bottom)); left: 3px; }
+.halloween-corner.bottom-right { bottom: max(3px, env(safe-area-inset-bottom)); right: 3px; }
+@media (max-width: 900px) {
+  .app-shell:has(.sidebar) .halloween-corners { left: 210px; }
+}
+@media (max-width: 700px) {
+  .app-shell:has(.sidebar) .halloween-corners { left: 0; }
+  .app-shell:has(.mobile-nav) .halloween-corner.bottom-left,
+  .app-shell:has(.mobile-nav) .halloween-corner.bottom-right {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+}

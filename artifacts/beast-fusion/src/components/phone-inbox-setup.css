@@ -1,0 +1,58 @@
+.inbox-phone-setup {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+  background: hsl(var(--card));
+}
+
+.inbox-phone-setup__copy {
+  min-width: 0;
+}
+
+.inbox-phone-setup__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inbox-phone-setup__title h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.inbox-phone-setup p {
+  margin: 6px 0 0;
+}
+
+.inbox-phone-setup__hint,
+.inbox-phone-setup__note {
+  color: hsl(var(--muted-foreground));
+  font-size: .9rem;
+}
+
+.inbox-phone-setup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .inbox-phone-setup {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .inbox-phone-setup__actions {
+    justify-content: stretch;
+  }
+
+  .inbox-phone-setup__actions > button {
+    flex: 1;
+  }
+}

@@ -1,0 +1,32 @@
+Update #4 brings clearer cards, improved mobile layouts, and more control over solo play.
+
+CARDS, COLLECTION & BESTIARY — READY FOR THE NEXT SITE BUILD
+• A Card effects On/Off button beside the Collection and Bestiary filters lets you turn off decorative card animations to reduce scrolling work. Your choice is remembered on this device and shared between both pages.
+• Artwork, rarity colors, and equipped borders remain visible with card effects off. This does not change your separate game/UI motion setting.
+• Cosmetic stickers sit lower on cards so they no longer cover the rarity symbol.
+• Corner rarity symbols no longer inherit filled badge backgrounds, fixing the dark box behind Legendary stars.
+• Today’s new fusions tiles fit their containing panel on phones, show full saved artwork, and wrap long fusion and discoverer names instead of cutting them off.
+• Recent discovery cards on the mobile Home screen also use square, full-art previews.
+
+BLACKJACK — READY FOR THE NEXT SITE BUILD
+• Opening-hand rules no longer force human players to Stand because their own hand or the hidden dealer hand is 21. Players confirm their own opening 21 with Stand; Hit is disabled at 21.
+• Solo Blackjack remains untimed even if offline preparation falls back to server play. Expired turn deadlines, inactivity, or stale takeover flags do not force a solo human player to Stand.
+• In new matches, the dealer stands without drawing more cards once every player has busted. If any player still has a non-busted hand, normal dealer drawing rules continue.
+• Existing prepared offline matches keep their original settlement rules so they can still sync correctly.
+
+RECENT MOBILE & READABILITY IMPROVEMENTS — READY FOR THE NEXT SITE BUILD
+• Four-player Blackjack uses bounded player lanes and wrapped card rows on small screens; large hands can scroll within their own lane instead of overlapping another player.
+• Dealer hand labels, totals, and card counts use brighter outlined text.
+• Care Den reward cards have more room for artwork and names, and bonus-style labels use clearer contrast.
+• Bible Hub chapter headings and reading labels have improved contrast.
+• The Animal Art Quiz displays a visible seven-second countdown and shrinking timer bar directly beneath the artwork. Unanswered questions count as mistakes; pausing preserves remaining question time. Question headings are easier to read.
+• Batch crate controls now explicitly say Skip ALL crate reveals, explaining that all remaining rewards are shown together rather than individually. Rewards are still kept.
+
+HARD CHECKERS — LIVE
+• Hard wins now award 800 account XP and 400 coins.
+• Hard draws now award 400 account XP and 200 coins.
+• Hard losses now award 50 account XP and 10 coins.
+• Easy and Normal rewards are unchanged. Resignations still award no XP or coins.
+• Previously completed game receipts are preserved; rewards are not reissued.
+
+Interface changes appear after the latest site build is published. Thank you for helping us improve Beast Fusion!

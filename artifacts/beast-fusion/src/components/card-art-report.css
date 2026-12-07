@@ -1,0 +1,95 @@
+.card-art-report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px 10px;
+  margin: 9px auto 0;
+}
+.card-art-report-trigger {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid #d85a60;
+  border-radius: 999px;
+  background: color-mix(in srgb, #b82831 13%, transparent);
+  color: #d3434b;
+  font: 750 12px/1.1 var(--app-font, sans-serif);
+  cursor: pointer;
+}
+.card-art-report-trigger:hover:not(:disabled) {
+  background: color-mix(in srgb, #b82831 22%, transparent);
+}
+.card-art-report-trigger:focus-visible {
+  outline: 3px solid #f08b8f;
+  outline-offset: 2px;
+}
+.card-art-report-trigger:disabled {
+  border-color: #658269;
+  background: color-mix(in srgb, #448e61 12%, transparent);
+  color: var(--muted-foreground, #748074);
+  cursor: default;
+}
+.card-art-report-confirmation {
+  color: var(--muted-foreground, #748074);
+  font-size: 11px;
+}
+.card-art-report-dialog {
+  display: grid !important;
+  gap: 14px !important;
+  width: min(94vw, 440px) !important;
+  max-width: min(94vw, 440px) !important;
+}
+.card-art-report-reason {
+  display: grid;
+  gap: 6px;
+  color: hsl(var(--foreground));
+  font-size: 12px;
+  font-weight: 700;
+}
+.card-art-report-reason small {
+  margin-left: 5px;
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+}
+.card-art-report-reason textarea {
+  width: 100%;
+  resize: vertical;
+  box-sizing: border-box;
+  min-height: 86px;
+  padding: 10px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font: inherit;
+  font-size: 13px;
+}
+.card-art-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.card-art-report-submit {
+  border-color: #b6383d !important;
+  background: #a52f35 !important;
+  color: #fff !important;
+}
+.card-art-report-submit:disabled {
+  opacity: .6;
+  cursor: progress;
+}
+.card-art-report-error {
+  margin: 0;
+  color: #c33f45;
+  font-size: 12px;
+}
+.card-art-report-error:empty { display: none; }
+@media (max-width: 520px) {
+  .card-art-report-trigger { min-height: 36px; font-size: 12px; }
+  .card-art-report-actions > .btn { flex: 1; }
+}

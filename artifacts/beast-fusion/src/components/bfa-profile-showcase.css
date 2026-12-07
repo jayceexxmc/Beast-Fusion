@@ -1,0 +1,110 @@
+.profile-bfa-showcase { margin-top: 18px; }
+.profile-bfa-showcase .section-head { align-items: flex-start; }
+.profile-bfa-showcase .section-head h2 { margin: 0; }
+.profile-bfa-showcase .section-head .row-sub { margin: 5px 0 0; max-width: 560px; }
+.profile-bfa-count { margin: 7px 0 14px; color: hsl(var(--muted-foreground)); font-size: 12px; }
+.profile-bfa-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(132px, 172px);
+  align-items: start;
+  gap: 14px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: 5px 2px 12px;
+  scroll-snap-type: inline mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.profile-bfa-rail:focus-visible, .profile-bfa-picker:focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+.profile-bfa-item, .profile-bfa-picker-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  scroll-snap-align: start;
+}
+.profile-bfa-item-caption {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 100%;
+  text-align: center;
+}
+.profile-bfa-item-caption strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: hsl(var(--foreground));
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.profile-bfa-item-caption span { color: hsl(var(--muted-foreground)); font-size: 11px; }
+.profile-bfa-action { min-height: 34px; padding: 7px 10px; font-size: 11px; }
+.profile-bfa-preview-trigger {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+  font: inherit;
+}
+.profile-bfa-preview-trigger:focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; }
+.profile-bfa-preview-trigger .bfa-grade-seal {
+  flex: 0 0 auto;
+  width: min(150px, 42vw);
+  aspect-ratio: 683 / 1024;
+}
+.profile-bfa-preview-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+  line-height: 1.2;
+}
+.profile-bfa-preview-dialog {
+  box-sizing: border-box;
+  width: min(calc(100vw - 24px), 560px) !important;
+  max-width: min(calc(100vw - 24px), 560px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 3.5vw, 22px) !important;
+}
+.profile-bfa-preview-header { min-width: 0; padding-right: 72px; }
+.profile-bfa-preview-header h2 { overflow-wrap: anywhere; }
+.profile-bfa-preview-large { display: grid; width: 100%; min-width: 0; place-items: center; }
+.profile-bfa-preview-large .bfa-grade-seal--large {
+  flex: 0 1 auto;
+  width: min(100%, 360px);
+}
+.profile-bfa-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  gap: 15px 10px;
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 16px;
+  background: hsl(var(--background) / 0.48);
+}
+.profile-bfa-picker-card .bfa-grade-seal { flex-basis: clamp(108px, 17vw, 132px); width: clamp(108px, 17vw, 132px); }
+.profile-bfa-loading { height: 150px; border-radius: 14px; }
+@media (max-width: 560px) {
+  .profile-bfa-showcase .section-head { flex-wrap: wrap; }
+  .profile-bfa-rail { grid-auto-columns: minmax(128px, 46vw); gap: 10px; }
+  .profile-bfa-picker { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 10px; gap: 14px 8px; }
+  .profile-bfa-preview-dialog { max-height: calc(100vh - 24px) !important; }
+}

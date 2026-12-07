@@ -1,0 +1,22 @@
+.bible-streak-days { list-style:none; padding:0; margin:14px 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+.bible-streak-days li {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:1;
+  min-height:64px;
+  padding:4px 2px;
+  border:2px solid #c99c3b;
+  border-radius:0;
+  clip-path:polygon(16% 0,84% 0,100% 16%,100% 84%,84% 100%,16% 100%,0 84%,0 16%);
+  text-align:center;
+  min-width:0;
+}
+.bible-streak-days span { display:flex; align-items:center; justify-content:center; gap:3px; font-size:10px; }
+.bible-streak-days strong { display:block; font-size:18px; line-height:1; margin:2px 0; }
+.bible-streak-days small { font-size:8px; line-height:1.1; }
+.bible-streak-days .done { color:#196745; background:#e1f1df; }
+.bible-streak-days .current { outline:2px solid #aa7b18; outline-offset:1px; }
+html[data-theme="dark"] .bible-streak-days .done { color:#b3efc9; background:#234134; }
+.bible-streak .bible-action { min-height:48px; width:100%; }

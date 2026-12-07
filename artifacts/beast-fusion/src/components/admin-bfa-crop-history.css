@@ -1,0 +1,19 @@
+.admin-bfa-crop-history { margin:14px 0;padding:12px 14px;border:1px solid color-mix(in srgb,var(--border,#89978a) 70%,transparent);border-radius:14px;background:color-mix(in srgb,var(--muted,#7e9283) 16%,transparent); }
+.da-arow > .admin-bfa-crop-history { grid-column:1/-1; }
+.admin-bfa-crop-history__toggle { display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--foreground,#f5f0df);font:inherit;font-weight:800;text-align:left;cursor:pointer; }
+.admin-bfa-crop-history__toggle span { display:flex;align-items:center;gap:8px; }
+.admin-bfa-crop-history__toggle > svg { transition:transform .18s ease; }
+.admin-bfa-crop-history__toggle > svg.is-open { transform:rotate(180deg); }
+.admin-bfa-crop-history__body { display:grid;gap:10px;margin-top:10px;color:var(--foreground,#f5f0df); }
+.admin-bfa-crop-history__body > p { margin:0;color:var(--muted-foreground,#c6c9bb);font-size:13px;line-height:1.5; }
+.admin-bfa-crop-history__body ol { display:grid;gap:8px;margin:0;padding:0;list-style:none; }
+.admin-bfa-crop-history__body li { display:grid;gap:5px;min-width:0;padding:10px;border:1px solid color-mix(in srgb,var(--border,#89978a) 48%,transparent);border-radius:10px;background:color-mix(in srgb,var(--background,#17231e) 82%,transparent); }
+.admin-bfa-crop-history__row-head { display:flex;justify-content:space-between;align-items:flex-start;gap:10px; }
+.admin-bfa-crop-history__row-head time { color:var(--muted-foreground,#c6c9bb);font-size:11px;text-align:right; }
+.admin-bfa-crop-history__actor { overflow:hidden;color:var(--muted-foreground,#c6c9bb);font-size:10px;text-overflow:ellipsis; }
+.admin-bfa-crop-history__change { display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:6px;font-size:11px;line-height:1.45;overflow-wrap:anywhere; }
+.admin-bfa-crop-history__change b { color:#e5c36f; }
+.admin-bfa-crop-history__body .notice { display:grid;gap:8px; }
+.admin-bfa-crop-history__spin { vertical-align:middle;animation:admin-crop-spin 1s linear infinite; }
+@keyframes admin-crop-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .admin-bfa-crop-history__spin { animation:none; } .admin-bfa-crop-history__toggle > svg { transition:none; } }

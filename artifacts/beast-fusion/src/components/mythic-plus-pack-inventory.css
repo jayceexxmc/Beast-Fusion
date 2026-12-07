@@ -1,0 +1,15 @@
+.mythic-plus-pack-card { grid-template-columns: 104px minmax(0, 1fr); }
+.mythic-plus-pack-shop-card { display: grid; grid-column: 1 / -1; grid-template-columns: 72px minmax(0, 1fr); gap: 9px; align-items: center; }
+.mythic-plus-pack-art { min-height: 82px; display: grid; place-items: center; overflow: hidden; border-radius: 12px; background: #1d342b; }
+.mythic-plus-pack-art img { display: block; width: 100%; height: 82px; object-fit: contain; }
+.mythic-plus-pack-copy { min-width: 0; display: grid; gap: 4px; }
+.mythic-plus-pack-copy strong { font: 700 16px var(--app-font-serif); }
+.mythic-plus-pack-copy span { font: 600 11px var(--app-font-mono); }
+.mythic-plus-pack-copy .row-sub { margin: 2px 0 0; }
+.mythic-plus-pack-loading { min-height: 96px; border-radius: 14px; }
+.mythic-plus-pack-error { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere; }
+.mythic-plus-pack-empty { grid-column: 1 / -1; }
+html[data-theme="dark"] .mythic-plus-pack-art { background: #17231d; }
+@media (max-width: 520px) {
+  .mythic-plus-pack-card { grid-template-columns: 82px minmax(0, 1fr); }
+}

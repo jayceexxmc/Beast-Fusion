@@ -1,0 +1,192 @@
+/* Shared forest-green finish for common boxes across the signed-in site. */
+:root {
+  --nature-panel: #f1f6e9;
+  --nature-panel-raised: #f8faef;
+  --nature-panel-muted: #e5eedc;
+  --nature-line: #75966b;
+  --nature-line-soft: #a7bf91;
+  --nature-leaf: #5d8c56;
+  --nature-ink: #263d2f;
+}
+
+:is(html[data-theme="dark"], html.dark, .dark) {
+  --nature-panel: #1a2d23;
+  --nature-panel-raised: #20372a;
+  --nature-panel-muted: #263d2d;
+  --nature-line: #527653;
+  --nature-line-soft: #49664b;
+  --nature-leaf: #8fb777;
+  --nature-ink: #eef3e4;
+}
+
+:root .main .page-wrap :is(.panel, .soft-panel, .empty-state, .dialog, .choice, .stat, .ykl-week-card) {
+  border-color: var(--nature-line);
+}
+
+:root .dialog {
+  border-color: var(--nature-line);
+  background-color: var(--nature-panel);
+}
+
+:root .main .page-wrap :is(.panel, .soft-panel, .empty-state, .choice, .stat) {
+  background-color: var(--nature-panel);
+  color: var(--nature-ink);
+}
+
+:root .main .page-wrap .soft-panel,
+:root .main .page-wrap .choice {
+  background-color: var(--nature-panel-muted);
+}
+
+:root .main .page-wrap :is(.panel, .soft-panel, .empty-state) {
+  box-shadow: 0 7px 22px #183d2814, inset 0 1px #ffffff5c;
+}
+
+:root .main .page-wrap :is(.stat, .choice, .ykl-week-card) {
+  border: 1px solid var(--nature-line-soft);
+  box-shadow: inset 0 1px #ffffff50, 0 3px 10px #1b44200b;
+}
+
+:is(html[data-theme="dark"], html.dark, .dark) .main .page-wrap :is(.panel, .soft-panel, .empty-state, .dialog, .choice, .stat, .ykl-week-card) {
+  box-shadow: 0 8px 22px #0004, inset 0 1px #d8f0d00d;
+}
+
+/* Keep Care Den's action-specific silhouettes, but replace wood/brown fills
+   with a shared green habitat and readable, action-colored details. */
+:root .main .page-wrap.care[data-season].care .care-act {
+  border-color: var(--nature-line) !important;
+  box-shadow: inset 0 0 0 2px #8fb77a24, 0 8px 20px #0b1c1266 !important;
+}
+
+:root .main .page-wrap.care[data-season].care .care-act.a-feed,
+:root .main .page-wrap.care[data-season].care .care-act.a-battle,
+:root .main .page-wrap.care[data-season].care .care-act.a-breeding {
+  background: linear-gradient(145deg, #244d35, #173425 72%, #10251c) !important;
+  color: #f0f4e3 !important;
+}
+
+:root .main .page-wrap.care[data-season].care .care-act.a-explore {
+  background:
+    radial-gradient(ellipse at 20% 25%, #ffffff66 0 2px, transparent 3px),
+    repeating-linear-gradient(135deg, transparent 0 15px, #4e795326 16px 17px),
+    linear-gradient(145deg, #e9f1da, #d4e5c3) !important;
+  color: #243b2c !important;
+}
+
+:root .main .page-wrap.care[data-season].care .care-act.a-cleaning {
+  background:
+    radial-gradient(circle at 88% 15%, #e3ffff65 0 5px, transparent 6px),
+    radial-gradient(circle at 74% 27%, #bff4ee70 0 3px, transparent 4px),
+    linear-gradient(145deg, #d4eeee, #b9dfdc) !important;
+  color: #173b38 !important;
+}
+
+:root .main .page-wrap.care[data-season].care .care-act.a-explore :is(.row-sub, .eyebrow, .care-odds),
+:root .main .page-wrap.care[data-season].care .care-act.a-cleaning :is(.row-sub, .eyebrow) {
+  color: #315543 !important;
+}
+
+:root .main .page-wrap.care[data-season].care .care-act.a-feed .care-feed-choice {
+  border-color: #86b276 !important;
+  background: #315e3f !important;
+  color: #f3f5e9 !important;
+}
+
+:root .main .page-wrap.care[data-season].care.care .care-slot:not(.care-slot-empty) {
+  border-color: var(--nature-line) !important;
+  background: linear-gradient(145deg, #214a34, #183726 68%, #142d22) !important;
+  color: #f0f4e5 !important;
+  box-shadow: inset 0 0 0 2px #9fcb7626, 0 8px 24px #07140e66 !important;
+}
+
+:root .main .page-wrap.care[data-season].care.care .care-slot-empty {
+  border-color: var(--nature-line-soft) !important;
+  background: linear-gradient(145deg, #e8f1dd, #d8e8ce) !important;
+  color: #294533 !important;
+}
+
+/* Weekly standings use a shared timber finish with warm, readable highlights. */
+:root .main .page-wrap .ykl-menu-link {
+  border: 1px solid #987044;
+  background:
+    repeating-linear-gradient(173deg, transparent 0 18px, #f5d9a60a 19px 20px),
+    repeating-linear-gradient(0deg, transparent 0 34px, #1c100729 35px 37px),
+    linear-gradient(130deg, #765132, #56371f 55%, #442b1a);
+  box-shadow: inset 0 1px #fff2ce22, inset 0 -3px #28170d66, 0 7px 17px #120a0438;
+  color: #fff0d2;
+}
+
+:root .main .page-wrap .ykl-menu-link::before {
+  border-color: #e4c18c70;
+}
+
+:root .main .page-wrap .ykl-menu-link svg:first-child {
+  color: #f0ce84;
+}
+
+:root .main .page-wrap :is(.ykl-week-card, .ykl-own, .ykl-pod, .ykl-table, .ykl-rules) {
+  border-color: #8b6039;
+  background:
+    repeating-linear-gradient(173deg, transparent 0 20px, #f5d9a60a 21px 22px),
+    repeating-linear-gradient(0deg, transparent 0 36px, #1c100729 37px 39px),
+    linear-gradient(135deg, #704b2d, #52361f 55%, #422b1b);
+  color: #fff0d3;
+  box-shadow: inset 0 1px #fff2ce20, inset 0 -3px #28170d55, 0 7px 17px #120a0430;
+}
+
+:root .main .page-wrap .ykl-week-card {
+  border-left-width: 5px;
+}
+:root .main .page-wrap .ykl-week-card.open { border-left-color: #d3a45f; }
+:root .main .page-wrap .ykl-week-card.settled { border-left-color: #e4cb89; }
+:root .main .page-wrap :is(.ykl-week-card, .ykl-own, .ykl-rules) :is(.eyebrow, .row-sub, .text-link) {
+  color: #f1dfbd;
+}
+:root .main .page-wrap .ykl-own .text-link,
+:root .main .page-wrap .ykl-rules .text-link {
+  color: #ffdf9a;
+}
+:root .main .page-wrap .ykl-own .ykl-own-rank strong { color: #ffe0a0; }
+:root .main .page-wrap .ykl-pod {
+  border: 1px solid #987044;
+  text-decoration: none;
+}
+:root .main .page-wrap .ykl-pod.p1 {
+  border-color: #f3d797;
+  background: linear-gradient(145deg, #f2d994, #c9964c);
+  color: #3f2b17;
+}
+:root .main .page-wrap .ykl-pod.p1 .ykl-pod-rank { color: #553716; }
+:root .main .page-wrap .ykl-table .ykl-row + .ykl-row { border-top-color: #e4c18c55; }
+:root .main .page-wrap .ykl-table .ykl-th { color: #f0cd91; }
+:root .main .page-wrap .ykl-table .ykl-name { color: #fff1d6; }
+:root .main .page-wrap .ykl-table .ykl-name em { color: #f3d47f; }
+:root .main .page-wrap .ykl-table .ykl-row.top .ykl-pos { color: #f3d47f; }
+:root .main .page-wrap .ykl-table .ykl-row.me {
+  border-top-color: transparent;
+  background: #8c6838;
+  color: #fff5df;
+}
+
+:is(html[data-theme="dark"], html.dark, .dark) .main .page-wrap :is(.ykl-week-card, .ykl-own, .ykl-pod, .ykl-table, .ykl-rules) {
+  border-color: #8b6039;
+  background:
+    repeating-linear-gradient(173deg, transparent 0 20px, #f5d9a60a 21px 22px),
+    repeating-linear-gradient(0deg, transparent 0 36px, #1c100729 37px 39px),
+    linear-gradient(135deg, #704b2d, #52361f 55%, #422b1b);
+  color: #fff0d3;
+}
+
+:is(html[data-theme="dark"], html.dark, .dark) .main .page-wrap .ykl-week-card.open { border-left-color: #d3a45f; }
+:is(html[data-theme="dark"], html.dark, .dark) .main .page-wrap .ykl-week-card.settled { border-left-color: #e4cb89; }
+:is(html[data-theme="dark"], html.dark, .dark) .main .page-wrap :is(.ykl-week-card, .ykl-own, .ykl-rules) :is(.eyebrow, .row-sub, .text-link) {
+  color: #f1dfbd !important;
+}
+
+/* Keep the custom Connect Four timber frame intact beneath the common inset. */
+:root .main .page-wrap .mg-game {
+  box-shadow: inset 0 0 0 1px #6f9a5e55, 0 10px 24px #07150f25;
+}
+:root .main .page-wrap .mg-game.g-connect_four {
+  box-shadow: inset 0 0 0 3px #f0cf8e, 0 12px 28px #07150f55;
+}

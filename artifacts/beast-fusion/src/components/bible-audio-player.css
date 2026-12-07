@@ -1,0 +1,115 @@
+.bible-audio-player {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.bible-audio-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--bible-line, #75846e);
+  border-radius: 10px;
+  background: var(--bible-panel, #20392d);
+  color: var(--bible-ink, #f6f0d9);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.bible-audio-control.primary {
+  border-color: #b89d57;
+  background: #28553f;
+  color: #fff8e7;
+}
+
+.bible-audio-control:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+
+.bible-audio-control:focus-visible,
+.bible-audio-speed select:focus-visible,
+.bible-audio-seek input[type="range"]:focus-visible {
+  outline: 3px solid #d1a945;
+  outline-offset: 2px;
+}
+
+.bible-audio-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--bible-muted, #c6c8ad);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.bible-audio-speed select {
+  min-height: 36px;
+  padding: 5px 7px;
+  border: 1px solid var(--bible-line, #75846e);
+  border-radius: 8px;
+  background: var(--bible-paper, #eee7ce);
+  color: var(--bible-ink, #2b352d);
+  font: inherit;
+  font-size: 11px;
+}
+
+.bible-audio-status,
+.bible-audio-unavailable {
+  min-width: 0;
+  color: var(--bible-muted, #c6c8ad);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.bible-audio-status { flex: 1 1 100%; }
+.bible-audio-unavailable { color: #9b3e35; }
+
+.bible-audio-seek {
+  display: grid;
+  flex: 1 0 100%;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px 2px 0;
+}
+
+.bible-audio-seek-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--bible-muted, #c6c8ad);
+  font: 600 10px var(--app-font-mono);
+}
+
+.bible-audio-seek input[type="range"] {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  accent-color: #d1a945;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.bible-audio-seek input[type="range"]:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+
+@media (max-width: 520px) {
+  .bible-reader-shell .bible-audio-player {
+    flex: 1 0 100%;
+    order: 3;
+  }
+  .bible-fullscreen-reader .bible-audio-player {
+    flex: 1 0 100%;
+    order: 3;
+  }
+}

@@ -1,0 +1,118 @@
+Gameplay, Care Den & offline play improvements
+
+Update #2 brings our recent additions, fixes, and quality-of-life improvements together in one place. Thank you to everyone testing Beast Fusion and sharing feedback!
+
+BATTLE ARENA
+• Added playable practice tutorials from both the Casual and Ranked setup screens. Tutorials explain objectives, card choices, elemental points, Mythic bonuses, drawing cards, and the double-point final turn without awarding rewards or affecting standings.
+• Added point forecasts beneath cards so you can compare your choices. Guaranteed points are separated from Power points that depend on your opponents' cards.
+• Casual battles now use more varied Power objectives instead of only Highest and Lowest. Fusion versus non-Fusion objectives remain excluded from Casual.
+• Fixed Mythic bonus points in Casual battles.
+• Slowed reveals and added clearer visual score breakdowns showing where each card's points came from.
+• Free-for-all results now show your placement, and finishing first or second counts as a win.
+• Fixed the Duel, Free-for-all, and 2v2 mode-selection controls.
+• Improved deck-builder card sizes, artwork previews, searching, and filters. Added an unsaved-changes warning and improved access to Save.
+• Added an Edit Deck shortcut beside the deck selector on the battle setup screen.
+• Adjusted battle card artwork and sizing so portrait photos do not stretch individual cards. Rarity colors and equipped custom borders are shown in battle.
+• Moved Forfeit into the battle header and added a confirmation explaining that forfeiting gives no rewards.
+• Made point estimates easier to notice and added double-tap-to-play. The double-tap tip now appears only on the first turn, then disappears without leaving an empty gap.
+• Added a persistent hand-browsing control so it is easier to find cards beyond the visible row.
+• Moved the offline saved/sync notice above the audio controls and placed the turn counter below them, closer to the objectives.
+• Removed turn deadlines from bot-only Arena play and fixed problems starting another battle after an offline match.
+• Arena weekly prize payouts remain locked until the game has at least 100 registered players.
+
+OFFLINE & LOWER-DATA SOLO PLAY
+• Prepared solo minigames and battles against only bots can run locally on your device, rather than sending every turn to the server.
+• Offline support includes Blackjack, YouKnow, Chess, Checkers, Beastdoku, Animal Art Quiz, and bot-only Arena play.
+• Start while connected to prepare a session. Progress is saved in that browser/device, and completed games sync their results and eligible rewards when a connection is available.
+• Added one-time completion handling to prevent the same saved result from awarding rewards repeatedly.
+• Offline modes have no human turn countdowns, so you can take your time.
+• Bot-only Arena rooms can hand off to local play, and completed offline matches no longer leave players stuck unable to start another battle.
+• Kept Realtime updates while reducing active multiplayer fallback polling to help cut unnecessary requests.
+
+YOUKNOW
+• Fixed Team 1 and Team 2 selection across lobby types.
+• Invited friends are prioritized for the same team. Players can change teams, but in a full four-human lobby the player who would be displaced must approve the swap.
+• All real players must ready up before a match starts in any room.
+• Added Play Again to help keep playing with the same teammate or friends.
+• Added “view teammates hand,” including while choosing a Wild card's color.
+• Online human turns are limited to no more than 10 seconds. Offline play remains untimed.
+• Slowed solo bot actions so draws and plays are easier to follow.
+• Removed the “Next” labels throughout the game and simplified the phone-landscape table information.
+• Improved horizontal browsing for large hands in landscape mode.
+• Added automatic expanded/full-screen presentation on phones, with landscape support.
+• Removed Quick Match; multiplayer players connect through rooms instead.
+• Replaced harsh card effects with softer, more pleasant draw/play sounds.
+
+BLACKJACK
+• Replaced Solo vs Bots with Solo: just you against the dealer.
+• Added Play Again after a finished game.
+• Extended the dealer-hand review by three seconds.
+• Added a lower-bust refund rule: if the dealer busts and your busted hand is strictly lower than the dealer's, your bet is returned. Equal or higher busted totals still lose.
+• Made your hand cards larger, with clearer artwork and card values. Long hands scroll sideways instead of shrinking and flattening the cards.
+• Improved phone portrait, landscape, and expanded/full-screen layouts.
+• Removed Quick Match in favor of multiplayer rooms.
+• Matched card-hit effects to YouKnow's softer card sounds.
+
+BEASTDOKU, CHESS, CHECKERS & ANIMAL ART QUIZ
+• Increased Beastdoku coin and XP rewards fourfold across its modes.
+• Changed Beastdoku's entry-check hint to mark incorrect numbers red instead of removing them.
+• Enlarged Beastdoku pencil notes for easier reading.
+• Fixed Checkers captures, including multiple jumps and cases where a captured piece appeared to survive or become a king.
+• Added and softened Chess and Checkers movement/capture effects.
+• Added a pleasant correct-answer ding and an incorrect-answer buzzer to Animal Art Quiz.
+• Added short victory and defeat sounds across games, including battles and raids. Victory fanfare volume was reduced.
+
+CARE DEN
+• Added hunger: pets need food to stay ready for exploring and sparring.
+• Added exploration injuries and new journey dialogue. Injured pets recover over time or can be healed with food.
+• Pets can spar while exploring, provided they are not blocked by hunger or injury.
+• Added multi-quantity Pet Pill use.
+• Made the XP needed for pet levels increase progressively.
+• Added more exploration stories for discoveries, rewards, and mishaps.
+• Activity reward previews now focus on possible reward names rather than percentages or reward amounts.
+• Improved the activity panels, including Spar spacing and the Cleaning panel's blue/white water and bubbles.
+• Tightened artwork eligibility for card rewards and discovery displays to reduce cards appearing without usable artwork.
+• Player profiles publicly show their three strongest Care Den pets, ranked by Care Den level and then XP.
+• Added a global top-100 pet leaderboard that refreshes once a day. This board has no prizes.
+
+RAIDS
+• As a reminder from Update #1: additional room participants increase boss HP and add 0.5× to the coin-reward multiplier per additional player.
+• Each player can participate only once per boss, across rooms.
+• Raid Variant rewards can use animated artwork.
+
+CRATES, VARIANTS & SHOPPING
+• Buying 10 of the same crate in one purchase grants an additional free crate.
+• Fixed saved-crate opening performance and timeout problems.
+• Increased the Blessed Crate Variant Token reward to 10.
+• Animated Variant redemption now costs 10 Variant Tokens.
+• Added on-demand artwork previews to Trading Market card bundles, so artwork is loaded when you ask to see it rather than for every listing.
+• The real-money shop remembers the two purchase acknowledgements after you accept them.
+• Moved the daily-spin action button beneath the wheel.
+
+ART, COSMETICS & ADMIN TOOLS
+• Improved card-art presentation in recent discoveries, level-reward previews, and battles.
+• Improved power-number contrast and rarity indicators, and added a gloss/sheen treatment for Mythic cards.
+• Colored the phone navigation labels to distinguish the different hubs.
+• Fusion Lab creations accept JPG artwork.
+• Added an admin Sticker upload/catalog tab alongside Hats.
+• Admins can remove player resources as well as grant them.
+• Batch review can skip a card without saving artwork, or replace a suggested image with an uploaded PNG, JPG, or WebP.
+• Fixed batch photo selection so choosing another photo from the same source page opens and saves the latest selected photo, not the first one.
+• Kept source attribution tied to the selected image and protected uncertain saves from unsafe replacement/retry behavior.
+
+MUSIC & SOUND
+• Added background music that continues across ordinary pages and yields to modes with their own soundtrack.
+• Added admin music uploads for the site and Arena.
+• Added a music-volume slider. Sound and music default to on for players who have not already saved a preference; browser playback restrictions still apply.
+• Added Arena reveal effects for Water, Air, Earth, and Fusion cards.
+• Added card draw/play sounds, board-game movement sounds, quiz feedback, and win/loss cues, with softer mixes following player feedback.
+
+ACCOUNTS, INBOX & COMMUNITY
+• Added guest play. Guests can register the same profile with an email later and keep their progress.
+• Guest accounts cannot use the Trading Market.
+• Unread Inbox messages now glow, and a top-of-Inbox control can mark all unread messages as read.
+• Starting Sunday, October 18, 2026, players receive a weekly family blessing with a claimable 2,000-coin Inbox gift. Sundays follow New York time, and each weekly gift can be claimed only once.
+• The Sunday message reads: “We pray that you have a Blessed day today and forever always - The Crespo Family”
+• Numbered updates stay in Announcements, and the website footer links to the newest update so everyone can keep track.
+
+If a new site version has just been published, refresh the page to pick up its latest visual and audio changes. Thank you for helping make Beast Fusion better!

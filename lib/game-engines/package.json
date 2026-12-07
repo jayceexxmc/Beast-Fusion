@@ -1,0 +1,14 @@
+{
+  "name": "@workspace/game-engines",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./word-rush": "./src/word-rush.ts"
+  },
+  "dependencies": {
+    "an-array-of-english-words": "2.0.0",
+    "chess.js": "^1.4.0"
+  }
+}

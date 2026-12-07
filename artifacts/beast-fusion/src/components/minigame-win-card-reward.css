@@ -1,0 +1,59 @@
+.mg-win-card-rewards {
+  display: grid;
+  gap: 12px;
+  margin-block: 14px;
+}
+
+.mg-win-card-rewards > .soft-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mg-win-card-rewards .reward-card-preview-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.mg-win-card-rewards .mg-win-card-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 0 0 124px;
+  width: 124px;
+  gap: 5px;
+}
+
+.mg-win-card-preview > .specimen {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.mg-win-reward-dialog {
+  width: min(92vw, 460px);
+  max-height: min(88dvh, 760px);
+  padding: 0;
+  border: 1px solid var(--line, #8da696);
+  border-radius: 22px;
+  color: var(--text, #f6f2df);
+  background: var(--surface-1, #18352c);
+  box-shadow: 0 24px 80px #000a;
+}
+
+.mg-win-reward-dialog::backdrop { background: #06130fc9; backdrop-filter: blur(5px); }
+.mg-win-reward-dialog-panel { position:relative; display:grid; justify-items:center; gap:14px; overflow-y:auto; padding:26px; text-align:center; }
+.mg-win-reward-dialog-panel h2 { margin:0; }
+.mg-win-reward-close { position:absolute; top:12px; right:12px; }
+.mg-win-reward-dialog .mg-win-card-preview { width:min(100%, 176px); }
+.mg-win-reward-dialog-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+
+@media (max-width: 480px) {
+  .mg-win-reward-dialog { width:min(94vw, 460px); }
+  .mg-win-reward-dialog-panel { padding:22px 16px; }
+  .mg-win-reward-dialog .mg-win-card-preview { width:min(100%, 156px); }
+}

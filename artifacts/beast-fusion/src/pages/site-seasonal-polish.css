@@ -1,0 +1,248 @@
+/* Dark-only seasonal palettes with real complementary surface colors.
+   These replace the former one-hue fills in shared site chrome. Minigame
+   tiles, Battle hub, boards, artwork, rarity, element, finish and cosmetic
+   colors are not targeted. */
+
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] {
+  /* Fall: copper accent + teal complement */
+  --site-accent-text: #ffd09a;
+  --site-complement: #8fd0c6;
+  --site-heading: #fbf3e8;
+  --site-muted: #edf0df;
+  --site-panel-edge: color-mix(in srgb, var(--site-complement) 26%, color-mix(in srgb, var(--site-season) 46%, var(--site-line)));
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"][data-calendar-season="fall"] {
+  --site-muted: #edf0df;
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"][data-calendar-season="winter"] {
+  --site-accent-text: #c3e9ff;
+  --site-complement: #f2bca4;    /* warm coral against ice */
+  --site-heading: #f4f9fc;
+  --site-muted: #e1eef4;
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"][data-calendar-season="spring"] {
+  --site-accent-text: #d1f0ac;
+  --site-complement: #f2b9c8;    /* blossom */
+  --site-heading: #f6f8ea;
+  --site-muted: #e2efda;
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"][data-calendar-season="summer"] {
+  --site-accent-text: #ffe294;
+  --site-complement: #acd2ee;    /* sky */
+  --site-heading: #fdf7e4;
+  --site-muted: #f2ebcf;
+}
+
+/* Add a second seasonal hue to shared surfaces instead of repeating one flat
+   color. These are translucent washes, so text contrast and the base palette
+   remain intact; bespoke game boards and card faces are outside this scope. */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] body {
+  background:
+    radial-gradient(ellipse at 8% 76%, color-mix(in srgb, var(--site-complement) 22%, transparent), transparent 42%),
+    radial-gradient(ellipse at 91% 5%, color-mix(in srgb, var(--site-season) 20%, transparent), transparent 38%),
+    linear-gradient(142deg, hsl(var(--background)), color-mix(in srgb, var(--site-forest-deep) 20%, hsl(var(--background))) 54%, hsl(var(--background)));
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main::before {
+  opacity: .78;
+  background:
+    radial-gradient(ellipse at 7% 84%, color-mix(in srgb, var(--site-complement) 18%, transparent), transparent 38%),
+    radial-gradient(ellipse at 91% 10%, color-mix(in srgb, var(--site-season) 24%, transparent), transparent 36%),
+    linear-gradient(128deg, color-mix(in srgb, var(--site-complement) 9%, transparent), transparent 58%);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap.home-dashboard {
+  border-color: color-mix(in srgb, var(--site-complement) 32%, var(--site-edge));
+  background:
+    radial-gradient(ellipse at 4% 75%, color-mix(in srgb, var(--site-complement) 15%, transparent), transparent 38%),
+    radial-gradient(ellipse at 94% 2%, color-mix(in srgb, var(--site-season) 19%, transparent), transparent 35%),
+    linear-gradient(140deg, color-mix(in srgb, var(--site-forest-deep) 88%, hsl(var(--background))), color-mix(in srgb, var(--site-forest) 18%, hsl(var(--background))) 72%);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap :is(.panel, .empty-state, .choice, .dialog) {
+  background:
+    radial-gradient(ellipse at 96% 0%, color-mix(in srgb, var(--site-complement) 18%, transparent), transparent 46%),
+    linear-gradient(138deg, color-mix(in srgb, var(--site-season) 20%, var(--site-paper-raised)), var(--site-paper-raised) 56%, color-mix(in srgb, var(--site-complement) 14%, var(--site-paper-raised)));
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .stat {
+  background:
+    linear-gradient(155deg, color-mix(in srgb, var(--site-complement) 17%, var(--site-paper-raised)), var(--site-paper-raised) 72%);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .soft-panel {
+  background:
+    radial-gradient(ellipse at 96% 0%, color-mix(in srgb, var(--site-season) 21%, transparent), transparent 46%),
+    linear-gradient(140deg, color-mix(in srgb, var(--site-complement) 16%, var(--site-paper-muted)), var(--site-paper-muted) 64%, color-mix(in srgb, var(--site-season) 15%, var(--site-paper-muted)));
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .toolbar {
+  background:
+    linear-gradient(112deg, color-mix(in srgb, var(--site-season) 18%, var(--site-paper-muted)), var(--site-paper-muted) 57%, color-mix(in srgb, var(--site-complement) 15%, var(--site-paper-muted)));
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap :is(.btn.secondary, .btn.ghost, .icon-btn) {
+  background:
+    linear-gradient(112deg, color-mix(in srgb, var(--site-season) 17%, var(--site-paper-muted)), var(--site-paper-muted) 58%, color-mix(in srgb, var(--site-complement) 16%, var(--site-paper-muted)));
+}
+
+/* Typography hierarchy */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap > :is(h1, h2),
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap > :is(.page-heading, .section-head) :is(h1, h2) {
+  color: var(--site-heading);
+}
+/* Previously forest-mixed (dark brown on dark page); now a light seasonal accent. */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .eyebrow {
+  color: var(--site-accent-text);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap :is(.subhead, .row-sub, .stat-label, .stat-foot, .empty-state p, .choice span) {
+  color: var(--site-muted);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .page-heading::after {
+  background: linear-gradient(90deg, var(--site-accent-text), var(--site-complement) 70%, transparent);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .section-head {
+  border-bottom-color: color-mix(in srgb, var(--site-season) 40%, transparent);
+}
+
+/* Links */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .text-link {
+  color: var(--site-accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--site-accent-text) 45%, transparent);
+  text-underline-offset: 3px;
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .text-link:hover {
+  color: var(--site-heading);
+  text-decoration-color: var(--site-complement);
+}
+
+/* Panel separation: seasonal top edge, clearer border */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap :is(.panel, .stat, .soft-panel) {
+  border-color: var(--site-panel-edge);
+  box-shadow: var(--site-shadow), inset 0 1px color-mix(in srgb, var(--site-accent-text) 22%, transparent);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .stat > .stat-value {
+  color: var(--site-complement);
+}
+
+/* Icons in rows / empty states: previously dark forest on dark tint */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap :is(.match-icon, .empty-mark) {
+  background: color-mix(in srgb, var(--site-season) 22%, var(--site-paper));
+  color: var(--site-accent-text);
+}
+
+/* Only shared toolbar badges: card footer and finish pills keep their identity. */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap :is(.toolbar, .section-head) > .pill:not(.air):not(.water):not(.earth) {
+  background: var(--site-paper-muted);
+  border-color: color-mix(in srgb, var(--site-season) 45%, transparent);
+  color: var(--site-ink);
+}
+
+/* Buttons: primary readable text, distinct hover ring rather than motion */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .btn:not(.secondary):not(.ghost):not(.danger) {
+  color: #fffaf0;
+  border-color: color-mix(in srgb, var(--site-accent-text) 55%, var(--site-forest));
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap :is(.btn.secondary, .btn.ghost, .icon-btn):not(:disabled):hover {
+  border-color: var(--site-accent-text);
+  background: color-mix(in srgb, var(--site-season) 22%, var(--site-paper-raised));
+  color: var(--site-heading);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .btn:not(.secondary):not(.ghost):not(.danger):disabled,
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .btn:disabled {
+  background: var(--site-paper-muted);
+  color: var(--site-muted);
+  -webkit-text-fill-color: var(--site-muted);
+  border-color: var(--site-line);
+  border-style: dashed;
+  opacity: 1;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Inputs, placeholders and native options */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap :is(.input, .textarea)::placeholder {
+  color: var(--site-muted);
+  -webkit-text-fill-color: var(--site-muted);
+  opacity: 1;
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap :is(.input, .select, .textarea):focus {
+  border-color: var(--site-accent-text);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-accent-text) 30%, transparent);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .field > span {
+  color: var(--site-ink);
+}
+
+/* Focus: light seasonal ring with dark halo, visible on any surface */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--site-accent-text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, hsl(var(--background)) 80%, transparent);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] :is(.nav-link, .mobile-nav a):focus-visible {
+  outline: 2px solid var(--site-accent-text);
+  outline-offset: 2px;
+}
+
+/* Admin navigation tabs need their own seasonal colors: the legacy dark-mode
+   rule updates the tab strip but leaves each nested tab with a dark-green label. */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .ol-tabs[aria-label="Admin area"],
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .ol-tabs[aria-label="Animal catalog content"] {
+  background: var(--site-paper-raised) !important;
+  border: 1px solid var(--site-panel-edge) !important;
+  box-shadow: inset 0 1px color-mix(in srgb, var(--site-accent-text) 18%, transparent);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] :is(.ol-tabs[aria-label="Admin area"], .page-wrap .ol-tabs[aria-label="Animal catalog content"]) > .ol-tab {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--site-muted) !important;
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] :is(.ol-tabs[aria-label="Admin area"], .page-wrap .ol-tabs[aria-label="Animal catalog content"]) > .ol-tab:is(.on, [aria-selected="true"]) {
+  background: color-mix(in srgb, var(--site-season) 30%, var(--site-forest-deep)) !important;
+  border-color: var(--site-accent-text) !important;
+  color: var(--site-heading) !important;
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] :is(.ol-tabs[aria-label="Admin area"], .page-wrap .ol-tabs[aria-label="Animal catalog content"]) > .ol-tab:not(.on):not([aria-selected="true"]):hover {
+  background: var(--site-forest-deep) !important;
+  border-color: var(--site-accent-text) !important;
+  color: var(--site-heading) !important;
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] :is(.ol-tabs[aria-label="Admin area"], .page-wrap .ol-tabs[aria-label="Animal catalog content"]) > .ol-tab:focus-visible {
+  outline: 2px solid var(--site-accent-text);
+  outline-offset: 2px;
+}
+
+/* Notices: explicit ink per tone (seasonal backgrounds stay dark) */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .notice {
+  border-left: 3px solid #e2b866;
+  background: color-mix(in srgb, #e5c578 21%, var(--site-paper));
+  color: var(--site-ink);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .notice.success {
+  border-left-color: #8fd0a0;
+  background: color-mix(in srgb, #78ad7a 18%, var(--site-paper));
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .main[data-site-seasonal-scope='true'] .page-wrap .notice.error {
+  border-left-color: #f0a094;
+  background: color-mix(in srgb, #d27866 18%, var(--site-paper));
+}
+
+/* Overlays / dialogs */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] :is(.overlay, .da-modal) .dialog {
+  border-color: var(--site-panel-edge);
+  box-shadow: 0 22px 70px #0009, inset 0 1px color-mix(in srgb, var(--site-accent-text) 25%, transparent);
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] :is(.overlay, .da-modal) .dialog > :is(h2, h3),
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] :is(.overlay, .da-modal) .dialog > header :is(h2, h3) {
+  color: var(--site-heading);
+}
+
+/* Sidebar & mobile nav: readable inactive labels, accent active marker */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .nav-link {
+  color: #e6e2d6;
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .nav-link.active {
+  box-shadow: inset 3px 0 var(--site-accent-text), 0 5px 16px #091a1126;
+}
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .side-kicker {
+  color: var(--site-accent-text);
+}
+
+/* Footer */
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] .site-update-footer { color: var(--site-muted); }
+:is(html.dark, html[data-theme="dark"])[data-hub-appearance="seasonal"] :is(.site-update-footer-copy strong, .site-update-footer-link) { color: var(--site-accent-text); }

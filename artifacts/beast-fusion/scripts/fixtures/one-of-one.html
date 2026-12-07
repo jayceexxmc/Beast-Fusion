@@ -1,0 +1,31 @@
+<!doctype html>
+<html data-theme="dark" data-motion-effects="full">
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isolated 1/1 card verification</title>
+<style>body{margin:0;padding:14px;background:#142c25;color:white}#test-root{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:800px;margin:auto}.fixture-title{grid-column:1/-1;font:16px sans-serif;margin:0}.specimen{align-self:start}</style></head>
+<body><main id="test-root"></main>
+<script type="module">
+import React from '/node_modules/.vite/deps/react.js';
+import ReactDOM from '/node_modules/.vite/deps/react-dom_client.js';
+import '/src/index.css';
+import '/src/dark-theme.css';
+import '/src/pages/economy.css';
+import '/src/pages/complex-match.css';
+import {SpecimenCard} from '/src/components/specimen-card.tsx';
+const art='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300"><defs><radialGradient id="a"><stop stop-color="#8bc9ff"/><stop offset=".6" stop-color="#203a83"/><stop offset="1" stop-color="#0e1025"/></radialGradient></defs><path fill="url(#a)" d="M0 0h300v300H0z"/><g stroke="#c8f4ff" fill="none" opacity=".85"><circle cx="150" cy="150" r="108"/><circle cx="150" cy="150" r="92"/><path stroke-width="5" d="m60 198 44-88 38 36 24-82 49 127-58-30-24 55-29-36Z"/></g></svg>');
+window.fixtureRoot=ReactDOM.createRoot(document.getElementById('test-root'));
+window.mountFixture=(effects=true,quality='grid')=>{
+const base={id:'test-one-of-one',name:'Caos — Starborn Guardian',element:'Air',category:'Fakimal',rarity:'one_of_one',power:10,image_path:null,fakimal_animated_art_url:art};
+const fixtures=[
+['unique',base,{}],
+['mono',{...base,id:'mono',name:'Caos',is_monochrome:true},{}],
+['gold',{...base,id:'gold',is_golden:true},{}],
+['ordinary',{...base,id:'ordinary',rarity:'mythical',name:'Ordinary Mythical'},{}],
+['hidden',{...base,id:'hidden',cosmetics:{border:'none'}},{}],
+['custom',{...base,id:'custom',cosmetics:{border:'forest'}},{}],
+];
+fixtureRoot.render(React.createElement(React.Fragment,null,
+React.createElement('h1',{className:'fixture-title'},'1/1 rendering verification — test cards'),
+...fixtures.map(([key,item,props])=>React.createElement(SpecimenCard,{key,item,testId:key,imageUrl:art,artworkPreloaded:true,alwaysShowEffects:true,effectsEnabled:effects,effectQuality:quality,details:React.createElement('div',{className:'specimen-detail'},'Fakimal · Comet Strike'),...props}))));
+};
+window.mountFixture();
+</script></body></html>

@@ -1,0 +1,82 @@
+.devotional-library { display:grid;gap:14px;min-width:0; }
+.devotional-toolbar { display:flex;flex-wrap:wrap;align-items:center;gap:10px; }
+.devotional-toolbar .input { flex:1 1 180px;min-width:0; }
+.devotional-entries { display:grid;gap:10px; }
+.devotional-entry { display:block;width:100%;text-align:left;white-space:normal;padding:14px;border:1px solid #a58b56;border-radius:12px;background:#f6edcf;color:#352b1c;cursor:pointer;overflow-wrap:anywhere; }
+.devotional-entry { position:relative;padding-right:48px; }
+.devotional-entry[aria-pressed="true"] { outline:3px solid #56806a;outline-offset:1px; }
+.devotional-entry strong { display:block;font-size:17px;color:#352b1c; }
+.devotional-entry small { display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;line-height:1.5;color:#65543a;white-space:normal; }
+.devotional-completed-star { position:absolute;top:12px;right:12px;color:#bb8612;filter:drop-shadow(0 1px 1px #7b5b13); }
+.devotional-author-list { display:grid;gap:8px;margin-block:12px; }
+.devotional-author-choice { text-align:left;justify-content:flex-start; }
+.devotional-author-heading { display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0; }
+.devotional-author-heading h3 { margin:0;overflow-wrap:anywhere; }
+.devotional-sort { display:grid;gap:6px;min-width:min(100%,220px); }
+.devotional-sort select { min-height:44px; }
+.devotional-reader { background:#fff5db;color:#352b1c;border:1px solid #b69961;border-radius:14px;padding:clamp(18px,4vw,38px);min-width:0; }
+.devotional-reader h2 { color:#352b1c;-webkit-text-fill-color:#352b1c;font-family:Georgia,serif;overflow-wrap:anywhere;line-height:1.3; }
+.devotional-reader .devotional-notice { color:#6d5835;font:600 13px/1.6 sans-serif; }
+.devotional-reader .devotional-author { margin:4px 0 18px;color:#6d5835;font:600 15px/1.5 sans-serif; }
+.devotional-text { white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(17px,2vw,20px)/1.85 Georgia,serif;max-width:75ch;margin:22px auto;color:#352b1c; }
+.devotional-shell .bible-reading-title-row { flex-wrap:wrap;gap:10px; }
+.devotional-shell .bible-reading-title-row strong { min-width:0;overflow-wrap:anywhere; }
+.bible-fullscreen-toolbar.devotional-reader-toolbar { flex-wrap:wrap;gap:8px; }
+.devotional-reader-toolbar > strong { flex:1 1 180px;min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4; }
+.devotional-reader-toolbar > button { flex:0 0 auto; }
+.devotional-editor { display:grid;gap:14px;margin-top:20px; }
+.devotional-editor label { display:grid;gap:7px; }
+.devotional-editor textarea { width:100%;min-height:420px;resize:vertical;line-height:1.6; }
+.devotional-editor .devotional-publish { display:flex;align-items:center;gap:10px; }
+.devotional-editor .devotional-publish input { width:20px;height:20px; }
+.devotional-counter { font-size:12px;opacity:.8; }
+.ai-devotional-submission { display:grid;gap:10px;margin:16px 0;padding:16px;border:1px solid #b69961;border-radius:14px;background:#fff5db;color:#352b1c; }
+.ai-devotional-submission h3,.ai-devotional-submission p { margin:0; }
+.ai-devotional-submission p { line-height:1.6; }
+.ai-devotional-review-queue { display:grid;gap:12px;margin:18px 0;padding:16px;border:1px solid #a58b56;border-radius:14px;background:#f6edcf;color:#352b1c; }
+.ai-devotional-review-heading { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px; }
+.ai-devotional-review-heading h3,.ai-devotional-review-heading p { margin:0; }
+.ai-devotional-review-heading p { margin-top:4px;line-height:1.5; }
+.ai-devotional-review-list { display:grid;gap:10px; }
+.ai-devotional-review-card { display:grid;gap:10px;min-width:0;padding:14px;border:1px solid #b69961;border-radius:12px;background:#fff5db; }
+.ai-devotional-review-card h4,.ai-devotional-review-card p { margin:0;overflow-wrap:anywhere; }
+.ai-devotional-review-card pre { max-height:360px;overflow:auto;margin:10px 0 0;padding:12px;border-radius:8px;background:#fff;color:#352b1c;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 Georgia,serif; }
+.devotional-progress-card { padding:20px;border:1px solid #a58b56;border-radius:14px;background:#f6edcf;color:#352b1c;margin-block:16px;min-width:0;overflow-wrap:anywhere; }
+.devotional-progress-card h2 { color:#352b1c;-webkit-text-fill-color:#352b1c;font-size:22px;margin:0; }
+.devotional-count { font-size:30px;color:#352b1c;-webkit-text-fill-color:#352b1c; }
+.devotional-privacy { font-size:13px;line-height:1.6;color:#65543a; }
+.devotional-sharing { display:flex;gap:10px;align-items:flex-start;line-height:1.5; }
+.devotional-sharing input { flex:0 0 auto;width:20px;height:20px;accent-color:#244b38; }
+.devotional-progress-card summary { font-weight:700;cursor:pointer;padding:12px 0; }
+.devotional-history { list-style:none;margin:0;padding:0;display:grid;gap:10px; }
+.devotional-history li { border-top:1px solid #bcaa80;padding-top:12px; }
+.devotional-history strong,.devotional-history span { display:block;margin-bottom:8px; }
+.devotional-history span { font-size:13px;line-height:1.5; }
+.ai-devotional-create { display:grid;gap:10px;margin-top:18px;padding:16px;border:1px solid #74a890;border-radius:14px;background:linear-gradient(145deg,#153d31,#102a24);color:#e8f4e9; }
+.ai-devotional-create-heading { display:flex;align-items:center;justify-content:space-between;gap:12px;color:#b9f0d3; }
+.ai-devotional-create-title { display:flex;align-items:center;gap:9px;min-width:0; }
+.ai-devotional-create-heading h3 { margin:0;color:inherit;-webkit-text-fill-color:currentColor; }
+.ai-devotional-hide { display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;min-height:36px;padding:6px 10px;border:1px solid #f29a91;border-radius:9px;background:#a72f2f;color:#fff;font:700 12px var(--app-font-sans);cursor:pointer; }
+.ai-devotional-hide:hover { background:#842323; }
+.ai-devotional-hide:focus-visible,.ai-devotional-prompt-hidden .btn:focus-visible { outline:3px solid #ffe27a;outline-offset:2px; }
+.ai-devotional-prompt-hidden { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:18px;padding:12px 14px;border:1px solid #74a890;border-radius:12px;background:#102a24;color:#e8f4e9; }
+.ai-devotional-prompt-hidden p { margin:0;color:#d3e5d9;line-height:1.5; }
+.ai-devotional-prompt-hidden .notice { flex-basis:100%; }
+.ai-devotional-create p { margin:0;color:#d3e5d9;line-height:1.65; }
+.ai-devotional-create .notice { display:grid;gap:10px;margin:0; }
+.ai-devotional-spinner { animation:ai-devotional-spin 1s linear infinite; }
+@keyframes ai-devotional-spin { to { transform:rotate(360deg); } }
+.ai-devotional-reader { background:linear-gradient(145deg,#fff9e8,#f7edcf); }
+.ai-devotional-reader > h2 { margin:8px 0 0; }
+.ai-devotional-section { max-width:75ch;margin:22px auto 0;padding-top:18px;border-top:1px solid #c9b98f; }
+.ai-devotional-section h3 { display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#355d49;-webkit-text-fill-color:#355d49;font:700 17px/1.35 sans-serif; }
+.ai-devotional-section h4 { margin:16px 0 6px;color:#426a52;font:700 14px/1.4 sans-serif; }
+.ai-devotional-section p { margin:0;color:#352b1c;font:clamp(16px,1.8vw,18px)/1.75 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere; }
+.ai-devotional-section p + p { margin-top:12px; }
+.ai-devotional-section a { display:inline-block;margin-top:10px;color:#185c44;font-weight:700;overflow-wrap:anywhere; }
+.ai-devotional-section blockquote { margin:10px 0 0;padding:14px 16px;border-left:4px solid #548d70;border-radius:0 10px 10px 0;background:#e7f1dd;color:#263f31;font:clamp(17px,2vw,20px)/1.7 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere; }
+.ai-devotional-reference { color:#685536!important;font:600 13px/1.5 sans-serif!important; }
+.ai-devotional-prayer { margin-top:24px;padding:20px;border:1px solid #b79a60;border-radius:12px;background:#f3e5bc; }
+.ai-devotional-prayer h3 { color:#6a4e21;-webkit-text-fill-color:#6a4e21; }
+@media (prefers-reduced-motion:reduce) { .ai-devotional-spinner { animation:none; } }
+.devotional-end { min-height:64px;border-top:1px solid #bcaa80;padding:16px 0;color:#352b1c;line-height:1.6; }

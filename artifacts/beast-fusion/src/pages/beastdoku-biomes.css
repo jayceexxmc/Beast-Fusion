@@ -1,0 +1,417 @@
+/* Beastdoku habitat palettes: one light + dark set per biome id.
+   Base vars per biome; given/peer/muted/wash/veil derive from them. */
+.bdk.bdk-biome-beach {
+  --bdk-paper: #fdf8ef; --bdk-alt: #eef6f3; --bdk-ink: #1d3a44; --bdk-user: #0e6579;
+  --bdk-line: #9fc9c9; --bdk-thick: #1f5866; --bdk-sel: #ffd99a; --bdk-accent: #e0735a;
+}
+html.dark .bdk.bdk-biome-beach, [data-theme="dark"] .bdk.bdk-biome-beach {
+  --bdk-paper: #13313a; --bdk-alt: #183b45; --bdk-ink: #e9f1ee; --bdk-user: #7fd8e6;
+  --bdk-line: #3c6c76; --bdk-thick: #f2b98c; --bdk-sel: #6a4a2a; --bdk-accent: #f2a083;
+}
+.bdk.bdk-biome-jungle {
+  --bdk-paper: #f7f8ee; --bdk-alt: #e7f0e1; --bdk-ink: #1d3328; --bdk-user: #8a2f6e;
+  --bdk-line: #a9c79a; --bdk-thick: #24503c; --bdk-sel: #d5ef8a; --bdk-accent: #2f8f6a;
+}
+html.dark .bdk.bdk-biome-jungle, [data-theme="dark"] .bdk.bdk-biome-jungle {
+  --bdk-paper: #17302a; --bdk-alt: #1c3a31; --bdk-ink: #e8efe2; --bdk-user: #f2a3d6;
+  --bdk-line: #3f6b55; --bdk-thick: #a8d68a; --bdk-sel: #344820; --bdk-accent: #8fdcb4;
+}
+.bdk.bdk-biome-desert {
+  --bdk-paper: #fdf6ec; --bdk-alt: #f7ead9; --bdk-ink: #3c2a2a; --bdk-user: #8d4118;
+  --bdk-line: #e0bf98; --bdk-thick: #6b3a3a; --bdk-sel: #c9d8f2; --bdk-accent: #6d5aa8;
+}
+html.dark .bdk.bdk-biome-desert, [data-theme="dark"] .bdk.bdk-biome-desert {
+  --bdk-paper: #33242a; --bdk-alt: #3b2a2f; --bdk-ink: #f3e8dc; --bdk-user: #ffbf7a;
+  --bdk-line: #6e4f55; --bdk-thick: #c9b3f0; --bdk-sel: #4b3f72; --bdk-accent: #c9b3f0;
+}
+.bdk.bdk-biome-deep-sea {
+  --bdk-paper: #f2f7f9; --bdk-alt: #e2eef3; --bdk-ink: #10303f; --bdk-user: #155f86;
+  --bdk-line: #9cc4d6; --bdk-thick: #0f3f5c; --bdk-sel: #a9ecdf; --bdk-accent: #2bb3a3;
+}
+html.dark .bdk.bdk-biome-deep-sea, [data-theme="dark"] .bdk.bdk-biome-deep-sea {
+  --bdk-paper: #0e2633; --bdk-alt: #12303f; --bdk-ink: #e4f2f6; --bdk-user: #6fe0d0;
+  --bdk-line: #2c5a6e; --bdk-thick: #5fc6e8; --bdk-sel: #1d5562; --bdk-accent: #6fe0d0;
+}
+.bdk.bdk-biome-volcanic {
+  --bdk-paper: #faf4ef; --bdk-alt: #f1e4dc; --bdk-ink: #2b1f1d; --bdk-user: #9e3b19;
+  --bdk-line: #e2b39c; --bdk-thick: #4a2a24; --bdk-sel: #ffd27a; --bdk-accent: #e2662b;
+}
+html.dark .bdk.bdk-biome-volcanic, [data-theme="dark"] .bdk.bdk-biome-volcanic {
+  --bdk-paper: #271b1a; --bdk-alt: #30211f; --bdk-ink: #f4e6de; --bdk-user: #ff9a62;
+  --bdk-line: #5e3b33; --bdk-thick: #ff8a4d; --bdk-sel: #5a2e1c; --bdk-accent: #ffb36b;
+}
+.bdk.bdk-biome-sky {
+  --bdk-paper: #f6f9fd; --bdk-alt: #e8f0fa; --bdk-ink: #1e3550; --bdk-user: #2c64a6;
+  --bdk-line: #b0c9e8; --bdk-thick: #2a4f7c; --bdk-sel: #ffe6a6; --bdk-accent: #f0a36a;
+}
+html.dark .bdk.bdk-biome-sky, [data-theme="dark"] .bdk.bdk-biome-sky {
+  --bdk-paper: #17263a; --bdk-alt: #1c2f47; --bdk-ink: #e8f0fa; --bdk-user: #9cc6ff;
+  --bdk-line: #3a557a; --bdk-thick: #bcd6ff; --bdk-sel: #3d4f70; --bdk-accent: #ffcf8a;
+}
+.bdk.bdk-biome-night-sky {
+  --bdk-paper: #f5f4fb; --bdk-alt: #e9e7f6; --bdk-ink: #232046; --bdk-user: #4b3fa0;
+  --bdk-line: #bab3e2; --bdk-thick: #2e2866; --bdk-sel: #f3e4a0; --bdk-accent: #8f7be0;
+}
+html.dark .bdk.bdk-biome-night-sky, [data-theme="dark"] .bdk.bdk-biome-night-sky {
+  --bdk-paper: #16152e; --bdk-alt: #1d1b3a; --bdk-ink: #ecebf8; --bdk-user: #cfc2ff;
+  --bdk-line: #3c3970; --bdk-thick: #e6d68a; --bdk-sel: #3a3470; --bdk-accent: #e6d68a;
+}
+.bdk.bdk-biome-forest {
+  --bdk-paper: #f9f6ec; --bdk-alt: #eef0de; --bdk-ink: #2a2e1d; --bdk-user: #3c6628;
+  --bdk-line: #c2cb9b; --bdk-thick: #4b3a22; --bdk-sel: #f3d58a; --bdk-accent: #c4782e;
+}
+html.dark .bdk.bdk-biome-forest, [data-theme="dark"] .bdk.bdk-biome-forest {
+  --bdk-paper: #1f2318; --bdk-alt: #262b1d; --bdk-ink: #efeedd; --bdk-user: #c6e08a;
+  --bdk-line: #4a5434; --bdk-thick: #e0b06a; --bdk-sel: #4b4a22; --bdk-accent: #e0a05a;
+}
+.bdk.bdk-biome-river {
+  --bdk-paper: #f5f9f6; --bdk-alt: #e5f0ec; --bdk-ink: #1e3a3a; --bdk-user: #276a78;
+  --bdk-line: #a7cfc8; --bdk-thick: #2f5a52; --bdk-sel: #e6f0a0; --bdk-accent: #6aa86a;
+}
+html.dark .bdk.bdk-biome-river, [data-theme="dark"] .bdk.bdk-biome-river {
+  --bdk-paper: #142c2c; --bdk-alt: #183535; --bdk-ink: #e6f2ee; --bdk-user: #8ee0d6;
+  --bdk-line: #2f5a58; --bdk-thick: #b6dca0; --bdk-sel: #2f5a3c; --bdk-accent: #b6dca0;
+}
+.bdk.bdk-biome-pond {
+  --bdk-paper: #f8f9f1; --bdk-alt: #ebf2e6; --bdk-ink: #20352f; --bdk-user: #9b416b;
+  --bdk-line: #b6d3b0; --bdk-thick: #2c5a48; --bdk-sel: #fbd6e4; --bdk-accent: #d06a96;
+}
+html.dark .bdk.bdk-biome-pond, [data-theme="dark"] .bdk.bdk-biome-pond {
+  --bdk-paper: #18292a; --bdk-alt: #1d3333; --bdk-ink: #ecf3ec; --bdk-user: #f6a8c8;
+  --bdk-line: #365a4e; --bdk-thick: #a8dcb8; --bdk-sel: #5a3048; --bdk-accent: #f6a8c8;
+}
+.bdk.bdk-biome-lake {
+  --bdk-paper: #f5f8fa; --bdk-alt: #e6eef2; --bdk-ink: #1f3140; --bdk-user: #386686;
+  --bdk-line: #b2c8d6; --bdk-thick: #334c62; --bdk-sel: #d6e8c6; --bdk-accent: #5a8a9e;
+}
+html.dark .bdk.bdk-biome-lake, [data-theme="dark"] .bdk.bdk-biome-lake {
+  --bdk-paper: #162230; --bdk-alt: #1b2a3a; --bdk-ink: #e8eff4; --bdk-user: #a8cce8;
+  --bdk-line: #3a5068; --bdk-thick: #c2d8e8; --bdk-sel: #2c4a5a; --bdk-accent: #a8cce8;
+}
+.bdk.bdk-biome-lagoon {
+  --bdk-paper: #f4fbf9; --bdk-alt: #e0f4f1; --bdk-ink: #13393c; --bdk-user: #086d6d;
+  --bdk-line: #94dad2; --bdk-thick: #0d5a5e; --bdk-sel: #ffdcc0; --bdk-accent: #ff8a6a;
+}
+html.dark .bdk.bdk-biome-lagoon, [data-theme="dark"] .bdk.bdk-biome-lagoon {
+  --bdk-paper: #0f2c30; --bdk-alt: #13373b; --bdk-ink: #e2f6f3; --bdk-user: #6ff0e0;
+  --bdk-line: #256a6a; --bdk-thick: #ffb59a; --bdk-sel: #5a3a32; --bdk-accent: #ffb59a;
+}
+.bdk.bdk-biome-rocky-mountain {
+  --bdk-paper: #f8f6f1; --bdk-alt: #ece8e0; --bdk-ink: #2c2f34; --bdk-user: #4e6078;
+  --bdk-line: #c9bfae; --bdk-thick: #4a4338; --bdk-sel: #f2dc9a; --bdk-accent: #c08a3e;
+}
+html.dark .bdk.bdk-biome-rocky-mountain, [data-theme="dark"] .bdk.bdk-biome-rocky-mountain {
+  --bdk-paper: #202226; --bdk-alt: #282a2f; --bdk-ink: #eeebe4; --bdk-user: #b8c8e0;
+  --bdk-line: #55524a; --bdk-thick: #e0c08a; --bdk-sel: #4e4632; --bdk-accent: #e0b46a;
+}
+.bdk.bdk-biome-japanese-garden {
+  --bdk-paper: #faf6ef; --bdk-alt: #f1ece0; --bdk-ink: #2a2a24; --bdk-user: #af3528;
+  --bdk-line: #cfc0a0; --bdk-thick: #3e4a2e; --bdk-sel: #e9eda8; --bdk-accent: #d2553e;
+}
+html.dark .bdk.bdk-biome-japanese-garden, [data-theme="dark"] .bdk.bdk-biome-japanese-garden {
+  --bdk-paper: #21201c; --bdk-alt: #29271f; --bdk-ink: #f2ede2; --bdk-user: #ff9a82;
+  --bdk-line: #56503c; --bdk-thick: #b8cf8a; --bdk-sel: #5a2a22; --bdk-accent: #ff9a82;
+}
+.bdk.bdk-biome-tundra {
+  --bdk-paper: #f6f6f4; --bdk-alt: #ebece6; --bdk-ink: #2c3238; --bdk-user: #60528c;
+  --bdk-line: #c6c8c0; --bdk-thick: #4a5a52; --bdk-sel: #dcd2f4; --bdk-accent: #8aa898;
+}
+html.dark .bdk.bdk-biome-tundra, [data-theme="dark"] .bdk.bdk-biome-tundra {
+  --bdk-paper: #1d2126; --bdk-alt: #24292e; --bdk-ink: #ecede8; --bdk-user: #c8b8f4;
+  --bdk-line: #464d50; --bdk-thick: #a8c8b8; --bdk-sel: #3e3860; --bdk-accent: #c8b8f4;
+}
+.bdk.bdk-biome-snow-mountain {
+  --bdk-paper: #f7fafc; --bdk-alt: #e9f1f7; --bdk-ink: #1c2c3c; --bdk-user: #2866a1;
+  --bdk-line: #b4cde0; --bdk-thick: #2c4864; --bdk-sel: #cfe8ff; --bdk-accent: #5aa0d8;
+}
+html.dark .bdk.bdk-biome-snow-mountain, [data-theme="dark"] .bdk.bdk-biome-snow-mountain {
+  --bdk-paper: #141e2a; --bdk-alt: #192634; --bdk-ink: #eaf2f8; --bdk-user: #9ad0ff;
+  --bdk-line: #34506a; --bdk-thick: #d6ecff; --bdk-sel: #264a6e; --bdk-accent: #9ad0ff;
+}
+.bdk.bdk-biome-bog {
+  --bdk-paper: #f8f5ee; --bdk-alt: #efe9dc; --bdk-ink: #2e2a20; --bdk-user: #8a3a2a;
+  --bdk-line: #cdbb96; --bdk-thick: #4a3a26; --bdk-sel: #e6d88a; --bdk-accent: #9a5a3a;
+}
+html.dark .bdk.bdk-biome-bog, [data-theme="dark"] .bdk.bdk-biome-bog {
+  --bdk-paper: #211d16; --bdk-alt: #29241b; --bdk-ink: #efe8da; --bdk-user: #e8a08a;
+  --bdk-line: #544832; --bdk-thick: #d6b878; --bdk-sel: #4a3a1c; --bdk-accent: #e8a08a;
+}
+.bdk.bdk-biome-swamp {
+  --bdk-paper: #f6f6ea; --bdk-alt: #ebecd6; --bdk-ink: #28301e; --bdk-user: #556418;
+  --bdk-line: #c6c896; --bdk-thick: #3c4422; --bdk-sel: #f2dc80; --bdk-accent: #b89a2e;
+}
+html.dark .bdk.bdk-biome-swamp, [data-theme="dark"] .bdk.bdk-biome-swamp {
+  --bdk-paper: #1b1f14; --bdk-alt: #22271a; --bdk-ink: #eceedb; --bdk-user: #d6dc7a;
+  --bdk-line: #4a5230; --bdk-thick: #e6c860; --bdk-sel: #46461a; --bdk-accent: #e6c860;
+}
+.bdk.bdk-biome-savanna {
+  --bdk-paper: #fcf7ec; --bdk-alt: #f6ebd4; --bdk-ink: #3a2c1c; --bdk-user: #904d1a;
+  --bdk-line: #e0c48e; --bdk-thick: #5e3e1e; --bdk-sel: #f4dc8a; --bdk-accent: #c8642e;
+}
+html.dark .bdk.bdk-biome-savanna, [data-theme="dark"] .bdk.bdk-biome-savanna {
+  --bdk-paper: #2a2016; --bdk-alt: #33281b; --bdk-ink: #f6ead6; --bdk-user: #ffc070;
+  --bdk-line: #625034; --bdk-thick: #f2b66a; --bdk-sel: #5a4218; --bdk-accent: #ffb066;
+}
+.bdk.bdk-biome-crystal-cavern {
+  --bdk-paper: #f7f5fb; --bdk-alt: #ece8f5; --bdk-ink: #1f1932; --bdk-user: #4a2f7d;
+  --bdk-line: #c4b8e0; --bdk-thick: #3a2f62; --bdk-sel: #c8f0ea; --bdk-accent: #2a9a8e;
+}
+html.dark .bdk.bdk-biome-crystal-cavern, [data-theme="dark"] .bdk.bdk-biome-crystal-cavern {
+  --bdk-paper: #1a1628; --bdk-alt: #211c33; --bdk-ink: #eeeaf8; --bdk-user: #c8b0ff;
+  --bdk-line: #45396a; --bdk-thick: #8ee6da; --bdk-sel: #2e4a58; --bdk-accent: #8ee6da;
+}
+.bdk.bdk-biome-aurora {
+  --bdk-paper: #f4f8f6; --bdk-alt: #e4efea; --bdk-ink: #132320; --bdk-user: #174e42;
+  --bdk-line: #a8cfc0; --bdk-thick: #24443e; --bdk-sel: #e4d6f4; --bdk-accent: #7a5ac0;
+}
+html.dark .bdk.bdk-biome-aurora, [data-theme="dark"] .bdk.bdk-biome-aurora {
+  --bdk-paper: #121f22; --bdk-alt: #17282b; --bdk-ink: #e6f2ee; --bdk-user: #8ef0c8;
+  --bdk-line: #33504e; --bdk-thick: #c8b0ff; --bdk-sel: #3a3260; --bdk-accent: #c8b0ff;
+}
+.bdk.bdk-biome-glacier {
+  --bdk-paper: #f4f9fc; --bdk-alt: #e2f0f7; --bdk-ink: #0e2531; --bdk-user: #164a69;
+  --bdk-line: #a4cce0; --bdk-thick: #1a4a66; --bdk-sel: #d4f0f4; --bdk-accent: #3aa0c4;
+}
+html.dark .bdk.bdk-biome-glacier, [data-theme="dark"] .bdk.bdk-biome-glacier {
+  --bdk-paper: #0f2230; --bdk-alt: #132a3a; --bdk-ink: #e4f2f8; --bdk-user: #8fd8ff;
+  --bdk-line: #2c5068; --bdk-thick: #c6ecff; --bdk-sel: #24506a; --bdk-accent: #8fd8ff;
+}
+.bdk.bdk-biome-island {
+  --bdk-paper: #fcf8ee; --bdk-alt: #eaf5ef; --bdk-ink: #162a28; --bdk-user: #0a4f50;
+  --bdk-line: #a4d4c4; --bdk-thick: #6a4a2c; --bdk-sel: #ffe0a8; --bdk-accent: #e08a4a;
+}
+html.dark .bdk.bdk-biome-island, [data-theme="dark"] .bdk.bdk-biome-island {
+  --bdk-paper: #13302e; --bdk-alt: #183936; --bdk-ink: #eef3ea; --bdk-user: #7ee8d8;
+  --bdk-line: #366660; --bdk-thick: #f0c08a; --bdk-sel: #5a4422; --bdk-accent: #f0c08a;
+}
+.bdk.bdk-biome-night-desert {
+  --bdk-paper: #f8f5f2; --bdk-alt: #ece6ee; --bdk-ink: #1d1928; --bdk-user: #422e68;
+  --bdk-line: #c8b8d0; --bdk-thick: #3a2e4a; --bdk-sel: #f6e0b0; --bdk-accent: #c08a4a;
+}
+html.dark .bdk.bdk-biome-night-desert, [data-theme="dark"] .bdk.bdk-biome-night-desert {
+  --bdk-paper: #18162a; --bdk-alt: #1f1c34; --bdk-ink: #f0eaf2; --bdk-user: #f0c890;
+  --bdk-line: #403a5e; --bdk-thick: #c8b8f0; --bdk-sel: #4a3a5a; --bdk-accent: #f0c890;
+}
+.bdk.bdk-biome-pirate-harbor {
+  --bdk-paper: #f8f5ee; --bdk-alt: #ece9e0; --bdk-ink: #181c29; --bdk-user: #1f3b54;
+  --bdk-line: #c4beac; --bdk-thick: #3a3528; --bdk-sel: #f0d898; --bdk-accent: #a6532e;
+}
+html.dark .bdk.bdk-biome-pirate-harbor, [data-theme="dark"] .bdk.bdk-biome-pirate-harbor {
+  --bdk-paper: #1a1e28; --bdk-alt: #212631; --bdk-ink: #ece8de; --bdk-user: #f0c47a;
+  --bdk-line: #454a56; --bdk-thick: #a8c4e0; --bdk-sel: #4a4228; --bdk-accent: #f0a070;
+}
+.bdk.bdk-biome-snowy-forest {
+  --bdk-paper: #f6f9f8; --bdk-alt: #e6efec; --bdk-ink: #15221f; --bdk-user: #1f4539;
+  --bdk-line: #b2cac2; --bdk-thick: #2a4038; --bdk-sel: #f4dcd8; --bdk-accent: #b05a4e;
+}
+html.dark .bdk.bdk-biome-snowy-forest, [data-theme="dark"] .bdk.bdk-biome-snowy-forest {
+  --bdk-paper: #141e1e; --bdk-alt: #1a2726; --bdk-ink: #eaf2ef; --bdk-user: #a8e0c8;
+  --bdk-line: #3a504c; --bdk-thick: #e8f2f0; --bdk-sel: #4a3434; --bdk-accent: #f0a898;
+}
+.bdk.bdk-biome-storm-field {
+  --bdk-paper: #f6f7f2; --bdk-alt: #e8ebe0; --bdk-ink: #1b1f20; --bdk-user: #2c3f51;
+  --bdk-line: #bcc4b0; --bdk-thick: #3a4438; --bdk-sel: #f2e4a0; --bdk-accent: #8a9a3a;
+}
+html.dark .bdk.bdk-biome-storm-field, [data-theme="dark"] .bdk.bdk-biome-storm-field {
+  --bdk-paper: #1a1e22; --bdk-alt: #20262a; --bdk-ink: #eceee6; --bdk-user: #b0cce8;
+  --bdk-line: #444c4c; --bdk-thick: #e6d68a; --bdk-sel: #464422; --bdk-accent: #d6e07a;
+}
+.bdk.bdk-biome-canyon {
+  --bdk-paper: #fcf6ef; --bdk-alt: #f5e6d8; --bdk-ink: #291916; --bdk-user: #702a15;
+  --bdk-line: #e0b8a0; --bdk-thick: #6a3420; --bdk-sel: #c4e0e4; --bdk-accent: #2a7a88;
+}
+html.dark .bdk.bdk-biome-canyon, [data-theme="dark"] .bdk.bdk-biome-canyon {
+  --bdk-paper: #2a1a18; --bdk-alt: #34201d; --bdk-ink: #f6e6dc; --bdk-user: #ffa878;
+  --bdk-line: #65423a; --bdk-thick: #8ed0dc; --bdk-sel: #2c4a50; --bdk-accent: #8ed0dc;
+}
+.bdk.bdk-biome-coral-reef {
+  --bdk-paper: #f4fafb; --bdk-alt: #e0f2f4; --bdk-ink: #0f252d; --bdk-user: #82273e;
+  --bdk-line: #a4d4d8; --bdk-thick: #0f4a5a; --bdk-sel: #ffd8cc; --bdk-accent: #ff7a6a;
+}
+html.dark .bdk.bdk-biome-coral-reef, [data-theme="dark"] .bdk.bdk-biome-coral-reef {
+  --bdk-paper: #0e2632; --bdk-alt: #12303c; --bdk-ink: #e6f4f6; --bdk-user: #ffa8c0;
+  --bdk-line: #2a5a68; --bdk-thick: #7ee0e0; --bdk-sel: #5a2e3a; --bdk-accent: #ffa8c0;
+}
+.bdk.bdk-biome-sky-isles {
+  --bdk-paper: #f7f9fc; --bdk-alt: #e8eff8; --bdk-ink: #162335; --bdk-user: #2b5120;
+  --bdk-line: #b4c8e0; --bdk-thick: #2a4a6c; --bdk-sel: #fff0b0; --bdk-accent: #e8a050;
+}
+html.dark .bdk.bdk-biome-sky-isles, [data-theme="dark"] .bdk.bdk-biome-sky-isles {
+  --bdk-paper: #16223a; --bdk-alt: #1c2a46; --bdk-ink: #e8f0fa; --bdk-user: #b8e890;
+  --bdk-line: #3a5078; --bdk-thick: #ffd890; --bdk-sel: #4a4a2e; --bdk-accent: #ffd890;
+}
+.bdk.bdk-biome-waterfall {
+  --bdk-paper: #f5f9f4; --bdk-alt: #e4f0e6; --bdk-ink: #13251d; --bdk-user: #164a41;
+  --bdk-line: #a8ccb4; --bdk-thick: #234a3a; --bdk-sel: #d8f0f4; --bdk-accent: #4aa0b0;
+}
+html.dark .bdk.bdk-biome-waterfall, [data-theme="dark"] .bdk.bdk-biome-waterfall {
+  --bdk-paper: #122624; --bdk-alt: #162e2c; --bdk-ink: #e6f2ec; --bdk-user: #90e8d0;
+  --bdk-line: #2f5650; --bdk-thick: #b8e0a0; --bdk-sel: #244e58; --bdk-accent: #b8e0a0;
+}
+/* Scene-specific additions. The older palettes remain unchanged for saved puzzles. */
+.bdk.bdk-biome-twilight-orchard {
+  --bdk-paper: #fbf3f8; --bdk-alt: #efe6f2; --bdk-ink: #351f3d; --bdk-user: #783458;
+  --bdk-line: #bea3c8; --bdk-thick: #653b68; --bdk-sel: #f1d4b4; --bdk-accent: #d69a55;
+}
+html.dark .bdk.bdk-biome-twilight-orchard, [data-theme="dark"] .bdk.bdk-biome-twilight-orchard {
+  --bdk-paper: #251b33; --bdk-alt: #30213d; --bdk-ink: #f5e8f2; --bdk-user: #ffb6d0;
+  --bdk-line: #674a7d; --bdk-thick: #e9b284; --bdk-sel: #55334c; --bdk-accent: #efac7a;
+}
+.bdk.bdk-biome-cinder-valley {
+  --bdk-paper: #f4f3f6; --bdk-alt: #e6e7ed; --bdk-ink: #262a38; --bdk-user: #43556f;
+  --bdk-line: #aeb5c6; --bdk-thick: #404b62; --bdk-sel: #cde5df; --bdk-accent: #3e7c7d;
+}
+html.dark .bdk.bdk-biome-cinder-valley, [data-theme="dark"] .bdk.bdk-biome-cinder-valley {
+  --bdk-paper: #20232d; --bdk-alt: #272c37; --bdk-ink: #eef0f5; --bdk-user: #abdce6;
+  --bdk-line: #505c70; --bdk-thick: #b6d8d9; --bdk-sel: #344959; --bdk-accent: #b6d8d9;
+}
+.bdk.bdk-biome-violet-spires {
+  --bdk-paper: #faf5ff; --bdk-alt: #eee4f6; --bdk-ink: #31213e; --bdk-user: #724d91;
+  --bdk-line: #c1a8d5; --bdk-thick: #5d377b; --bdk-sel: #f5d8b7; --bdk-accent: #be7a63;
+}
+html.dark .bdk.bdk-biome-violet-spires, [data-theme="dark"] .bdk.bdk-biome-violet-spires {
+  --bdk-paper: #241a34; --bdk-alt: #2d2142; --bdk-ink: #f2e7fb; --bdk-user: #dbb9ff;
+  --bdk-line: #684b83; --bdk-thick: #eac5a0; --bdk-sel: #523b68; --bdk-accent: #e3ba94;
+}
+.bdk.bdk-biome-sapphire-grotto {
+  --bdk-paper: #eff9fc; --bdk-alt: #dfedf5; --bdk-ink: #173246; --bdk-user: #236482;
+  --bdk-line: #9ec8df; --bdk-thick: #174d70; --bdk-sel: #c9ede7; --bdk-accent: #3c99b7;
+}
+html.dark .bdk.bdk-biome-sapphire-grotto, [data-theme="dark"] .bdk.bdk-biome-sapphire-grotto {
+  --bdk-paper: #10283b; --bdk-alt: #143348; --bdk-ink: #e4f1fb; --bdk-user: #9ce2ff;
+  --bdk-line: #336780; --bdk-thick: #90cedf; --bdk-sel: #25536b; --bdk-accent: #8adae0;
+}
+.bdk.bdk-biome-solar-flare-ridge {
+  --bdk-paper: #fff7ef; --bdk-alt: #f9e6d5; --bdk-ink: #412b22; --bdk-user: #8f4428;
+  --bdk-line: #d8ae8a; --bdk-thick: #78452b; --bdk-sel: #e3d6f1; --bdk-accent: #ca713e;
+}
+html.dark .bdk.bdk-biome-solar-flare-ridge, [data-theme="dark"] .bdk.bdk-biome-solar-flare-ridge {
+  --bdk-paper: #31221e; --bdk-alt: #3a2c25; --bdk-ink: #f8eadb; --bdk-user: #ffd39a;
+  --bdk-line: #785945; --bdk-thick: #efc68c; --bdk-sel: #59402c; --bdk-accent: #ffbd75;
+}
+.bdk.bdk-biome-midnight-bloom {
+  --bdk-paper: #f9f1fc; --bdk-alt: #eee2f5; --bdk-ink: #2e1d45; --bdk-user: #7a347e;
+  --bdk-line: #c8a8d6; --bdk-thick: #6c3b85; --bdk-sel: #d9e5ff; --bdk-accent: #bb57a4;
+}
+html.dark .bdk.bdk-biome-midnight-bloom, [data-theme="dark"] .bdk.bdk-biome-midnight-bloom {
+  --bdk-paper: #1b1732; --bdk-alt: #251e3f; --bdk-ink: #f4e7fc; --bdk-user: #ffb7e3;
+  --bdk-line: #5b4c79; --bdk-thick: #c7b3ff; --bdk-sel: #4d3261; --bdk-accent: #e9abf0;
+}
+.bdk.bdk-biome-glasswing-cavern {
+  --bdk-paper: #effaf6; --bdk-alt: #dff0e9; --bdk-ink: #193d3c; --bdk-user: #176b69;
+  --bdk-line: #9ecbc5; --bdk-thick: #276361; --bdk-sel: #e9e4b7; --bdk-accent: #409b92;
+}
+html.dark .bdk.bdk-biome-glasswing-cavern, [data-theme="dark"] .bdk.bdk-biome-glasswing-cavern {
+  --bdk-paper: #122d30; --bdk-alt: #18383b; --bdk-ink: #e6f6f0; --bdk-user: #9aeadb;
+  --bdk-line: #3d7074; --bdk-thick: #b4e4d0; --bdk-sel: #31545b; --bdk-accent: #b5edc7;
+}
+.bdk.bdk-biome-amethyst-badlands {
+  --bdk-paper: #fcf3f7; --bdk-alt: #f2e3ed; --bdk-ink: #3d223c; --bdk-user: #823e6e;
+  --bdk-line: #cfa7c4; --bdk-thick: #723a66; --bdk-sel: #f4dbb6; --bdk-accent: #ba707c;
+}
+html.dark .bdk.bdk-biome-amethyst-badlands, [data-theme="dark"] .bdk.bdk-biome-amethyst-badlands {
+  --bdk-paper: #2e1c31; --bdk-alt: #38243c; --bdk-ink: #f6e9f4; --bdk-user: #f8b9d5;
+  --bdk-line: #724a73; --bdk-thick: #efc48f; --bdk-sel: #583445; --bdk-accent: #eeadbe;
+}
+.bdk.bdk-biome-glacial-aurora {
+  --bdk-paper: #f1fbfd; --bdk-alt: #e0f2f3; --bdk-ink: #153945; --bdk-user: #185c7d;
+  --bdk-line: #9bcbd5; --bdk-thick: #26536e; --bdk-sel: #e9d4f7; --bdk-accent: #687ec4;
+}
+html.dark .bdk.bdk-biome-glacial-aurora, [data-theme="dark"] .bdk.bdk-biome-glacial-aurora {
+  --bdk-paper: #112b3c; --bdk-alt: #183749; --bdk-ink: #e7f5fb; --bdk-user: #a7e8e9;
+  --bdk-line: #3f7182; --bdk-thick: #d6baff; --bdk-sel: #315262; --bdk-accent: #cab4ff;
+}
+.bdk.bdk-biome-sunscorch-desert {
+  --bdk-paper: #fff8ee; --bdk-alt: #f5ead5; --bdk-ink: #412c1f; --bdk-user: #8f4b21;
+  --bdk-line: #d2b48b; --bdk-thick: #724a2a; --bdk-sel: #d6e3f0; --bdk-accent: #c57f39;
+}
+html.dark .bdk.bdk-biome-sunscorch-desert, [data-theme="dark"] .bdk.bdk-biome-sunscorch-desert {
+  --bdk-paper: #31271e; --bdk-alt: #3b3024; --bdk-ink: #f7eedc; --bdk-user: #ffd399;
+  --bdk-line: #6e5b44; --bdk-thick: #e9c792; --bdk-sel: #52432c; --bdk-accent: #ecc28c;
+}
+.bdk.bdk-biome-inferno-caldera {
+  --bdk-paper: #fcf2f0; --bdk-alt: #f4e0dd; --bdk-ink: #442025; --bdk-user: #993e32;
+  --bdk-line: #d6a6a1; --bdk-thick: #772f3a; --bdk-sel: #f3d1a7; --bdk-accent: #cd6551;
+}
+html.dark .bdk.bdk-biome-inferno-caldera, [data-theme="dark"] .bdk.bdk-biome-inferno-caldera {
+  --bdk-paper: #2e1823; --bdk-alt: #3a202b; --bdk-ink: #fae7e6; --bdk-user: #ffbd9a;
+  --bdk-line: #713d4e; --bdk-thick: #ffa36f; --bdk-sel: #5b2d31; --bdk-accent: #ff9d7c;
+}
+.bdk.bdk-biome-dune-moonrise {
+  --bdk-paper: #f4f5fc; --bdk-alt: #e5e8f5; --bdk-ink: #253046; --bdk-user: #475680;
+  --bdk-line: #b4bdd9; --bdk-thick: #3f4d7d; --bdk-sel: #f6dfb4; --bdk-accent: #7c79b8;
+}
+html.dark .bdk.bdk-biome-dune-moonrise, [data-theme="dark"] .bdk.bdk-biome-dune-moonrise {
+  --bdk-paper: #18233c; --bdk-alt: #202e49; --bdk-ink: #e9edf9; --bdk-user: #c4d6ff;
+  --bdk-line: #4b6386; --bdk-thick: #e6c792; --bdk-sel: #37466a; --bdk-accent: #d6bd8c;
+}
+.bdk.bdk-biome-abyssal-current {
+  --bdk-paper: #eef8fc; --bdk-alt: #deedf4; --bdk-ink: #173747; --bdk-user: #21667e;
+  --bdk-line: #a0c5d5; --bdk-thick: #1e4b66; --bdk-sel: #c8ede9; --bdk-accent: #3b9fbe;
+}
+html.dark .bdk.bdk-biome-abyssal-current, [data-theme="dark"] .bdk.bdk-biome-abyssal-current {
+  --bdk-paper: #0e2437; --bdk-alt: #122d42; --bdk-ink: #e5f1f9; --bdk-user: #9ae0f2;
+  --bdk-line: #315970; --bdk-thick: #6fd5de; --bdk-sel: #264963; --bdk-accent: #83d7e7;
+}
+.bdk.bdk-biome-thunderstone-range {
+  --bdk-paper: #f6f3fc; --bdk-alt: #e7e3f1; --bdk-ink: #2d263e; --bdk-user: #645379;
+  --bdk-line: #b9afce; --bdk-thick: #4a3d66; --bdk-sel: #d9e1f8; --bdk-accent: #7d739f;
+}
+html.dark .bdk.bdk-biome-thunderstone-range, [data-theme="dark"] .bdk.bdk-biome-thunderstone-range {
+  --bdk-paper: #201c30; --bdk-alt: #2a253c; --bdk-ink: #eeeafa; --bdk-user: #d4c9f4;
+  --bdk-line: #5b5172; --bdk-thick: #d5c1f3; --bdk-sel: #3f365b; --bdk-accent: #cab9ee;
+}
+.bdk.bdk-biome-sakura-lantern-shrine {
+  --bdk-paper: #fff5f1; --bdk-alt: #f4e5e4; --bdk-ink: #3c252b; --bdk-user: #943d42;
+  --bdk-line: #d5b0b6; --bdk-thick: #743d4e; --bdk-sel: #f7d8a9; --bdk-accent: #d67b5b;
+}
+html.dark .bdk.bdk-biome-sakura-lantern-shrine, [data-theme="dark"] .bdk.bdk-biome-sakura-lantern-shrine {
+  --bdk-paper: #261c2b; --bdk-alt: #322237; --bdk-ink: #f8e9ef; --bdk-user: #ffc6bd;
+  --bdk-line: #6e4c65; --bdk-thick: #ecc18e; --bdk-sel: #583343; --bdk-accent: #f8b68d;
+}
+.bdk.bdk-biome-orchid-monsoon {
+  --bdk-paper: #f6f5fa; --bdk-alt: #e6efee; --bdk-ink: #243a37; --bdk-user: #794462;
+  --bdk-line: #accac3; --bdk-thick: #396259; --bdk-sel: #ead4ed; --bdk-accent: #bd6d9f;
+}
+html.dark .bdk.bdk-biome-orchid-monsoon, [data-theme="dark"] .bdk.bdk-biome-orchid-monsoon {
+  --bdk-paper: #172c31; --bdk-alt: #1e373d; --bdk-ink: #eaf3ed; --bdk-user: #f4b6db;
+  --bdk-line: #3e6970; --bdk-thick: #daadd5; --bdk-sel: #3e3c56; --bdk-accent: #e2b3dc;
+}
+.bdk.bdk-biome-mirage-canyon {
+  --bdk-paper: #f6fafb; --bdk-alt: #e9f0f2; --bdk-ink: #2d3e45; --bdk-user: #2e6078;
+  --bdk-line: #b5ccd7; --bdk-thick: #466a7c; --bdk-sel: #efe0c6; --bdk-accent: #789fb6;
+}
+html.dark .bdk.bdk-biome-mirage-canyon, [data-theme="dark"] .bdk.bdk-biome-mirage-canyon {
+  --bdk-paper: #1c2b37; --bdk-alt: #243541; --bdk-ink: #eff4f7; --bdk-user: #bbddec;
+  --bdk-line: #536d80; --bdk-thick: #d0e1eb; --bdk-sel: #3c4d60; --bdk-accent: #c1d9eb;
+}
+.bdk.bdk-biome-baobab-savannah {
+  --bdk-paper: #fdf4f1; --bdk-alt: #f2e4dc; --bdk-ink: #3c282b; --bdk-user: #8e4d38;
+  --bdk-line: #d1b0a5; --bdk-thick: #75454a; --bdk-sel: #d8ddf4; --bdk-accent: #c07750;
+}
+html.dark .bdk.bdk-biome-baobab-savannah, [data-theme="dark"] .bdk.bdk-biome-baobab-savannah {
+  --bdk-paper: #2d2031; --bdk-alt: #382a3a; --bdk-ink: #f4e8ed; --bdk-user: #ffd0ab;
+  --bdk-line: #70516d; --bdk-thick: #edbe8d; --bdk-sel: #503847; --bdk-accent: #edb791;
+}
+.bdk.bdk-biome-moonlit-coral-reef {
+  --bdk-paper: #f1f5fc; --bdk-alt: #e1eaf4; --bdk-ink: #243b55; --bdk-user: #305779;
+  --bdk-line: #a9bedb; --bdk-thick: #345b7d; --bdk-sel: #dbd5f4; --bdk-accent: #7a93bc;
+}
+html.dark .bdk.bdk-biome-moonlit-coral-reef, [data-theme="dark"] .bdk.bdk-biome-moonlit-coral-reef {
+  --bdk-paper: #12243d; --bdk-alt: #192f4b; --bdk-ink: #e9f2fc; --bdk-user: #b5d4ff;
+  --bdk-line: #3e5e84; --bdk-thick: #b1d3f0; --bdk-sel: #304764; --bdk-accent: #b7cff2;
+}
+.bdk[class*="bdk-biome-"],
+html.dark .bdk[class*="bdk-biome-"],
+[data-theme="dark"] .bdk[class*="bdk-biome-"] {
+  --bdk-given: color-mix(in srgb, var(--bdk-ink) 92%, var(--bdk-thick));
+  --bdk-peer: color-mix(in srgb, var(--bdk-alt) 72%, var(--bdk-line));
+  --bdk-muted: color-mix(in srgb, var(--bdk-ink) 76%, var(--bdk-paper));
+  --bdk-wash: color-mix(in srgb, var(--bdk-alt) 80%, var(--bdk-thick));
+  --bdk-veil: color-mix(in srgb, var(--bdk-paper) 88%, transparent);
+}
+html.dark .bdk[class*="bdk-biome-"], [data-theme="dark"] .bdk[class*="bdk-biome-"] {
+  --bdk-given: color-mix(in srgb, var(--bdk-ink) 94%, var(--bdk-user));
+  --bdk-wash: color-mix(in srgb, var(--bdk-paper) 80%, #0a0a0a);
+  --bdk-veil: color-mix(in srgb, var(--bdk-paper) 90%, transparent);
+}

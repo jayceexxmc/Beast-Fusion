@@ -1,0 +1,88 @@
+.gbg-host { position: relative; isolation: isolate; }
+.gbg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.bt-arena.gbg-host > .gbg { border-radius: 24px; inset: 0 -6px; }
+.gbg img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transform: scale(1.04); transition: opacity .7s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.gbg img.on { opacity: 1; transform: scale(1); }
+.gbg-scrim { position: absolute; inset: 0; }
+/* Light arena: keep text, scores and cards on a soft paper wash */
+.gbg-arena .gbg-scrim { background: linear-gradient(180deg, #f6f3e68f 0%, #f6f3e64d 34%, #f6f3e638 60%, #f6f3e699 100%); }
+/* Felt tables: deepen the image so cream text stays legible */
+.gbg-felt .gbg-scrim { background: radial-gradient(ellipse at 50% 30%, #12302670 0%, #0f26209a 70%), linear-gradient(180deg, #0e221c33, #0e221c77); }
+.mg-table.gbg-host .mg-msg, .mg-table.gbg-host .mg-status { text-shadow: 0 1px 2px #0b1a1599; }
+.bt-arena.gbg-host .bt-rule, .bt-arena.gbg-host .bt-piles { text-shadow: 0 1px 0 #f6f3e6; }
+@media (max-width: 640px) { .bt-arena.gbg-host > .gbg { inset: 0; border-radius: 16px; } }
+html[data-motion-effects="reduced"] .gbg img { transition: none; transform: none; }
+
+/* Admin-selected hub art sits behind each page and never intercepts input. */
+.main[data-hub-background-target] { position: relative; isolation: isolate; }
+.hub-page-background { position: fixed; z-index: -2; inset: 0 0 0 246px; overflow: hidden; pointer-events: none; background: #e8e5d8; }
+.hub-page-background img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transform: scale(1.025); transition: opacity .65s ease, transform 1.2s ease; }
+.hub-page-background img.on { opacity: .82; transform: scale(1); }
+.hub-page-background::after { position: absolute; inset: 0; content: ""; background: linear-gradient(180deg, #f6f3e632, #f6f3e650); }
+:is(html.dark,html[data-theme="dark"]) .hub-page-background { background: #0d1b15; }
+:is(html.dark,html[data-theme="dark"]) .hub-page-background::after { background: linear-gradient(180deg, #08130f88, #08130f55 50%, #08130f99); }
+html[data-motion-effects="reduced"] .hub-page-background img { transition: none; transform: none; }
+@media (max-width: 1120px) { .hub-page-background { inset-inline-start: 210px; } }
+@media (max-width: 700px) { .hub-page-background { inset-inline-start: 0; inset-block-end: 60px; } }
+
+/* Narrow desktop layouts, including phone browsers in "desktop site" mode,
+   need a stronger image read while keeping a soft text-protection veil. */
+@media (max-width: 1120px) {
+  .gbg-arena .gbg-scrim {
+    background:linear-gradient(180deg,#f6f3e65e 0%,#f6f3e62e 34%,#f6f3e61f 60%,#f6f3e673 100%);
+  }
+  .gbg-felt .gbg-scrim {
+    background:radial-gradient(ellipse at 50% 30%,#12302655 0%,#0f26206f 70%),linear-gradient(180deg,#0e221c22,#0e221c59);
+  }
+  .hub-page-background img.on { opacity:.92; }
+  .hub-page-background::after { background:linear-gradient(180deg,#f6f3e620,#f6f3e638); }
+  :is(html.dark,html[data-theme="dark"]) .hub-page-background::after {
+    background:linear-gradient(180deg,#08130f66,#08130f33 50%,#08130f77);
+  }
+}
+
+/* Admin backgrounds */
+.bga-grid { display: grid; gap: 14px; }
+.bga-target { padding: 18px; }
+.bga-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.bga-head h2 { margin: 4px 0 2px; }
+.bga-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.bga-tile { border: 1px solid #d2d9c6; border-radius: 16px; overflow: hidden; background: #f3f1e5; display: flex; flex-direction: column; }
+.bga-thumb { aspect-ratio: 16/9; background: repeating-linear-gradient(135deg, #e7eadb 0 10px, #eef0e3 10px 20px); display: grid; place-items: center; overflow: hidden; }
+.bga-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bga-meta { padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
+.bga-meta .row-main { min-width: 0; }
+.bga-meta .row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bga-wide .bga-thumb { aspect-ratio: 21/9; }
+.bga-add { border: 1.5px dashed #b9c4a8; border-radius: 16px; min-height: 150px; display: grid; place-items: center; gap: 6px; background: transparent; cursor: pointer; color: inherit; font: inherit; padding: 14px; text-align: center; }
+.bga-add:disabled { opacity: .5; cursor: not-allowed; }
+.bga-preview { aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #e8ecdc; display: grid; place-items: center; border: 1px solid #d2d9c6; }
+.bga-preview img { width: 100%; height: 100%; object-fit: cover; }
+.bga-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+@media (max-width: 560px) { .bga-actions .btn { flex: 1 1 auto; justify-content: center; } .bga-tiles { grid-template-columns: 1fr; } }
+
+/* Hub backgrounds are selectable records, rather than a rotating game pool. */
+.bga-hubs { margin-top: 30px; }
+.bga-hubs-intro { max-width: 720px; margin: -4px 0 16px; }
+.bga-hub { padding: 16px; }
+.bga-hub .bga-head { margin-bottom: 14px; align-items: center; }
+.bga-hub .bga-head h2 { font-size: 22px; }
+.bga-hub-count { white-space: nowrap; }
+.bga-hub-tile { min-width: 0; }
+.bga-hub-tile.is-active { border-color: #648c56; box-shadow: 0 0 0 2px #648c5620; }
+.bga-hub-state { display: inline-flex; align-items: center; gap: 5px; width: max-content; border-radius: 99px; padding: 4px 8px; color: #53665a; background: #e7e8db; font: 500 10px var(--app-font-mono); text-transform: uppercase; letter-spacing: .6px; }
+.bga-hub-state.on { color: #315d3d; background: #dcebd4; }
+.bga-hub-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 10px 11px; }
+.bga-hub-actions { display: flex; align-items: center; gap: 6px; }
+.bga-hub-actions .icon-btn { width: 34px; height: 34px; }
+.bga-hub-actions .btn { min-height: 34px; padding: 7px 10px; font-size: 11px; }
+.bga-hub-tile .bga-thumb { aspect-ratio: 16/8; }
+.bga-hub-empty { min-height: 110px; }
+.bga-hub-limit { margin: 10px 0 0; }
+@media (max-width: 560px) {
+  .bga-hub { padding: 14px; }
+  .bga-hub-meta { grid-template-columns: minmax(0, 1fr); }
+  .bga-hub-actions { justify-content: flex-start; }
+  .bga-hub-actions .btn { flex: 1; }
+  .bga-hub .bga-head { align-items: flex-start; }
+}

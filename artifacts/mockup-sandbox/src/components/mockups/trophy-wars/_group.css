@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root { --app-font-sans: 'Manrope', sans-serif; --app-font-serif: 'Space Grotesk', sans-serif; --app-font-mono: 'DM Mono', monospace; }
+html, body, #root { width: 100%; min-height: 100%; margin: 0; background: #0e261d; color: #eaf0e5; }
+body { font-family: var(--app-font-sans); -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+.trophy-wars-review { min-height: 100vh; padding: 8px; background: radial-gradient(ellipse at 50% 0%, #244639, #0e261d 72%); }
+.trophy-wars-review-head { display: flex; align-items: center; gap: 8px; max-width: 920px; margin: 0 auto 8px; color: #f0f2e6; }
+.trophy-wars-review-head h1 { margin: 0; font-size: 18px; }
+.trophy-wars-review-head span { margin-left: auto; color: #c5d3bc; font-size: 10px; }
+.trophy-wars-review-event { max-width: 920px; margin: 0 auto 8px; padding: 8px 10px; border: 1px solid #a3b77a72; border-radius: 10px; background: #294533; color: #edf0d8; font-size: 11px; line-height: 1.4; white-space: pre-line; }
+.trophy-wars-review .tw-page { max-width: 920px; margin: 0 auto; padding: 0 0 12px; }

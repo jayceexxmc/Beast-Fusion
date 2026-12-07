@@ -1,0 +1,47 @@
+.admin-evolution-remakes {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid #718779;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #20392e, #14281f);
+  color: #edf0df;
+}
+.admin-evolution-remakes-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.admin-evolution-remakes-heading h2 { margin: 2px 0 4px; font-size: 19px; }
+.admin-evolution-remakes-heading p,
+.admin-evolution-remake-card p { margin: 4px 0; color: #bdcbbb; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.admin-evolution-remakes-warning { margin: 0; padding: 9px 11px; border: 1px solid #9a8655; border-radius: 9px; background: #403a27; color: #f0dfa9; font-size: 12px; line-height: 1.45; }
+.admin-evolution-remakes-empty { margin: 0; padding: 14px; border: 1px dashed #718779; border-radius: 11px; color: #bdcbbb; }
+.admin-evolution-remakes-list { display: grid; gap: 12px; }
+.admin-evolution-remake-card { display: grid; gap: 12px; padding: 13px; border: 1px solid #728875; border-radius: 13px; background: #11271f; }
+.admin-evolution-remake-main { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+.admin-evolution-remake-main > img,
+.admin-evolution-remake-art-empty { width: 76px; height: 76px; flex: 0 0 auto; object-fit: contain; border: 1px solid #a7ba91; border-radius: 11px; background: #fff; }
+.admin-evolution-remake-art-empty { display: grid; place-items: center; color: #3f6750; }
+.admin-evolution-remake-main > div:last-child { min-width: 0; }
+.admin-evolution-remake-main h3 { margin: 0; color: #f4f1df; font-size: 15px; overflow-wrap: anywhere; }
+.admin-evolution-remake-main strong { color: #e8e8d7; }
+.admin-evolution-remake-status { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; padding: 4px 8px; border: 1px solid #9c8b52; border-radius: 999px; background: #393725; color: #f0dfa9; font-size: 11px; }
+.admin-evolution-remake-status-in_progress { border-color: #4f9b78; background: #1d4936; color: #d4f0dd; }
+.admin-evolution-remake-note { display: grid; gap: 5px; color: #dce6d6; font-size: 12px; font-weight: 700; }
+.admin-evolution-remake-note textarea { min-height: 58px; resize: vertical; padding: 8px; border: 1px solid #718779; border-radius: 9px; background: #0d211a; color: #f0f0df; font: inherit; }
+.admin-evolution-remake-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-tw-remake-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 8px 11px; border: 1px solid #728779; border-radius: 9px; background: #263d32; color: #edf0df; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.admin-tw-remake-button:hover:not(:disabled) { filter: brightness(1.12); }
+.admin-tw-remake-button:disabled { opacity: .6; cursor: not-allowed; }
+.admin-tw-remake-button-primary { border-color: #55a580; background: #286d50; color: #fff; }
+.admin-tw-remake-button-danger { border-color: #a16058; background: #5a302d; color: #ffe9e4; }
+.admin-evolution-remake-upload { position: relative; overflow: hidden; }
+.admin-evolution-remake-upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.admin-evolution-remake-upload.is-busy { opacity: .6; }
+.admin-evolution-remake-in-progress { display: flex; align-items: center; gap: 6px; margin: 0 !important; color: #bde2c9 !important; }
+.admin-tw-remake-error { margin: 0; padding: 9px 11px; border: 1px solid #a16058; border-radius: 9px; background: #442622; color: #ffe0d8; font-size: 12px; }
+@media (max-width: 640px) {
+  .admin-evolution-remakes { padding: 13px; }
+  .admin-evolution-remakes-heading { align-items: flex-start; }
+  .admin-evolution-remake-main > img,
+  .admin-evolution-remake-art-empty { width: 62px; height: 62px; }
+  .admin-tw-remake-button { width: 100%; }
+}

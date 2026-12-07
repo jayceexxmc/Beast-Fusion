@@ -1,0 +1,58 @@
+.custom-card-ability-editor {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 13px;
+  border: 1px solid rgba(145, 195, 165, .22);
+  border-radius: 14px;
+  background: rgba(7, 24, 20, .42);
+}
+
+.custom-card-ability-editor-copy strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #e8f2d8;
+  font-size: 13px;
+}
+
+.custom-card-ability-editor-copy p,
+.custom-card-ability-description p {
+  margin: 5px 0 0;
+  color: #b7c8bb;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.custom-card-ability-description {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(2, 12, 10, .38);
+}
+
+.custom-card-ability-description strong {
+  color: #d7ec9e;
+  font-size: 12px;
+}
+
+.custom-card-ability-save {
+  justify-self: start;
+}
+
+.custom-card-ability-notice,
+.custom-card-ability-error {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.custom-card-ability-notice { color: #a8e8c1; }
+.custom-card-ability-error { color: #ffc1b2; }
+
+.custom-card-ability-spinner {
+  animation: custom-card-ability-spin 1s linear infinite;
+}
+
+@keyframes custom-card-ability-spin {
+  to { transform: rotate(360deg); }
+}

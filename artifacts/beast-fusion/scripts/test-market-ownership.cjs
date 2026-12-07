@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const ts = require('typescript');
+const source = fs.readFileSync(path.join(__dirname, '../src/lib/market-ownership.ts'), 'utf8');
+const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+const api = {};
+new Function('exports', compiled)(api);
+assert.equal(api.marketOwnershipLabel(0), 'New to your collection');
+assert.equal(api.marketOwnershipLabel(1), 'Already owned · 1 copy');
+assert.equal(api.marketOwnershipLabel(3), 'Already owned · 3 copies');
+const sql = fs.readFileSync(path.join(__dirname, '../supabase/migrations/097_market_ownership.sql'), 'utf8');
+assert.match(sql, /owned\.owner_id=uid and owned\.source_catalog_id=animal\.id/);
+console.log('PASS Market Hub ownership: new/owned labels, singular/plural copies, and user-scoped catalog identity counts.');

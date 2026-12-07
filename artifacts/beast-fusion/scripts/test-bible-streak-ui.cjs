@@ -1,0 +1,50 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
+const {browserTab,sleep}=require('./browser-test-tools.cjs');
+const {createClient}=require('../node_modules/@supabase/supabase-js');
+const root=path.resolve(__dirname,'../../..');
+const {Client}=require(path.resolve(root,'node_modules/.pnpm',fs.readdirSync(root+'/node_modules/.pnpm').find(n=>n.startsWith('pg@')),'node_modules/pg'));
+async function main(){
+ const service=createClient(process.env.VITE_SUPABASE_URL,process.env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false}});
+ const db=new Client({connectionString:process.env.SUPABASE_DATABASE_URL,ssl:{ca:fs.readFileSync('/tmp/supabase-ca.crt','utf8'),rejectUnauthorized:true}});
+ const tag=crypto.randomBytes(6).toString('hex'),email=`bible-streak-${tag}@example.test`,password=crypto.randomBytes(24).toString('base64url');
+ let uid,b,ws,context,cmd;
+ try{
+  await db.connect();const created=await service.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{username:'BibleStreakQA'+tag}});if(created.error)throw created.error;uid=created.data.user.id;
+  const client=createClient(process.env.VITE_SUPABASE_URL,process.env.VITE_SUPABASE_ANON_KEY,{auth:{persistSession:false}});
+  const login=await client.auth.signInWithPassword({email,password});if(login.error)throw login.error;const token=login.data.session.access_token;
+  const init=await client.rpc('initialize_profile');if(init.error)throw init.error;
+  const api=async(body,auth=token)=>{const r=await fetch('http://127.0.0.1:80/api/beast/bible/streak_claim',{method:'POST',headers:{'content-type':'application/json',...(auth?{authorization:'Bearer '+auth}:{})},body:JSON.stringify(body)});return{status:r.status,data:await r.json()}};
+  assert.equal((await api({request_id:crypto.randomUUID()},null)).status,401);
+  assert((await client.rpc('bf_bible_streak_claim',{p_user:uid,p_request:crypto.randomUUID()})).error);
+  assert((await client.from('bf_bible_streak_claims').select('*')).error);
+  const meta=await(await fetch('http://127.0.0.1:9230/json/version')).json();ws=new WebSocket(meta.webSocketDebuggerUrl);let seq=0;const pending=new Map();
+  await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject});ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}}};
+  cmd=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}))});
+  context=(await cmd('Target.createBrowserContext')).browserContextId;b=await browserTab((await cmd('Target.createTarget',{url:'about:blank',browserContextId:context})).targetId,9230);
+  await b.cmd('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await b.navigate('/bible');await b.wait("!!document.querySelector('[data-testid=input-email]')");await b.fill('[data-testid=input-email]',email);await b.fill('[data-testid=input-password]',password);await b.click('[data-testid=button-auth-submit]');
+  await b.wait("!!document.querySelector('[data-testid=panel-bible-streak-top]')");assert(await b.evaluate("document.querySelector('[data-testid=button-bible-streak-top]').disabled"));
+  const early=await api({request_id:crypto.randomUUID(),seconds:60,coins:99999,day:7});assert.equal(early.status,400);
+  await db.query("update public.bf_bible_progress set seconds=600,daily_seconds=60,streak_day=6,streak_last_claim=(clock_timestamp() at time zone 'UTC')::date-1,lease_until=null,was_active=false where user_id=$1",[uid]);
+  await b.navigate('/bible');await b.wait("document.querySelector('[data-testid=button-bible-streak-top]')?.disabled===false");
+  await b.evaluate("document.querySelector('[data-testid=panel-bible-streak-top]').scrollIntoView({block:'center'})");await sleep(400);
+  assert.equal(await b.evaluate('document.documentElement.scrollWidth>innerWidth+2'),false);
+  fs.mkdirSync(root+'/generated-artifacts/bible-streak',{recursive:true});
+  const shot=async name=>fs.writeFileSync(root+'/generated-artifacts/bible-streak/'+name+'.png',Buffer.from((await b.cmd('Page.captureScreenshot',{format:'png'})).data,'base64'));
+  await shot('mobile-light');
+  await b.evaluate("document.documentElement.dataset.theme='dark';document.documentElement.classList.add('dark');void 0");await sleep(350);await shot('mobile-dark');
+  await b.click('[data-testid=button-bible-streak-top]');await b.wait("document.querySelector('[data-testid=text-bible-streak-result-top]')?.innerText.includes('+700 coins')");
+  assert(await b.evaluate("document.querySelector('[data-testid=button-bible-streak-top]').disabled"));
+  const row=(await db.query('select request_id,receipt from public.bf_bible_streak_claims where user_id=$1',[uid])).rows[0];assert.equal(row.receipt.variant_tokens,1);
+  assert.equal((await api({request_id:row.request_id,day:1,coins:99999})).data.coins,700);
+  assert.equal((await api({request_id:crypto.randomUUID()})).status,400);
+  assert.equal((await db.query("select sum(amount)::int n from public.bf_coin_events where user_id=$1 and kind='bible'",[uid])).rows[0].n,700);
+  assert.equal((await db.query('select variant_tokens from public.bf_ranked_inventory where user_id=$1',[uid])).rows[0].variant_tokens,1);
+  assert.equal((await db.query('select seconds,successful_claims from public.bf_bible_progress where user_id=$1',[uid])).rows[0].successful_claims,0);
+  await b.navigate('/bible');await b.wait("document.querySelector('[data-testid=button-bible-streak-top]')?.innerText.includes('Claimed')");await b.wait("!!document.querySelector('[data-testid=button-bible-streak-bottom]')");
+  assert(await b.evaluate("document.querySelector('[data-testid=button-bible-streak-bottom]').disabled"));
+  await b.cmd('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await b.evaluate("document.querySelector('[data-testid=panel-bible-streak-top]').scrollIntoView({block:'center'})");await sleep(350);assert.equal(await b.evaluate('document.documentElement.scrollWidth>innerWidth+2'),false);await shot('desktop-dark');
+  console.log('PASS real mobile/desktop daily streak display, disabled early claim, authoritative authenticated day-7 coins/token, exactly-once retries, persisted refresh and bottom-reader access. QA-only ready-time fixture; no real player or global discovery changed.');
+ }finally{if(b)b.close();if(context&&cmd)await cmd('Target.disposeBrowserContext',{browserContextId:context}).catch(()=>{});if(ws)ws.close();if(uid)await service.auth.admin.deleteUser(uid);await db.end()}
+}
+main().catch(e=>{console.error(e.stack||e);process.exitCode=1});

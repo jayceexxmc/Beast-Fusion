@@ -1,0 +1,19 @@
+.rfi-overlay { position:fixed;z-index:10000;inset:0;display:grid;place-items:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));background:#07100dd9;backdrop-filter:blur(5px); }
+.rfi-overlay-raid { place-items:start center;padding-top:max(14px,env(safe-area-inset-top)); }
+.rfi-dialog { display:flex;flex-direction:column;width:min(100%,520px);max-height:min(82dvh,720px);overflow:hidden;padding:22px;border:1px solid hsl(var(--primary) / .48);border-radius:22px;background:linear-gradient(145deg,hsl(var(--card)),hsl(var(--background) / .96));color:hsl(var(--card-foreground));box-shadow:0 24px 80px #0009; }
+.rfi-overlay-raid .rfi-dialog { max-height:calc(100dvh - max(14px,env(safe-area-inset-top)) - 16px - env(safe-area-inset-bottom)); }
+.rfi-heading { display:flex;align-items:center;justify-content:space-between;gap:14px; }
+.rfi-heading h2 { margin:3px 0 0;font-family:var(--app-font-serif); }
+.rfi-dialog > .row-sub { margin:10px 0 14px;line-height:1.45; }
+.rfi-friends { display:grid;flex:1 1 auto;gap:7px;min-height:0;max-height:42dvh;overflow:auto;overscroll-behavior:contain; }
+.rfi-friend { display:flex;align-items:center;gap:11px;min-height:52px;padding:9px 11px;border:1px solid hsl(var(--border) / .72);border-radius:13px;background:hsl(var(--secondary) / .55);cursor:pointer; }
+.rfi-friend input { width:19px;height:19px;accent-color:hsl(var(--primary));flex:none; }
+.rfi-friend-copy { min-width:0;flex:1;display:grid;gap:2px; }
+.rfi-friend-copy strong { overflow-wrap:anywhere; }
+.rfi-friend-copy small { color:hsl(var(--muted-foreground)); }
+.rfi-friend > svg { color:hsl(var(--accent)); }
+.rfi-empty { display:grid;justify-items:center;gap:10px;padding:22px;border:1px dashed hsl(var(--border));border-radius:16px;text-align:center; }
+.rfi-empty p { margin:0; }
+.rfi-actions { display:flex;flex:none;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid hsl(var(--border) / .65);background:linear-gradient(180deg,transparent,hsl(var(--card)) 24%); }
+.rfi-actions .btn { flex:1 1 150px; }
+@media (max-width:520px) { .rfi-dialog { padding:16px;border-radius:18px; } .rfi-actions { display:grid;grid-template-columns:1fr 1fr; } .rfi-actions .btn { min-width:0;padding-inline:8px;font-size:.84rem; } }

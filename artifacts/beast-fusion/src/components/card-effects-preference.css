@@ -1,0 +1,24 @@
+/* Card-only preference: keep artwork, rarity colors and equipped borders.
+   Do not change the separate game/UI motion setting. */
+.card-effects-toggle-group { display:flex;flex-wrap:wrap;gap:6px; }
+html[data-card-effects="off"] .cfx:not(.complex-match[data-complex-card-fx="on"] .cfx),
+html[data-card-effects="off"] .creature-card.rarity-mythical > .card-copy:not(.complex-match[data-complex-card-fx="on"] *)::before,
+html[data-card-effects="off"] .creature-card.rarity-mythical > .card-copy:not(.complex-match[data-complex-card-fx="on"] *)::after,
+html[data-card-effects="off"] .specimen.rarity-mythical > .card-copy:not(.complex-match[data-complex-card-fx="on"] *)::before,
+html[data-card-effects="off"] .specimen.rarity-mythical > .card-copy:not(.complex-match[data-complex-card-fx="on"] *)::after,
+html[data-card-effects="off"] .fakimal-one-of-one-sheen:not(.complex-match[data-complex-card-fx="on"] *),
+html[data-card-effects="off"] .fakimal-one-of-one-sparkle:not(.complex-match[data-complex-card-fx="on"] *) {
+  display: none !important;
+}
+html[data-card-effects="off"] .fakimal-one-of-one-frame:not(.complex-match[data-complex-card-fx="on"] *) { animation: none; }
+
+html[data-card-effects="off"] :is(.creature-card, .specimen, .creature-art, .care-art, .cos-border, .cos-name, .cos-swatch):not(.complex-match[data-complex-card-fx="on"] *),
+html[data-card-effects="off"] :is(.creature-card, .specimen, .creature-art, .care-art, .cos-border, .cos-name, .cos-swatch) *:not(.complex-match[data-complex-card-fx="on"] *),
+html[data-card-effects="off"] :is(.creature-card, .specimen, .creature-art, .care-art, .cos-border, .cos-name, .cos-swatch):not(.complex-match[data-complex-card-fx="on"] *)::before,
+html[data-card-effects="off"] :is(.creature-card, .specimen, .creature-art, .care-art, .cos-border, .cos-name, .cos-swatch):not(.complex-match[data-complex-card-fx="on"] *)::after,
+html[data-card-effects="off"] :is(.creature-card, .specimen, .creature-art, .care-art, .cos-border, .cos-name, .cos-swatch) *:not(.complex-match[data-complex-card-fx="on"] *)::before,
+html[data-card-effects="off"] :is(.creature-card, .specimen, .creature-art, .care-art, .cos-border, .cos-name, .cos-swatch) *:not(.complex-match[data-complex-card-fx="on"] *)::after {
+  animation: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}

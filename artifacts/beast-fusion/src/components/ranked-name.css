@@ -1,0 +1,9 @@
+.rk-name{font-weight:700}
+.rk-fx-shimmer{background:linear-gradient(90deg,#2c5a40,#f2b33d,#2c5a40);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rk-sh 3s linear infinite}
+.rk-fx-pulse{color:#c4572e;display:inline-block;animation:rk-pu 2s ease-in-out infinite}
+.rk-fx-wave{color:#1f6b8a;display:inline-block;animation:rk-wv 2.4s ease-in-out infinite}
+.rk-fx-default{color:#7a3fa0;display:inline-block;animation:rk-pu 2.6s ease-in-out infinite}
+@keyframes rk-sh{to{background-position:-200% 0}}
+@keyframes rk-pu{50%{opacity:.6;transform:scale(1.04)}}
+@keyframes rk-wv{50%{transform:translateY(-2px)}}
+html[data-motion-effects="reduced"] .rk-name{animation:none!important}

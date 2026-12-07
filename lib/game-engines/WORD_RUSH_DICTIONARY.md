@@ -1,0 +1,1 @@
+Word Rush uses `an-array-of-english-words` 2.0.0, an English word list distributed under the MIT License and derived from the Letterpress word list. The game accepts alphabetic dictionary entries of three or more letters; the same list is checked by the browser and the authenticated reward service.

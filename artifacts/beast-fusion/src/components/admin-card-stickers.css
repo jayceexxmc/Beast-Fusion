@@ -1,0 +1,30 @@
+.admin-card-stickers .acs-notice { margin: 0 auto 16px; max-width: 1240px; }
+.acs-editor { max-width: 1240px; margin: 0 auto 18px; padding: 18px; }
+.acs-editor-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px; }
+.acs-editor-heading h2 { margin:3px 0 0;font:700 22px var(--app-font-serif); }
+.acs-editor-grid { display:grid;grid-template-columns:minmax(220px,.9fr) minmax(250px,1fr);gap:20px;align-items:start; }
+.acs-preview-card { position:relative;width:min(100%,280px);overflow:hidden;border:1px solid #b9c6b5;border-radius:18px;background:#14231c;box-shadow:0 10px 28px #101b1650; }
+.acs-preview-art { position:relative;display:grid;place-items:center;aspect-ratio:1.05;background:radial-gradient(ellipse at 48% 40%,#526b55,#263e31 65%,#15261d); }
+.acs-preview-art img { display:block;width:100%;height:100%;object-fit:contain;padding:18px;filter:drop-shadow(0 2px 2px #17231e70); }
+.acs-preview-empty { color:#c5d2c5;font-size:13px; }
+.acs-preview-copy { display:grid;gap:4px;padding:12px 14px;background:#f0eddf;color:#26342c; }
+.acs-preview-copy strong { font:700 15px var(--app-font-serif); }
+.acs-preview-copy span { color:#617165;font-size:12px; }
+.acs-upload { margin-top:10px; }
+.acs-controls { display:grid;gap:12px;align-content:start;padding:4px 0; }
+.acs-actions { display:flex;justify-content:flex-end;gap:8px;margin-top:16px; }
+.acs-list { max-width:1240px;margin:0 auto;display:grid;gap:0;padding:4px 14px; }
+.acs-item { display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #dfe4d7; }
+.acs-item:last-child { border-bottom:0; }
+.acs-item-art { display:grid;place-items:center;width:46px;height:46px;flex:none;overflow:hidden; }
+.acs-item-art img { width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 1px #17231e55); }
+.acs-item-name { display:grid;gap:3px;min-width:0;flex:1; }
+.acs-item-name strong { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.acs-item-name small { color:#6e7c70;font-size:12px; }
+@media(max-width:640px) {
+  .acs-editor-grid { grid-template-columns:1fr; }
+  .acs-preview-card { margin:0 auto; }
+  .acs-upload { width:100%;justify-content:center; }
+  .acs-item { flex-wrap:wrap; }
+  .acs-item .btn { margin-left:auto; }
+}

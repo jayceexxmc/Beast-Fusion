@@ -1,0 +1,542 @@
+[
+  {
+    "key": "brick-bond",
+    "kind": "border",
+    "name": "Brick Bond",
+    "animated": false
+  },
+  {
+    "key": "cobblestone-lane",
+    "kind": "border",
+    "name": "Cobblestone Lane",
+    "animated": false
+  },
+  {
+    "key": "gothic-arches",
+    "kind": "border",
+    "name": "Gothic Arches",
+    "animated": false
+  },
+  {
+    "key": "roman-columns",
+    "kind": "border",
+    "name": "Roman Columns",
+    "animated": false
+  },
+  {
+    "key": "pagoda-tiles",
+    "kind": "border",
+    "name": "Pagoda Tiles",
+    "animated": false
+  },
+  {
+    "key": "stave-planks",
+    "kind": "border",
+    "name": "Stave Planks",
+    "animated": false
+  },
+  {
+    "key": "cross-stitch",
+    "kind": "border",
+    "name": "Cross Stitch",
+    "animated": false
+  },
+  {
+    "key": "quilt-patch",
+    "kind": "border",
+    "name": "Quilt Patch",
+    "animated": false
+  },
+  {
+    "key": "macrame-knots",
+    "kind": "border",
+    "name": "Macrame Knots",
+    "animated": false
+  },
+  {
+    "key": "kintsugi-crack",
+    "kind": "border",
+    "name": "Kintsugi Crack",
+    "animated": false
+  },
+  {
+    "key": "beadwork-loom",
+    "kind": "border",
+    "name": "Beadwork Loom",
+    "animated": false
+  },
+  {
+    "key": "owl-plumage",
+    "kind": "border",
+    "name": "Owl Plumage",
+    "animated": false
+  },
+  {
+    "key": "crocodile-scute",
+    "kind": "border",
+    "name": "Crocodile Scute",
+    "animated": false
+  },
+  {
+    "key": "butterfly-wing-scale",
+    "kind": "border",
+    "name": "Butterfly Wing Scale",
+    "animated": false
+  },
+  {
+    "key": "pangolin-plates",
+    "kind": "border",
+    "name": "Pangolin Plates",
+    "animated": false
+  },
+  {
+    "key": "otter-whisker",
+    "kind": "border",
+    "name": "Otter Whisker",
+    "animated": false
+  },
+  {
+    "key": "flamingo-flock",
+    "kind": "border",
+    "name": "Flamingo Flock",
+    "animated": false
+  },
+  {
+    "key": "mangrove-roots",
+    "kind": "border",
+    "name": "Mangrove Roots",
+    "animated": false
+  },
+  {
+    "key": "canyon-hoodoos",
+    "kind": "border",
+    "name": "Canyon Hoodoos",
+    "animated": false
+  },
+  {
+    "key": "tundra-lichen",
+    "kind": "border",
+    "name": "Tundra Lichen",
+    "animated": false
+  },
+  {
+    "key": "mushroom-gills",
+    "kind": "border",
+    "name": "Mushroom Gills",
+    "animated": false
+  },
+  {
+    "key": "geode-crust",
+    "kind": "border",
+    "name": "Geode Crust",
+    "animated": false
+  },
+  {
+    "key": "pine-cone-scales",
+    "kind": "border",
+    "name": "Pine Cone Scales",
+    "animated": false
+  },
+  {
+    "key": "seed-pod-dots",
+    "kind": "border",
+    "name": "Seed Pod Dots",
+    "animated": false
+  },
+  {
+    "key": "bird-nest-twig",
+    "kind": "border",
+    "name": "Bird Nest Twig",
+    "animated": false
+  },
+  {
+    "key": "lighthouse-beam",
+    "kind": "border",
+    "name": "Lighthouse Beam",
+    "animated": true
+  },
+  {
+    "key": "windmill-sails",
+    "kind": "border",
+    "name": "Windmill Sails",
+    "animated": true
+  },
+  {
+    "key": "loom-shuttle",
+    "kind": "border",
+    "name": "Loom Shuttle",
+    "animated": true
+  },
+  {
+    "key": "potters-wheel",
+    "kind": "border",
+    "name": "Potters Wheel",
+    "animated": true
+  },
+  {
+    "key": "stained-rose-window",
+    "kind": "border",
+    "name": "Stained Rose Window",
+    "animated": true
+  },
+  {
+    "key": "murmuration",
+    "kind": "border",
+    "name": "Murmuration",
+    "animated": true
+  },
+  {
+    "key": "salmon-run",
+    "kind": "border",
+    "name": "Salmon Run",
+    "animated": true
+  },
+  {
+    "key": "monarch-migration",
+    "kind": "border",
+    "name": "Monarch Migration",
+    "animated": true
+  },
+  {
+    "key": "jellyfish-bloom",
+    "kind": "border",
+    "name": "Jellyfish Bloom",
+    "animated": true
+  },
+  {
+    "key": "geyser-steam",
+    "kind": "border",
+    "name": "Geyser Steam",
+    "animated": true
+  },
+  {
+    "key": "tidepool-anemone",
+    "kind": "border",
+    "name": "Tidepool Anemone",
+    "animated": true
+  },
+  {
+    "key": "wolf-moon-howl",
+    "kind": "border",
+    "name": "Wolf Moon Howl",
+    "animated": true
+  },
+  {
+    "key": "dragonfly-shimmer",
+    "kind": "border",
+    "name": "Dragonfly Shimmer",
+    "animated": true
+  },
+  {
+    "key": "savanna-heat-haze",
+    "kind": "border",
+    "name": "Savanna Heat Haze",
+    "animated": true
+  },
+  {
+    "key": "bamboo-rustle",
+    "kind": "border",
+    "name": "Bamboo Rustle",
+    "animated": true
+  },
+  {
+    "key": "hummingbird-iridesce",
+    "kind": "border",
+    "name": "Hummingbird Iridesce",
+    "animated": true
+  },
+  {
+    "key": "cicada-chorus",
+    "kind": "border",
+    "name": "Cicada Chorus",
+    "animated": true
+  },
+  {
+    "key": "raindrop-ripples",
+    "kind": "border",
+    "name": "Raindrop Ripples",
+    "animated": true
+  },
+  {
+    "key": "blacksmith-forge",
+    "kind": "border",
+    "name": "Blacksmith Forge",
+    "animated": true
+  },
+  {
+    "key": "glassblower-swirl",
+    "kind": "border",
+    "name": "Glassblower Swirl",
+    "animated": true
+  },
+  {
+    "key": "tumbleweed-roll",
+    "kind": "border",
+    "name": "Tumbleweed Roll",
+    "animated": true
+  },
+  {
+    "key": "krill-swarm",
+    "kind": "border",
+    "name": "Krill Swarm",
+    "animated": true
+  },
+  {
+    "key": "spider-silk-dew",
+    "kind": "border",
+    "name": "Spider Silk Dew",
+    "animated": true
+  },
+  {
+    "key": "puffin-cliff-surf",
+    "kind": "border",
+    "name": "Puffin Cliff Surf",
+    "animated": true
+  },
+  {
+    "key": "termite-mound-tunnels",
+    "kind": "border",
+    "name": "Termite Mound Tunnels",
+    "animated": true
+  },
+  {
+    "key": "footer-adobe-pueblo",
+    "kind": "footer_color",
+    "name": "Adobe Pueblo Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-ironwork-scroll",
+    "kind": "footer_color",
+    "name": "Ironwork Scroll Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-shoji-screen",
+    "kind": "footer_color",
+    "name": "Shoji Screen Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-batik-dye",
+    "kind": "footer_color",
+    "name": "Batik Dye Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-ikat-blur",
+    "kind": "footer_color",
+    "name": "Ikat Blur Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-zellige-star",
+    "kind": "footer_color",
+    "name": "Zellige Star Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-cowrie-shell",
+    "kind": "footer_color",
+    "name": "Cowrie Shell Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-heron-reeds",
+    "kind": "footer_color",
+    "name": "Heron Reeds Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-badger-sett",
+    "kind": "footer_color",
+    "name": "Badger Sett Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-chameleon-skin",
+    "kind": "footer_color",
+    "name": "Chameleon Skin Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-moth-dust",
+    "kind": "footer_color",
+    "name": "Moth Dust Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-hare-tracks",
+    "kind": "footer_color",
+    "name": "Hare Tracks Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-glacial-moraine",
+    "kind": "footer_color",
+    "name": "Glacial Moraine Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-salt-flat-hex",
+    "kind": "footer_color",
+    "name": "Salt Flat Hex Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-bog-peat",
+    "kind": "footer_color",
+    "name": "Bog Peat Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-seagrass-meadow",
+    "kind": "footer_color",
+    "name": "Seagrass Meadow Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-volcanic-tuff",
+    "kind": "footer_color",
+    "name": "Volcanic Tuff Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-feather-quill",
+    "kind": "footer_color",
+    "name": "Feather Quill Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-ammonite-spiral",
+    "kind": "footer_color",
+    "name": "Ammonite Spiral Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-copper-patina",
+    "kind": "footer_color",
+    "name": "Copper Patina Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-carousel-lights",
+    "kind": "footer_color",
+    "name": "Carousel Lights Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-clocktower-gears",
+    "kind": "footer_color",
+    "name": "Clocktower Gears Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-weaver-shuttle",
+    "kind": "footer_color",
+    "name": "Weaver Shuttle Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-kiln-glow",
+    "kind": "footer_color",
+    "name": "Kiln Glow Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-lantern-festival",
+    "kind": "footer_color",
+    "name": "Lantern Festival Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-starling-swirl",
+    "kind": "footer_color",
+    "name": "Starling Swirl Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-koi-pond",
+    "kind": "footer_color",
+    "name": "Koi Pond Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-penguin-march",
+    "kind": "footer_color",
+    "name": "Penguin March Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-bat-cave",
+    "kind": "footer_color",
+    "name": "Bat Cave Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-glowworm-grotto",
+    "kind": "footer_color",
+    "name": "Glowworm Grotto Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-whale-song",
+    "kind": "footer_color",
+    "name": "Whale Song Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-aspen-flicker",
+    "kind": "footer_color",
+    "name": "Aspen Flicker Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-dandelion-drift",
+    "kind": "footer_color",
+    "name": "Dandelion Drift Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-tide-pool-shimmer",
+    "kind": "footer_color",
+    "name": "Tide Pool Shimmer Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-aurora-curtain",
+    "kind": "footer_color",
+    "name": "Aurora Curtain Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-dust-devil",
+    "kind": "footer_color",
+    "name": "Dust Devil Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-tadpole-swim",
+    "kind": "footer_color",
+    "name": "Tadpole Swim Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-cloud-shadow",
+    "kind": "footer_color",
+    "name": "Cloud Shadow Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-gemstone-facets",
+    "kind": "footer_color",
+    "name": "Gemstone Facets Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-heron-wade",
+    "kind": "footer_color",
+    "name": "Heron Wade Footer",
+    "animated": true
+  }
+]

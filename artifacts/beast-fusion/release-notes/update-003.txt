@@ -1,0 +1,26 @@
+Eastern time, reward fixes & quiz improvements
+
+Update #3 follows up on our recent gameplay update with reward corrections, quiz improvements, and a new game calendar.
+
+LIVE: REWARDS & CARE DEN
+• Every newly opened Blessed Crate grants all three rewards together: a newly generated triple-element Mythic Fusion, 10,000 coins, and 10 Variant Tokens. Previously opened crates keep their original rewards.
+• Room Raid Pet XP is not capped at a pet's next manual level-up threshold. Extra raid XP stays banked, and players still claim pet levels manually.
+• The admin artwork reviewer now offers an optional random batch order, so animals missing artwork can be reviewed across the catalog instead of only alphabetically. Search filters and skipped-animal exclusions still apply.
+
+LIVE: EASTERN GAME CALENDAR
+• Daily resets, weekly competitions, monthly minigame ranks, raffle cutoffs, daily discoveries, and new weekly raid schedules now use U.S. Eastern time.
+• The game follows both EST and EDT automatically as daylight saving changes.
+• Future unstarted legacy raids have moved to midnight Eastern. Already-started raids keep their original start and end times.
+• Existing claims, opened-crate receipts, settled prizes, and completed event history are preserved. This calendar change does not reissue past rewards.
+
+LIVE: ANIMAL ART QUIZ & COIN SHIELD SAFETY
+• Pausing repeatedly no longer ends a quiz run under the old pause-pattern integrity rule. Normal wrong-answer and question-time rules remain.
+• Newly prepared online and offline quiz questions shuffle their answer choices; the correct animal is no longer always first.
+• The server now requires an explicit Coin Shield choice for each YouKnow or Blackjack game. Simply owning a shield no longer makes it activate automatically. Winning does not consume a shield.
+
+READY FOR THE NEXT SITE BUILD
+• A default-off Coin Shield checkbox beside Ready in YouKnow and Blackjack lobbies, including games against only bots.
+• Thirty small animal-art portraits rotate across bot identities, using approved shared card artwork without per-game artwork database lookups.
+• Additional quiz display shuffling also covers older question packs already saved on a device.
+
+The database changes above are live. The interface additions in the final section appear after the latest site build is published. Thank you for testing Beast Fusion and helping us improve it!

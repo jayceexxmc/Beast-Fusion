@@ -1,0 +1,482 @@
+[
+  {
+    "key": "granite-fleck",
+    "kind": "border",
+    "name": "Granite Fleck",
+    "animated": false
+  },
+  {
+    "key": "birch-bark",
+    "kind": "border",
+    "name": "Birch Bark",
+    "animated": false
+  },
+  {
+    "key": "tiger-stripe",
+    "kind": "border",
+    "name": "Tiger Stripe",
+    "animated": false
+  },
+  {
+    "key": "zebra-stripe",
+    "kind": "border",
+    "name": "Zebra Stripe",
+    "animated": false
+  },
+  {
+    "key": "giraffe-patch",
+    "kind": "border",
+    "name": "Giraffe Patch",
+    "animated": false
+  },
+  {
+    "key": "peacock-eye",
+    "kind": "border",
+    "name": "Peacock Eye",
+    "animated": false
+  },
+  {
+    "key": "snakeskin-diamond",
+    "kind": "border",
+    "name": "Snakeskin Diamond",
+    "animated": false
+  },
+  {
+    "key": "tortoiseshell",
+    "kind": "border",
+    "name": "Tortoiseshell",
+    "animated": false
+  },
+  {
+    "key": "honeycomb-gold",
+    "kind": "border",
+    "name": "Honeycomb Gold",
+    "animated": false
+  },
+  {
+    "key": "lattice-trellis",
+    "kind": "border",
+    "name": "Lattice Trellis",
+    "animated": false
+  },
+  {
+    "key": "greek-key",
+    "kind": "border",
+    "name": "Greek Key",
+    "animated": false
+  },
+  {
+    "key": "houndstooth",
+    "kind": "border",
+    "name": "Houndstooth",
+    "animated": false
+  },
+  {
+    "key": "tartan-weave",
+    "kind": "border",
+    "name": "Tartan Weave",
+    "animated": false
+  },
+  {
+    "key": "herringbone",
+    "kind": "border",
+    "name": "Herringbone",
+    "animated": false
+  },
+  {
+    "key": "basketweave",
+    "kind": "border",
+    "name": "Basketweave",
+    "animated": false
+  },
+  {
+    "key": "terrazzo",
+    "kind": "border",
+    "name": "Terrazzo",
+    "animated": false
+  },
+  {
+    "key": "malachite-bands",
+    "kind": "border",
+    "name": "Malachite Bands",
+    "animated": false
+  },
+  {
+    "key": "lapis-flecks",
+    "kind": "border",
+    "name": "Lapis Flecks",
+    "animated": false
+  },
+  {
+    "key": "agate-rings",
+    "kind": "border",
+    "name": "Agate Rings",
+    "animated": false
+  },
+  {
+    "key": "pearl-string",
+    "kind": "border",
+    "name": "Pearl String",
+    "animated": false
+  },
+  {
+    "key": "rope-knot",
+    "kind": "border",
+    "name": "Rope Knot",
+    "animated": false
+  },
+  {
+    "key": "riveted-iron",
+    "kind": "border",
+    "name": "Riveted Iron",
+    "animated": false
+  },
+  {
+    "key": "brushed-titanium",
+    "kind": "border",
+    "name": "Brushed Titanium",
+    "animated": false
+  },
+  {
+    "key": "verdigris",
+    "kind": "border",
+    "name": "Verdigris",
+    "animated": false
+  },
+  {
+    "key": "rose-gold-filigree",
+    "kind": "border",
+    "name": "Rose Gold Filigree",
+    "animated": false
+  },
+  {
+    "key": "sandstone-strata",
+    "kind": "border",
+    "name": "Sandstone Strata",
+    "animated": false
+  },
+  {
+    "key": "coral-polyps",
+    "kind": "border",
+    "name": "Coral Polyps",
+    "animated": false
+  },
+  {
+    "key": "cactus-spines",
+    "kind": "border",
+    "name": "Cactus Spines",
+    "animated": false
+  },
+  {
+    "key": "lily-pad",
+    "kind": "border",
+    "name": "Lily Pad",
+    "animated": false
+  },
+  {
+    "key": "autumn-leaves",
+    "kind": "border",
+    "name": "Autumn Leaves",
+    "animated": false
+  },
+  {
+    "key": "plasma-arc",
+    "kind": "border",
+    "name": "Plasma Arc",
+    "animated": true
+  },
+  {
+    "key": "ocean-foam",
+    "kind": "border",
+    "name": "Ocean Foam",
+    "animated": true
+  },
+  {
+    "key": "drifting-pollen",
+    "kind": "border",
+    "name": "Drifting Pollen",
+    "animated": true
+  },
+  {
+    "key": "ember-sparks",
+    "kind": "border",
+    "name": "Ember Sparks",
+    "animated": true
+  },
+  {
+    "key": "glacier-glint",
+    "kind": "border",
+    "name": "Glacier Glint",
+    "animated": true
+  },
+  {
+    "key": "rainbow-sweep",
+    "kind": "border",
+    "name": "Rainbow Sweep",
+    "animated": true
+  },
+  {
+    "key": "sonar-pulse",
+    "kind": "border",
+    "name": "Sonar Pulse",
+    "animated": true
+  },
+  {
+    "key": "honey-flow",
+    "kind": "border",
+    "name": "Honey Flow",
+    "animated": true
+  },
+  {
+    "key": "marching-ants",
+    "kind": "border",
+    "name": "Marching Ants",
+    "animated": true
+  },
+  {
+    "key": "tiger-prowl",
+    "kind": "border",
+    "name": "Tiger Prowl",
+    "animated": true
+  },
+  {
+    "key": "bubble-stream",
+    "kind": "border",
+    "name": "Bubble Stream",
+    "animated": true
+  },
+  {
+    "key": "meteor-belt",
+    "kind": "border",
+    "name": "Meteor Belt",
+    "animated": true
+  },
+  {
+    "key": "sandstorm",
+    "kind": "border",
+    "name": "Sandstorm",
+    "animated": true
+  },
+  {
+    "key": "firefly-swarm",
+    "kind": "border",
+    "name": "Firefly Swarm",
+    "animated": true
+  },
+  {
+    "key": "frost-creep",
+    "kind": "border",
+    "name": "Frost Creep",
+    "animated": true
+  },
+  {
+    "key": "opal-fire",
+    "kind": "border",
+    "name": "Opal Fire",
+    "animated": true
+  },
+  {
+    "key": "river-current",
+    "kind": "border",
+    "name": "River Current",
+    "animated": true
+  },
+  {
+    "key": "cherry-blossom-wind",
+    "kind": "border",
+    "name": "Cherry Blossom Wind",
+    "animated": true
+  },
+  {
+    "key": "magma-veins",
+    "kind": "border",
+    "name": "Magma Veins",
+    "animated": true
+  },
+  {
+    "key": "comet-tail-rain",
+    "kind": "border",
+    "name": "Comet Tail Rain",
+    "animated": true
+  },
+  {
+    "key": "footer-basalt-columns",
+    "kind": "footer_color",
+    "name": "Basalt Columns Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-woodgrain-walnut",
+    "kind": "footer_color",
+    "name": "Woodgrain Walnut Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-tartan-highland",
+    "kind": "footer_color",
+    "name": "Tartan Highland Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-herringbone-slate",
+    "kind": "footer_color",
+    "name": "Herringbone Slate Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-leopard-rosette",
+    "kind": "footer_color",
+    "name": "Leopard Rosette Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-pine-needles",
+    "kind": "footer_color",
+    "name": "Pine Needles Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-art-deco-fans",
+    "kind": "footer_color",
+    "name": "Art Deco Fans Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-cracked-earth",
+    "kind": "footer_color",
+    "name": "Cracked Earth Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-circuit-trace",
+    "kind": "footer_color",
+    "name": "Circuit Trace Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-sashiko-stitch",
+    "kind": "footer_color",
+    "name": "Sashiko Stitch Footer",
+    "animated": false
+  },
+  {
+    "key": "footer-drifting-snow",
+    "kind": "footer_color",
+    "name": "Drifting Snow Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-rising-bubbles",
+    "kind": "footer_color",
+    "name": "Rising Bubbles Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-falling-leaves",
+    "kind": "footer_color",
+    "name": "Falling Leaves Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-firefly-meadow",
+    "kind": "footer_color",
+    "name": "Firefly Meadow Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-starfield-drift",
+    "kind": "footer_color",
+    "name": "Starfield Drift Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-rain-streaks",
+    "kind": "footer_color",
+    "name": "Rain Streaks Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-ember-rise",
+    "kind": "footer_color",
+    "name": "Ember Rise Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-scanline-glow",
+    "kind": "footer_color",
+    "name": "Scanline Glow Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-marching-chevrons",
+    "kind": "footer_color",
+    "name": "Marching Chevrons Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-rolling-dunes",
+    "kind": "footer_color",
+    "name": "Rolling Dunes Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-kelp-sway",
+    "kind": "footer_color",
+    "name": "Kelp Sway Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-plaid-glide",
+    "kind": "footer_color",
+    "name": "Plaid Glide Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-honey-drip",
+    "kind": "footer_color",
+    "name": "Honey Drip Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-polka-parade",
+    "kind": "footer_color",
+    "name": "Polka Parade Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-rainbow-ribbon",
+    "kind": "footer_color",
+    "name": "Rainbow Ribbon Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-lava-lamp",
+    "kind": "footer_color",
+    "name": "Lava Lamp Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-sakura-wind",
+    "kind": "footer_color",
+    "name": "Sakura Wind Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-meteor-trails",
+    "kind": "footer_color",
+    "name": "Meteor Trails Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-ripple-pond",
+    "kind": "footer_color",
+    "name": "Ripple Pond Footer",
+    "animated": true
+  },
+  {
+    "key": "footer-quartz-glint",
+    "kind": "footer_color",
+    "name": "Quartz Glint Footer",
+    "animated": true
+  }
+]

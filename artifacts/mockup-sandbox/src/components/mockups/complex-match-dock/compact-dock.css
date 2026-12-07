@@ -1,0 +1,37 @@
+@media (max-width: 540px) {
+  .complex-match.is-immersive > .complex-match-room.is-compact-preview {
+    grid-template-rows: clamp(60px, 7.5dvh, 68px) minmax(0, 1fr) clamp(278px, 27dvh, 292px);
+  }
+
+  .complex-match.is-immersive .complex-match-room.is-compact-preview .complex-battle-dock-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+    column-gap: .3rem;
+    row-gap: 0;
+    min-height: clamp(62px, 8dvh, 76px);
+  }
+
+  .complex-match.is-immersive .complex-match-room.is-compact-preview .complex-battle-dock-footer > .complex-battle-ability-info {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    align-items: stretch;
+  }
+
+  .complex-match.is-immersive .complex-match-room.is-compact-preview .complex-battle-dock-footer > .complex-battle-actionbar {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .complex-match.is-immersive .complex-match-room.is-compact-preview .complex-battle-actionbar .complex-end-turn {
+    top: 0;
+    flex-basis: clamp(76px, 22vw, 92px);
+    width: clamp(76px, 22vw, 92px);
+    min-width: 76px;
+    min-height: 44px;
+    padding: .28rem .3rem;
+    font-size: .6rem;
+  }
+}

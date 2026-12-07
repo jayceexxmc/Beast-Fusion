@@ -1,0 +1,42 @@
+.eco-claim.supporter-claim {
+  border: 1px solid #d6a83c;
+  background: linear-gradient(110deg, #fff8df, #fffdf5 52%, #fff0c8);
+  box-shadow: 0 0 0 1px #e6c66b66, 0 0 18px #d49c2b42, inset 0 0 18px #fff1c04a;
+  position: relative;
+  overflow: hidden;
+}
+.eco-claim.supporter-claim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 20%, #fff9d45c 48%, transparent 72%);
+  animation: supporter-gold-sheen 5s ease-in-out infinite;
+}
+.eco-claim.supporter-claim .eco-claim-icon {
+  background: #76511b;
+  color: #ffe69a;
+}
+.eco-claim.supporter-claim .btn {
+  background: linear-gradient(135deg, #a87316, #d7aa38);
+  border-color: #8d641c;
+  color: #fffdf2;
+}
+:is(html[data-theme="dark"], .dark) .eco-claim.supporter-claim {
+  background: linear-gradient(110deg, #302813, #292418 52%, #352b15) !important;
+  border-color: #d6a83c !important;
+  box-shadow: 0 0 0 1px #e6c66b66, 0 0 18px #d49c2b52, inset 0 0 18px #fff1c021 !important;
+}
+:is(html[data-theme="dark"], .dark) .eco-claim.supporter-claim h3,
+:is(html[data-theme="dark"], .dark) .eco-claim.supporter-claim .row-sub,
+:is(html[data-theme="dark"], .dark) .eco-claim.supporter-claim .eyebrow {
+  color: #fff1c6 !important;
+}
+@keyframes supporter-gold-sheen {
+  0%, 68% { transform: translateX(-110%); }
+  100% { transform: translateX(110%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eco-claim.supporter-claim::before { animation: none; }
+}

@@ -1,0 +1,133 @@
+import { ALL_COMPLEX_ABILITIES, type ComplexAbilityId } from './rules';
+
+export type ComplexRevealEffectKind =
+  | 'healing'
+  | 'protection'
+  | 'attack'
+  | 'growth'
+  | 'movement'
+  | 'arcane'
+  | 'power'
+  | 'control';
+
+export const COMPLEX_REVEAL_EFFECTS: Record<ComplexAbilityId, ComplexRevealEffectKind> = {
+  herd: 'growth',
+  pack_leader: 'power',
+  allogenic: 'movement',
+  hoard: 'power',
+  nullified: 'control',
+  sprayer: 'attack',
+  grouper: 'power',
+  devour: 'attack',
+  consumer: 'power',
+  protector: 'protection',
+  brooder: 'growth',
+  klepto: 'attack',
+  mimicry: 'arcane',
+  thanatosis: 'power',
+  autotomy: 'attack',
+  batesian_mimicry: 'arcane',
+  decoy: 'protection',
+  healer: 'healing',
+  forager: 'growth',
+  crusher: 'attack',
+  pack: 'growth',
+  leech: 'attack',
+  farmer: 'power',
+  zombificate: 'attack',
+  torpor: 'protection',
+  poisonous: 'attack',
+  commander: 'power',
+  pronking: 'movement',
+  traveler: 'movement',
+  blast: 'attack',
+  supporter: 'healing',
+  rally: 'power',
+  eco_builder: 'arcane',
+  carrion: 'power',
+  immune: 'protection',
+  overclock: 'power',
+  phase: 'movement',
+  vampiric: 'attack',
+  sentry: 'protection',
+  catalyst: 'arcane',
+  mirage: 'arcane',
+  resonant: 'healing',
+  synergy_link: 'healing',
+  submerged: 'protection',
+  geyser: 'movement',
+  overburden: 'attack',
+  tithe: 'power',
+  reclaim: 'healing',
+  spike_trap: 'attack',
+  magnetize: 'movement',
+  overgrowth: 'healing',
+  ambusher: 'power',
+  berserk: 'power',
+  reinforcer: 'healing',
+  opportunist: 'power',
+  blood_pact: 'healing',
+  predator: 'attack',
+  shell: 'power',
+  thick_skin: 'protection',
+  intimidate: 'attack',
+  pack_hunter: 'power',
+  lone_hunter: 'power',
+  colony: 'growth',
+  alpha: 'power',
+  ambush: 'attack',
+  pursuit: 'movement',
+  scavenge: 'power',
+  camouflage: 'protection',
+  escape_artist: 'movement',
+  regenerate: 'healing',
+  venomous: 'attack',
+  toxic: 'attack',
+  sting: 'attack',
+  agile: 'movement',
+  migratory: 'movement',
+  territorial: 'power',
+  trample: 'attack',
+  massive: 'power',
+  heavy: 'power',
+  soar: 'movement',
+  dive: 'power',
+  inflate: 'protection',
+  play_dead: 'protection',
+  zap: 'attack',
+  echolocation: 'arcane',
+  lickback: 'attack',
+  freeze: 'control',
+  vore: 'attack',
+  resurrect: 'healing',
+  execution: 'attack',
+  shove: 'movement',
+  nip_the_bud: 'attack',
+  tidal_splash: 'movement',
+  eruption: 'attack',
+  puff_away: 'movement',
+  starry_way: 'growth',
+  assimilation: 'attack',
+  possession: 'arcane',
+  big_step: 'movement',
+  kings_decree: 'control',
+  stardust: 'power',
+  kamoflauge: 'protection',
+  grav_shift: 'movement',
+  beam_blast: 'control',
+  wind_slicer: 'attack',
+  comet_strike: 'attack',
+};
+
+export function newlyRevealedComplexCards<T extends { instanceId: string; abilityId: string; revealed: boolean }>(
+  previousBoard: readonly T[],
+  nextBoard: readonly T[],
+): T[] {
+  const wasRevealed = new Set(previousBoard.filter((card) => card.revealed).map((card) => card.instanceId));
+  return nextBoard.filter((card) => card.revealed && !wasRevealed.has(card.instanceId));
+}
+
+export function complexRevealEffectFor(abilityId: string): ComplexRevealEffectKind | null {
+  if (!ALL_COMPLEX_ABILITIES.some((ability) => ability.id === abilityId)) return null;
+  return COMPLEX_REVEAL_EFFECTS[abilityId as ComplexAbilityId];
+}

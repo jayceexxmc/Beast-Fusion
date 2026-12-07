@@ -1,0 +1,71 @@
+.friends-page { display: grid; gap: 16px; }
+.friends-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 2px; }
+.friends-heading h1 { margin: 5px 0 7px; }
+.friends-heading .subhead { margin: 0; max-width: 680px; }
+.friends-add { display: flex; align-items: flex-start; gap: 14px; padding: 18px; }
+.friends-add-icon { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; flex: none; color: #f3fae9; background: #2f7457; }
+.friends-add-main { flex: 1; min-width: 0; }
+.friends-add-main h2,.friends-section-title h2 { margin: 0; font-size: 19px; }
+.friends-add-main .row-sub { margin: 5px 0 12px; }
+.friends-add-controls { display: flex; align-items: center; gap: 9px; }
+.friends-search { display: flex; align-items: center; gap: 8px; min-width: 180px; flex: 1; color: var(--muted, #829087); }
+.friends-search .input { width: 100%; }
+.friends-feedback { margin-top: 10px; color: var(--accent-strong, #78c196); font-size: 13px; font-weight: 700; }
+.friends-error { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.friends-section { padding: 16px; }
+.friends-section-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.friends-section-title .eyebrow { margin-bottom: 3px; }
+.friends-count { min-width: 28px; height: 28px; border-radius: 99px; display: grid; place-items: center; background: var(--soft, #e9efe4); color: var(--ink, #20362b); font-size: 12px; font-weight: 800; }
+.friends-row { display: flex; align-items: center; gap: 11px; min-width: 0; padding: 10px 0; border-top: 1px solid var(--line, #dce2d6); }
+.friends-row-copy { min-width: 0; flex: 1; display: grid; gap: 4px; }
+.friends-row-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.friends-row-copy small { color: var(--muted, #748178); font-size: 12px; }
+.friends-row-actions { display: flex; align-items: center; gap: 7px; }
+.friends-row-actions .btn { min-height: 36px; padding: 7px 10px; font-size: 12px; }
+.friends-accept { color: #28694c; }
+.friends-decline,.friends-remove { color: #986456; }
+.friends-empty { display: flex; align-items: center; gap: 8px; padding: 16px 0 4px; color: var(--muted, #748178); }
+.friend-profile-card { padding: clamp(17px, 4vw, 28px); }
+.friend-profile-identity { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--line, #dce2d6); }
+.friend-profile-identity h2 { margin: 4px 0; }
+.friend-profile-identity p { margin: 0; color: var(--muted, #748178); }
+.friend-profile-identity > svg:last-child { margin-left: auto; color: #6d9776; }
+.friends-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; padding-top: 16px; }
+.friends-stats > div { min-height: 92px; display: grid; align-content: start; gap: 5px; padding: 13px; border: 1px solid var(--line, #dce2d6); border-radius: 13px; background: var(--surface-subtle, #f6f7ef); }
+.friends-stats small,.friends-stats span { color: var(--muted, #748178); font-size: 11px; }
+.friends-stats strong { font-size: 24px; }
+:is(html[data-theme="dark"],.dark) .friends-count { background: #2a3d32; color: #dce8dc; }
+:is(html[data-theme="dark"],.dark) .friends-row { border-color: #35473d; }
+:is(html[data-theme="dark"],.dark) .friends-row-copy small,
+:is(html[data-theme="dark"],.dark) .friends-empty,
+:is(html[data-theme="dark"],.dark) .friend-profile-identity p,
+:is(html[data-theme="dark"],.dark) .friends-stats small,
+:is(html[data-theme="dark"],.dark) .friends-stats span { color: #b2c0b5; }
+:is(html[data-theme="dark"],.dark) .friends-stats > div { background: #1b2a23; border-color: #3b5146; }
+@media (max-width: 620px) {
+  .friends-heading { display: grid; align-items: start; }
+  .friends-add { padding: 14px; gap: 10px; }
+  .friends-add-icon { width: 36px; height: 36px; }
+  .friends-add-controls { align-items: stretch; flex-direction: column; }
+  .friends-add-controls .btn { justify-content: center; }
+  .friends-row { gap: 8px; }
+  .friends-row-actions { gap: 4px; }
+  .friends-row-actions .btn { padding-inline: 8px; }
+  .friends-row-with-actions { display: grid; grid-template-columns: 46px minmax(0, 1fr); align-items: center; }
+  .friends-row-with-actions > .friends-row-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    padding-top: 2px;
+  }
+  .friends-row-with-actions .friends-row-actions .btn { flex: 0 0 auto; white-space: nowrap; }
+  .friends-row-copy strong {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  .friends-row-copy small { line-height: 1.35; overflow-wrap: anywhere; }
+  .friend-profile-identity { gap: 11px; }
+}

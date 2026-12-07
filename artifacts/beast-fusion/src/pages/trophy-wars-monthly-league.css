@@ -1,0 +1,19 @@
+.tw-monthly-league {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #b8a75e9c;
+  border-radius: 15px;
+  background: linear-gradient(120deg, #263f2f, #14271f);
+  box-shadow: inset 0 0 0 2px #e7d67a12, 0 8px 20px #06150f24;
+}
+.tw-monthly-league > .eyebrow { color: #e7d98f; }
+.tw-monthly-league .mml-inline {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.tw-monthly-league .mml-inline-bar { background: #ffffff26; }
+.tw-monthly-league .mml-inline-bar > span { background: linear-gradient(90deg, #50d598, #e1cc62); }

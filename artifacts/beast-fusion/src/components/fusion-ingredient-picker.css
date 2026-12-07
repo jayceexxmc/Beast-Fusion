@@ -1,0 +1,80 @@
+.fusion-ingredient-picker {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.fusion-ingredient-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.fusion-ingredient-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.fusion-ingredient-filters .fusion-ingredient-search {
+  grid-column: 1 / -1;
+}
+.fusion-ingredient-picker .select,
+.fusion-ingredient-picker .input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.fusion-ingredient-results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 18px;
+}
+.fusion-ingredient-results .row-sub { margin: 0; flex: 1 1 180px; }
+.fusion-ingredient-picker > .field { margin-bottom: 15px; }
+.fusion-ingredient-picker > .field > label { display: block; margin-bottom: 6px; }
+.fusion-ingredient-results { margin-bottom: 12px; }
+.fusion-ingredient-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fusion-ingredient-slot { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.fusion-ingredient-slot-label { color: var(--muted, #aebbb2); font-size: 11px; font-weight: 700; }
+.fusion-ingredient-slot > .specimen { width: 100%; min-width: 0; max-width: none; }
+.fusion-ingredient-slot-empty { display: grid; place-items: center; gap: 7px; min-height: 170px; padding: 12px; border: 1px dashed #6b927a; border-radius: 15px; background: #173125; color: #e7efe3; cursor: pointer; text-align: center; }
+.fusion-ingredient-slot-empty > span { color: #b8c8b7; font-size: 11px; }
+.fusion-ingredient-slot-caption { overflow: hidden; color: #dce8dc; font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.fusion-ingredient-clear { justify-self: start; padding: 2px 0; border: 0; background: transparent; color: #b8c8b7; font: inherit; font-size: 10px; text-decoration: underline; cursor: pointer; }
+.fusion-ingredient-overlay { position: fixed; z-index: 13000; inset: 0; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); background: #06110fe8; backdrop-filter: blur(8px); }
+.fusion-ingredient-dialog { box-sizing: border-box; display: flex; flex-direction: column; gap: 9px; width: min(1000px, 100%); height: min(94dvh, 1000px); min-height: 0; padding: 12px; border: 1px solid #8fb991; border-radius: 18px; overflow: hidden; background: linear-gradient(155deg, #244337, #142920 68%, #1e2632); color: #f3f4e9; box-shadow: 0 24px 80px #000b; }
+.fusion-ingredient-dialog-header { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; flex: 0 0 auto; }
+.fusion-ingredient-dialog-header h2 { margin: 3px 0 0; font-size: 1.1rem; }
+.fusion-ingredient-back { min-height: 38px; white-space: nowrap; }
+.fusion-ingredient-search { display: grid; flex: 0 0 auto; gap: 4px; color: #cfdece; font-size: 11px; font-weight: 700; }
+.fusion-ingredient-search input { width: 100%; min-width: 0; }
+.fusion-ingredient-filters { display: grid; flex: 0 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.fusion-ingredient-filters label { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: #cfdece; font-size: 10px; font-weight: 700; }
+.fusion-ingredient-filters .select { min-width: 0; width: 100%; }
+.fusion-ingredient-picker-status { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 8px; color: #c9d7ca; font-size: 11px; }
+.fusion-ingredient-picker-status .btn { min-height: 30px; padding: 4px 8px; font-size: 10px; }
+.fusion-ingredient-card-grid { display: grid; flex: 1 1 0; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: 9px; min-height: 0; padding: 3px 5px 8px 2px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.fusion-ingredient-choice { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.fusion-ingredient-choice > .specimen { width: 100%; min-width: 0; max-width: none; }
+.fusion-ingredient-choice.is-current > .specimen { border-color: #ffe38b; box-shadow: 0 0 0 2px #ffe38b80, 0 0 18px #ffe38b42; }
+.fusion-ingredient-choice-meta, .fusion-ingredient-choice-selected { color: #c2d1c2; font-size: 9px; line-height: 1.3; text-align: center; }
+.fusion-ingredient-choice-selected { color: #f4d98d; font-weight: 700; }
+.fusion-ingredient-empty { display: grid; flex: 1; place-items: center; margin: 0; padding: 20px; color: #c9d7ca; text-align: center; }
+.fusion-ingredient-pages { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid #c1dcac38; }
+.fusion-ingredient-pages > span { color: #d7e3d6; font-size: 10px; text-align: center; }
+.fusion-ingredient-pages .btn { min-height: 34px; padding: 6px 10px; }
+@media (max-width: 640px) {
+  .fusion-ingredient-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .fusion-ingredient-slot-empty { min-height: 110px; padding: 8px 4px; font-size: 11px; }
+  .fusion-ingredient-dialog { gap: 7px; padding: 8px; border-radius: 14px; }
+  .fusion-ingredient-dialog-header { grid-template-columns: 1fr; align-items: start; gap: 6px; }
+  .fusion-ingredient-dialog-header h2 { font-size: 1rem; }
+  .fusion-ingredient-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .fusion-ingredient-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fusion-ingredient-choice-meta { font-size: 8px; }
+}

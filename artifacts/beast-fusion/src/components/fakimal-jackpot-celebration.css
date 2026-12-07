@@ -1,0 +1,77 @@
+.fjc-root { position: fixed; inset: 0; z-index: 12010; pointer-events: none; overflow: hidden; contain: layout paint; }
+.fjc-stage, .fjc-static { position: absolute; inset: 0; }
+
+/* Keep the announcement below the card's header and Back control. */
+.fjc-announce {
+  position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 2px; max-width: min(92vw, 380px);
+  padding: 10px 20px 11px; border-radius: 16px; text-align: center;
+  background: rgba(30, 22, 44, .9); color: #fff6dc;
+  border: 1px solid #e8c364; box-shadow: 0 10px 28px rgba(20, 10, 30, .45);
+  animation: fjc-announce 7s ease-out both;
+}
+.fjc-announce-kicker { font: 700 10px/1.2 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .22em; text-transform: uppercase; color: #f3d48a; }
+.fjc-announce-title { font-size: clamp(20px, 6vw, 28px); line-height: 1.1; font-weight: 800; letter-spacing: .02em; }
+.fjc-announce-sub { font-size: 12px; color: #e6dcc6; }
+@keyframes fjc-announce {
+  0% { opacity: 0; transform: translate(-50%, 16px); }
+  8%, 88% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 8px); }
+}
+
+/* Fireworks: the container sits at the burst point; rocket travels in from the screen edge. */
+.fjc-firework { position: absolute; width: 0; height: 0; }
+.fjc-rocket {
+  position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+  background: #fff4cf; box-shadow: 0 0 6px 2px var(--fjc-c);
+  opacity: 0; animation: fjc-rocket .75s cubic-bezier(.2,.6,.4,1) both;
+}
+@keyframes fjc-rocket {
+  0% { opacity: 0; transform: translate(var(--fjc-dx), var(--fjc-dy)); }
+  10% { opacity: 1; }
+  92% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(0, 0); }
+}
+.fjc-spark {
+  position: absolute; left: -2px; top: -4px; width: 5px; height: 9px; border-radius: 50%;
+  background: var(--fjc-c); box-shadow: 0 0 6px var(--fjc-c);
+  opacity: 0; animation: fjc-spark 1.4s cubic-bezier(.15,.7,.3,1) both;
+}
+.fjc-spark:nth-child(even) { background: #ffe7a0; }
+@keyframes fjc-spark {
+  0% { opacity: 0; transform: rotate(var(--fjc-a)) translateX(0) scale(1); }
+  8% { opacity: 1; }
+  70% { opacity: .8; }
+  100% { opacity: 0; transform: rotate(var(--fjc-a)) translateX(min(25vw, 150px)) translateY(18px) scale(.4); }
+}
+
+.fjc-confetti {
+  position: absolute; top: -20px; border-radius: 2px; opacity: 0;
+  animation-name: fjc-fall; animation-timing-function: linear; animation-fill-mode: both;
+}
+.fjc-confetti.is-round { border-radius: 50%; }
+@keyframes fjc-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
+  8% { opacity: .95; }
+  85% { opacity: .9; }
+  100% { opacity: 0; transform: translate3d(var(--fjc-drift), 108vh, 0) rotate(var(--fjc-spin)); }
+}
+
+.fjc-glitter {
+  position: absolute; opacity: 0;
+  clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+  animation: fjc-glitter 1.3s ease-in-out both;
+}
+@keyframes fjc-glitter {
+  0%, 100% { opacity: 0; transform: scale(.4); }
+  45% { opacity: .9; transform: scale(1.3) rotate(30deg); }
+}
+
+/* Quiet static celebration for app-level reduced motion. */
+.fjc-root.is-reduced .fjc-announce { animation: none; }
+.fjc-static-dot {
+  position: absolute; width: 6px; height: 6px; opacity: .7;
+  clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
+html[data-motion-effects="reduced"] .fjc-stage { display: none; }
+html[data-motion-effects="reduced"] .fjc-announce { animation: none; }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 96">
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="23" text-anchor="middle" opacity=".24">
+    <text x="17" y="27" fill="#17201b">♠</text>
+    <text x="50" y="27" fill="#b73c48">♥</text>
+    <text x="83" y="27" fill="#17201b">♣</text>
+    <text x="116" y="27" fill="#b73c48">♦</text>
+    <text x="17" y="79" fill="#b73c48">♦</text>
+    <text x="50" y="79" fill="#17201b">♣</text>
+    <text x="83" y="79" fill="#b73c48">♥</text>
+    <text x="116" y="79" fill="#17201b">♠</text>
+  </g>
+</svg>

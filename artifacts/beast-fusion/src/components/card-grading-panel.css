@@ -1,0 +1,649 @@
+.card-grading-hub,
+.card-grading-panel {
+  display: grid;
+  gap: 14px;
+  border: 1px solid #52675a;
+  border-radius: 18px;
+  background: #203a32;
+  color: #f6f1e5;
+  padding: 18px;
+}
+
+.card-grading-hub-intro h2,
+.card-grading-heading h3 {
+  margin: 5px 0;
+}
+
+.card-grading-hub .eyebrow {
+  color: #a9c7b0;
+}
+
+.card-grading-hub-intro p,
+.card-grading-heading p,
+.card-grading-empty {
+  margin: 4px 0 0;
+  color: #c7d4ca;
+  line-height: 1.5;
+}
+
+.card-grading-select {
+  display: grid;
+  gap: 8px;
+  color: #f6f1e5;
+  font-weight: 650;
+}
+
+.card-grading-picker {
+  display: grid;
+  gap: 9px;
+}
+
+.card-grading-picker-title {
+  color: #f6f1e5;
+}
+
+.card-grading-picker-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .42fr);
+  align-items: end;
+  gap: 10px;
+}
+
+.card-grading-picker-tools label {
+  display: grid;
+  gap: 6px;
+  color: #dbe5dc;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.card-grading-card-select {
+  width: 100%;
+}
+
+.card-grading-hub .input,
+.card-grading-hub .select {
+  border-color: #52675a;
+  background: #17251f;
+  color: #f6f1e5;
+}
+
+.card-grading-panel .select {
+  width: 100%;
+  border-color: #52675a;
+  background: #17251f;
+  color: #f6f1e5;
+}
+
+.card-grading-hub .input::placeholder {
+  color: #aebbb2;
+  opacity: 1;
+}
+
+.card-grading-hub .select option {
+  background: #17251f;
+  color: #f6f1e5;
+}
+
+.card-grading-panel {
+  gap: 12px;
+  background: #1b3027;
+}
+
+.card-grading-panel.is-compact {
+  margin: 18px 0;
+}
+
+.card-grading-preview {
+  display: grid;
+  grid-template-columns: minmax(112px, 158px) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  border: 1px solid #52675a;
+  border-radius: 14px;
+  background: #17251f;
+  padding: 12px;
+}
+
+.card-grading-preview-art {
+  width: 100%;
+  min-width: 0;
+}
+
+.card-grading-preview-art .specimen,
+.card-grading-graded-copy-art .specimen {
+  width: 100%;
+  margin: 0;
+}
+
+.card-grading-preview-copy {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+}
+
+.card-grading-preview-copy > span {
+  color: #b8d0bb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.card-grading-preview-copy > strong {
+  color: #f6f1e5;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.card-grading-preview-copy > small {
+  color: #c7d4ca;
+  line-height: 1.45;
+}
+
+.card-grading-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.card-grading-finish {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border: 1px solid #52675a;
+  border-radius: 11px;
+  background: #17251f;
+  padding: 9px 11px;
+  color: #c7d4ca;
+  font-size: 12px;
+}
+
+.card-grading-finish strong {
+  color: #f6f1e5;
+}
+
+.card-grading-finish > span {
+  border: 1px solid #617a6b;
+  border-radius: 999px;
+  background: #345349;
+  padding: 4px 9px;
+  color: #f6f1e5;
+  font-weight: 800;
+}
+
+.card-grading-finish.is-golden > span,
+.card-grading-finish.is-golden-monochrome > span {
+  border-color: #d9b45d;
+  background: linear-gradient(120deg,#fff2b2,#d5a637,#fff0a0);
+  color: #382406;
+}
+
+.card-grading-finish.is-monochrome > span {
+  border-color: #b7bec8;
+  background: linear-gradient(120deg,#f4f5f7,#abb1ba,#f7f8fa);
+  color: #252a31;
+}
+
+.card-grading-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  color: #d9f078;
+  background: #345349;
+}
+
+.card-grading-results {
+  display: grid;
+  gap: 8px;
+}
+
+.card-grade-entry {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  border: 1px solid #52675a;
+  border-radius: 12px;
+  background: #17251f;
+  padding: 9px;
+}
+
+.card-grade-copy {
+  display: grid;
+  flex: 1 1 180px;
+  min-width: 0;
+  justify-items: start;
+  align-content: start;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.card-grade-copy .card-grade-chip {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.card-grading-due {
+  color: #c7d4ca;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.card-regrade-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-grade-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #617a6b;
+  border-radius: 999px;
+  background: #345349;
+  padding: 6px 10px;
+  color: #f6f1e5;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.card-grading-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #c7d4ca;
+  font-size: 13px;
+}
+
+.card-grading-footer .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.card-grading-feedback {
+  margin: 0;
+  border: 1px solid #52675a;
+  border-radius: 11px;
+  padding: 10px 12px;
+  color: #e8f1df;
+  background: #263f34;
+  line-height: 1.45;
+}
+
+.card-grading-feedback.is-error {
+  border-color: #a95c50;
+  background: #4a2420;
+  color: #fff0e9;
+}
+
+.card-grading-hub .btn.secondary,
+.card-grading-panel .btn.secondary {
+  border: 1px solid #52675a;
+  background: #345349;
+  color: #f6f1e5;
+}
+
+.card-grading-hub .btn.secondary:hover,
+.card-grading-panel .btn.secondary:hover {
+  background: #405e50;
+}
+
+.card-grading-hub .notice {
+  border-color: #52675a;
+  background: #1b3027;
+  color: #f6f1e5;
+}
+
+.card-grading-expedite {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid #52675a;
+  border-radius: 12px;
+  background: #17251f;
+  color: #f6f1e5;
+  padding: 11px;
+  cursor: pointer;
+}
+
+.card-grading-expedite input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #167b59;
+  flex: 0 0 auto;
+}
+
+.card-grading-expedite span {
+  display: grid;
+  gap: 3px;
+}
+
+.card-grading-expedite small {
+  color: #c7d4ca;
+  line-height: 1.4;
+}
+
+.card-grading-rarity {
+  display: grid;
+  gap: 9px;
+  border: 1px solid #8b9d61;
+  border-radius: 12px;
+  background: #22372b;
+  padding: 11px;
+  color: #f6f1e5;
+}
+
+.card-grading-rarity > span {
+  display: grid;
+  gap: 4px;
+}
+
+.card-grading-rarity small,
+.card-grading-rarity-used {
+  margin: 0;
+  color: #d5e0ca;
+  line-height: 1.45;
+}
+
+.card-grading-hub :focus-visible,
+.card-grading-panel :focus-visible {
+  outline: 2px solid #d9f078;
+  outline-offset: 2px;
+}
+
+.card-grading-spinner {
+  animation: card-grade-spin 1s linear infinite;
+}
+
+.card-grading-graded {
+  display: grid;
+  gap: 12px;
+  border: 1px solid #52675a;
+  border-radius: 16px;
+  background: #1b3027;
+  padding: 14px;
+}
+
+.card-grading-graded-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-grading-graded-heading h3 {
+  margin: 3px 0 0;
+  color: #f6f1e5;
+}
+
+.card-grading-graded-count {
+  flex: 0 0 auto;
+  border: 1px solid #617a6b;
+  border-radius: 999px;
+  background: #345349;
+  padding: 5px 9px;
+  color: #e8f1df;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.card-grading-graded-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, .55fr);
+  align-items: end;
+  gap: 9px;
+}
+
+.card-grading-graded-tools label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: #dbe5dc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.card-grading-graded-tools .input,
+.card-grading-graded-tools .select {
+  width: 100%;
+  min-width: 0;
+  border-color: #52675a;
+  background: #17251f;
+  color: #f6f1e5;
+}
+
+.card-grading-graded-tools .input::placeholder {
+  color: #aebbb2;
+  opacity: 1;
+}
+
+.card-grading-graded-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 11px;
+}
+
+.card-grading-graded-card {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+  min-width: 0;
+  border: 1px solid #52675a;
+  border-radius: 14px;
+  background: #17251f;
+  padding: 10px;
+}
+
+.card-grading-graded-copies {
+  display: grid;
+  gap: 8px;
+}
+
+.card-grading-graded-copy-item {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px 4px;
+  border: 1px solid #52675a;
+  border-radius: 11px;
+  background: #1b3027;
+}
+
+.card-grading-graded-copy-art {
+  width: min(100%, 140px);
+  margin-inline: auto;
+}
+
+.card-grading-graded-copy-art > .bfa-grade-seal {
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.card-grading-copy-preview-trigger {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: zoom-in;
+  font: inherit;
+}
+
+.card-grading-copy-preview-trigger:focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+.card-grading-copy-preview-trigger > .bfa-grade-seal {
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.card-grading-copy-preview-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #c7d4ca;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.card-grading-copy-preview-dialog {
+  box-sizing: border-box;
+  width: min(calc(100vw - 24px), 560px) !important;
+  max-width: min(calc(100vw - 24px), 560px) !important;
+  max-height: calc(100dvh - 24px) !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 3.5vw, 22px) !important;
+}
+
+.card-grading-copy-preview-header {
+  min-width: 0;
+  padding-right: 72px;
+}
+
+.card-grading-copy-preview-header h2 {
+  overflow-wrap: anywhere;
+}
+
+.card-grading-copy-preview-large {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  place-items: center;
+}
+
+.card-grading-copy-preview-large .bfa-grade-seal--large {
+  width: min(100%, 360px);
+}
+
+.card-grading-copy-status {
+  color: #f6f1e5;
+  font-size: 10px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.card-grading-copy-detail {
+  color: #c7d4ca;
+  font-size: 9px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.card-grading-graded-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.card-grading-graded-copy strong {
+  overflow-wrap: anywhere;
+  color: #f6f1e5;
+}
+
+.card-grading-graded-copy > span {
+  color: #c7d4ca;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.card-grading-graded-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid #52675a;
+  padding-top: 10px;
+}
+
+.card-grading-graded-pages > span {
+  color: #c7d4ca;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.card-grading-graded-pages .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+
+@keyframes card-grade-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 540px) {
+  .card-grading-hub,
+  .card-grading-panel {
+    padding: 14px;
+  }
+
+  .card-grading-footer {
+    align-items: stretch;
+  }
+
+  .card-grading-picker-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .card-grading-preview {
+    grid-template-columns: minmax(96px, 125px) minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px;
+  }
+
+  .card-grading-preview-copy > strong { font-size: 16px; }
+
+  .card-grading-graded { padding: 10px; }
+
+  .card-grading-graded-tools { grid-template-columns: 1fr; }
+
+  .card-grading-graded-grid { grid-template-columns: repeat(2, minmax(0, 1fr));gap:8px; }
+
+  .card-grading-graded-card { padding: 8px; }
+
+  .card-grading-graded-copy-art { width: min(100%, 142px); }
+
+  .card-grading-copy-preview-dialog { max-height: calc(100vh - 24px) !important; }
+
+  .card-grading-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .card-grading-graded-pages > span { font-size: 10px; }
+  .card-grading-graded-pages .btn { font-size: 11px; }
+
+  .card-grade-entry {
+    align-items: flex-start;
+  }
+
+  .card-regrade-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

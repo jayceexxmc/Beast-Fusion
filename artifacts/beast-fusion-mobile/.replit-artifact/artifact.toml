@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/beast-fusion-mobile/"
+title = "Beast Fusion Mobile"
+description = "A native Android version of Beast Fusion for collecting and fusing creature cards, raising pets, playing offline battles and minigames, and saving progress on the device after a one-time account transfer."
+version = "1.0.0"
+id = "artifacts/beast-fusion-mobile"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/beast-fusion-mobile/" ]
+localPort = 20916
+
+[services.development]
+run = "pnpm --filter @workspace/beast-fusion-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/beast-fusion-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/beast-fusion-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "20916"
+BASE_PATH = "/beast-fusion-mobile/"

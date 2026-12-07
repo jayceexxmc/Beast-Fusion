@@ -1,0 +1,76 @@
+/* Ability-aware battle FX. Scoped under .complex-reveal-particles.cabx to outrank base reveal CSS. */
+.complex-reveal-particles.cabx {
+  --cabx-primary: #ffd36b; --cabx-secondary: #fff1c2;
+  position: absolute; inset: 0; z-index: 12; overflow: hidden; pointer-events: none;
+  border-radius: var(--complex-card-clip-radius, 10px);
+  clip-path: inset(0 round var(--complex-card-clip-radius, 10px));
+  contain: layout style paint;
+  color: var(--cabx-primary);
+  filter: none;
+}
+.complex-reveal-particles.cabx::before { content: none; animation: none; }
+.complex-reveal-particles.cabx .cabx-wash {
+  position: absolute; left: 50%; top: 50%; width: 5.5rem; height: 5.5rem; border-radius: 50%;
+  border: 2px solid var(--cabx-primary); opacity: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--cabx-primary) 22%, transparent) 0 45%, transparent 70%);
+  filter: drop-shadow(0 1px 2px rgba(8, 18, 14, .85));
+  transform: translate(-50%, -50%) scale(.3); animation: cabx-wash 900ms ease-out both;
+}
+.complex-reveal-particles.cabx .cabx-core {
+  position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; gap: 2px;
+  padding: 6px 8px 4px; border-radius: 12px; opacity: 0;
+  background: rgba(10, 24, 19, .72); border: 1.5px solid var(--cabx-primary); color: var(--cabx-primary);
+  filter: drop-shadow(0 1px 2px rgba(8, 18, 14, .85));
+  transform: translate(-50%, -50%) scale(.6); animation: cabx-core 1150ms cubic-bezier(.2,.8,.3,1.15) both;
+}
+.complex-reveal-particles.cabx .cabx-core b {
+  font: 700 9px/1 var(--app-font-mono, monospace); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--cabx-secondary); white-space: nowrap;
+}
+.complex-reveal-particles.cabx .cabx-particle {
+  position: absolute; left: 50%; top: 50%; display: grid; place-items: center; opacity: 0;
+  color: var(--cabx-primary);
+  filter: drop-shadow(0 1px 2px rgba(8, 18, 14, .85));
+  animation: cabx-travel 700ms cubic-bezier(.16,.72,.25,1) var(--d) both;
+}
+.complex-reveal-particles.cabx .cabx-particle--accent { color: var(--cabx-secondary); }
+@keyframes cabx-travel {
+  0% { opacity: 0; transform: translate(calc(-50% + var(--fx)), calc(-50% + var(--fy))) scale(calc(var(--s) * .5)) rotate(0deg); }
+  18% { opacity: 1; }
+  75% { opacity: .9; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--s)) rotate(var(--r)); }
+}
+@keyframes cabx-core {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+  35%, 78% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -64%) scale(.94); }
+}
+@keyframes cabx-wash {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+  25% { opacity: .75; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.8); }
+}
+/* Motion-specific core personalities */
+.complex-reveal-particles.cabx--strike .cabx-wash { border-radius: 4px; height: 6px; width: 7rem; transform: translate(-50%, -50%) rotate(40deg) scaleX(.2); animation-name: cabx-slash; background: var(--cabx-primary); border: 0; }
+@keyframes cabx-slash { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(40deg) scaleX(.1); } 30% { opacity: .9; } 100% { opacity: 0; transform: translate(-50%, -50%) rotate(40deg) scaleX(1.3); } }
+.complex-reveal-particles.cabx--dome .cabx-wash { border-radius: 50% 50% 12% 12%; border-width: 3px; animation-name: cabx-dome; }
+@keyframes cabx-dome { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.8); } 40% { opacity: .85; transform: translate(-50%, -50%) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1); } }
+.complex-reveal-particles.cabx--slam .cabx-core { animation-name: cabx-slam-core; }
+@keyframes cabx-slam-core { 0% { opacity: 0; transform: translate(-50%, -150%) scale(1.2); } 22% { opacity: 1; transform: translate(-50%, -45%) scale(1.1, .9); } 34%, 78% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.9); } }
+.complex-reveal-particles.cabx--slam .cabx-wash { border-radius: 50%; height: 1.6rem; top: 70%; animation-delay: 180ms; }
+.complex-reveal-particles.cabx--drain .cabx-wash, .complex-reveal-particles.cabx--spiral .cabx-wash { animation-name: cabx-implode; }
+@keyframes cabx-implode { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.9); } 30% { opacity: .7; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } }
+.complex-reveal-particles.cabx--sweep .cabx-wash { border-radius: 999px; height: 1.4rem; width: 8rem; animation-name: cabx-sweep; }
+@keyframes cabx-sweep { 0% { opacity: 0; transform: translate(-90%, -50%) scaleX(.3); } 35% { opacity: .7; } 100% { opacity: 0; transform: translate(-10%, -50%) scaleX(1); } }
+.complex-reveal-particles.cabx--rise .cabx-wash, .complex-reveal-particles.cabx--rain .cabx-wash { border-radius: 40%; height: 7rem; width: 4rem; }
+.complex-reveal-particles.cabx--zigzag .cabx-core { animation-name: cabx-jolt; }
+@keyframes cabx-jolt { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 15% { opacity: 1; transform: translate(-56%, -50%) scale(1.05); } 25% { transform: translate(-44%, -50%); } 35%, 78% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(.95); } }
+.complex-reveal-particles.cabx--clone .cabx-particle { animation-timing-function: steps(1, end), cubic-bezier(.2,.8,.3,1); animation-name: cabx-echo; }
+@keyframes cabx-echo { 0% { opacity: 0; transform: translate(calc(-50% + var(--fx)), calc(-50% + var(--fy))) scale(.6); } 25% { opacity: .95; } 80% { opacity: .7; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--s)); } 100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(var(--s)); } }
+.complex-reveal-particles.cabx--orbit .cabx-wash { border-style: dashed; }
+
+/* Reduced motion: static badge, no travelling particles. */
+html[data-motion-effects="reduced"] .complex-reveal-particles.cabx .cabx-particle,
+html[data-motion-effects="reduced"] .complex-reveal-particles.cabx .cabx-wash { display: none; }
+html[data-motion-effects="reduced"] .complex-reveal-particles.cabx .cabx-core { animation: none !important; opacity: .92; transform: translate(-50%, -50%); }

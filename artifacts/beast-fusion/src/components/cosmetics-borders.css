@@ -1,0 +1,115 @@
+.cos-b-zig-zag { --cos-ring:repeating-linear-gradient(135deg,#163f31 0 5px,#8ac05e 5px 9px,#f2d36b 9px 12px,#8ac05e 12px 16px); }
+.cos-b-swirly { --cos-ring:repeating-conic-gradient(from 15deg at 50% 50%,#69488d 0 12deg,#b987d1 12deg 24deg,#e4c0f0 24deg 30deg); }
+.cos-b-braided { --cos-ring:repeating-linear-gradient(45deg,#693f2d 0 4px,#d3a35e 4px 7px,#f0d49e 7px 10px,#8a5b3b 10px 13px); }
+.cos-b-jagged { --cos-ring:repeating-conic-gradient(#b43c37 0 8deg,#f6c24d 8deg 15deg,#6c292d 15deg 22deg); }
+.cos-b-concave { --cos-ring:repeating-radial-gradient(ellipse at 50% 50%,#183e4b 0 4px,#38889a 4px 7px,#a5d4d1 7px 10px); }
+.cos-b-squiggly { --cos-ring:repeating-linear-gradient(160deg,#45613a 0 3px,#d2df8f 3px 6px,#789b52 6px 10px); }
+.cos-b-curvy { --cos-ring:repeating-radial-gradient(circle at 0 100%,#934f74 0 5px,#e79bb2 5px 9px,#f3d7b0 9px 12px); }
+/* ---- 42 extended frames. Ring-only (::after mask). Animations move background-position / opacity only. ---- */
+/* STATIC */
+.cos-b-obsidian{--cos-ring:linear-gradient(135deg,#14161a,#3a3f4a 30%,#0e1013 50%,#565c68 62%,#17191d);}
+.cos-b-rose-quartz{--cos-ring:linear-gradient(150deg,#f7d6dc,#e8a9b6 40%,#fff1f3 55%,#d98a9c);}
+.cos-b-amethyst{--cos-ring:conic-gradient(from 30deg,#4b2a7a,#9a6fd0,#5d3492,#c7a6ec,#4b2a7a,#8a5ec0,#4b2a7a);}
+.cos-b-jade{--cos-ring:repeating-linear-gradient(120deg,#2f7a5a 0 6px,#5fae86 6px 10px,#a8d8bc 10px 12px,#2f7a5a 12px 18px);}
+.cos-b-sapphire{--cos-ring:linear-gradient(180deg,#e8c25a 0 3px,#173f8a 3px,#3a6fd0 50%,#122f6a);}
+.cos-b-ruby{--cos-ring:radial-gradient(circle at 30% 20%,#f06a7a,#9e1a2e 55%,#5a0c18);}
+.cos-b-topaz{--cos-ring:linear-gradient(60deg,#c46a12,#f2b23d 40%,#fde08a 55%,#d08218);}
+.cos-b-opal{--cos-ring:conic-gradient(from 0deg,#f4eef8,#bfe6e0,#f6d8e8,#d8e8fa,#fbf0cc,#f4eef8);}
+.cos-b-marble{--cos-ring:linear-gradient(115deg,transparent 40%,#8c8c84 41% 42%,transparent 43%),linear-gradient(25deg,transparent 60%,#a39d92 61% 62%,transparent 63%),linear-gradient(#f1eee6,#dcd8ce);}
+.cos-b-bamboo{--cos-ring:repeating-linear-gradient(90deg,#7aa44a 0 18px,#4f7a2c 18px 20px,#a8c86a 20px 22px);}
+.cos-b-desert{--cos-ring:repeating-radial-gradient(ellipse at 50% 120%,#e8b97a 0 6px,#cf8f4f 6px 10px,#f3d4a2 10px 13px);}
+.cos-b-moss{--cos-ring:radial-gradient(circle at 20% 30%,#9cbf5a 0 3px,transparent 4px),radial-gradient(circle at 70% 80%,#c2d97a 0 2px,transparent 3px),linear-gradient(140deg,#3f5f2a,#6a8f3e);}
+.cos-b-coral{--cos-ring:repeating-conic-gradient(from 0deg at 50% 50%,#ef7f6a 0 10deg,#f7b3a0 10deg 16deg,#e05f5a 16deg 24deg);}
+.cos-b-fern{--cos-ring:repeating-linear-gradient(60deg,#3f7a3c 0 4px,transparent 4px 8px),repeating-linear-gradient(-60deg,#6aa65a 0 4px,#cfe6b8 4px 8px);}
+.cos-b-moonstone{--cos-ring:radial-gradient(circle at 50% 0%,#ffffff 0 10%,#cfd8f0 30%,#9aa8c8 60%,#e4e8f4);}
+.cos-b-bronze{--cos-ring:linear-gradient(130deg,#5a3a1a,#a8743a 35%,#e0b47a 50%,#8a5a26 70%,#4a2e14);}
+.cos-b-copper{--cos-ring:repeating-linear-gradient(0deg,transparent 0 9px,#f1b48a 9px 10px),repeating-linear-gradient(90deg,transparent 0 13px,#f1b48a 13px 14px),linear-gradient(135deg,#8a4a24,#c8743e);}
+.cos-b-steel{--cos-ring:radial-gradient(circle,#e6eaee 0 1.5px,#5a646e 2px,transparent 2.5px) 0 0/14px 14px,linear-gradient(180deg,#9aa4ae,#c8d0d6 45%,#6c7680);}
+.cos-b-ivory{--cos-ring:repeating-radial-gradient(circle at 0 0,#c9b98a 0 1px,transparent 1px 6px),linear-gradient(#fbf5e4,#ece2c6);}
+.cos-b-ink{--cos-ring:linear-gradient(100deg,#1a1d22 0 30%,#3a3f48 35%,#1a1d22 45% 70%,#5a5f68 74%,#1a1d22 80%);}
+.cos-b-checkerboard{--cos-ring:repeating-conic-gradient(#203a32 0 25%,#f3efe2 0 50%) 0 0/12px 12px;}
+.cos-b-scales{--cos-ring:radial-gradient(circle at 50% 100%,#2f7a5a 0 5px,#1a4a36 5px 6px,transparent 6.5px) 0 0/12px 8px,linear-gradient(#3f8f6a,#1a4a36);}
+
+/* ANIMATED — static base first (fallback), motion added only when allowed */
+.cos-b-aurora{--cos-ring:linear-gradient(110deg,#1f5a6a,#3fbf9a,#7ad8c0,#6a5ab8,#1f5a6a,#3fbf9a);}
+.cos-b-nebula{--cos-ring:radial-gradient(circle at 30% 40%,#c86ab0 0 15%,transparent 40%),radial-gradient(circle at 70% 60%,#4a7ad0 0 15%,transparent 45%),linear-gradient(135deg,#1a1440,#3a2470);}
+.cos-b-starlight{--cos-ring:radial-gradient(circle,#fff8d8 0 1.2px,transparent 2px) 0 0/16px 16px,linear-gradient(160deg,#1a2350,#2c3a7a);}
+.cos-b-comet{--cos-ring:conic-gradient(from 0deg,transparent 0 70%,#9ad0f0 85%,#fffbe8 95%,transparent),linear-gradient(#1a2348,#1a2348);}
+.cos-b-comet::after{--cos-comet-angle:0deg;background:conic-gradient(from var(--cos-comet-angle),transparent 0 72%,#467aaa 78%,#9ad0f0 84%,#fffbe8 87%,#83d8ff 90%,#345d91 95%,transparent),linear-gradient(#1a2348,#1a2348);background-origin:border-box;background-clip:border-box;}
+.cos-b-solar-flare{--cos-ring:radial-gradient(circle at 50% 50%,#fff2a0,#f2a43a 40%,#c8461a 75%,#7a1f12);}
+.cos-b-solar-flare::after{--cos-solar-angle:0deg;background:conic-gradient(from var(--cos-solar-angle),#7a1f12 0 18%,#c8461a 22% 34%,#f2a43a 38% 44%,#fff2a0 47% 50%,#f2a43a 53% 59%,#c8461a 63% 76%,#7a1f12 81% 100%),linear-gradient(135deg,#7a1f12,#c8461a 52%,#7a1f12);background-origin:border-box;background-clip:border-box;}
+.cos-b-lava-flow{--cos-ring:repeating-linear-gradient(135deg,#310c08 0 8px,#8f1d12 8px 13px,#c8381a 13px 20px,#f3923a 20px 24px,#ffd271 24px 26px,#c8381a 26px 34px);}
+.cos-b-tide{--cos-ring:repeating-linear-gradient(170deg,#185a73 0 8px,#2f8fa3 8px 14px,#9fd8d4 14px 16px);}
+.cos-b-rainfall{--cos-ring:repeating-linear-gradient(100deg,transparent 0 10px,#cfe6f4aa 10px 11px),linear-gradient(#3a5a7a,#5a7a9a);}
+.cos-b-fireflies{--cos-ring:radial-gradient(circle,#f8f08a 0 1.5px,transparent 3px) 0 0/22px 18px,linear-gradient(#1f3326,#2f4a34);}
+.cos-b-lightning{--cos-ring:linear-gradient(120deg,#2a2a5a 0 40%,#e8ecff 47%,#8a9aff 50%,#2a2a5a 57%);}
+.cos-b-prism-spin{--cos-ring:linear-gradient(90deg,#f2a0a0,#f2d8a0,#c0f2a0,#a0e0f2,#c0a0f2,#f2a0a0);}
+.cos-b-hologram{--cos-ring:linear-gradient(115deg,#b8f0e8,#e0c8f8 25%,#f8f0c0 50%,#c0e0f8 75%,#b8f0e8);}
+.cos-b-neon-pulse{--cos-ring:linear-gradient(#e0407a,#e0407a);}
+.cos-b-heartbeat{--cos-ring:linear-gradient(135deg,#c23a4a,#f07a8a 50%,#c23a4a);}
+.cos-b-clockwork{--cos-ring:conic-gradient(from var(--cos-clock-angle,0deg),transparent 0 80%,#8e6b2d 82%,#fff1b2 85%,#d8ad4c 88%,transparent 91% 100%),repeating-conic-gradient(#593e19 0 10deg,#916b2b 10deg 12deg,#6a4a1a 12deg 30deg),linear-gradient(#6a4a1a,#6a4a1a);}
+.cos-b-clockwork::after{--cos-clock-angle:0deg;background:conic-gradient(from var(--cos-clock-angle),transparent 0 80%,#8e6b2d 82%,#fff1b2 85%,#d8ad4c 88%,transparent 91% 100%),repeating-conic-gradient(#593e19 0 10deg,#916b2b 10deg 12deg,#6a4a1a 12deg 30deg),linear-gradient(#6a4a1a,#6a4a1a);background-origin:border-box;background-clip:border-box;}
+.cos-b-snowfall{--cos-ring:radial-gradient(circle,#fff 0 1.5px,transparent 2.2px) 0 0/14px 14px,linear-gradient(#7fa8c8,#b8d6e8);}
+.cos-b-windstream{--cos-ring:repeating-linear-gradient(90deg,#d8ecea 0 20px,#a8d0cc 20px 24px,#e8f6f4 24px 40px);}
+.cos-b-petal-drift{--cos-ring:radial-gradient(ellipse 4px 2.5px,#e889a3 0 70%,transparent 100%) 0 0/18px 16px,linear-gradient(#fbe3e8,#f6cbd6);}
+.cos-b-stardust{--cos-ring:radial-gradient(circle,#fff6c4 0 1.2px,transparent 2px) 0 0/20px 24px,radial-gradient(circle at 72% 28%,#bfa4f4 0 1px,transparent 2px) 0 0/30px 28px,linear-gradient(135deg,#30204f,#644a8a);}
+.cos-b-biolume{--cos-ring:linear-gradient(125deg,#0a2a3a,#1a8a9a 32%,#4af0d0 48%,#137b8b 70%,#0a2a3a);}
+.cos-b-birthday-confetti-border{--cos-ring:radial-gradient(circle,#fff2a8 0 1.6px,transparent 2.4px) 0 0/18px 17px,radial-gradient(circle,#ff85b5 0 1.7px,transparent 2.5px) 9px 8px/24px 23px,linear-gradient(135deg,#3a174c,#cd4c89 48%,#f4bc55);}
+.cos-b-birthday-confetti{--cos-ring:radial-gradient(circle,#fff2a8 0 1.6px,transparent 2.4px) 0 0/18px 17px,radial-gradient(circle,#ff85b5 0 1.7px,transparent 2.5px) 9px 8px/24px 23px,linear-gradient(135deg,#3a174c,#cd4c89 48%,#f4bc55);}
+
+/* Animated overlay layer: ::before glow (opacity only) is cheap; ring motion via background-position */
+.cos-b-aurora::after,.cos-b-lava-flow::after,.cos-b-prism-spin::after,.cos-b-hologram::after,.cos-b-lightning::after{background-size:300% 300%;}
+.cos-b-birthday-confetti-border::after{background-size:18px 17px,24px 23px,100% 100%;}
+.cos-b-birthday-confetti::after{background-size:18px 17px,24px 23px,100% 100%;}
+html:not([data-motion-effects="reduced"]) .cos-anim::after{will-change:background-position;}
+html:not([data-motion-effects="reduced"]) .cos-b-aurora::after{animation:cbShift 14s ease-in-out infinite alternate;}
+  .cos-b-prism-spin::after{animation:cbSlide 12s linear infinite;}
+  .cos-b-hologram::after{animation:cbShift 10s ease-in-out infinite alternate;}
+  .cos-b-lightning::after{animation:cbShift 7s ease-in-out infinite alternate;}
+  .cos-b-nebula::after{background-size:160% 160%,160% 160%,100% 100%;animation:cbNeb 20s ease-in-out infinite alternate;}
+  .cos-b-starlight::after{animation:cbDrift 30s linear infinite;}
+  .cos-b-snowfall::after{animation:cbFall 16s linear infinite;}
+  .cos-b-rainfall::after{animation:cbRain 9s linear infinite;}
+  .cos-b-fireflies::after{animation:cbFly 22s ease-in-out infinite alternate;}
+  .cos-b-petal-drift::after{animation:cbPetal 20s linear infinite;}
+   .cos-b-birthday-confetti-border::after{animation:cbFall 11s linear infinite;}
+   .cos-b-birthday-confetti::after{animation:cbFall 11s linear infinite;}
+  .cos-b-tide::after{background-size:100% 200%;animation:cbTide 12s ease-in-out infinite alternate;}
+  .cos-b-windstream::after{animation:cbWind 10s linear infinite;}
+  .cos-b-comet::after,.cos-b-clockwork::after{background-size:100% 100%;}
+  .cos-b-solar-flare::after,.cos-b-neon-pulse::after,.cos-b-heartbeat::after{animation:cbBreathe 4.5s ease-in-out infinite;}
+  .cos-b-heartbeat::after{animation-duration:3.2s;}
+@property --cos-clock-angle { syntax:"<angle>";inherits:false;initial-value:0deg; }
+@property --cos-comet-angle { syntax:"<angle>";inherits:false;initial-value:0deg; }
+@property --cos-solar-angle { syntax:"<angle>";inherits:false;initial-value:0deg; }
+html:not([data-motion-effects="reduced"]) .cos-b-comet::after{animation:cosCometOrbit 6s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cos-b-solar-flare::after{animation:cosSolarOrbit 8s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cos-b-lava-flow::after{background-size:300% 300%;animation:cosLavaFlow 8s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cos-b-stardust::after{background-size:20px 24px,30px 28px,100% 100%;animation:cosStardustWaltz 12s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cos-b-clockwork::after{animation:cosClockworkSweep 7s linear infinite;}
+html:not([data-motion-effects="reduced"]) .cos-b-biolume::after{animation:cosBiolumePulse 3.4s ease-in-out infinite;}
+@keyframes cbShift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes cbSlide{to{background-position:300% 0}}
+@keyframes cbNeb{to{background-position:100% 100%,0% 0%,0 0}}
+@keyframes cbDrift{to{background-position:64px 32px,0 0}}
+@keyframes cbFall{to{background-position:0 56px,0 0}}
+@keyframes cbRain{to{background-position:-22px 0,0 0}}
+@keyframes cbFly{to{background-position:44px -36px,0 0}}
+@keyframes cbPetal{to{background-position:36px 64px,0 0}}
+@keyframes cbTide{to{background-position:0 100%}}
+@keyframes cbWind{to{background-position:80px 0}}
+@keyframes cbFade{0%{opacity:.55}100%{opacity:1}}
+@keyframes cbBreathe{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes cosCometOrbit{to{--cos-comet-angle:360deg}}
+@keyframes cosSolarOrbit{to{--cos-solar-angle:360deg}}
+@keyframes cosLavaFlow{0%{background-position:0 0;filter:brightness(.96)}100%{background-position:100% 100%;filter:brightness(1.2)}}
+@keyframes cosStardustWaltz{to{background-position:40px 48px,60px 56px,0 0}}
+@keyframes cosClockworkSweep{to{--cos-clock-angle:360deg}}
+@keyframes cosBiolumePulse{0%,100%{opacity:.62;filter:brightness(.86) saturate(1.08)}50%{opacity:1;filter:brightness(1.42) saturate(1.55)}}
+html[data-motion-effects="reduced"] .cos-border::after{animation:none!important;}
+
+/* Inventory label */
+.cz-anim-tag{display:inline-block;margin-left:6px;font:700 10px var(--app-font-mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:#e7e5fb;color:#3b3a7a;vertical-align:middle;}
+.cz-anim-tag .rm{display:none;}
+html[data-motion-effects="reduced"] .cz-anim-tag .on{display:none}
+html[data-motion-effects="reduced"] .cz-anim-tag .rm{display:inline}

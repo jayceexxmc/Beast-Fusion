@@ -1,0 +1,189 @@
+/* Reward tiles own their palette rather than inheriting parchment text effects. */
+:root .care.care .care-event[data-care-activity] > .row-main > .care-event-kind,
+:root .care[data-season].care .care-act .care-event[data-care-activity] > .row-main > .care-event-kind {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid #648675;
+  border-radius: 6px;
+  background: #193c2e !important;
+  color: #fff4dc !important;
+  -webkit-text-fill-color: #fff4dc !important;
+  -webkit-text-stroke: 0 !important;
+  text-shadow: none !important;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  opacity: 1 !important;
+}
+.care .care-event .care-reward-item {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  background: #193c2e !important;
+  border: 1px solid #648675 !important;
+  color: #fff4dc !important;
+}
+.care .care-event .care-reward-item :is(.eyebrow, .row-title, .row-sub, .text-link),
+:root .care[data-season].care .care-act .care-event[data-care-activity] .care-newcard.care-reward-item :is(.eyebrow, .row-title, .row-sub, .text-link) {
+  color: #fff4dc !important;
+  -webkit-text-fill-color: #fff4dc;
+  text-shadow: none !important;
+  opacity: 1;
+}
+.care .care-event .care-cosfind > :first-child { flex-shrink: 0; }
+.care .care-event .care-cosfind > :last-child { flex: 1; min-width: 0; }
+.care .care-event .care-cosfind .eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .08em;
+}
+.care .care-event .care-reward-item .text-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Care Den rewards use the same complete card presentation as the Featured Cards shop. */
+.care .care-event .reward-card-preview-trigger--care {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.care .care-event .reward-card-preview-trigger--care > .specimen {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+.care .care-event .reward-card-preview-trigger--care .specimen .creature-art {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  flex: none;
+}
+.care .care-event .reward-card-preview-trigger--care .specimen .creature-art > .specimen-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.care .care-event .reward-card-preview-trigger--care .reward-card-preview-hint {
+  margin-top: 6px;
+  max-width: 100%;
+  white-space: normal;
+  color: var(--muted, #6e766e);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.care .care-event .care-random-card-entry {
+  position: relative;
+  min-width: 0;
+}
+.care .care-event .care-random-card-count {
+  display: inline-flex;
+  margin-top: 4px;
+  color: #fff4dc;
+  font-weight: 800;
+}
+.care .care-event .care-level-reward-list {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-height: 360px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.care .care-event .care-level-reward-row {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #648675;
+  border-radius: 10px;
+  background: #153329;
+}
+.care .care-event .care-level-reward-list-heading {
+  color: #52664e;
+  font-size: 11px;
+  font-weight: 800;
+}
+.care .care-event .care-level-reward-row > strong {
+  color: #fff4dc;
+  line-height: 1.4;
+}
+.care .care-event .care-level-reward-row .care-reward-item {
+  margin: 0;
+}
+.care-treasure-odds {
+  padding: 9px 10px;
+  border: 1px solid #557865;
+  border-radius: 9px;
+  background: #153329;
+  color: #e3eddc;
+}
+.care-treasure-rewards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.care-treasure-reward {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #648675;
+  border-radius: 12px;
+  background: #153329;
+}
+.care-treasure-reward.is-one-of-one {
+  border-color: #dfc46d;
+  box-shadow: inset 0 0 0 1px #dfc46d55;
+}
+.care-treasure-reward > img {
+  width: 68px;
+  height: 68px;
+  flex: none;
+  border-radius: 10px;
+  background: #0c2119;
+  object-fit: contain;
+}
+.care-treasure-reward-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.care-treasure-reward-copy strong {
+  overflow-wrap: anywhere;
+  color: #fff4dc;
+}
+.care-treasure-reward-copy > span:not(.eyebrow) {
+  color: #c7d7c8;
+  font-size: 12px;
+}
+.care-treasure-reward-copy .eyebrow {
+  color: #c1dc9d;
+}
+
+/* Match the Featured Cards shop's full-art framing on phone-sized screens. */
+@media (max-width: 600px) {
+  .care .care-event .reward-card-preview-trigger--care > .specimen {
+    width: min(100%, 360px);
+    max-width: 360px;
+    margin-inline: auto;
+  }
+  .care .care-event .reward-card-preview-trigger--care > .specimen .creature-art {
+    height: auto !important;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .care .care-event .reward-card-preview-trigger--care > .specimen .creature-art:has(> .specimen-img) {
+    display: block;
+    aspect-ratio: auto;
+    line-height: 0;
+  }
+  .care .care-event .reward-card-preview-trigger--care > .specimen .creature-art > .specimen-img {
+    height: auto !important;
+    object-fit: initial;
+  }
+}

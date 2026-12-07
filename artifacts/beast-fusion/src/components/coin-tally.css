@@ -1,0 +1,16 @@
+.coin-tally { position: relative; display: inline-flex; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.coin-tally .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.coin-tally-digits { display: inline-flex; }
+.coin-slot-window { display: inline-block; overflow: hidden; height: 1.15em; line-height: 1.15em; vertical-align: bottom; min-width: .6ch; text-align: center; }
+.coin-slot-reel { display: block; animation: coin-slot-spin 130ms steps(10, end) infinite; will-change: transform; }
+.coin-slot-reel i { display: block; height: 1.15em; line-height: 1.15em; font-style: normal; }
+.coin-slot-locked { animation: coin-slot-lock 260ms cubic-bezier(.2,1.5,.4,1) both; }
+.coin-tally-d { display: inline-block; overflow: hidden; height: 1.15em; line-height: 1.15em; vertical-align: bottom; min-width: 0.6ch; text-align: center; }
+.coin-tally-c { display: inline-block; }
+.coin-tally.is-rolling .coin-tally-c { animation: coin-tally-roll 90ms ease-out; }
+.coin-tally.is-landed .coin-tally-digits { animation: coin-tally-glint 600ms ease-out 1; }
+@keyframes coin-tally-roll { from { transform: translateY(-70%); opacity: .35; } to { transform: translateY(0); opacity: 1; } }
+@keyframes coin-tally-glint { 0% { transform: scale(1); } 40% { transform: scale(1.06); opacity: .85; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes coin-slot-spin { to { transform: translateY(-11.5em); } }
+@keyframes coin-slot-lock { from { transform: translateY(-12%); color: hsl(var(--brass)); } to { transform: translateY(0); } }
+html[data-motion-effects="reduced"] .coin-tally-c,html[data-motion-effects="reduced"] .coin-tally-digits,html[data-motion-effects="reduced"] .coin-slot-reel,html[data-motion-effects="reduced"] .coin-slot-locked { animation: none !important; }

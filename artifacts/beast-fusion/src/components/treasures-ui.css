@@ -1,0 +1,199 @@
+.treasure-surface { --treasure-ink:#26392f; --treasure-muted:#6c786e; --treasure-line:#d8d9c9; color:var(--treasure-ink); }
+.treasure-intro { display:flex;justify-content:space-between;align-items:flex-end;gap:22px;padding:24px 26px;margin:4px 0 18px;border:1px solid #d5dfc8;border-radius:22px;background:linear-gradient(112deg,#e4edd8 0%,#f5eed8 56%,#f8f3e8 100%);position:relative;overflow:hidden; }
+.treasure-intro:after { content:"";position:absolute;width:190px;height:190px;border:1px solid #71835a2c;border-radius:50%;right:12%;top:-132px;box-shadow:0 0 0 24px #71835a10,0 0 0 48px #71835a0a;pointer-events:none; }
+.treasure-intro h2,.treasure-profile h2 { margin:7px 0 6px;font:700 clamp(24px,3vw,34px)/1.04 var(--app-font-serif);letter-spacing:-1px; }
+.treasure-intro p,.treasure-profile-head p { margin:0;color:#5d6b5f;font-size:13px;line-height:1.55; }
+.treasure-favorite-meter { position:relative;z-index:1;display:flex;align-items:center;gap:7px;padding:10px 13px;border-radius:12px;background:#fbf9ef;border:1px solid #d9ddce;color:#54704a;font-size:12px;white-space:nowrap; }
+.treasure-favorite-meter strong { font:700 16px var(--app-font-mono);color:#2b4b36; }
+.treasure-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:15px; }
+.treasure-card { min-width:0;position:relative;overflow:hidden;border:1px solid #dedccf;border-radius:19px;background:#faf8ef;padding:12px;transition:transform .2s,border-color .2s; }
+.treasure-card:hover { transform:translateY(-3px);border-color:#9eb28c; }
+.treasure-card.is-featured { border-color:#91aa78;box-shadow:inset 0 0 0 1px #91aa7850; }
+.treasure-card-top { display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 10px; }
+.treasure-rarity { display:inline-flex;align-items:center;width:max-content;border-radius:99px;padding:5px 8px;font:500 9px var(--app-font-mono);letter-spacing:.08em;text-transform:uppercase;background:#e8e8dc;color:#526252; }
+.rarity-common { background:#ecebdd;color:#626c5b; }.rarity-uncommon { background:#e4eddc;color:#456948; }.rarity-rare { background:#deebea;color:#3b6966; }.rarity-epic { background:#efe6d4;color:#7b5d2f; }.rarity-legendary { background:#f1e1c7;color:#8b5429; }.rarity-mythical { background:#eaded4;color:#805047; }.rarity-one_of_one { background:#dce4d5;color:#334b37; }
+.treasure-quantity { color:#718071;font:500 11px var(--app-font-mono); }
+.treasure-art { height:160px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:13px;background:radial-gradient(ellipse at 48% 45%,#f2e8c9 0%,#e7e8d8 55%,#dde4d4 100%);color:#728564; }
+.treasure-art:before { content:"";position:absolute;width:112px;height:112px;border-radius:50%;border:1px solid #748a5b2b;box-shadow:0 0 0 14px #ffffff20,0 0 0 30px #6f825a0d; }
+.treasure-art img { position:relative;z-index:1;width:100%;height:100%;object-fit:contain;padding:10px; }
+.treasure-card-copy { padding:13px 3px 10px; }.treasure-card-copy h3 { margin:0 0 4px;font:700 17px/1.2 var(--app-font-serif);letter-spacing:-.3px; }.treasure-card-copy p { margin:0;color:#778075;font-size:10px; }
+.treasure-card-actions { display:flex;gap:7px; }.treasure-card-actions .btn { flex:1;min-width:0;padding:9px 8px;font-size:11px; }.treasure-favorite.selected { background:#e4edd8;color:#3c6844; }.treasure-card-value { display:flex;justify-content:space-between;gap:6px;padding:10px 3px 1px;color:#6e786d;font:500 9px var(--app-font-mono); }
+.treasure-state { min-height:255px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 18px;border:1px dashed #c8cfbd;border-radius:20px;background:#f5f3e8; }.treasure-state h2 { margin:13px 0 7px;font:700 24px var(--app-font-serif); }.treasure-state p { max-width:390px;color:#6a766d;font-size:13px;line-height:1.6; }.treasure-state-error { color:#7b463b;background:#f5eae2;border-color:#dfbca7; }.treasure-state-error p { color:#76584d; }.treasure-empty-mark { width:52px;height:52px;display:grid;place-items:center;margin-bottom:18px;border-radius:17px;background:#e3ead8;color:#4f7954; }.treasure-empty .eyebrow { margin-bottom:8px; }.treasure-empty h3 { margin:0 0 7px;font:700 23px var(--app-font-serif); }.treasure-empty p { margin:0;max-width:360px;color:#727c70;font-size:13px;line-height:1.6; }
+.treasure-intro-skeleton { height:116px;margin-bottom:18px; }.treasure-skeleton { height:310px; }.treasure-surface .loading-shimmer { background:linear-gradient(90deg,#e8e9dc 25%,#f4f2e8 50%,#e8e9dc 75%);background-size:200% 100%; }
+.treasure-modal-backdrop { position:fixed;inset:0;z-index:140;display:grid;place-items:center;padding:18px;background:#15261dbb;backdrop-filter:blur(4px); }.treasure-modal { position:relative;width:min(460px,100%);padding:27px;border:1px solid #dedccd;border-radius:22px;background:#f8f6ed;box-shadow:0 22px 70px #0e201733; }.treasure-modal h2 { margin:8px 0 10px;font:700 27px/1.08 var(--app-font-serif); }.treasure-modal > p { color:#677269;font-size:13px;line-height:1.6; }.treasure-modal-close { position:absolute;right:14px;top:14px;width:36px;height:36px;display:grid;place-items:center;border:1px solid #ddd9ca;border-radius:11px;background:#efede2;color:#425449; }.treasure-sale-total { display:flex;justify-content:space-between;align-items:center;margin:15px 0;padding:13px 14px;border-radius:13px;background:#e9efdd;color:#53674d;font-size:12px; }.treasure-sale-total strong { color:#2c5239;font:700 19px var(--app-font-mono); }.treasure-modal-actions { display:flex;justify-content:flex-end;gap:9px;margin-top:17px; }
+.treasure-profile { margin:23px 0;border:1px solid #d9ddcf;border-radius:20px;background:#f8f7ee;padding:22px; }.treasure-profile-head { display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px; }.treasure-profile-head .btn { flex:none;padding:10px 12px;font-size:11px; }.treasure-profile-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px; }.treasure-profile-grid > .loading-shimmer { height:150px; }.treasure-profile-item { min-width:0;display:grid;justify-items:start;gap:8px;padding:9px;border:1px solid #e1e0d4;border-radius:15px;background:#fcfaf2; }.treasure-profile-item .treasure-art { width:100%;height:112px; }.treasure-profile-item strong { max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 13px var(--app-font-serif); }.treasure-profile-item .treasure-rarity { font-size:8px; }.treasure-profile-empty,.treasure-profile-message { min-height:78px;display:flex;align-items:center;gap:10px;padding:17px;border:1px dashed #d1d4c7;border-radius:14px;color:#71806e;font-size:12px; }.treasure-profile-message { justify-content:space-between;flex-wrap:wrap;color:#87483e; }.treasure-profile-message .btn { padding:9px 12px;font-size:11px; }
+.treasure-admin .page-heading { margin-bottom:18px; }.treasure-admin-note { display:flex;align-items:center;gap:11px;padding:13px 15px;margin:0 0 20px;border:1px solid #d2ddc9;border-radius:13px;background:#e8efdf;color:#52684f;font-size:12px;line-height:1.5; }.treasure-admin-note svg { flex:none; }.treasure-editor { margin-bottom:20px; }.treasure-editor-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:19px; }.treasure-editor-heading h2 { margin:6px 0 0;font:700 25px var(--app-font-serif); }.treasure-editor-heading .btn { padding:9px 12px;font-size:11px; }.treasure-editor-grid { display:grid;grid-template-columns:minmax(200px,.8fr) minmax(0,1.2fr);gap:22px; }.treasure-upload-preview { height:220px;display:grid;place-items:center;overflow:hidden;margin-bottom:10px;border:1px dashed #c7cbbd;border-radius:16px;background:radial-gradient(ellipse at center,#f4efd9,#e9eddf); }.treasure-upload-preview img { width:100%;height:100%;object-fit:contain;padding:12px; }.treasure-upload-preview > div { display:grid;justify-items:center;gap:9px;color:#71836b;font-size:12px; }.treasure-editor-grid > div:first-child .btn { width:100%; }.treasure-editor-fields { display:grid;align-content:start;grid-template-columns:1fr 1fr;gap:0 14px; }.treasure-editor-fields .field:first-child,.treasure-active-toggle { grid-column:1/-1; }.treasure-active-toggle { display:flex;align-items:flex-start;gap:10px;margin:2px 0 12px;color:#43584a;font-size:12px; }.treasure-active-toggle input { accent-color:#367351;margin-top:2px; }.treasure-active-toggle span { display:grid;gap:4px; }.treasure-active-toggle small { color:#788176;font-size:10px; }.treasure-editor-actions { display:flex;justify-content:flex-end;gap:9px;margin-top:17px; }.treasure-admin-list { display:grid;gap:9px; }.treasure-admin-list > .loading-shimmer { height:78px; }.treasure-admin-row { display:flex;align-items:center;gap:14px;padding:11px 13px;border:1px solid #deddd1;border-radius:16px;background:#f9f7ee; }.treasure-admin-row.is-inactive { opacity:.75; }.treasure-admin-row > .treasure-art { flex:none;width:58px;height:58px;border-radius:11px; }.treasure-admin-row > .treasure-art:before { display:none; }.treasure-admin-row-copy { display:grid;gap:6px;flex:1;min-width:0; }.treasure-admin-row-copy > strong { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 15px var(--app-font-serif); }.treasure-admin-row-copy > span { display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#758075;font-size:10px; }.treasure-status { flex:none;padding:6px 8px;border-radius:99px;background:#efebe3;color:#746e60;font:500 9px var(--app-font-mono);text-transform:uppercase;letter-spacing:.07em; }.treasure-status.active { background:#e3edda;color:#426b45; }.treasure-admin-row > .btn { padding:9px 12px;font-size:11px; }.treasure-admin-empty { margin-top:12px; }
+@media(max-width:700px) { .treasure-intro { align-items:flex-start;flex-direction:column;padding:20px; }.treasure-favorite-meter { align-self:flex-start; }.treasure-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }.treasure-card { padding:9px;border-radius:16px; }.treasure-art { height:130px; }.treasure-card-actions { flex-direction:column; }.treasure-card-actions .btn { width:100%; }.treasure-card-value { flex-direction:column;gap:3px; }.treasure-profile { padding:16px; }.treasure-profile-head { align-items:flex-start;flex-direction:column; }.treasure-profile-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.treasure-editor-grid { grid-template-columns:1fr; }.treasure-editor-fields { grid-template-columns:1fr; }.treasure-editor-fields .field:first-child,.treasure-active-toggle { grid-column:auto; }.treasure-admin-row { gap:9px;padding:9px; }.treasure-admin-row > .treasure-art { width:48px;height:48px; }.treasure-admin-row > .treasure-status { display:none; }.treasure-admin-row > .btn { padding:8px 9px; }.treasure-modal { padding:22px; }.treasure-modal-actions { flex-direction:column-reverse; }.treasure-modal-actions .btn { width:100%; } }
+
+/* This product is dark-only; keep treasure surfaces aligned with the game palette. */
+.treasure-surface { --treasure-ink:#edf4e8; --treasure-muted:#aab9aa; --treasure-line:#456453; color:var(--treasure-ink); }
+.treasure-intro,.treasure-card,.treasure-state,.treasure-modal,.treasure-profile,
+.treasure-profile-item,.treasure-admin-row {
+  color:#edf4e8;
+  border-color:#456453;
+  background:#19342a;
+  box-shadow:0 10px 28px #06150f30;
+}
+.treasure-intro { background:linear-gradient(112deg,#234338 0%,#1b392e 58%,#183329 100%); }
+.treasure-intro h2,.treasure-profile h2,.treasure-card-copy h3,.treasure-admin-row-copy > strong,
+.treasure-modal h2,.treasure-empty h3 { color:#f2f5e8; }
+.treasure-intro p,.treasure-profile-head p,.treasure-card-copy p,
+.treasure-admin-row-copy > span,.treasure-card-value,.treasure-quantity { color:#b7c7b6; }
+.treasure-favorite-meter,.treasure-empty-mark,.treasure-admin-note,.treasure-sale-total {
+  color:#dce9cf;
+  border-color:#4e705a;
+  background:#244637;
+}
+.treasure-favorite-meter strong,.treasure-sale-total strong { color:#d9ef90; }
+.treasure-rarity { color:#e4eddd; border:1px solid #55715d; background:#2c4a39; }
+.treasure-art,.treasure-upload-preview {
+  border-color:#466651;
+  background:radial-gradient(ellipse at 48% 45%,#335445 0%,#223e32 58%,#193329 100%);
+  color:#c6dca7;
+}
+.treasure-art:before { border-color:#d8eab12b; box-shadow:0 0 0 14px #ffffff08,0 0 0 30px #b4d28b0b; }
+.treasure-state { background:#1a352b; }
+.treasure-state p,.treasure-empty p,.treasure-profile-empty { color:#bdcbbc; }
+.treasure-state-error { color:#ffddd5; border-color:#9b5c52; background:#422b29; }
+.treasure-state-error p { color:#f0c9c0; }
+.treasure-state-error .btn.secondary { color:#f7e7df; background:#65413b; }
+.treasure-surface .loading-shimmer { background:linear-gradient(90deg,#1d392f 25%,#2b4a3b 50%,#1d392f 75%); background-size:200% 100%; }
+.treasure-modal-close { color:#eaf2e6; border-color:#52705c; background:#254536; }
+.treasure-profile-empty,.treasure-profile-message { color:#c1d2bf; border-color:#456453; background:#1b372d; }
+.treasure-profile-message { color:#f2c4b7; }
+.treasure-admin-note { color:#dce9cf; }
+.treasure-admin-row.is-inactive { opacity:.68; }
+.treasure-status { color:#e1e8d9; background:#3d463a; }
+.treasure-status.active { color:#e2f2c4; background:#2d5439; }
+.treasure-active-toggle { color:#e4eddf; }
+.treasure-active-toggle small { color:#b3c2b2; }
+.treasure-editor-heading h2 { color:#f1f5e9; }
+.treasure-surface .btn.secondary,.treasure-admin .btn.secondary {
+  color:#e9f1e3;
+  border:1px solid #4c6a58;
+  background:#294639;
+}
+.treasure-surface .btn.secondary:hover,.treasure-admin .btn.secondary:hover { background:#365845; }
+.treasure-surface .btn.ghost,.treasure-admin .btn.ghost { color:#dce9d8; border-color:#53715e; }
+.treasure-surface .input,.treasure-admin .input { color:#eef4e8; border-color:#4d6d58; background:#1b372d; }
+.treasure-surface .input::placeholder,.treasure-admin .input::placeholder { color:#9eaf9e; }
+.treasure-admin .treasure-upload-preview { height:auto;min-height:150px;max-height:320px;aspect-ratio:4/3; }
+.treasure-admin .treasure-upload-preview img { padding:0;object-fit:cover; }
+.treasure-frame-controls { border-color:#456453;background:#1b372d; }
+.treasure-frame-heading,.treasure-frame-controls .field span { color:#dce9cf; }
+.treasure-frame-controls small { color:#b3c2b2; }
+.treasure-admin-controls { display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 12px;color:#b7c7b6;font-size:12px; }
+.treasure-admin-controls .field { width:min(100%,320px);margin:0; }
+.treasure-admin-controls .field > span { color:#dce9cf;font-size:11px; }
+.treasure-admin-pagination { display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 4px;color:#c4d2c2;font-size:12px; }
+.treasure-admin-pagination .btn { display:inline-flex;align-items:center;gap:7px; }
+@media(max-width:700px) {
+  .treasure-admin-controls { align-items:stretch;flex-direction:column-reverse; }
+  .treasure-admin-controls .field { width:100%; }
+  .treasure-admin-pagination { justify-content:space-between;gap:8px; }
+  .treasure-admin-pagination .btn { padding:8px 9px;font-size:11px; }
+}
+
+/* Keep treasure boxes and their artwork wells matched to rarity without sacrificing contrast. */
+.treasure-card[data-rarity="common"],
+.treasure-profile-item[data-rarity="common"],
+.treasure-admin-row[data-rarity="common"] {
+  --treasure-rarity-accent: #d3a477;
+  --treasure-rarity-panel: linear-gradient(145deg, #503a2b, #30231d);
+  --treasure-rarity-art: radial-gradient(ellipse at 48% 45%, #735438, #483624 64%, #32251f);
+}
+.treasure-card[data-rarity="uncommon"],
+.treasure-profile-item[data-rarity="uncommon"],
+.treasure-admin-row[data-rarity="uncommon"] {
+  --treasure-rarity-accent: #77d38b;
+  --treasure-rarity-panel: linear-gradient(145deg, #244b32, #172f26);
+  --treasure-rarity-art: radial-gradient(ellipse at 48% 45%, #3c6847, #294b37 62%, #1c362a);
+}
+.treasure-card[data-rarity="rare"],
+.treasure-profile-item[data-rarity="rare"],
+.treasure-admin-row[data-rarity="rare"] {
+  --treasure-rarity-accent: #78b9ff;
+  --treasure-rarity-panel: linear-gradient(145deg, #254a70, #172b43);
+  --treasure-rarity-art: radial-gradient(ellipse at 48% 45%, #416b91, #2b4d70 62%, #203b5b);
+}
+.treasure-card[data-rarity="epic"],
+.treasure-profile-item[data-rarity="epic"],
+.treasure-admin-row[data-rarity="epic"] {
+  --treasure-rarity-accent: #c394f1;
+  --treasure-rarity-panel: linear-gradient(145deg, #493361, #2d203f);
+  --treasure-rarity-art: radial-gradient(ellipse at 48% 45%, #6d4a89, #4e376d 62%, #39294f);
+}
+.treasure-card[data-rarity="legendary"],
+.treasure-profile-item[data-rarity="legendary"],
+.treasure-admin-row[data-rarity="legendary"] {
+  --treasure-rarity-accent: #f2c85c;
+  --treasure-rarity-panel: linear-gradient(145deg, #59451d, #342a17);
+  --treasure-rarity-art: radial-gradient(ellipse at 48% 45%, #80672b, #5b481f 62%, #403319);
+}
+.treasure-card[data-rarity="mythical"],
+.treasure-profile-item[data-rarity="mythical"],
+.treasure-admin-row[data-rarity="mythical"] {
+  --treasure-rarity-accent: #e3b6f3;
+  --treasure-rarity-panel: linear-gradient(125deg, #542f4b 0%, #443862 24%, #294b68 46%, #245746 68%, #66522d 84%, #512e52 100%);
+  --treasure-rarity-art: linear-gradient(130deg, #5b3a5c, #395777 38%, #34715b 68%, #6c5832);
+}
+.treasure-card[data-rarity="one_of_one"],
+.treasure-profile-item[data-rarity="one_of_one"],
+.treasure-admin-row[data-rarity="one_of_one"] {
+  --treasure-rarity-accent: #ff87df;
+  --treasure-rarity-panel: linear-gradient(125deg, #652a51 0%, #65472b 19%, #51572c 36%, #235c49 54%, #254a69 72%, #49316f 88%, #68264e 100%);
+  --treasure-rarity-art: linear-gradient(130deg, #70335d, #705338 21%, #536133 42%, #2a6557 62%, #365475 81%, #66336a);
+}
+
+.treasure-card[data-rarity],
+.treasure-profile-item[data-rarity],
+.treasure-admin-row[data-rarity] {
+  border-color: var(--treasure-rarity-accent);
+  background: var(--treasure-rarity-panel);
+  color: #f3f6ed;
+  box-shadow: inset 0 0 0 1px #ffffff12, 0 10px 28px #06150f45;
+}
+.treasure-card[data-rarity] .treasure-art,
+.treasure-profile-item[data-rarity] .treasure-art,
+.treasure-admin-row[data-rarity] .treasure-art {
+  border: 1px solid var(--treasure-rarity-accent);
+  background: var(--treasure-rarity-art);
+  color: #f4f7ed;
+}
+.treasure-card[data-rarity] .treasure-rarity,
+.treasure-profile-item[data-rarity] .treasure-rarity,
+.treasure-admin-row[data-rarity] .treasure-rarity {
+  border-color: var(--treasure-rarity-accent);
+  background: #08130fc4;
+  color: #f6f7ef;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #000;
+}
+.treasure-card[data-rarity] .treasure-quantity,
+.treasure-card[data-rarity] .treasure-card-copy h3,
+.treasure-profile-item[data-rarity] > strong,
+.treasure-admin-row[data-rarity] .treasure-admin-row-copy > strong {
+  color: #f6f8f0;
+  text-shadow: 0 1px 2px #0008;
+}
+.treasure-card[data-rarity] .treasure-card-copy p,
+.treasure-card[data-rarity] .treasure-card-value,
+.treasure-admin-row[data-rarity] .treasure-admin-row-copy > span {
+  color: #d7e2d8;
+}
+.treasure-card[data-rarity].is-featured {
+  box-shadow: inset 0 0 0 2px var(--treasure-rarity-accent), 0 0 14px #ffffff1a;
+}
+.treasure-admin-row[data-rarity].is-inactive { opacity: .82; }
+.treasure-card[data-rarity="mythical"],
+.treasure-profile-item[data-rarity="mythical"],
+.treasure-admin-row[data-rarity="mythical"] {
+  border-color: #d8a5ee;
+  box-shadow: inset 0 0 0 1px #ffffff20, 0 0 16px #a577e833;
+}
+.treasure-card[data-rarity="one_of_one"],
+.treasure-profile-item[data-rarity="one_of_one"],
+.treasure-admin-row[data-rarity="one_of_one"] {
+  border-color: #ff87df;
+  box-shadow: inset 0 0 0 1px #ffffff35, 0 0 18px #e66ad344;
+}

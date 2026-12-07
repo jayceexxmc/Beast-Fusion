@@ -1,0 +1,99 @@
+.bible-prayer {
+  --prayer-line: var(--bible-line, #d9d5c3);
+  --prayer-panel: var(--bible-panel, #fbf8ed);
+  --prayer-paper: var(--bible-paper, #f5f0df);
+  --prayer-ink: var(--bible-ink, #34473b);
+  --prayer-muted: var(--bible-muted, #718074);
+  --prayer-accent: var(--bible-accent, #527858);
+  margin-top: 22px;
+  padding: clamp(17px, 3vw, 27px);
+  border: 1px solid var(--prayer-line);
+  border-radius: 20px;
+  background: var(--prayer-panel);
+  color: var(--prayer-ink);
+  box-shadow: 0 8px 26px #24382c0a;
+}
+.bible-prayer * { box-sizing: border-box; }
+.bible-prayer button:focus-visible,
+.bible-prayer textarea:focus-visible,
+.bible-prayer input:focus-visible {
+  outline: 3px solid var(--bible-gold, #c6a75b);
+  outline-offset: 3px;
+}
+.bible-prayer__header { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.bible-prayer__heading-copy { min-width:0; }
+.bible-prayer__eyebrow { display:inline-flex; align-items:center; gap:7px; color:var(--prayer-accent); font:500 10px var(--app-font-mono, monospace); letter-spacing:1.15px; text-transform:uppercase; }
+.bible-prayer__heading-copy h2 { margin:9px 0 7px; color:var(--prayer-ink); font:700 clamp(22px, 3vw, 31px)/1.12 var(--app-font-serif, sans-serif); letter-spacing:-.8px; }
+.bible-prayer__heading-copy p { margin:0; color:var(--prayer-muted); font-size:12px; line-height:1.55; }
+.bible-prayer__community-mark { display:grid; place-items:center; flex:0 0 48px; width:48px; height:48px; border:1px solid color-mix(in srgb, var(--prayer-accent) 26%, var(--prayer-line)); border-radius:16px; background:var(--bible-leaf, #dce7d2); color:var(--prayer-accent); }
+.bible-prayer__privacy { display:flex; align-items:flex-start; gap:10px; margin:19px 0 18px; padding:12px 14px; border:1px solid color-mix(in srgb, var(--bible-gold, #c6a75b) 48%, var(--prayer-line)); border-radius:12px; background:color-mix(in srgb, var(--bible-gold, #c6a75b) 11%, var(--prayer-panel)); color:var(--prayer-ink); }
+.bible-prayer__privacy svg { flex:0 0 auto; margin-top:2px; color:var(--prayer-accent); }
+.bible-prayer__privacy p { margin:0; font-size:11px; line-height:1.55; }
+.bible-prayer__privacy strong { margin-right:5px; }
+.bible-prayer__form { padding:17px; border:1px solid var(--prayer-line); border-radius:15px; background:var(--prayer-paper); }
+.bible-prayer__label { display:block; margin-bottom:9px; color:var(--prayer-ink); font-size:12px; font-weight:800; }
+.bible-prayer__form textarea { display:block; width:100%; min-height:83px; resize:vertical; border:1px solid var(--prayer-line); border-radius:10px; padding:11px 12px; background:var(--prayer-panel); color:var(--prayer-ink); font-size:13px; line-height:1.55; }
+.bible-prayer__form textarea::placeholder { color:var(--prayer-muted); opacity:.82; }
+.bible-prayer__form-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 0 13px; }
+.bible-prayer__anonymous { display:inline-flex; align-items:center; gap:8px; color:var(--prayer-muted); font-size:11px; font-weight:700; cursor:pointer; }
+.bible-prayer__anonymous input { width:16px; height:16px; margin:0; accent-color:var(--prayer-accent); }
+.bible-prayer__count { color:var(--prayer-muted); font:500 10px var(--app-font-mono, monospace); }
+.bible-prayer__submit { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:41px; padding:0 15px; border:0; border-radius:10px; background:#326a4d; color:#f7f3e8; font-size:11px; font-weight:800; transition:transform .16s, background .16s, opacity .16s; }
+.bible-prayer__submit:hover:not(:disabled) { transform:translateY(-1px); background:#24573e; }
+.bible-prayer__submit:disabled { cursor:wait; opacity:.68; }
+.bible-prayer__button-pulse { width:8px; height:8px; border-radius:50%; background:currentColor; animation:prayer-pulse .9s ease-in-out infinite alternate; }
+@keyframes prayer-pulse { to { opacity:.35; transform:scale(.7); } }
+.bible-prayer__feedback { display:flex; align-items:flex-start; gap:8px; margin-top:12px; padding:10px 12px; border:1px solid; border-radius:10px; font-size:11px; line-height:1.5; }
+.bible-prayer__feedback svg { flex:0 0 auto; margin-top:1px; }
+.bible-prayer__feedback.is-error { border-color:#d9aaa0; background:#f4dfdb; color:#803d33; }
+.bible-prayer__feedback.is-success { border-color:#c0d8bd; background:#e1eddd; color:#3b6946; }
+.bible-prayer__list-head { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:25px 0 11px; padding-bottom:11px; border-bottom:1px solid var(--prayer-line); }
+.bible-prayer__list-tools { display:flex; align-items:center; gap:9px; }
+.bible-prayer__refresh { display:inline-flex; align-items:center; gap:5px; min-height:29px; padding:0 8px; border:1px solid var(--prayer-line); border-radius:8px; background:var(--prayer-paper); color:var(--prayer-muted); font-size:9px; font-weight:750; }
+.bible-prayer__refresh:disabled { cursor:wait; opacity:.55; }
+.bible-prayer__list-head h3 { margin:5px 0 0; color:var(--prayer-ink); font:700 20px/1.15 var(--app-font-serif, sans-serif); letter-spacing:-.35px; }
+.bible-prayer__total { color:var(--prayer-muted); font:500 10px var(--app-font-mono, monospace); white-space:nowrap; }
+.bible-prayer__requests { display:grid; gap:10px; }
+.bible-prayer__request { padding:15px 16px 12px; border:1px solid var(--prayer-line); border-radius:14px; background:var(--prayer-panel); }
+.bible-prayer__request-top { display:flex; align-items:center; gap:9px; }
+.bible-prayer__author-mark { display:grid; place-items:center; flex:0 0 31px; width:31px; height:31px; border-radius:11px; background:var(--bible-leaf, #dce7d2); color:var(--prayer-accent); font:700 12px var(--app-font-mono, monospace); }
+.bible-prayer__byline { display:grid; gap:3px; min-width:0; }
+.bible-prayer__byline strong { overflow:hidden; color:var(--prayer-ink); font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+.bible-prayer__byline time { color:var(--prayer-muted); font:500 9px var(--app-font-mono, monospace); }
+.bible-prayer__yours { margin-left:auto; padding:5px 8px; border-radius:99px; background:var(--bible-leaf, #dce7d2); color:var(--prayer-accent); font:500 9px var(--app-font-mono, monospace); }
+.bible-prayer__request-text { margin:13px 0 14px; color:var(--prayer-ink); font-size:13px; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
+.bible-prayer__request-actions { display:flex; align-items:center; gap:9px; min-height:34px; padding-top:9px; border-top:1px solid color-mix(in srgb, var(--prayer-line) 76%, transparent); }
+.bible-prayer__pray, .bible-prayer__delete { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:34px; border:1px solid var(--prayer-line); border-radius:9px; padding:0 10px; background:var(--prayer-paper); color:var(--prayer-ink); font-size:10px; font-weight:750; transition:background .15s, border-color .15s, transform .15s; }
+.bible-prayer__pray:hover:not(:disabled), .bible-prayer__delete:hover:not(:disabled) { transform:translateY(-1px); border-color:var(--prayer-accent); }
+.bible-prayer__pray.is-prayed { border-color:color-mix(in srgb, var(--prayer-accent) 54%, var(--prayer-line)); background:var(--bible-leaf, #dce7d2); color:var(--prayer-accent); }
+.bible-prayer__pray:disabled, .bible-prayer__delete:disabled { cursor:wait; opacity:.55; }
+.bible-prayer__prayer-count { min-width:17px; padding:3px 5px; border-radius:99px; background:color-mix(in srgb, var(--prayer-ink) 8%, transparent); color:inherit; font:500 9px var(--app-font-mono, monospace); }
+.bible-prayer__delete { margin-left:auto; color:#8a554c; }
+.bible-prayer__saving { color:var(--prayer-muted); font-size:10px; }
+.bible-prayer__empty { display:grid; justify-items:center; padding:25px 14px 28px; border:1px dashed var(--prayer-line); border-radius:14px; background:var(--prayer-paper); text-align:center; }
+.bible-prayer__empty-mark { display:grid; place-items:center; width:42px; height:42px; margin-bottom:10px; border-radius:14px; background:var(--bible-leaf, #dce7d2); color:var(--prayer-accent); }
+.bible-prayer__empty h4 { margin:0 0 5px; color:var(--prayer-ink); font:700 16px var(--app-font-serif, sans-serif); }
+.bible-prayer__empty p { max-width:310px; margin:0; color:var(--prayer-muted); font-size:11px; line-height:1.55; }
+.bible-prayer__load-error { display:flex; align-items:center; flex-wrap:wrap; gap:9px; padding:12px; border:1px solid #d9aaa0; border-radius:11px; background:#f4dfdb; color:#803d33; font-size:11px; }
+.bible-prayer__load-error svg { flex:0 0 auto; }
+.bible-prayer__load-error span { flex:1; }
+.bible-prayer__load-error button { border:0; padding:5px 7px; background:transparent; color:inherit; font-size:11px; font-weight:800; text-decoration:underline; text-underline-offset:2px; }
+.bible-prayer__skeletons { display:grid; gap:10px; }
+.bible-prayer__skeleton { display:grid; gap:11px; padding:15px; border:1px solid var(--prayer-line); border-radius:14px; background:var(--prayer-panel); }
+.bible-prayer__skeleton span { height:10px; width:32%; border-radius:99px; background:var(--bible-leaf, #dce7d2); animation:prayer-shimmer 1.2s ease-in-out infinite alternate; }
+.bible-prayer__skeleton span:nth-child(2) { width:78%; height:13px; }
+.bible-prayer__skeleton span:nth-child(3) { width:46%; }
+@keyframes prayer-shimmer { to { opacity:.42; } }
+:is(html[data-theme="dark"], .dark) .bible-prayer__feedback.is-error,
+:is(html[data-theme="dark"], .dark) .bible-prayer__load-error { border-color:#8d5c53; background:#452f2c; color:#f1c5bb; }
+:is(html[data-theme="dark"], .dark) .bible-prayer__feedback.is-success { border-color:#526d54; background:#2d4437; color:#c4dfbf; }
+@media (max-width: 520px) {
+  .bible-prayer { margin-top:16px; padding:16px; border-radius:16px; }
+  .bible-prayer__header { align-items:flex-start; }
+  .bible-prayer__community-mark { flex-basis:40px; width:40px; height:40px; border-radius:13px; }
+  .bible-prayer__heading-copy h2 { max-width:280px; }
+  .bible-prayer__form { padding:13px; }
+  .bible-prayer__submit { width:100%; }
+  .bible-prayer__request { padding:13px 12px 10px; }
+  .bible-prayer__request-text { font-size:12px; }
+}

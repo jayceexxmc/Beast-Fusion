@@ -1,0 +1,32 @@
+.gsf-expanded > .gsf-frame { position:relative; }
+.ykv-review { position:fixed; left:50%; top:16px; z-index:4100; transform:translateX(-50%); padding:6px 14px; border-radius:999px; font:700 13px/1.2 var(--app-font-serif); letter-spacing:.06em; text-transform:uppercase; color:hsl(224 31% 15%); background:hsl(42 80% 62%); border:2px solid hsl(42 60% 92%); box-shadow:0 6px 18px hsl(160 40% 8% / .35); pointer-events:none; animation:ykvPop .3s both cubic-bezier(.2,.8,.2,1); }
+.ykv { position:fixed; inset:0; z-index:4100; display:grid; place-items:center; padding:16px; overflow:hidden; background:radial-gradient(ellipse at 50% 45%, hsl(42 60% 18% / .55), hsl(162 40% 8% / .78) 70%); animation:ykvFade .7s both ease-out; }
+.ykv.in-frame, .ykv-review.in-frame { position:absolute; }
+.gsf-frame > .ykv, .gsf-frame > .ykv-review { position:absolute; }
+.ykv.out { animation:none; opacity:0; transition:opacity .45s ease; }
+.ykv-card { position:relative; z-index:2; display:grid; justify-items:center; gap:10px; text-align:center; max-width:min(92vw,900px); animation:ykvRise .9s .1s both cubic-bezier(.2,.9,.25,1); }
+.ykv-winners { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:10px 18px; max-width:min(92vw,520px); }
+.ykv-winner { display:grid; justify-items:center; gap:4px; min-width:58px; }
+.ykv-winner-avatar { width:68px; height:68px; font-size:23px; filter:drop-shadow(0 5px 12px hsl(42 70% 58% / .3)); }
+.ykv-winner-name { max-width:100px; color:hsl(42 60% 94%); font-size:clamp(.72rem,2.6vw,.9rem); font-weight:800; line-height:1.15; overflow-wrap:anywhere; text-shadow:0 2px 6px hsl(160 40% 6% / .8); }
+.ykv-title { margin:0; font:900 clamp(2.6rem,10vw,7rem)/.95 var(--app-font-serif); letter-spacing:-.01em; overflow-wrap:anywhere;
+  background:linear-gradient(180deg,#fff6cf 0%,#f7d774 32%,#e0a526 58%,#a8700f 78%,#f3cf6a 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 3px 0 hsl(35 70% 22%)) drop-shadow(0 10px 22px hsl(30 60% 8% / .55)); }
+.ykv-title.plain { font-size:clamp(2rem,7vw,4.4rem); }
+.ykv-sub { margin:0; padding:5px 14px; border-radius:999px; font-weight:700; font-size:clamp(.85rem,2.4vw,1.1rem); color:hsl(42 60% 92%); background:hsl(0 0% 0% / .3); border:1px solid hsl(42 70% 58% / .6); }
+.ykv-continue { margin-top:8px; min-height:44px; padding:8px 22px; border-radius:999px; border:2px solid hsl(42 60% 92%); background:hsl(42 78% 58%); color:hsl(224 31% 15%); font:700 15px var(--app-font-serif); cursor:pointer; transition:transform .15s ease; }
+.ykv-continue:hover { transform:translateY(-2px); }
+.ykv-continue:focus-visible { outline:3px solid hsl(42 60% 92%); outline-offset:3px; }
+.ykv-confetti { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+.ykv-confetti i { position:absolute; top:-24px; width:8px; height:14px; border-radius:2px; opacity:.95; will-change:transform; animation:ykvFall linear infinite both; }
+.ykv-confetti i.w { width:12px; height:7px; }
+@keyframes ykvFall { from { transform:translate3d(0,-30px,0) rotate(0deg); } to { transform:translate3d(var(--drift),110vh,0) rotate(var(--spin)); } }
+.gsf-frame > .ykv .ykv-confetti i { animation-name:ykvFallFrame; }
+@keyframes ykvFallFrame { from { transform:translate3d(0,-30px,0) rotate(0deg); } to { transform:translate3d(var(--drift),110vmax,0) rotate(var(--spin)); } }
+@keyframes ykvFade { from { opacity:0; } to { opacity:1; } }
+@keyframes ykvRise { from { opacity:0; transform:translateY(18px) scale(.9); } to { opacity:1; transform:none; } }
+@keyframes ykvPop { from { opacity:0; transform:translate(-50%,-8px); } to { opacity:1; transform:translateX(-50%); } }
+@media (max-height:500px) { .ykv-title { font-size:clamp(2rem,9vh,4rem); } .ykv-card { gap:6px; } .ykv-winners { gap:6px 12px; } .ykv-winner .player-avatar { width:52px; height:52px; font-size:18px; } }
+html[data-motion-effects="reduced"] .ykv,html[data-motion-effects="reduced"] .ykv-card,html[data-motion-effects="reduced"] .ykv-review { animation:none; }
+html[data-motion-effects="reduced"] .ykv.out { transition:none; }
+html[data-motion-effects="reduced"] .ykv-confetti { display:none; }

@@ -1,0 +1,23 @@
+.custom-card-visibility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 13px 14px;
+  border: 1px solid var(--border, #91a89b);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card, #173329) 88%, transparent);
+}
+.custom-card-visibility-copy { min-width: 0; }
+.custom-card-visibility-copy > strong { display: block; color: var(--foreground, #f1f3e9); font-size: 14px; }
+.custom-card-visibility-copy > p { margin: 4px 0 0; color: var(--muted-foreground, #bdc9bf); font-size: 12px; line-height: 1.45; }
+.custom-card-visibility-copy .custom-card-visibility-notice { color: #b8edc8; }
+.custom-card-visibility-copy .custom-card-visibility-error { color: #ffc5b8; }
+.custom-card-visibility-button { flex: none; }
+.custom-card-visibility-spinner { flex: none; animation: custom-card-visibility-spin 1s linear infinite; }
+@keyframes custom-card-visibility-spin { to { transform: rotate(360deg); } }
+@media (max-width: 520px) {
+  .custom-card-visibility { align-items: stretch; flex-direction: column; }
+  .custom-card-visibility-button { width: 100%; justify-content: center; }
+}

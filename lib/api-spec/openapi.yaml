@@ -1,0 +1,4279 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: minigames
+    description: Multiplayer minigame state
+  - name: profiles
+    description: Player profile showcases
+  - name: card-showcase
+    description: Listed card appearances, likes, and rewards
+  - name: animal-quiz
+    description: Server-authoritative Animal Art Quiz
+  - name: bible-trivia
+    description: Server-authoritative, offline-capable Bible Trivia
+  - name: bible
+    description: Bible Hub reading and progress
+  - name: fusion
+    description: Fusion Lab artwork generation
+  - name: admin-art
+    description: Admin animal art sourcing
+paths:
+  /beast/catalog/action:
+    post:
+      operationId: catalogAction
+      summary: Perform a catalog-backed action with server-owned reward selection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CatalogActionInput"
+      responses:
+        "200":
+          description: Authoritative action result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CatalogActionResult"
+        "400":
+          description: Invalid action
+        "401":
+          description: Sign-in required
+        "503":
+          description: Catalog temporarily unavailable
+  /beast/catalog/reload:
+    post:
+      operationId: reloadMemoryCatalog
+      summary: Reload the server catalog after checking administrator access
+      responses:
+        "200":
+          description: Reload completed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemoryCatalogStatus"
+        "403":
+          description: Administrator access required
+        "503":
+          description: Catalog temporarily unavailable
+  /beast/complex-mode/{action}:
+    post:
+      operationId: complexModeAction
+      tags: [minigames]
+      summary: Create, join, load, or play a server-authoritative Complex Mode match
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: action
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [create, join, current, state, submit, forfeit, reroll_power]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ComplexModeInput"
+      responses:
+        "200":
+          description: Current Complex Mode match view or action result.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ComplexModeResult"
+        "400":
+          description: Invalid match action or turn plan.
+        "401":
+          description: Sign-in required.
+        "404":
+          description: Match not found.
+        "409":
+          description: Match state changed; reload before retrying.
+        "503":
+          description: Complex Mode service unavailable.
+  /beast/admin/art-import/pixabay/search:
+    post:
+      operationId: searchPixabayArt
+      tags: [admin-art]
+      summary: Search Pixabay animal photos for the admin art importer
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PixabayArtSearchInput"
+      responses:
+        "200":
+          description: One 10-image Pixabay result page, cached for 24 hours.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PixabayArtSearchResponse"
+        "400":
+          description: Invalid search request.
+        "401":
+          description: Sign-in required.
+        "403":
+          description: Administrator access required.
+        "429":
+          description: Pixabay search rate limit reached.
+        "503":
+          description: Pixabay search or its required cache is unavailable.
+  /beast/admin/art-import/pixabay/image:
+    post:
+      operationId: fetchPixabayArtImage
+      tags: [admin-art]
+      summary: Fetch an approved Pixabay image through the server for cropping
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PixabayArtImageInput"
+      responses:
+        "200":
+          description: Still PNG, JPEG, or WebP image bytes.
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: Invalid image URL.
+        "401":
+          description: Sign-in required.
+        "403":
+          description: Administrator access required.
+        "413":
+          description: Image is too large to crop safely.
+        "415":
+          description: Only still PNG, JPEG, or WebP images are accepted.
+        "502":
+          description: Pixabay image could not be fetched.
+        "503":
+          description: The image service is unavailable.
+  /beast/admin/card-particle-assets/upload-url:
+    post:
+      operationId: requestCardParticleUploadUrl
+      tags: [admin-art]
+      summary: Request a public upload URL for an admin card particle APNG
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardParticleUploadInput"
+      responses:
+        "200":
+          description: Short-lived upload URL and public asset path.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardParticleUploadUrl"
+        "400":
+          description: Invalid APNG upload metadata.
+        "401":
+          description: Sign-in required.
+        "403":
+          description: Administrator access required.
+        "429":
+          description: Upload request rate limit reached.
+        "503":
+          description: Object storage is unavailable.
+  /storage/public-objects:
+    get:
+      operationId: getPublicParticleAsset
+      tags: [admin-art]
+      summary: Retrieve a public card particle asset
+      parameters:
+        - name: path
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: "^card-particle-effects/[a-f0-9-]{36}/[a-f0-9-]{36}[.]apng$"
+      responses:
+        "200":
+          description: Public APNG asset.
+          content:
+            image/apng:
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: Asset not found.
+  /beast/fuse-art:
+    post:
+      operationId: generateFusionArt
+      tags: [fusion]
+      summary: Generate Cloudflare artwork for owned fusion ingredients
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FusionArtRequest"
+      responses:
+        "200":
+          description: Generated art copied to the signed-in player's card-art folder for a pending fusion.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FusionArtResponse"
+        "400":
+          description: Invalid fusion artwork request.
+        "401":
+          description: Sign-in required.
+        "403":
+          description: One or more ingredients are not owned by the signed-in player.
+        "429":
+          description: Generation rate limit reached.
+        "502":
+          description: Cloudflare generation or storage failed.
+        "503":
+          description: Cloudflare or Supabase storage is not configured.
+  /beast/admin/variant-art/generate:
+    post:
+      operationId: generateAnimalVariantArt
+      tags: [admin]
+      summary: Generate variant art using the animal's published catalog image as a reference
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VariantArtworkGenerationRequest"
+      responses:
+        "200":
+          description: Generated variant artwork returned as a WebP image.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VariantArtworkGenerationResponse"
+        "400":
+          description: Invalid request or missing published animal artwork.
+        "401":
+          description: Sign-in required.
+        "403":
+          description: Administrator access required.
+        "429":
+          description: Variant artwork generation rate limit reached.
+        "502":
+          description: Cloudflare generation or image processing failed.
+        "503":
+          description: Cloudflare or Supabase storage is not configured.
+  /beast/fusions/recipe-check:
+    post:
+      operationId: checkFusionRecipe
+      tags: [fusion]
+      summary: Check whether selected ingredients have a registered recipe
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FusionRecipeCheckRequest"
+      responses:
+        "200":
+          description: Existing recipe information, if the combination is registered.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FusionRecipeCheckResponse"
+        "400":
+          description: Invalid ingredient selection.
+        "401":
+          description: Sign-in required.
+  /beast/fusions/create:
+    post:
+      operationId: createFusion
+      tags: [fusion]
+      summary: Create a fusion using an idempotent account request
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FusionCreateRequest"
+      responses:
+        "200":
+          description: The saved fusion and account reward receipt.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FusionCreateResponse"
+        "400":
+          description: Fusion validation or affordability failed.
+        "401":
+          description: Sign-in required.
+        "503":
+          description: Fusion creation service is temporarily unavailable.
+  /beast/content-moderation:
+    post:
+      operationId: moderatePlayerText
+      tags: [moderation]
+      summary: Check player text for profanity in any language
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfanityModerationInput"
+      responses:
+        "200":
+          description: Moderation decisions in the same order as the submitted items.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfanityModerationResult"
+        "400":
+          description: Invalid moderation request.
+        "429":
+          description: Moderation rate limit reached.
+        "503":
+          description: Language moderation is temporarily unavailable.
+  /beast/trophy-wars/upgrade:
+    post:
+      operationId: generateTrophyWarsUpgrade
+      tags: [trophy-wars]
+      summary: Generate and publish an owned Trophy Wars trophy upgrade
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TrophyWarsUpgradeInput"
+      responses:
+        "200":
+          description: Generated trophy added to the shared catalog and the creator's collection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrophyWarsUpgradeResponse"
+        "400":
+          description: Invalid prompt or unavailable upgrade.
+        "401":
+          description: Sign-in required.
+        "429":
+          description: Generation rate limit reached.
+        "502":
+          description: Cloudflare generation or trophy image storage failed.
+        "503":
+          description: Cloudflare or Supabase storage is not configured.
+  /beast/auth-showcase:
+    get:
+      operationId: getAuthShowcase
+      tags: [catalog]
+      summary: Public artwork-only catalog sample for the sign-in background
+      security: []
+      responses:
+        "200":
+          description: Fusion-first sample covering all available rarities, using only approved shared artwork.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthShowcase"
+        "503":
+          description: Shared catalog artwork is temporarily unavailable.
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Check service availability
+      description: Returns bounded, sanitized status for Auth, a real REST row read, and a read-only database RPC.
+      responses:
+        "200":
+          description: Health results are returned even when one or more dependencies are unavailable.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /beast/bible/books:
+    get:
+      operationId: getBibleBooks
+      tags: [bible]
+      summary: List available World English Bible books
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: The WEB book list and source notice.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+  /beast/bible/chapter:
+    get:
+      operationId: getBibleChapter
+      tags: [bible]
+      summary: Load a World English Bible chapter
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: book
+          in: query
+          required: true
+          schema: { type: string }
+        - name: chapter
+          in: query
+          required: true
+          schema: { type: integer, minimum: 1 }
+        - name: session_id
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: WEB chapter text and source notice.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+        "400":
+          description: Invalid passage or session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionError"
+  /beast/bible/daily_verse:
+    get:
+      operationId: getBibleDailyVerse
+      tags: [bible]
+      summary: Read the current daily WEB verse reference
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: day
+          in: query
+          required: true
+          schema: { type: string, format: date }
+      responses:
+        "200":
+          description: Daily verse reference for the requested Eastern date.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+  /beast/bible/state:
+    get:
+      operationId: getBibleReadingState
+      tags: [bible]
+      summary: Read account-level Bible Hub progress
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Reading timer, saved location, and streak eligibility.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+  /beast/bible/random_chapter:
+    get:
+      operationId: getRandomBibleChapter
+      tags: [bible]
+      summary: Choose a random WEB chapter reference
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Random Bible chapter reference.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+  /beast/bible/random_verse:
+    get:
+      operationId: getRandomBibleVerse
+      tags: [bible]
+      summary: Choose a random WEB verse reference
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Random Bible verse reference.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+  /beast/bible/devotional_list:
+    get:
+      operationId: getBibleDevotionalList
+      tags: [bible]
+      summary: Browse published Bible Hub devotionals
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 160
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 100000
+        - name: author
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 120
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [recent, oldest, alphabetical, unread, author]
+      responses:
+        "200":
+          description: Published devotional summaries, author names and completion state.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+  /beast/bible/devotional:
+    get:
+      operationId: getBibleDevotional
+      tags: [bible]
+      summary: Load one published Bible Hub devotional
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: session_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Published devotional with its completion token.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+  /beast/bible/random_devotional:
+    get:
+      operationId: getRandomBibleDevotional
+      tags: [bible]
+      summary: Select a random published devotional
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Random published devotional with its completion token.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+  /beast/bible/devotional_progress:
+    get:
+      operationId: getBibleDevotionalProgress
+      tags: [bible]
+      summary: Load the player's devotional completion history
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 100000
+      responses:
+        "200":
+          description: The player's private devotional completion summary and history.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+  /beast/bible/{action}:
+    get:
+      operationId: getBibleAction
+      tags: [bible]
+      summary: Load Bible Hub community content
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: action
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [prayer_inbox, prayer_notification_state]
+      responses:
+        "200":
+          description: Bible Hub community data or devotional content.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+    post:
+      operationId: postBibleAction
+      tags: [bible]
+      summary: Record a Bible Hub reading action
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: action
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [hub_visit, heartbeat, claim, streak_claim, prayer_mark_seen, prayer_submit, prayer_react, prayer_delete, devotional_complete]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BibleActionRequest"
+      responses:
+        "200":
+          description: Updated Bible Hub reading state or reward receipt.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionResponse"
+        "400":
+          description: Invalid reading action
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionError"
+  /beast/bible/audio-position:
+    get:
+      operationId: getBibleAudioPosition
+      tags: [bible]
+      summary: Load the saved Bible audio verse for a chapter
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: book_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: chapter
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Saved Bible audio resume position.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleAudioPositionResponse"
+    post:
+      operationId: postBibleAudioPosition
+      tags: [bible]
+      summary: Save or clear the Bible audio resume verse
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BibleAudioPositionRequest"
+      responses:
+        "200":
+          description: Updated Bible audio resume position.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleAudioPositionResponse"
+        "400":
+          description: Invalid Bible audio position
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionError"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionError"
+        "409":
+          description: Another reading session owns the activity lease
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleActionError"
+  /beast/minigames/state:
+    get:
+      operationId: getMinigameState
+      tags: [minigames]
+      summary: Read a minigame room state
+      description: The optional teammate hand is returned only for an authenticated member of that active team YouKnow room.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: room_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: include_teammate_hand
+          in: query
+          required: false
+          description: Explicitly request the current hand of your teammate in an active team YouKnow game.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Projected room state, optionally including only the requesting teammate's hand.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameState"
+        "400":
+          description: Invalid room or teammate hand request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameError"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameError"
+        "403":
+          description: Not a member of the requested team room
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameError"
+        "404":
+          description: No teammate is available in the room
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameError"
+        "409":
+          description: Teammate hand is not available in the current game state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameError"
+  /beast/minigames/current:
+    get:
+      operationId: getMinigameCurrent
+      tags: [minigames]
+      summary: Read the signed-in player's current minigame
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current room summary, or null when the player has no unfinished room.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameCurrent"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameError"
+  /beast/minigames/{action}:
+    post:
+      operationId: postMinigameAction
+      tags: [minigames]
+      summary: Perform an authenticated minigame room action
+      description: Used by the mobile minigame client for room creation, setup, and moves.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: action
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [create, ready, fill_bots, start, play, offline_prepare, offline_complete]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MiniGameActionRequest"
+      responses:
+        "200":
+          description: Updated projected minigame room state.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameState"
+        "400":
+          description: Invalid room or action
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameError"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameError"
+        "409":
+          description: The room has changed or the action is no longer valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameError"
+        "503":
+          description: Minigame service is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MiniGameError"
+  /beast/player-profile:
+    get:
+      operationId: getLeaderboardPlayerProfile
+      tags: [Beast]
+      summary: View a visible leaderboard player's public game progress
+      description: Requires a signed-in account and a player on the selected leaderboard, or the viewer's own profile. Never returns email, balances, private card artwork, or account settings.
+      parameters:
+        - in: query
+          name: user_id
+          required: true
+          schema: { type: string, format: uuid }
+        - in: query
+          name: game
+          required: true
+          schema:
+            type: string
+            enum: [ranked, youknow, blackjack, chess, checkers, beastdoku, animalquiz, bibletrivia]
+        - in: query
+          name: week
+          schema: { type: string, pattern: '^\d{4}-\d{2}-\d{2}$' }
+      responses:
+        "200":
+          description: Public profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LeaderboardProfileResponse"
+        "400":
+          description: Invalid leaderboard or profile request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileCareShowcaseError"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileCareShowcaseError"
+        "404":
+          description: Player is unavailable on this leaderboard
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileCareShowcaseError"
+        "503":
+          description: Profile service temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileCareShowcaseError"
+  /beast/profile-care-showcase:
+    get:
+      operationId: getProfileCareShowcase
+      tags: [profiles]
+      summary: Read a player's top Care Den companions
+      description: Publicly returns up to three owned cards with Care Den companion progress, ranked by Care Den level, then XP.
+      security: []
+      parameters:
+        - name: profile_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Top companion cards with signed artwork URLs
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileCareShowcaseResponse"
+        "400":
+          description: Invalid profile request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileCareShowcaseError"
+        "404":
+          description: Profile is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileCareShowcaseError"
+        "503":
+          description: Profile showcase is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProfileCareShowcaseError"
+  /beast/card-showcase:
+    get:
+      operationId: getCardShowcase
+      tags: [card-showcase]
+      summary: Read the active card showcase
+      description: Returns active listings, the signed-in player's listing status, and their like state.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [most_liked, random, newest, rising]
+            default: most_liked
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100000
+            default: 1
+        - name: page_size
+          in: query
+          required: false
+          schema:
+            type: integer
+            enum: [10, 20]
+            default: 20
+        - name: seed
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 2147483647
+            default: 0
+      responses:
+        "200":
+          description: Current active listings and the viewer's listing state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcasePage"
+        "400":
+          description: Invalid showcase filters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+        "503":
+          description: Showcase service temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+  /beast/card-showcase/listings:
+    post:
+      operationId: createCardShowcaseListing
+      tags: [card-showcase]
+      summary: List one owned card in the showcase
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CardShowcaseListingInput"
+      responses:
+        "201":
+          description: Card listing created for seven days
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseMutationResponse"
+        "400":
+          description: Listing was not allowed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+        "503":
+          description: Showcase service temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+  /beast/card-showcase/listings/{listing_id}:
+    delete:
+      operationId: removeCardShowcaseListing
+      tags: [card-showcase]
+      summary: Remove an owned active card listing
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: listing_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Listing removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseMutationResponse"
+        "400":
+          description: Listing could not be removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+        "503":
+          description: Showcase service temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+  /beast/card-showcase/listings/{listing_id}/likes:
+    post:
+      operationId: likeCardShowcaseListing
+      tags: [card-showcase]
+      summary: Like a listed card and settle its rewards
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: listing_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Like accepted or previously recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseMutationResponse"
+        "400":
+          description: Like was not allowed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+        "503":
+          description: Showcase service temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CardShowcaseError"
+  /beast/care-pet-leaderboard:
+    get:
+      operationId: getCarePetLeaderboard
+      tags: [profiles]
+      summary: Read the global top Care Den pets
+      description: Returns the daily snapshot of the 100 highest-level Care Den pets, ranked by level and then XP. This leaderboard has no rewards.
+      security: []
+      responses:
+        "200":
+          description: Public top-100 pet leaderboard and its last refresh time
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CarePetLeaderboardResponse"
+        "503":
+          description: Leaderboard is temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CarePetLeaderboardError"
+  /beast/animal-quiz/state:
+    get:
+      operationId: getAnimalQuizState
+      tags: [animal-quiz]
+      summary: Read the current player's quiz run
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current run, with no unrevealed answer exposed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizState"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizError"
+  /beast/animal-quiz/start:
+    post:
+      operationId: startAnimalQuiz
+      tags: [animal-quiz]
+      summary: Start or restore the player's current quiz run
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Started or existing run
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizState"
+        "401":
+          description: Sign-in required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizError"
+  /beast/animal-quiz/offline_prepare:
+    post:
+      operationId: prepareOfflineAnimalQuiz
+      tags: [animal-quiz]
+      summary: Prepare a one-time quiz pack for local play
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Prepared question pack and current run state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizOfflinePack"
+        "400":
+          description: An existing quiz run prevents offline preparation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizError"
+  /beast/animal-quiz/offline_complete:
+    post:
+      operationId: completeOfflineAnimalQuiz
+      tags: [animal-quiz]
+      summary: Validate and settle one prepared offline quiz run
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnimalQuizOfflineCompletionInput"
+      responses:
+        "200":
+          description: Authoritative quiz run result and reward state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizState"
+        "400":
+          description: Invalid, expired, or previously submitted run
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizError"
+  /beast/animal-quiz/answer:
+    post:
+      operationId: answerAnimalQuiz
+      tags: [animal-quiz]
+      summary: Submit an answer or report the seven-second timeout
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnimalQuizAnswerInput"
+      responses:
+        "200":
+          description: Answered question and authoritative reward receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizState"
+        "400":
+          description: Invalid or out-of-time answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizError"
+  /beast/animal-quiz/next:
+    post:
+      operationId: advanceAnimalQuiz
+      tags: [animal-quiz]
+      summary: Advance after answer feedback
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Next server-generated question or final result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizState"
+  /beast/animal-quiz/pause:
+    post:
+      operationId: pauseAnimalQuiz
+      tags: [animal-quiz]
+      summary: Skip the current question and pause the run
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Paused run or an abuse-flagged result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizState"
+  /beast/animal-quiz/resume:
+    post:
+      operationId: resumeAnimalQuiz
+      tags: [animal-quiz]
+      summary: Resume a saved run with a fresh timer
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Resumed run or closed-week result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizState"
+  /beast/animal-quiz/leave:
+    post:
+      operationId: leaveAnimalQuiz
+      tags: [animal-quiz]
+      summary: End an active run when the player leaves the quiz
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Ended run; paused runs remain saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnimalQuizState"
+  /beast/bible-trivia/state:
+    get:
+      operationId: getBibleTriviaState
+      tags: [bible-trivia]
+      summary: Read Bible Trivia set progress and the current run
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current run without an unrevealed answer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleTriviaState"
+        "401":
+          description: Sign-in required
+  /beast/bible-trivia/start:
+    post:
+      operationId: startBibleTrivia
+      tags: [bible-trivia]
+      summary: Start a selected Bible Trivia set
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BibleTriviaSetInput"
+      responses:
+        "200":
+          description: Started run or restored current run
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleTriviaState"
+  /beast/bible-trivia/offline_prepare:
+    post:
+      operationId: prepareOfflineBibleTrivia
+      tags: [bible-trivia]
+      summary: Prepare remaining questions in a selected set for offline play
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BibleTriviaSetInput"
+      responses:
+        "200":
+          description: Prepared question pack and current run state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleTriviaOfflinePack"
+  /beast/bible-trivia/offline_complete:
+    post:
+      operationId: completeOfflineBibleTrivia
+      tags: [bible-trivia]
+      summary: Validate and settle one prepared offline Bible Trivia run
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BibleTriviaOfflineCompletionInput"
+      responses:
+        "200":
+          description: Settled run and reward state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleTriviaState"
+  /beast/bible-trivia/answer:
+    post:
+      operationId: answerBibleTrivia
+      tags: [bible-trivia]
+      summary: Submit an answer or report the 12-second timeout
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BibleTriviaAnswerInput"
+      responses:
+        "200":
+          description: Answer feedback and authoritative reward receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleTriviaState"
+  /beast/bible-trivia/next:
+    post:
+      operationId: advanceBibleTrivia
+      tags: [bible-trivia]
+      summary: Advance to the next unanswered question
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Next question or set completion
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleTriviaState"
+  /beast/bible-trivia/pause:
+    post:
+      operationId: pauseBibleTrivia
+      tags: [bible-trivia]
+      summary: Pause the current run
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Paused run state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleTriviaState"
+  /beast/bible-trivia/resume:
+    post:
+      operationId: resumeBibleTrivia
+      tags: [bible-trivia]
+      summary: Resume a paused run
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Resumed run state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleTriviaState"
+  /beast/bible-trivia/leave:
+    post:
+      operationId: leaveBibleTrivia
+      tags: [bible-trivia]
+      summary: End the active run when the player leaves
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Ended run state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BibleTriviaState"
+  /beast/beastdoku/state:
+    get:
+      operationId: getBeastdokuState
+      tags: [beastdoku]
+      summary: Read the signed-in player's saved puzzle for a difficulty and records
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: difficulty
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [easiest, easy, normal]
+          description: When provided, return the latest saved puzzle of that difficulty. Without it, return the latest saved puzzle across difficulties for compatibility.
+      responses:
+        "200":
+          description: Saved puzzle, lifetime variant milestone progress and rewards
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BeastdokuState"
+        "401":
+          description: Sign-in required
+  /beast/beastdoku/start:
+    post:
+      operationId: postBeastdokuStart
+      tags: [beastdoku]
+      summary: Deal a puzzle in this difficulty or explicitly replace its unfinished puzzle
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BeastdokuStartInput"
+      responses:
+        "200":
+          description: Newly saved puzzle state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BeastdokuState"
+  /beast/beastdoku/save:
+    post:
+      operationId: postBeastdokuSave
+      tags: [beastdoku]
+      summary: Save the current puzzle entries without revealing its solution
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BeastdokuSaveInput"
+      responses:
+        "200":
+          description: Saved puzzle state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BeastdokuState"
+        "409":
+          description: The saved puzzle changed on another device
+  /beast/beastdoku/hint:
+    post:
+      operationId: postBeastdokuHint
+      tags: [beastdoku]
+      summary: Check saved entries and spend one server-tracked hint
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BeastdokuHintInput"
+      responses:
+        "200":
+          description: Updated check count with correct and incorrect cell highlights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BeastdokuState"
+  /beast/beastdoku/complete:
+    post:
+      operationId: postBeastdokuComplete
+      tags: [beastdoku]
+      summary: Validate and reward a completed Beastdoku puzzle exactly once
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BeastdokuSaveInput"
+      responses:
+        "200":
+          description: Verified result and any one-time reward receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BeastdokuState"
+        "400":
+          description: Puzzle is incomplete or has incorrect entries
+        "409":
+          description: Puzzle version changed
+  /beast/chess/state:
+    get:
+      operationId: getChessState
+      tags: [chess]
+      summary: Read the signed-in player's saved Chess game and records
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Saved Chess game, records, and reward table
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChessStateResponse"
+        "401":
+          description: Sign-in required
+  /beast/chess/start:
+    post:
+      operationId: postChessStart
+      tags: [chess]
+      summary: Start or resume a solo Chess game against a bot
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChessStartInput"
+      responses:
+        "200":
+          description: Saved Chess game state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChessStateResponse"
+  /beast/chess/move:
+    post:
+      operationId: postChessMove
+      tags: [chess]
+      summary: Submit a legal Chess move and receive the bot response
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChessMoveInput"
+      responses:
+        "200":
+          description: Updated Chess game and any result receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChessStateResponse"
+  /beast/chess/resign:
+    post:
+      operationId: postChessResign
+      tags: [chess]
+      summary: Resign the current Chess game
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChessResignInput"
+      responses:
+        "200":
+          description: Resigned Chess game state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChessStateResponse"
+  /beast/chess/offline-complete:
+    post:
+      operationId: completeOfflineChess
+      tags: [chess]
+      summary: Validate and settle a prepared Chess game after offline play
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChessOfflineCompletionInput"
+      responses:
+        "200":
+          description: Authoritative game state and any one-time reward receipt
+        "400":
+          description: Invalid or unfinished game history
+        "401":
+          description: Sign-in required
+        "404":
+          description: Prepared game not found
+  /beast/checkers/state:
+    get:
+      operationId: getCheckersState
+      tags: [checkers]
+      summary: Read the signed-in player's saved Checkers game and records
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Saved Checkers game, records, and reward table
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckersStateResponse"
+        "401":
+          description: Sign-in required
+  /beast/checkers/start:
+    post:
+      operationId: postCheckersStart
+      tags: [checkers]
+      summary: Start or resume solo Checkers against a bot
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckersStartInput"
+      responses:
+        "200":
+          description: Saved Checkers game state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckersStateResponse"
+  /beast/checkers/move:
+    post:
+      operationId: postCheckersMove
+      tags: [checkers]
+      summary: Submit a legal Checkers move and receive the bot response
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckersMoveInput"
+      responses:
+        "200":
+          description: Updated Checkers game and any result receipt
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckersStateResponse"
+  /beast/checkers/resign:
+    post:
+      operationId: postCheckersResign
+      tags: [checkers]
+      summary: Resign the current Checkers game
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckersResignInput"
+      responses:
+        "200":
+          description: Resigned Checkers game state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckersStateResponse"
+  /beast/checkers/offline-complete:
+    post:
+      operationId: completeOfflineCheckers
+      tags: [checkers]
+      summary: Validate and settle a prepared Checkers game after offline play
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckersOfflineCompletionInput"
+      responses:
+        "200":
+          description: Authoritative game state and any one-time reward receipt
+        "400":
+          description: Invalid or unfinished game history
+        "401":
+          description: Sign-in required
+        "404":
+          description: Prepared game not found
+  /beast/peggle/state:
+    get:
+      operationId: getBeastPeggleState
+      tags: [beast-peggle]
+      summary: Read the active Beast Peggle level and the player's records
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Current level, lifetime streak record, and weekly score board
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BeastPeggleState"
+        "401":
+          description: Sign-in required
+  /beast/peggle/start:
+    post:
+      operationId: postBeastPeggleStart
+      tags: [beast-peggle]
+      summary: Start, continue, or replace a Beast Peggle level
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BeastPeggleStartInput"
+      responses:
+        "200":
+          description: New or continued level state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BeastPeggleState"
+        "400":
+          description: Invalid action for the current run state
+        "409":
+          description: The current game changed on another device
+  /beast/peggle/preview:
+    post:
+      operationId: postBeastPegglePreview
+      tags: [beast-peggle]
+      summary: Preview an aim path when the green peg power is ready
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BeastPegglePreviewInput"
+      responses:
+        "200":
+          description: Server-simulated ball path
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BeastPegglePreview"
+        "400":
+          description: Invalid angle or the green peg power is unavailable
+        "409":
+          description: The level changed on another device
+  /beast/peggle/powerup:
+    post:
+      operationId: postBeastPegglePowerup
+      tags: [beast-peggle]
+      summary: Confirm the selected power-up and when to use its charge
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BeastPegglePowerUpChoiceInput"
+      responses:
+        "200":
+          description: Updated level state after confirming the charge
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BeastPeggleState"
+        "400":
+          description: Invalid power-up selection
+        "409":
+          description: The level changed or no charge is awaiting selection
+  /beast/peggle/shot:
+    post:
+      operationId: postBeastPeggleShot
+      tags: [beast-peggle]
+      summary: Resolve one server-validated Beast Peggle shot
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BeastPeggleShotInput"
+      responses:
+        "200":
+          description: Authoritative shot path, hits, score, and resulting level state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BeastPeggleShotResponse"
+        "400":
+          description: Invalid shot
+        "409":
+          description: The level changed on another device
+  /beast/word-rush/start:
+    post:
+      operationId: startWordRushRound
+      tags: [word-rush]
+      summary: Create a timed Word Rush board
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WordRushStartInput"
+      responses:
+        "200":
+          description: The generated board and authoritative round timer.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WordRushRound"
+        "400":
+          description: Invalid grid size or request identifier
+        "401":
+          description: Sign-in required
+  /beast/word-rush/advance:
+    post:
+      operationId: advanceWordRushBoard
+      tags: [word-rush]
+      summary: Replace a fully cleared Word Rush board
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WordRushBoardAdvanceInput"
+      responses:
+        "200":
+          description: The verified next board on the existing round timer.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WordRushBoardAdvance"
+        "400":
+          description: Invalid round or word submission
+        "401":
+          description: Sign-in required
+        "409":
+          description: The round ended or the board is not fully cleared
+  /beast/word-rush/refresh:
+    post:
+      operationId: refreshWordRushBoard
+      tags: [word-rush]
+      summary: Use the round's one-time Word Rush board refresh
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WordRushBoardAdvanceInput"
+      responses:
+        "200":
+          description: The refreshed board on the existing round timer.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WordRushBoardAdvance"
+        "400":
+          description: Invalid round or word submission
+        "401":
+          description: Sign-in required
+        "409":
+          description: The round ended or its one-time refresh was already used
+  /beast/word-rush/finish:
+    post:
+      operationId: finishWordRushRound
+      tags: [word-rush]
+      summary: Validate found words and settle the round coin reward
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WordRushFinishInput"
+      responses:
+        "200":
+          description: Verified words and the exactly-once coin receipt.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WordRushReward"
+        "400":
+          description: Invalid round or word submission
+        "401":
+          description: Sign-in required
+        "409":
+          description: The round timer has not expired yet
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    CatalogActionInput:
+      type: object
+      additionalProperties: false
+      required: [rpc, args]
+      properties:
+        rpc:
+          type: string
+          enum: [bf_admin_catalog_filtered_sorted, bf_admin_catalog, bf_admin_removed_catalog, bf_open_crate_inventory_item, bf_ranked_action, bf_level_rewards_collect, bf_minigame_win_card_claim, bf_care_claim_levels, bf_care_action, bf_variant_catalog, bf_buy_fakimal_pack, bf_trophy_buy, bf_trophy_buy_retired, bf_trophy_free_roll, bf_admin_fakimal_catalog, bf_admin_trophy_machines, bf_admin_trophy_machine_catalog, bf_admin_trophy_list, bf_trophy_machine_prize_page, bf_trophy_state, bf_trophy_shop_snapshot, bf_cosmetics_state, bf_medals_gems_shop_state, bf_medals_gems_shop_buy, bf_treasure_state, bf_treasure_profile_showcase, bf_admin_treasure_list]
+        args:
+          type: object
+          additionalProperties: true
+    CatalogActionResult:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: object
+          additionalProperties: true
+    MemoryCatalogStatus:
+      type: object
+      required: [ready, entries, revision]
+      properties:
+        ready: { type: boolean }
+        entries: { type: integer }
+        revision: { type: integer }
+    AuthShowcase:
+      type: object
+      required: [cards]
+      properties:
+        cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/AuthShowcaseCard"
+    AuthShowcaseCard:
+      type: object
+      required: [id, name, category, rarity, element, power, image_url]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        category: { type: string, enum: [Animal, Fusion] }
+        rarity: { type: string, enum: [common, uncommon, rare, epic, legendary, mythical] }
+        element: { type: string }
+        secondary_element: { type: [string, "null"] }
+        tertiary_element: { type: [string, "null"] }
+        power: { type: integer }
+        image_url: { type: string }
+    FusionRecipeCheckRequest:
+      type: object
+      additionalProperties: false
+      required: [parent_card_ids]
+      properties:
+        parent_card_ids:
+          type: array
+          minItems: 2
+          maxItems: 3
+          uniqueItems: true
+          items: { type: string, format: uuid }
+    FusionRecipeCheckResponse:
+      type: object
+      additionalProperties: false
+      required: [exists, name, founder_username]
+      properties:
+        exists: { type: boolean }
+        name: { type: [string, "null"] }
+        founder_username: { type: [string, "null"] }
+    FusionCreateRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - request_id
+        - name
+        - element
+        - secondary_element
+        - tertiary_element
+        - power
+        - parent_card_ids
+        - image_path
+        - confirmed_duplicate
+        - mythic_upgrade
+      properties:
+        request_id: { type: string, format: uuid }
+        name: { type: string, minLength: 1, maxLength: 80 }
+        element: { type: string, enum: [Air, Water, Earth] }
+        secondary_element: { type: [string, "null"], enum: [Air, Water, Earth, null] }
+        tertiary_element: { type: [string, "null"], enum: [Air, Water, Earth, null] }
+        power: { type: integer, minimum: 1, maximum: 10 }
+        parent_card_ids:
+          type: array
+          minItems: 2
+          maxItems: 3
+          uniqueItems: true
+          items: { type: string, format: uuid }
+        image_path: { type: [string, "null"], maxLength: 500 }
+        confirmed_duplicate: { type: boolean }
+        mythic_upgrade: { type: boolean }
+    FusionCreateResponse:
+      type: object
+      additionalProperties: false
+      required: [card, account_xp]
+      properties:
+        card:
+          type: object
+          additionalProperties: true
+        account_xp: { type: integer }
+        coins_spent: { type: integer }
+    FusionArtRequest:
+      type: object
+      additionalProperties: false
+      required: [parent_card_ids, art_request_id]
+      properties:
+        parent_card_ids:
+          type: array
+          minItems: 2
+          maxItems: 3
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+          description: Owned cards used as the ingredients for the pending fusion.
+        art_request_id:
+          type: string
+          format: uuid
+          description: Stable request identifier used for the player's pending fusion draft.
+    PixabayArtSearchInput:
+      type: object
+      additionalProperties: false
+      required: [query, page]
+      properties:
+        query:
+          type: string
+          minLength: 1
+          maxLength: 100
+        page:
+          type: integer
+          minimum: 1
+          maximum: 50
+    PixabayArtImageInput:
+      type: object
+      additionalProperties: false
+      required: [url]
+      properties:
+        url:
+          type: string
+          format: uri
+          maxLength: 2048
+    CardParticleUploadInput:
+      type: object
+      additionalProperties: false
+      required: [filename, size, content_type]
+      properties:
+        filename:
+          type: string
+          minLength: 1
+          maxLength: 180
+        size:
+          type: integer
+          minimum: 1
+          maximum: 8388608
+        content_type:
+          type: string
+          const: image/apng
+    CardParticleUploadUrl:
+      type: object
+      additionalProperties: false
+      required: [upload_url, image_path, content_type]
+      properties:
+        upload_url:
+          type: string
+          format: uri
+        image_path:
+          type: string
+          pattern: "^card-particle-effects/[a-f0-9-]{36}/[a-f0-9-]{36}[.]apng$"
+        content_type:
+          type: string
+          const: image/apng
+    PixabayArtSearchResponse:
+      type: object
+      additionalProperties: false
+      required: [candidates, page, page_count, total, total_hits]
+      properties:
+        candidates:
+          type: array
+          maxItems: 10
+          items:
+            $ref: "#/components/schemas/PixabayArtCandidate"
+        page:
+          type: integer
+          minimum: 1
+        page_count:
+          type: integer
+          minimum: 1
+          maximum: 50
+        total:
+          type: integer
+          minimum: 0
+        total_hits:
+          type: integer
+          minimum: 0
+          maximum: 500
+    PixabayArtCandidate:
+      type: object
+      additionalProperties: false
+      required: [source_provider, file_title, artist, license_name, license_url, source_page_url, source_image_url, preview_url, download_url, attribution_required]
+      properties:
+        source_provider:
+          type: string
+          enum: [pixabay]
+        file_title:
+          type: string
+        artist:
+          type: ["string", "null"]
+        license_name:
+          type: string
+          enum: [Pixabay Content License]
+        license_url:
+          type: string
+          format: uri
+        source_page_url:
+          type: string
+          format: uri
+        source_image_url:
+          type: string
+          format: uri
+        preview_url:
+          type: string
+          format: uri
+        download_url:
+          type: string
+          format: uri
+        attribution_required:
+          type: boolean
+    FusionArtResponse:
+      type: object
+      additionalProperties: false
+      required: [image_path, cached]
+      properties:
+        image_path:
+          type: string
+          description: Generated image stored under the signed-in player's card-art folder.
+        cached:
+          type: boolean
+    VariantArtworkGenerationRequest:
+      type: object
+      additionalProperties: false
+      required: [parent_identity, prompt]
+      properties:
+        parent_identity:
+          type: string
+          pattern: "^animal:[0-9a-fA-F-]{36}$"
+          description: Animal catalog identity whose published shared art will be sent as the Cloudflare reference.
+        prompt:
+          type: string
+          minLength: 1
+          maxLength: 900
+    VariantArtworkGenerationResponse:
+      type: object
+      additionalProperties: false
+      required: [content_type, image_base64]
+      properties:
+        content_type:
+          type: string
+          enum: [image/webp]
+        image_base64:
+          type: string
+          minLength: 1
+    ProfanityModerationInput:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 6
+          items:
+            $ref: "#/components/schemas/ProfanityModerationItem"
+    ProfanityModerationItem:
+      type: object
+      additionalProperties: false
+      required: [kind, text]
+      properties:
+        kind:
+          type: string
+          enum:
+            - username
+            - pet_nickname
+            - fusion_name
+            - trophy_evolution_name
+            - trophy_evolution_prompt
+            - custom_card_name
+            - custom_card_description
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+    ProfanityModerationResult:
+      type: object
+      additionalProperties: false
+      required: [results]
+      properties:
+        results:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProfanityModerationDecision"
+    ProfanityModerationDecision:
+      type: object
+      additionalProperties: false
+      required: [allowed]
+      properties:
+        allowed:
+          type: boolean
+    TrophyWarsUpgradeInput:
+      type: object
+      additionalProperties: false
+      required: [request_id, source_trophy_id, source_form, name, custom_prompt]
+      properties:
+        request_id:
+          type: string
+          format: uuid
+        source_trophy_id:
+          type: string
+          format: uuid
+        source_form:
+          type: string
+          enum: [normal, monochrome, invaluable]
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        custom_prompt:
+          type: string
+          minLength: 8
+          maxLength: 500
+    TrophyWarsUpgradeResponse:
+      type: object
+      additionalProperties: false
+      required: [trophy, coins_spent]
+      properties:
+        trophy:
+          type: object
+          additionalProperties: false
+          required: [id, name, image_path, xp_total, level, upgrades_used]
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            image_path: { type: string }
+            xp_total: { type: integer, minimum: 0 }
+            level: { type: integer, minimum: 1 }
+            upgrades_used: { type: integer, minimum: 1 }
+        coins_spent:
+          type: integer
+          enum: [1000]
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded, unavailable]
+        checked_at:
+          type: string
+          format: date-time
+        auth:
+          $ref: "#/components/schemas/HealthProbe"
+        rest:
+          $ref: "#/components/schemas/HealthProbe"
+        database:
+          $ref: "#/components/schemas/HealthProbe"
+      required: [status, checked_at, auth, rest, database]
+    ChessStartInput:
+      type: object
+      additionalProperties: false
+      required: [difficulty, color, request_id]
+      properties:
+        difficulty: { type: string, enum: [easy, normal, hard] }
+        color: { type: string, enum: [w, b] }
+        request_id: { type: string, format: uuid }
+    ChessMoveInput:
+      type: object
+      additionalProperties: false
+      required: [game_id, version, move, request_id]
+      properties:
+        game_id: { type: string, format: uuid }
+        version: { type: integer, minimum: 1 }
+        move: { $ref: "#/components/schemas/ChessMove" }
+        request_id: { type: string, format: uuid }
+    ChessMove:
+      type: object
+      additionalProperties: false
+      required: [from, to]
+      properties:
+        from: { type: string, pattern: "^[a-h][1-8]$" }
+        to: { type: string, pattern: "^[a-h][1-8]$" }
+        promotion: { type: string, enum: [q, r, b, n] }
+    ChessResignInput:
+      type: object
+      additionalProperties: false
+      required: [game_id, version, request_id]
+      properties:
+        game_id: { type: string, format: uuid }
+        version: { type: integer, minimum: 1 }
+        request_id: { type: string, format: uuid }
+    CheckersStartInput:
+      type: object
+      additionalProperties: false
+      required: [difficulty, color, request_id]
+      properties:
+        difficulty: { type: string, enum: [easy, normal, hard] }
+        color: { type: string, enum: [r, b] }
+        request_id: { type: string, format: uuid }
+    CheckersMoveInput:
+      type: object
+      additionalProperties: false
+      required: [game_id, version, path, request_id]
+      properties:
+        game_id: { type: string, format: uuid }
+        version: { type: integer, minimum: 1 }
+        path:
+          type: array
+          minItems: 2
+          maxItems: 13
+          items: { type: integer, minimum: 0, maximum: 63 }
+        request_id: { type: string, format: uuid }
+    CheckersResignInput:
+      type: object
+      additionalProperties: false
+      required: [game_id, version, request_id]
+      properties:
+        game_id: { type: string, format: uuid }
+        version: { type: integer, minimum: 1 }
+        request_id: { type: string, format: uuid }
+    BeastdokuStartInput:
+      type: object
+      additionalProperties: false
+      required: [difficulty, request_id]
+      properties:
+        difficulty: { type: string, enum: [easiest, easy, normal] }
+        request_id: { type: string, format: uuid }
+        replace_id:
+          oneOf:
+            - { type: string, format: uuid }
+            - { type: "null" }
+    BeastdokuSaveInput:
+      type: object
+      additionalProperties: false
+      required: [puzzle_id, version, board]
+      properties:
+        puzzle_id: { type: string, format: uuid }
+        version: { type: integer, minimum: 1 }
+        board:
+          type: array
+          minItems: 36
+          maxItems: 81
+          items: { type: integer, minimum: 0, maximum: 9 }
+    BeastdokuHintInput:
+      type: object
+      additionalProperties: false
+      required: [puzzle_id, request_id]
+      properties:
+        puzzle_id: { type: string, format: uuid }
+        request_id: { type: string, format: uuid }
+    BeastdokuPuzzle:
+      type: object
+      additionalProperties: false
+      required: [id, number, difficulty, givens, board, version, hints_remaining, hinted_cells, checked_cells, completed_at, receipt]
+      properties:
+        id: { type: string, format: uuid }
+        number: { type: integer }
+        biome_catalog_version:
+          type: integer
+          minimum: 1
+          description: Frozen background catalog assigned when the puzzle starts; missing legacy values use catalog 1.
+        difficulty: { type: string, enum: [easiest, easy, normal] }
+        givens:
+          type: array
+          minItems: 36
+          maxItems: 81
+          items: { type: integer, minimum: 0, maximum: 9 }
+        board:
+          type: array
+          minItems: 36
+          maxItems: 81
+          items: { type: integer, minimum: 0, maximum: 9 }
+        version: { type: integer }
+        hints_remaining: { type: integer, minimum: 0, maximum: 10 }
+        hinted_cells:
+          type: array
+          items: { type: integer, minimum: 0, maximum: 80 }
+        checked_cells:
+          type: array
+          items: { type: integer, minimum: 0, maximum: 80 }
+        completed_at: { type: ["string", "null"], format: date-time }
+        receipt:
+          oneOf:
+            - { $ref: "#/components/schemas/BoardGameRewardReceipt" }
+            - { type: "null" }
+    BeastdokuState:
+      type: object
+      additionalProperties: false
+      required: [puzzle, stats, rewards]
+      properties:
+        puzzle:
+          oneOf:
+            - { $ref: "#/components/schemas/BeastdokuPuzzle" }
+            - { type: "null" }
+        stats:
+          type: object
+          additionalProperties: false
+          required: [completed, easy_completed, normal_completed]
+          properties:
+            completed: { type: integer }
+            easiest_completed: { type: integer }
+            easy_completed: { type: integer }
+            normal_completed: { type: integer }
+        rewards:
+          type: object
+          additionalProperties: false
+          required: [easy, normal]
+          properties:
+            easiest: { $ref: "#/components/schemas/BoardGameReward" }
+            easy: { $ref: "#/components/schemas/BoardGameReward" }
+            normal: { $ref: "#/components/schemas/BoardGameReward" }
+    ChessStateResponse:
+      type: object
+      additionalProperties: false
+      required: [game, duplicate, stats, rewards]
+      properties:
+        game:
+          oneOf:
+            - { $ref: "#/components/schemas/ChessGame" }
+            - { type: "null" }
+        duplicate: { type: boolean }
+        stats:
+          type: object
+          additionalProperties: false
+          required: [completed, wins, losses, draws, by_difficulty]
+          properties:
+            completed: { type: integer }
+            wins: { type: integer }
+            losses: { type: integer }
+            draws: { type: integer }
+            by_difficulty:
+              type: object
+              additionalProperties: false
+              required: [easy, normal, hard]
+              properties:
+                easy: { $ref: "#/components/schemas/BoardDifficultyRecord" }
+                normal: { $ref: "#/components/schemas/BoardDifficultyRecord" }
+                hard: { $ref: "#/components/schemas/BoardDifficultyRecord" }
+        rewards:
+          $ref: "#/components/schemas/ChessDifficultyRewards"
+    ChessGame:
+      type: object
+      additionalProperties: false
+      required: [id, number, difficulty, color, position, version, finished_at, receipt]
+      properties:
+        id: { type: string, format: uuid }
+        biome_catalog_version:
+          type: integer
+          minimum: 1
+          description: Frozen visual catalog; absent only in cached legacy games.
+        number: { type: integer }
+        difficulty: { type: string, enum: [easy, normal, hard] }
+        color: { type: string, enum: [w, b] }
+        position: { $ref: "#/components/schemas/ChessPosition" }
+        version: { type: integer }
+        finished_at: { type: ["string", "null"], format: date-time }
+        receipt:
+          oneOf:
+            - { $ref: "#/components/schemas/BoardGameRewardReceipt" }
+            - { type: "null" }
+    ChessPosition:
+      type: object
+      additionalProperties: false
+      required: [fen, moves, turn, check, legal_moves, outcome, reason, last_move]
+      properties:
+        fen: { type: string }
+        moves:
+          type: array
+          items: { type: string }
+        turn: { type: string, enum: [w, b] }
+        check: { type: boolean }
+        legal_moves:
+          type: array
+          items: { $ref: "#/components/schemas/ChessMove" }
+        outcome: { type: string, enum: [playing, win, loss, draw, resigned] }
+        reason: { type: string }
+        last_move:
+          oneOf:
+            - { $ref: "#/components/schemas/ChessLastMove" }
+            - { type: "null" }
+        captures:
+          type: array
+          items: { $ref: "#/components/schemas/ChessCapture" }
+    ChessLastMove:
+      allOf:
+        - { $ref: "#/components/schemas/ChessMove" }
+        - type: object
+          required: [san]
+          properties:
+            san: { type: string }
+    ChessCapture:
+      type: object
+      additionalProperties: false
+      required: [by, piece]
+      properties:
+        by: { type: string, enum: [w, b] }
+        piece: { type: string, enum: [p, n, b, r, q] }
+    BoardGameRewardReceipt:
+      type: object
+      additionalProperties: false
+      required: [account_xp, coins, level_before, level_after]
+      properties:
+        account_xp: { type: integer }
+        coins: { type: integer }
+        level_before: { type: integer }
+        level_after: { type: integer }
+    BoardDifficultyRecord:
+      type: object
+      additionalProperties: false
+      required: [played, wins, losses, draws]
+      properties:
+        played: { type: integer }
+        wins: { type: integer }
+        losses: { type: integer }
+        draws: { type: integer }
+    ChessDifficultyRewards:
+      type: object
+      additionalProperties: false
+      required: [easy, normal, hard]
+      properties:
+        easy: { $ref: "#/components/schemas/BoardGameOutcomeRewards" }
+        normal: { $ref: "#/components/schemas/BoardGameOutcomeRewards" }
+        hard: { $ref: "#/components/schemas/BoardGameOutcomeRewards" }
+    BoardGameOutcomeRewards:
+      type: object
+      additionalProperties: false
+      required: [win, loss, draw, resigned]
+      properties:
+        win: { $ref: "#/components/schemas/BoardGameReward" }
+        loss: { $ref: "#/components/schemas/BoardGameReward" }
+        draw: { $ref: "#/components/schemas/BoardGameReward" }
+        resigned: { $ref: "#/components/schemas/BoardGameReward" }
+    BoardGameReward:
+      type: object
+      additionalProperties: false
+      required: [account_xp, coins]
+      properties:
+        account_xp: { type: integer }
+        coins: { type: integer }
+    CheckersStateResponse:
+      type: object
+      additionalProperties: false
+      required: [game, duplicate, stats, rewards]
+      properties:
+        game:
+          oneOf:
+            - { $ref: "#/components/schemas/CheckersGame" }
+            - { type: "null" }
+        duplicate: { type: boolean }
+        stats:
+          type: object
+          additionalProperties: false
+          required: [played, wins, losses, draws, modes]
+          properties:
+            played: { type: integer }
+            wins: { type: integer }
+            losses: { type: integer }
+            draws: { type: integer }
+            modes:
+              type: array
+              items:
+                type: object
+                additionalProperties: false
+                required: [mode, played, wins, losses, draws]
+                properties:
+                  mode: { type: string, enum: [easy, normal, hard] }
+                  played: { type: integer }
+                  wins: { type: integer }
+                  losses: { type: integer }
+                  draws: { type: integer }
+        rewards:
+          $ref: "#/components/schemas/CheckersDifficultyRewards"
+    CheckersGame:
+      type: object
+      additionalProperties: false
+      required: [id, number, difficulty, color, position, version, finished_at, receipt]
+      properties:
+        id: { type: string, format: uuid }
+        biome_catalog_version:
+          type: integer
+          minimum: 1
+          description: Frozen visual catalog; absent only in cached legacy games.
+        number: { type: integer }
+        difficulty: { type: string, enum: [easy, normal, hard] }
+        color: { type: string, enum: [r, b] }
+        position: { $ref: "#/components/schemas/CheckersPosition" }
+        version: { type: integer }
+        finished_at: { type: ["string", "null"], format: date-time }
+        receipt:
+          oneOf:
+            - { $ref: "#/components/schemas/BoardGameRewardReceipt" }
+            - { type: "null" }
+    CheckersPosition:
+      type: object
+      additionalProperties: false
+      required: [board, turn, legal_moves, repetitions, moves, quiet, outcome, reason]
+      properties:
+        board:
+          type: array
+          minItems: 64
+          maxItems: 64
+          items: { type: integer, minimum: 0, maximum: 4 }
+        turn: { type: string, enum: [r, b] }
+        legal_moves:
+          type: array
+          items: { $ref: "#/components/schemas/CheckersMove" }
+        repetitions:
+          type: object
+          additionalProperties: { type: integer }
+        moves:
+          type: array
+          items: { $ref: "#/components/schemas/CheckersMoveRecord" }
+        quiet: { type: integer }
+        outcome: { type: string, enum: [playing, win, loss, draw, resigned] }
+        reason: { type: string }
+    CheckersMove:
+      type: object
+      additionalProperties: false
+      required: [path, captures]
+      properties:
+        path:
+          type: array
+          minItems: 2
+          maxItems: 13
+          items: { type: integer, minimum: 0, maximum: 63 }
+        captures:
+          type: array
+          items: { type: integer, minimum: 0, maximum: 63 }
+    CheckersDifficultyRewards:
+      type: object
+      additionalProperties: false
+      required: [easy, normal, hard]
+      properties:
+        easy: { $ref: "#/components/schemas/BoardGameOutcomeRewards" }
+        normal: { $ref: "#/components/schemas/BoardGameOutcomeRewards" }
+        hard: { $ref: "#/components/schemas/BoardGameOutcomeRewards" }
+    ChessOfflineCompletionInput:
+      type: object
+      required: [game_id, request_id, moves, resign]
+      properties:
+        game_id:
+          type: string
+          format: uuid
+        request_id:
+          type: string
+          format: uuid
+        moves:
+          type: array
+          maxItems: 3000
+          items:
+            type: string
+            maxLength: 20
+        resign:
+          type: boolean
+    CheckersOfflineCompletionInput:
+      type: object
+      required: [game_id, request_id, moves, resign]
+      properties:
+        game_id:
+          type: string
+          format: uuid
+        request_id:
+          type: string
+          format: uuid
+        moves:
+          type: array
+          maxItems: 600
+          items:
+            $ref: "#/components/schemas/CheckersMoveRecord"
+        resign:
+          type: boolean
+    CheckersMoveRecord:
+      type: object
+      required: [color, path, captures]
+      properties:
+        color:
+          type: string
+          enum: [r, b]
+        path:
+          type: array
+          minItems: 2
+          maxItems: 13
+          items:
+            type: integer
+            minimum: 0
+            maximum: 63
+        captures:
+          type: array
+          items:
+            type: integer
+            minimum: 0
+            maximum: 63
+    HealthProbe:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [ok, failing, timeout, not_configured]
+        response_ms:
+          type: ["integer", "null"]
+      required: [status, response_ms]
+    BibleActionError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    BibleAudioPositionRequest:
+      type: object
+      properties:
+        book_id:
+          type: string
+          minLength: 1
+          maxLength: 40
+        chapter:
+          type: integer
+          minimum: 1
+        verse:
+          type: integer
+          nullable: true
+          minimum: 1
+      required: [book_id, chapter, verse]
+    BibleAudioPositionResponse:
+      type: object
+      properties:
+        book_id:
+          type: string
+        chapter:
+          type: integer
+        verse:
+          type: integer
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          nullable: true
+      required: [book_id, chapter, verse, updated_at]
+    BibleActionRequest:
+      type: object
+      additionalProperties: true
+    BibleActionResponse:
+      type: object
+      additionalProperties: true
+    MiniGameError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    MiniGameCurrent:
+      type: object
+      properties:
+        room:
+          oneOf:
+            - type: object
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                game:
+                  type: string
+                  enum: [war, youknow, blackjack, connect_four, chess, checkers]
+                status:
+                  type: string
+                  enum: [waiting, preparing, active, completed]
+              required: [id, game, status]
+            - type: "null"
+      required: [room]
+    MiniGameActionRequest:
+      type: object
+      additionalProperties: true
+    MiniGameCard:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        element:
+          type: string
+        shared_image_path:
+          type: ["string", "null"]
+        art_seed:
+          type: integer
+        rank:
+          type: integer
+        label:
+          type: string
+        suit:
+          type: string
+        color:
+          type: string
+        value:
+          type: string
+      required: [id, name, element, shared_image_path, art_seed, rank, label]
+    MiniGameTeammateHand:
+      type: object
+      properties:
+        seat:
+          type: integer
+        cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/MiniGameCard"
+      required: [seat, cards]
+    MiniGameState:
+      type: object
+      properties:
+        room:
+          type: object
+          additionalProperties: true
+        version:
+          type: integer
+        self_seat:
+          type: ["integer", "null"]
+        seats:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        state:
+          oneOf:
+            - type: object
+              additionalProperties: true
+            - type: "null"
+        teammate_hand:
+          $ref: "#/components/schemas/MiniGameTeammateHand"
+      required: [room, version, self_seat, seats, state]
+    AnimalQuizError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    AnimalQuizChoice:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required: [id, name]
+    AnimalQuizQuestion:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        options:
+          type: array
+          items:
+            $ref: "#/components/schemas/AnimalQuizChoice"
+        art_path:
+          type: ["string", "null"]
+        art_seed:
+          type: integer
+        element:
+          type: string
+          enum: [Air, Water, Earth]
+        species:
+          type: string
+        deadline_at:
+          type: ["string", "null"]
+          format: date-time
+      required: [id, options, art_path, art_seed, element, species, deadline_at]
+    AnimalQuizOfflineQuestion:
+      allOf:
+        - $ref: "#/components/schemas/AnimalQuizQuestion"
+        - type: object
+          properties:
+            correct_id:
+              type: string
+              format: uuid
+            correct_name:
+              type: string
+          required: [correct_id, correct_name]
+    AnimalQuizOfflinePack:
+      type: object
+      properties:
+        offline_session_id:
+          type: string
+          format: uuid
+        run_id:
+          type: string
+          format: uuid
+        expires_at:
+          type: string
+          format: date-time
+        questions:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/AnimalQuizOfflineQuestion"
+        state:
+          $ref: "#/components/schemas/AnimalQuizState"
+      required: [offline_session_id, run_id, expires_at, questions, state]
+    AnimalQuizOfflineAnswer:
+      type: object
+      properties:
+        question_id:
+          type: string
+          format: uuid
+        choice_id:
+          type: ["string", "null"]
+          format: uuid
+      required: [question_id, choice_id]
+    AnimalQuizOfflineWrongAnswer:
+      type: object
+      properties:
+        turn:
+          type: integer
+          minimum: 1
+        question_id:
+          type: string
+          format: uuid
+        choice_id:
+          type: ["string", "null"]
+          format: uuid
+      required: [turn, question_id, choice_id]
+    AnimalQuizOfflineSummary:
+      type: object
+      properties:
+        version:
+          type: integer
+          enum: [2]
+        answered_count:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        wrong_answers:
+          type: array
+          maxItems: 3
+          items:
+            $ref: "#/components/schemas/AnimalQuizOfflineWrongAnswer"
+      required: [version, answered_count, wrong_answers]
+    AnimalQuizOfflineCompletionInput:
+      type: object
+      properties:
+        session_id:
+          type: string
+          format: uuid
+        request_id:
+          type: string
+          format: uuid
+        answers:
+          oneOf:
+            - type: array
+              maxItems: 20
+              items:
+                $ref: "#/components/schemas/AnimalQuizOfflineAnswer"
+            - $ref: "#/components/schemas/AnimalQuizOfflineSummary"
+      required: [session_id, request_id, answers]
+    AnimalQuizReceipt:
+      type: object
+      properties:
+        account_xp:
+          type: integer
+        coins:
+          type: integer
+        level_before:
+          type: ["integer", "null"]
+        level_after:
+          type: ["integer", "null"]
+        timeout:
+          type: boolean
+      required: [account_xp, coins, level_before, level_after, timeout]
+    AnimalQuizFeedback:
+      type: object
+      properties:
+        selected_id:
+          type: ["string", "null"]
+          format: uuid
+        correct_id:
+          type: string
+          format: uuid
+        is_correct:
+          type: boolean
+        correct_name:
+          type: string
+        timed_out:
+          type: boolean
+        receipt:
+          $ref: "#/components/schemas/AnimalQuizReceipt"
+      required: [selected_id, correct_id, is_correct, correct_name, timed_out, receipt]
+    AnimalQuizRun:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        week_start:
+          type: string
+          format: date
+        started_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum: [playing, paused, revealing, ended]
+        score:
+          type: integer
+        wrong_answers:
+          type: integer
+        pause_total:
+          type: integer
+        end_reason:
+          type: ["string", "null"]
+          enum: [three_strikes, pause_flag, browser_left, week_closed, offline_complete, null]
+        manipulation_flag:
+          type: boolean
+      required: [id, week_start, started_at, status, score, wrong_answers, pause_total, end_reason, manipulation_flag]
+    AnimalQuizState:
+      type: object
+      properties:
+        run:
+          oneOf:
+            - $ref: "#/components/schemas/AnimalQuizRun"
+            - type: "null"
+        status:
+          type: string
+          enum: [ready, playing, paused, revealing, ended]
+        score:
+          type: integer
+        wrong_answers:
+          type: integer
+        best_score:
+          type: integer
+        end_reason:
+          type: ["string", "null"]
+          enum: [three_strikes, pause_flag, browser_left, week_closed, offline_complete, null]
+        question:
+          oneOf:
+            - $ref: "#/components/schemas/AnimalQuizQuestion"
+            - type: "null"
+        feedback:
+          oneOf:
+            - $ref: "#/components/schemas/AnimalQuizFeedback"
+            - type: "null"
+        server_time:
+          type: string
+          format: date-time
+      required: [run, status, score, wrong_answers, best_score, end_reason, question, feedback, server_time]
+    AnimalQuizAnswerInput:
+      type: object
+      properties:
+        question_id:
+          type: string
+          format: uuid
+        choice_id:
+          type: ["string", "null"]
+          format: uuid
+      required: [question_id, choice_id]
+    BibleTriviaError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    BibleTriviaOption:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        text: { type: string }
+      required: [id, text]
+    BibleTriviaQuestion:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        question_id: { type: string }
+        prompt: { type: string }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/BibleTriviaOption" }
+        deadline_at: { type: ["string", "null"], format: date-time }
+      required: [id, question_id, prompt, options, deadline_at]
+    BibleTriviaSet:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        description: { type: string }
+        total: { type: integer, enum: [120] }
+        answered: { type: integer, minimum: 0, maximum: 120 }
+        completed: { type: boolean }
+      required: [id, title, description, total, answered, completed]
+    BibleTriviaFeedback:
+      type: object
+      properties:
+        selected_id: { type: ["string", "null"], format: uuid }
+        correct_id: { type: string, format: uuid }
+        is_correct: { type: boolean }
+        correct_answer: { type: string }
+        reference: { type: string }
+        explanation: { type: string }
+        heart_restored: { type: boolean }
+        receipt:
+          type: object
+          additionalProperties: true
+      required: [selected_id, correct_id, is_correct, correct_answer, reference, explanation, heart_restored, receipt]
+    BibleTriviaState:
+      type: object
+      properties:
+        run:
+          oneOf:
+            - type: object
+              additionalProperties: true
+            - type: "null"
+        status: { type: string, enum: [ready, playing, paused, revealing, ended] }
+        score: { type: integer, minimum: 0 }
+        wrong_answers: { type: integer, minimum: 0, maximum: 3 }
+        correct_streak: { type: integer, minimum: 0, maximum: 6 }
+        best_score: { type: integer, minimum: 0 }
+        end_reason:
+          type: ["string", "null"]
+          enum: [three_strikes, set_complete, browser_left, week_closed, offline_complete, null]
+        selected_set: { type: ["string", "null"] }
+        question:
+          oneOf:
+            - $ref: "#/components/schemas/BibleTriviaQuestion"
+            - type: "null"
+        feedback:
+          oneOf:
+            - $ref: "#/components/schemas/BibleTriviaFeedback"
+            - type: "null"
+        sets:
+          type: array
+          items: { $ref: "#/components/schemas/BibleTriviaSet" }
+        server_time: { type: string, format: date-time }
+      required: [run, status, score, wrong_answers, correct_streak, best_score, end_reason, selected_set, question, feedback, sets, server_time]
+    BibleTriviaSetInput:
+      type: object
+      properties:
+        set_id:
+          type: string
+          enum: [genesis, exodus, kingdom, wisdom, gospels, church, tf-genesis, tf-exodus, tf-kingdom, tf-wisdom, tf-gospels, tf-church, who-ot, who-jesus, who-church]
+      required: [set_id]
+    BibleTriviaAnswerInput:
+      type: object
+      properties:
+        question_id: { type: string, format: uuid }
+        choice_id: { type: ["string", "null"], format: uuid }
+      required: [question_id, choice_id]
+    BibleTriviaOfflineWrongAnswer:
+      type: object
+      properties:
+        turn: { type: integer, minimum: 1 }
+        question_id: { type: string }
+        choice_id: { type: ["string", "null"], format: uuid }
+      required: [turn, question_id, choice_id]
+    BibleTriviaOfflineSummary:
+      type: object
+      properties:
+        version: { type: integer, enum: [1] }
+        answered_count: { type: integer, minimum: 0, maximum: 120 }
+        wrong_answers:
+          type: array
+          maxItems: 3
+          items: { $ref: "#/components/schemas/BibleTriviaOfflineWrongAnswer" }
+      required: [version, answered_count, wrong_answers]
+    BibleTriviaOfflineCompletionInput:
+      type: object
+      properties:
+        session_id: { type: string, format: uuid }
+        request_id: { type: string, format: uuid }
+        answers: { $ref: "#/components/schemas/BibleTriviaOfflineSummary" }
+      required: [session_id, request_id, answers]
+    BibleTriviaOfflineQuestion:
+      allOf:
+        - $ref: "#/components/schemas/BibleTriviaQuestion"
+        - type: object
+          properties:
+            correct_id: { type: string, format: uuid }
+            correct_answer: { type: string }
+            reference: { type: string }
+            explanation: { type: string }
+          required: [correct_id, correct_answer, reference, explanation]
+    BibleTriviaOfflinePack:
+      type: object
+      properties:
+        offline_session_id: { type: string, format: uuid }
+        run_id: { type: string, format: uuid }
+        expires_at: { type: string, format: date-time }
+        questions:
+          type: array
+          minItems: 1
+          maxItems: 120
+          items: { $ref: "#/components/schemas/BibleTriviaOfflineQuestion" }
+        state: { $ref: "#/components/schemas/BibleTriviaState" }
+      required: [offline_session_id, run_id, expires_at, questions, state]
+    LeaderboardPlayerProfile:
+      type: object
+      additionalProperties: false
+      required: [user_id, username, level, total_xp, wins, losses, matches_played, avatar_url, avatar_border, avatar_hat, bfa_graded_cards, fakimal_showcase]
+      properties:
+        user_id: { type: string, format: uuid }
+        username: { type: string }
+        level: { type: integer, minimum: 0 }
+        total_xp: { type: integer, minimum: 0 }
+        wins: { type: integer, minimum: 0 }
+        losses: { type: integer, minimum: 0 }
+        matches_played: { type: integer, minimum: 0 }
+        avatar_url: { type: [string, "null"] }
+        avatar_border: { type: [string, "null"] }
+        avatar_hat: { type: [string, "null"] }
+        bfa_graded_cards:
+          type: array
+          maxItems: 5
+          items:
+            $ref: "#/components/schemas/BfaProfileShowcaseEntry"
+        fakimal_showcase:
+          type: array
+          maxItems: 5
+          items:
+            $ref: "#/components/schemas/ProfileFakimalShowcaseEntry"
+    BfaProfileShowcaseEntry:
+      type: object
+      additionalProperties: false
+      required: [grade_copy_id, grade, card, crop]
+      properties:
+        grade_copy_id: { type: string, format: uuid }
+        grade: { type: integer, minimum: 1, maximum: 10 }
+        card:
+          type: object
+          additionalProperties: false
+          required: [id, name, element, category, shared_image_path]
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            species: { type: [string, "null"] }
+            art_seed: { type: [integer, "null"] }
+            element: { type: string, enum: [Air, Water, Earth] }
+            secondary_element: { type: [string, "null"], enum: [Air, Water, Earth, null] }
+            category: { type: string, enum: [Animal, Fusion, Fakimal] }
+            shared_image_path: { type: string }
+            crop_x: { type: [number, "null"] }
+            crop_y: { type: [number, "null"] }
+        crop:
+          type: [object, "null"]
+          additionalProperties: false
+          required: [x, y, zoom]
+          properties:
+            x: { type: number, minimum: 0, maximum: 100 }
+            y: { type: number, minimum: 0, maximum: 100 }
+            zoom: { type: number, minimum: 1, maximum: 2.5 }
+    LeaderboardProfileResponse:
+      type: object
+      required: [profile]
+      properties:
+        profile:
+          $ref: "#/components/schemas/LeaderboardPlayerProfile"
+    ProfileCareShowcaseCard:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        nickname:
+          type: ["string", "null"]
+        pet_nickname:
+          type: ["string", "null"]
+        element:
+          type: string
+          enum: [Air, Water, Earth]
+        secondary_element:
+          type: ["string", "null"]
+          enum: [Air, Water, Earth, null]
+        tertiary_element:
+          type: ["string", "null"]
+          enum: [Air, Water, Earth, null]
+        power:
+          type: integer
+        category:
+          type: string
+          enum: [Animal, Fusion, Fakimal]
+        rarity:
+          type: ["string", "null"]
+          enum: [common, uncommon, rare, epic, legendary, mythical, one_of_one, null]
+        crop_x:
+          type: ["number", "null"]
+        crop_y:
+          type: ["number", "null"]
+        cosmetics:
+          type: object
+          additionalProperties:
+            type: string
+      required: [id, name, nickname, pet_nickname, element, secondary_element, tertiary_element, power, category, rarity, crop_x, crop_y, cosmetics]
+    ProfileCarePet:
+      type: object
+      properties:
+        level:
+          type: integer
+        xp:
+          type: integer
+        card:
+          $ref: "#/components/schemas/ProfileCareShowcaseCard"
+        art_url:
+          type: ["string", "null"]
+          format: uri
+      required: [level, xp, card, art_url]
+    ProfileFakimalShowcaseEntry:
+      type: object
+      additionalProperties: false
+      required: [card]
+      properties:
+        card:
+          type: object
+          additionalProperties: false
+          required: [id, name, species, art_seed, element, secondary_element, tertiary_element, power, category, rarity, shared_image_path, crop_x, crop_y, crop_zoom, is_golden, is_monochrome, cosmetics]
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            species: { type: ["string", "null"] }
+            art_seed: { type: ["integer", "null"] }
+            element: { type: string, enum: [Air, Water, Earth] }
+            secondary_element: { type: ["string", "null"], enum: [Air, Water, Earth, null] }
+            tertiary_element: { type: ["string", "null"], enum: [Air, Water, Earth, null] }
+            power: { type: integer }
+            category: { type: string, enum: [Fakimal] }
+            rarity: { type: ["string", "null"], enum: [common, uncommon, rare, epic, legendary, mythical, one_of_one, null] }
+            shared_image_path: { type: string }
+            crop_x: { type: ["number", "null"] }
+            crop_y: { type: ["number", "null"] }
+            crop_zoom: { type: ["number", "null"] }
+            is_golden: { type: boolean }
+            is_monochrome: { type: boolean }
+            cosmetics:
+              type: object
+              additionalProperties: true
+    ProfileCareShowcaseResponse:
+      type: object
+      properties:
+        pets:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProfileCarePet"
+      required: [pets]
+    CardShowcaseCardCosmetics:
+      type: object
+      additionalProperties: true
+    CardShowcaseCard:
+      type: object
+      additionalProperties: false
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        nickname: { type: ["string", "null"] }
+        species: { type: ["string", "null"] }
+        scientific_name: { type: ["string", "null"] }
+        element: { type: string, enum: [Air, Water, Earth] }
+        secondary_element:
+          type: ["string", "null"]
+          enum: [Air, Water, Earth, null]
+        tertiary_element:
+          type: ["string", "null"]
+          enum: [Air, Water, Earth, null]
+        category: { type: string, enum: [Animal, Fusion, Fakimal] }
+        rarity:
+          type: ["string", "null"]
+          enum: [common, uncommon, rare, epic, legendary, mythical, one_of_one, null]
+        power: { type: integer }
+        is_golden: { type: boolean }
+        is_monochrome: { type: boolean }
+        standalone_variant_id: { type: ["string", "null"], format: uuid }
+        art_seed: { type: ["integer", "null"] }
+        crop_x: { type: ["number", "null"] }
+        crop_y: { type: ["number", "null"] }
+        crop_zoom: { type: ["number", "null"] }
+        art_url: { type: ["string", "null"], format: uri }
+        cosmetics:
+          $ref: "#/components/schemas/CardShowcaseCardCosmetics"
+      required:
+        - id
+        - name
+        - nickname
+        - species
+        - scientific_name
+        - element
+        - secondary_element
+        - tertiary_element
+        - category
+        - rarity
+        - power
+        - is_golden
+        - is_monochrome
+        - standalone_variant_id
+        - art_seed
+        - crop_x
+        - crop_y
+        - crop_zoom
+        - art_url
+        - cosmetics
+    CardShowcaseEntry:
+      type: object
+      additionalProperties: false
+      properties:
+        listing_id: { type: string, format: uuid }
+        owner_id: { type: string, format: uuid }
+        username: { type: string }
+        listed_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+        likes_count: { type: integer, minimum: 0 }
+        likes_today: { type: integer, minimum: 0 }
+        liked_by_me: { type: boolean }
+        is_mine: { type: boolean }
+        card:
+          anyOf:
+            - $ref: "#/components/schemas/CardShowcaseCard"
+            - type: "null"
+      required:
+        - listing_id
+        - owner_id
+        - username
+        - listed_at
+        - expires_at
+        - likes_count
+        - likes_today
+        - liked_by_me
+        - is_mine
+        - card
+    CardShowcaseMyListing:
+      type: object
+      additionalProperties: false
+      properties:
+        listing_id: { type: string, format: uuid }
+        card_id: { type: ["string", "null"], format: uuid }
+        listed_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+        likes_count: { type: integer, minimum: 0 }
+        likes_today: { type: integer, minimum: 0 }
+        card:
+          anyOf:
+            - $ref: "#/components/schemas/CardShowcaseCard"
+            - type: "null"
+      required:
+        - listing_id
+        - card_id
+        - listed_at
+        - expires_at
+        - likes_count
+        - likes_today
+        - card
+    CardShowcasePage:
+      type: object
+      additionalProperties: false
+      properties:
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/CardShowcaseEntry"
+        page: { type: integer, minimum: 1 }
+        page_size: { type: integer, enum: [10, 20] }
+        total_entries: { type: integer, minimum: 0 }
+        total_pages: { type: integer, minimum: 1 }
+        sort: { type: string, enum: [most_liked, random, newest, rising] }
+        seed: { type: integer }
+        my_listing:
+          anyOf:
+            - $ref: "#/components/schemas/CardShowcaseMyListing"
+            - type: "null"
+        can_list: { type: boolean }
+        next_listing_at: { type: ["string", "null"], format: date-time }
+      required:
+        - entries
+        - page
+        - page_size
+        - total_entries
+        - total_pages
+        - sort
+        - seed
+        - my_listing
+        - can_list
+        - next_listing_at
+    CardShowcaseListingInput:
+      type: object
+      additionalProperties: false
+      properties:
+        card_id: { type: string, format: uuid }
+        request_id: { type: string, format: uuid }
+      required: [card_id, request_id]
+    CardShowcaseCurrencyReward:
+      type: object
+      additionalProperties: false
+      properties:
+        coins: { type: integer, minimum: 0 }
+        medals: { type: integer, minimum: 0 }
+        gems: { type: integer, minimum: 0 }
+      required: [coins, medals, gems]
+    CardShowcaseMutationResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        status: { type: string, enum: [listed, removed, liked, already_liked, expired, active] }
+        listing_id: { type: string, format: uuid }
+        card_id: { type: ["string", "null"], format: uuid }
+        listed_at: { type: ["string", "null"], format: date-time }
+        expires_at: { type: ["string", "null"], format: date-time }
+        likes_count: { type: ["integer", "null"], minimum: 0 }
+        liker_rewards:
+          anyOf:
+            - $ref: "#/components/schemas/CardShowcaseCurrencyReward"
+            - type: "null"
+        owner_rewards:
+          anyOf:
+            - $ref: "#/components/schemas/CardShowcaseCurrencyReward"
+            - type: "null"
+      required:
+        - status
+        - listing_id
+        - card_id
+        - listed_at
+        - expires_at
+        - likes_count
+        - liker_rewards
+        - owner_rewards
+    CardShowcaseError:
+      type: object
+      additionalProperties: false
+      properties:
+        error: { type: string }
+      required: [error]
+    CarePetLeaderboardEntry:
+      type: object
+      properties:
+        profile_id:
+          type: string
+          format: uuid
+        rank:
+          type: integer
+          minimum: 1
+          maximum: 100
+        username:
+          type: string
+        pet_name:
+          type: string
+        species_name:
+          type: string
+        level:
+          type: integer
+        xp:
+          type: integer
+        power:
+          type: integer
+        rarity:
+          type: ["string", "null"]
+          enum: [common, uncommon, rare, epic, legendary, mythical, one_of_one, null]
+        element:
+          type: string
+          enum: [Air, Water, Earth]
+      required: [profile_id, rank, username, pet_name, species_name, level, xp, power, rarity, element]
+    CarePetLeaderboardResponse:
+      type: object
+      properties:
+        refreshed_at:
+          type: string
+          format: date-time
+        entries:
+          type: array
+          items:
+            $ref: "#/components/schemas/CarePetLeaderboardEntry"
+      required: [refreshed_at, entries]
+    CarePetLeaderboardError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    ProfileCareShowcaseError:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+    BeastPegglePeg:
+      type: object
+      properties:
+        id:
+          type: integer
+        x:
+          type: number
+        y:
+          type: number
+        kind:
+          type: string
+          enum: [blue, orange, green, purple, card, rainbow]
+        shape:
+          type: string
+          enum: [round, brick]
+        rotation:
+          type: number
+          description: Clockwise degrees for the long axis of a brick peg.
+        unbreakable:
+          type: boolean
+          description: Brown reinforced bricks remain until a Cannon shot hits them.
+        width:
+          type: number
+          description: Optional long-brick width in board units.
+        cleared:
+          type: boolean
+      required: [id, x, y, kind, shape, cleared]
+    BeastPeggleCard:
+      type: object
+      properties:
+        card_id:
+          type: string
+        name:
+          type: string
+        rarity:
+          type: string
+        element:
+          type: string
+          enum: [Air, Water, Earth]
+        image_path:
+          type: ["string", "null"]
+        art_seed:
+          type: ["integer", "null"]
+      required: [card_id, name, rarity, element, image_path, art_seed]
+    BeastPegglePowerUp:
+      type: string
+      enum: [marker, cannon, acidifier, shotgun, savior]
+    BeastPeggleLevel:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        run_id:
+          type: string
+          format: uuid
+        level_number:
+          type: integer
+        streak:
+          type: integer
+        run_score:
+          type: integer
+        score:
+          type: integer
+        balls_remaining:
+          type: integer
+        max_balls:
+          type: integer
+        orange_remaining:
+          type: integer
+        orange_total:
+          type: integer
+        powerup_type:
+          $ref: "#/components/schemas/BeastPegglePowerUp"
+        powerup_charges:
+          type: integer
+        powerup_skip_shots:
+          type: integer
+          enum: [0, 1]
+        powerup_choice_pending:
+          type: boolean
+        savior_saves_remaining:
+          type: integer
+        preview_ready:
+          type: boolean
+        status:
+          type: string
+          enum: [active, won, lost, resigned]
+        version:
+          type: integer
+        bucket_phase:
+          type: number
+        pegs:
+          type: array
+          items:
+            $ref: "#/components/schemas/BeastPegglePeg"
+        card_target:
+          oneOf:
+            - $ref: "#/components/schemas/BeastPeggleCard"
+            - type: "null"
+        rainbow_reward:
+          oneOf:
+            - $ref: "#/components/schemas/BeastPeggleRainbowReward"
+            - type: "null"
+        receipt:
+          oneOf:
+            - $ref: "#/components/schemas/BeastPeggleReward"
+            - type: "null"
+        started_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - run_id
+        - level_number
+        - streak
+        - run_score
+        - score
+        - balls_remaining
+        - max_balls
+        - orange_remaining
+        - orange_total
+        - powerup_type
+        - powerup_charges
+        - powerup_skip_shots
+        - powerup_choice_pending
+        - savior_saves_remaining
+        - preview_ready
+        - status
+        - version
+        - bucket_phase
+        - pegs
+        - card_target
+        - rainbow_reward
+        - receipt
+        - started_at
+    BeastPeggleLeaderboardEntry:
+      type: object
+      properties:
+        rank:
+          type: integer
+        username:
+          type: string
+        score:
+          type: integer
+      required: [rank, username, score]
+    BeastPeggleWeeklyReward:
+      type: object
+      properties:
+        coins:
+          type: integer
+        mythics:
+          type: integer
+        unowned_cards:
+          type: integer
+      required: [coins, mythics, unowned_cards]
+    BeastPeggleState:
+      type: object
+      properties:
+        level:
+          oneOf:
+            - $ref: "#/components/schemas/BeastPeggleLevel"
+            - type: "null"
+        best_streak:
+          type: integer
+        total_wins:
+          type: integer
+        weekly_start:
+          type: string
+          format: date
+        weekly_best_score:
+          type: ["integer", "null"]
+        weekly_board_as_of:
+          type: ["string", "null"]
+          format: date-time
+        weekly_board:
+          type: array
+          items:
+            $ref: "#/components/schemas/BeastPeggleLeaderboardEntry"
+        weekly_registered_players:
+          type: integer
+        weekly_rewards_active:
+          type: boolean
+        weekly_reward_threshold:
+          type: integer
+        weekly_reward_position:
+          type: ["integer", "null"]
+        weekly_reward:
+          oneOf:
+            - $ref: "#/components/schemas/BeastPeggleWeeklyReward"
+            - type: "null"
+        weekly_rewards_settled:
+          type: boolean
+        weekly_reward_claimed:
+          type: boolean
+      required:
+        - level
+        - best_streak
+        - total_wins
+        - weekly_start
+        - weekly_best_score
+        - weekly_board_as_of
+        - weekly_board
+        - weekly_registered_players
+        - weekly_rewards_active
+        - weekly_reward_threshold
+        - weekly_reward_position
+        - weekly_reward
+        - weekly_rewards_settled
+        - weekly_reward_claimed
+    BeastPeggleStartInput:
+      type: object
+      properties:
+        request_id:
+          type: string
+          minLength: 8
+          maxLength: 100
+        action:
+          type: string
+          enum: [play, play_again, new_puzzle, continue]
+        powerup:
+          $ref: "#/components/schemas/BeastPegglePowerUp"
+      required: [request_id, action]
+    BeastPegglePreviewInput:
+      type: object
+      properties:
+        level_id:
+          type: string
+          format: uuid
+        version:
+          type: integer
+        angle:
+          type: number
+          minimum: -1.2
+          maximum: 1.2
+      required: [level_id, version, angle]
+    BeastPegglePowerUpChoiceInput:
+      type: object
+      properties:
+        level_id:
+          type: string
+          format: uuid
+        version:
+          type: integer
+        powerup_type:
+          $ref: "#/components/schemas/BeastPegglePowerUp"
+        skip_shots:
+          type: integer
+          enum: [0, 1]
+          description: Skip zero or one upcoming shot before spending the charge.
+      required: [level_id, version, powerup_type, skip_shots]
+    BeastPegglePreview:
+      type: object
+      properties:
+        path:
+          type: array
+          items:
+            $ref: "#/components/schemas/BeastPegglePoint"
+      required: [path]
+    BeastPegglePoint:
+      type: object
+      properties:
+        x:
+          type: number
+        y:
+          type: number
+      required: [x, y]
+    BeastPeggleShotInput:
+      type: object
+      properties:
+        request_id:
+          type: string
+          minLength: 8
+          maxLength: 100
+        level_id:
+          type: string
+          format: uuid
+        version:
+          type: integer
+        angle:
+          type: number
+          minimum: -1.2
+          maximum: 1.2
+      required: [request_id, level_id, version, angle]
+    BeastPeggleHit:
+      type: object
+      properties:
+        peg_id:
+          type: integer
+        kind:
+          type: string
+          enum: [blue, orange, green, purple, card, rainbow]
+        x:
+          type: number
+        y:
+          type: number
+        points:
+          type: integer
+        path_index:
+          type: integer
+          description: Trajectory that made this hit. Optional for older saved shot receipts.
+        path_distance:
+          type: number
+          description: Distance along the trajectory when the hit occurred. Optional for older saved shot receipts.
+      required: [peg_id, kind, x, y, points]
+    BeastPeggleReward:
+      type: object
+      properties:
+        coins:
+          type: integer
+        account_xp:
+          type: integer
+        streak_bonus:
+          type: integer
+        streak:
+          type: integer
+      required: [coins, account_xp, streak_bonus, streak]
+    BeastPeggleRainbowReward:
+      type: object
+      properties:
+        kind:
+          type: string
+          enum: [card, cosmetic, coins]
+        name:
+          type: string
+        coins:
+          type: integer
+        card:
+          oneOf:
+            - $ref: "#/components/schemas/BeastPeggleCard"
+            - type: "null"
+        cosmetic:
+          oneOf:
+            - type: object
+              properties:
+                key:
+                  type: string
+                kind:
+                  type: string
+                name:
+                  type: string
+                symbol:
+                  type: string
+              required: [key, kind, name, symbol]
+            - type: "null"
+      required: [kind, name, coins, card, cosmetic]
+    BeastPeggleShotResult:
+      type: object
+      properties:
+        path:
+          type: array
+          items:
+            $ref: "#/components/schemas/BeastPegglePoint"
+        paths:
+          type: array
+          items:
+            type: array
+            items:
+              $ref: "#/components/schemas/BeastPegglePoint"
+        hits:
+          type: array
+          items:
+            $ref: "#/components/schemas/BeastPeggleHit"
+        wall_bounces:
+          type: integer
+        score_delta:
+          type: integer
+        bucket_caught:
+          type: boolean
+        extra_ball_awarded:
+          type: boolean
+        powerup_used:
+          oneOf:
+            - $ref: "#/components/schemas/BeastPegglePowerUp"
+            - type: "null"
+        powerup_charges:
+          type: integer
+        savior_saves_remaining:
+          type: integer
+        saved_by_powerup:
+          type: boolean
+        card_awarded:
+          oneOf:
+            - $ref: "#/components/schemas/BeastPeggleCard"
+            - type: "null"
+        rainbow_reward:
+          oneOf:
+            - $ref: "#/components/schemas/BeastPeggleRainbowReward"
+            - type: "null"
+        reward:
+          oneOf:
+            - $ref: "#/components/schemas/BeastPeggleReward"
+            - type: "null"
+      required:
+        - path
+        - paths
+        - hits
+        - wall_bounces
+        - score_delta
+        - bucket_caught
+        - extra_ball_awarded
+        - powerup_used
+        - powerup_charges
+        - savior_saves_remaining
+        - saved_by_powerup
+        - card_awarded
+        - rainbow_reward
+        - reward
+    BeastPeggleShotResponse:
+      type: object
+      properties:
+        state:
+          $ref: "#/components/schemas/BeastPeggleState"
+        shot:
+          $ref: "#/components/schemas/BeastPeggleShotResult"
+      required: [state, shot]
+    ComplexModeInput:
+      type: object
+      properties:
+        deck_id:
+          type: string
+          format: uuid
+        match_id:
+          type: string
+          format: uuid
+        instance_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+        code:
+          type: string
+          minLength: 6
+          maxLength: 6
+        plan:
+          type: array
+          maxItems: 16
+          items:
+            $ref: "#/components/schemas/ComplexModePlannedPlay"
+    ComplexModePlannedPlay:
+      type: object
+      properties:
+        action:
+          type: string
+          enum: [play, move]
+        instance_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+        lane:
+          type: string
+          enum: [left, middle, right]
+        slot:
+          type: integer
+          minimum: 0
+        choices:
+          type: object
+          additionalProperties: true
+      required: [instance_id, lane, slot]
+    ComplexModeResult:
+      type: object
+      additionalProperties: true
+    WordRushStartInput:
+      type: object
+      additionalProperties: false
+      required: [request_id, grid_size]
+      properties:
+        request_id: { type: string, format: uuid }
+        grid_size: { type: integer, enum: [4, 5, 6] }
+    WordRushRound:
+      type: object
+      additionalProperties: false
+      required: [round_id, grid_size, board, duration_seconds, started_at]
+      properties:
+        round_id: { type: string, format: uuid }
+        grid_size: { type: integer, enum: [4, 5, 6] }
+        board:
+          type: array
+          minItems: 16
+          maxItems: 36
+          items: { type: string, pattern: "^[A-Z]$" }
+        duration_seconds: { type: integer, enum: [60, 90, 120, 150] }
+        started_at: { type: string, format: date-time }
+    WordRushWordInput:
+      type: object
+      additionalProperties: false
+      required: [word, path]
+      properties:
+        word: { type: string, minLength: 3, maxLength: 36, pattern: "^[a-zA-Z]+$" }
+        path:
+          type: array
+          minItems: 3
+          maxItems: 36
+          items: { type: integer, minimum: 0, maximum: 35 }
+    WordRushFinishInput:
+      type: object
+      additionalProperties: false
+      required: [round_id, request_id, words]
+      properties:
+        round_id: { type: string, format: uuid }
+        request_id: { type: string, format: uuid }
+        words:
+          type: array
+          maxItems: 5000
+          items:
+            $ref: "#/components/schemas/WordRushWordInput"
+    WordRushBoardAdvanceInput:
+      type: object
+      additionalProperties: false
+      required: [round_id, request_id, words]
+      properties:
+        round_id: { type: string, format: uuid }
+        request_id: { type: string, format: uuid }
+        words:
+          type: array
+          maxItems: 5000
+          items:
+            $ref: "#/components/schemas/WordRushWordInput"
+    WordRushBoardAdvance:
+      type: object
+      additionalProperties: false
+      required: [round_id, grid_size, board, duration_seconds, started_at, cleared_boards]
+      properties:
+        round_id: { type: string, format: uuid }
+        grid_size: { type: integer, enum: [6] }
+        board:
+          type: array
+          minItems: 36
+          maxItems: 36
+          items: { type: string, pattern: "^[A-Z]$" }
+        duration_seconds: { type: integer, enum: [120] }
+        started_at: { type: string, format: date-time }
+        cleared_boards: { type: integer, minimum: 0 }
+    WordRushFoundWord:
+      type: object
+      additionalProperties: false
+      required: [word, length_coins, word_bonus_coins, coins]
+      properties:
+        word: { type: string }
+        length_coins: { type: integer, minimum: 0 }
+        word_bonus_coins: { type: integer, minimum: 0 }
+        coins: { type: integer, minimum: 0 }
+    WordRushReward:
+      type: object
+      additionalProperties: false
+      required: [round_id, word_count, length_coins, word_bonus_coins, five_word_bonus_coins, full_board_bonus_coins, coins, balance, words, settled_at]
+      properties:
+        round_id: { type: string, format: uuid }
+        word_count: { type: integer, minimum: 0 }
+        length_coins: { type: integer, minimum: 0 }
+        word_bonus_coins: { type: integer, minimum: 0 }
+        five_word_bonus_coins: { type: integer, minimum: 0 }
+        full_board_bonus_coins: { type: integer, enum: [0, 1000] }
+        coins: { type: integer, minimum: 0 }
+        balance: { type: integer, minimum: 0 }
+        words:
+          type: array
+          items:
+            $ref: "#/components/schemas/WordRushFoundWord"
+        settled_at: { type: string, format: date-time }
+

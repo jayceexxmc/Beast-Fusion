@@ -1,0 +1,48 @@
+:root {
+  --background: 42 44% 94%;
+  --foreground: 224 31% 15%;
+  --card: 42 38% 98%;
+  --card-foreground: 224 31% 15%;
+  --popover: 42 38% 98%;
+  --popover-foreground: 224 31% 15%;
+  --primary: 152 56% 31%;
+  --primary-foreground: 42 44% 96%;
+  --secondary: 42 32% 87%;
+  --secondary-foreground: 224 31% 15%;
+  --muted: 42 28% 89%;
+  --muted-foreground: 224 13% 44%;
+  --accent: 16 83% 59%;
+  --accent-foreground: 42 44% 96%;
+  --destructive: 3 67% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 39 22% 79%;
+  --input: 39 22% 79%;
+  --ring: 152 56% 31%;
+  --radius: 1rem;
+  --app-font-sans: "Manrope", sans-serif;
+  --app-font-serif: "Space Grotesk", sans-serif;
+  --app-font-mono: "DM Mono", monospace;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: 160 18% 8%;
+  --foreground: 42 30% 90%;
+  --card: 160 16% 12%;
+  --card-foreground: 42 30% 90%;
+  --popover: 160 16% 13%;
+  --popover-foreground: 42 30% 90%;
+  --primary: 148 48% 52%;
+  --primary-foreground: 160 30% 8%;
+  --secondary: 160 12% 19%;
+  --secondary-foreground: 42 30% 90%;
+  --muted: 160 12% 17%;
+  --muted-foreground: 100 8% 66%;
+  --accent: 18 78% 64%;
+  --accent-foreground: 160 30% 8%;
+  --destructive: 4 66% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 155 10% 25%;
+  --input: 155 10% 27%;
+  --ring: 72 78% 66%;
+}

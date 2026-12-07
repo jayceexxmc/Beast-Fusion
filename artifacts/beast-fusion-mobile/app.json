@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Beast Fusion",
+    "slug": "beast-fusion-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "beastfusion",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/images/wordmark.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#111a17"
+    },
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.beastfusion.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#111a17"
+      }
+    },
+    "web": {
+      "favicon": "./assets/images/icon.png",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sharing",
+      "expo-document-picker"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

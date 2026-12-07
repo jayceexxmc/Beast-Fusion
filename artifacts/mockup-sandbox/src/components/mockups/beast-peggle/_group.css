@@ -1,0 +1,8 @@
+.bp-demo, .bp-demo * { box-sizing: border-box; }
+.bp-demo {
+  min-height: 100vh;
+  padding: 18px;
+  color: #f7f1df;
+  background: radial-gradient(ellipse at 50% 25%, #334940 0, #172a24 68%);
+  font-family: Arial, sans-serif;
+}

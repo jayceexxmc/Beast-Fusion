@@ -1,0 +1,15 @@
+.bfa-crop-editor { display:grid;justify-items:center;gap:12px;width:100%;min-width:0;color:#f7f1df; }
+.bfa-crop-editor > .bfa-grade-seal { width:min(100%,360px); }
+.bfa-crop-editor.is-editing > .bfa-grade-seal { width:min(100%,220px,24dvh); }
+.bfa-crop-controls { box-sizing:border-box;display:grid;gap:14px;width:100%;min-width:0;margin:0;padding:14px;border:1px solid #c7b17880;border-radius:16px;background:#172722;color:#fff5dd;text-align:left; }
+.bfa-crop-controls legend { padding:0 6px;font-weight:800;color:#f6d78d; }
+.bfa-crop-controls p { margin:0;font-size:13px;line-height:1.55;color:#e5e4d5; }
+.bfa-crop-controls label { display:grid;gap:8px;font-size:14px; }
+.bfa-crop-controls label > span { display:flex;justify-content:space-between;gap:8px; }
+.bfa-crop-controls output { color:#f6d78d;font-variant-numeric:tabular-nums; }
+.bfa-crop-controls input[type="range"] { width:100%;min-height:32px;margin:0;accent-color:#f2cf75;touch-action:pan-y; }
+.bfa-crop-actions { display:flex;flex-wrap:wrap;gap:8px; }
+.bfa-crop-actions .btn { flex:1;min-width:76px; }
+.bfa-crop-notice { margin:0;color:#fff2c7;font-size:13px;line-height:1.5; }
+.bfa-crop-notice[role="alert"] { color:#ffb9b9; }
+.bfa-crop-dialog { width:min(94vw,520px);max-height:90dvh;overflow-y:auto; }

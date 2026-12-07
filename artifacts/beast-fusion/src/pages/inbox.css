@@ -1,0 +1,358 @@
+.inbox-heading-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.inbox-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.inbox-filter select {
+  min-width: 190px;
+  min-height: 40px;
+  padding: 0 30px 0 10px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 10px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font: inherit;
+}
+
+.inbox-delete-minigame {
+  border-color: #a24f42 !important;
+  color: #ffd4cc !important;
+}
+
+.inbox-detail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.inbox-message-list {
+  display: grid;
+  gap: 8px;
+}
+
+.inbox-message-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.inbox-message-entry .inbox-message {
+  min-width: 0;
+  margin: 0;
+  border-radius: 12px;
+}
+
+.inbox-delete-message {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.inbox-delete-spinner {
+  animation: inbox-delete-spin .8s linear infinite;
+}
+
+@keyframes inbox-delete-spin {
+  to { transform: rotate(360deg); }
+}
+
+.inbox-claim-summary {
+  margin-bottom: 14px;
+}
+
+.inbox-claim-summary ul {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--text, #f2f1e7);
+}
+
+.inbox-claim-summary [data-testid="text-inbox-claim-summary-pending"] {
+  margin-bottom: 0;
+}
+
+.inbox-custom-review {
+  margin-bottom: 14px;
+}
+
+.inbox-custom-review .section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inbox-custom-review-list {
+  display: grid;
+  gap: 10px;
+}
+
+.inbox-custom-review-item {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+  background: hsl(var(--card));
+}
+
+.inbox-custom-review-art {
+  display: block;
+  width: 92px;
+  height: 118px;
+  overflow: hidden;
+  border: 1px solid #b99b63;
+  border-radius: 10px;
+  background: #10251d;
+  object-fit: cover;
+}
+
+.inbox-custom-review-art-empty {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  color: hsl(var(--muted-foreground));
+  font-size: 12px;
+  text-align: center;
+}
+
+.inbox-custom-review-copy {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  min-width: 0;
+}
+
+.inbox-custom-review-description {
+  margin: 2px 0 5px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.inbox-message {
+  position: relative;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+.inbox-detail-meta {
+  color: #fff !important;
+  font-weight: 700;
+}
+
+html[data-theme="light"] .inbox-detail-meta {
+  color: #24372e !important;
+}
+
+.inbox-gladiator-result {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0;
+  padding: 12px;
+  border: 1px solid #b6cb8e88;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #213b2d, #13281f);
+  color: #f2f1e7;
+}
+
+.inbox-gladiator-result-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f1d98d;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.inbox-gladiator-fighters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inbox-gladiator-fighter {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #c4c8a633;
+  border-radius: 12px;
+  background: #07171175;
+}
+
+.inbox-gladiator-fighter.is-winner { border-color: #91ce77aa; }
+.inbox-gladiator-fighter.is-loser { border-color: #d27d6d88; }
+
+.inbox-gladiator-fighter .raid-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 45%, #d3b47a 0 18%, #81593d 55%, #26382d 100%);
+}
+
+.inbox-gladiator-fighter .raid-art img,.inbox-gladiator-fighter .raid-art video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.inbox-gladiator-fighter .raid-art-fallback { color: #fff3d7; font: 800 18px var(--app-font-serif); }
+
+.inbox-gladiator-fighter-copy { display: grid; gap: 2px; min-width: 0; }
+.inbox-gladiator-fighter-copy strong { overflow-wrap: anywhere; color: #f5f1df; font: 700 14px/1.2 var(--app-font-serif); }
+.inbox-gladiator-fighter-copy small { color: #c8d0bb; font: 500 10px/1.35 var(--app-font-mono); }
+.inbox-gladiator-outcome { font: 800 9px var(--app-font-mono); letter-spacing: .09em; text-transform: uppercase; }
+.is-winner .inbox-gladiator-outcome { color: #b6e596; }
+.is-loser .inbox-gladiator-outcome { color: #f0a799; }
+
+html[data-theme="light"] .inbox-gladiator-result { background: linear-gradient(145deg, #f3f1e5, #e8eee1); color: #1f3027; }
+html[data-theme="light"] .inbox-gladiator-result-title { color: #71591a; }
+html[data-theme="light"] .inbox-gladiator-fighter { background: #fffdf5; }
+html[data-theme="light"] .inbox-gladiator-fighter-copy strong { color: #1f3027; }
+html[data-theme="light"] .inbox-gladiator-fighter-copy small { color: #536351; }
+
+.inbox-message.is-unread {
+  border-color: #c9a83b !important;
+  background: linear-gradient(105deg, #d5b84721, #7cae6c13 72%) !important;
+  box-shadow: 0 0 0 1px #e5c84d44, 0 0 16px #e5c84d38, inset 0 0 18px #9f83201c;
+  animation: inbox-unread-glow 2.8s ease-in-out infinite alternate;
+}
+
+.inbox-message.is-unread .row-title {
+  color: #f4d978;
+  text-shadow: 0 0 8px #e7c54d4d;
+}
+
+@keyframes inbox-unread-glow {
+  from { box-shadow: 0 0 0 1px #e5c84d33, 0 0 10px #e5c84d25, inset 0 0 14px #9f832016; }
+  to { box-shadow: 0 0 0 1px #e5c84d66, 0 0 20px #e5c84d55, inset 0 0 20px #9f83202a; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inbox-message.is-unread { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .inbox-heading-actions { width: 100%; justify-content: stretch; }
+  .inbox-heading-actions .btn { flex: 1; }
+  .inbox-filter { flex: 1 0 100%; }
+  .inbox-filter select { flex: 1; min-width: 0; }
+  .inbox-heading-actions .inbox-delete-minigame { flex-basis: 100%; }
+  .inbox-message-entry { grid-template-columns: minmax(0, 1fr) 40px; }
+  .inbox-message-entry .inbox-delete-message { width: 40px; min-width: 40px; padding: 8px; }
+  .inbox-message-entry .inbox-delete-message span { display: none; }
+}
+
+@media (max-width: 380px) {
+  .inbox-gladiator-fighters { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px) {
+  .inbox-custom-review-item {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .inbox-custom-review-art {
+    width: 72px;
+    height: 96px;
+  }
+}
+
+html[data-theme="light"] .inbox-message.is-unread .row-title {
+  color: #533e08;
+  text-shadow: none;
+}
+
+.admin-complex-ability-review-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid rgba(145, 195, 165, .18);
+  border-radius: 12px;
+  background: rgba(7, 24, 20, .28);
+}
+
+.admin-complex-ability-review-item .inbox-custom-review-copy {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.admin-complex-ability-review-item textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.complex-ability-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.complex-ability-implementation-queue {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(145, 195, 165, .2);
+}
+
+.complex-ability-implementation-queue h3 {
+  margin: 0;
+  color: #d6e8a5;
+  font-size: 15px;
+}
+
+.complex-ability-implementation-queue > .row-sub { margin: 0; }
+
+.complex-ability-implementation-item {
+  display: grid;
+  gap: 5px;
+  padding: 11px 12px;
+  border: 1px solid rgba(145, 195, 165, .18);
+  border-radius: 11px;
+  background: rgba(7, 24, 20, .28);
+}
+
+.complex-ability-implementation-item p {
+  margin: 0;
+  color: #d4dfd3;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-complex-ability-review-item .row-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+@media (max-width: 520px) {
+  .complex-ability-review-actions .btn { flex: 1 1 100%; }
+}

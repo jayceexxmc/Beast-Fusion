@@ -1,0 +1,105 @@
+/*
+ * Default card frames follow rarity. An equipped border cosmetic replaces this
+ * frame; "Remove rarity border" leaves a neutral transparent edge instead.
+ */
+@property --mythic-frame-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:is(.creature-card, .specimen, .de-card, .de-viewer-card).rarity-common:not(.cos-border):not(.rarity-border-hidden):not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) {
+  --rarity-frame-color: #a8744d;
+  border-width: 3px !important;
+  border-color: var(--rarity-frame-color) !important;
+}
+:is(.creature-card, .specimen, .de-card, .de-viewer-card).rarity-uncommon:not(.cos-border):not(.rarity-border-hidden):not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) {
+  --rarity-frame-color: #61b875;
+  border-width: 3px !important;
+  border-color: var(--rarity-frame-color) !important;
+}
+:is(.creature-card, .specimen, .de-card, .de-viewer-card).rarity-rare:not(.cos-border):not(.rarity-border-hidden):not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) {
+  --rarity-frame-color: #5d9fe6;
+  border-width: 3px !important;
+  border-color: var(--rarity-frame-color) !important;
+}
+:is(.creature-card, .specimen, .de-card, .de-viewer-card).rarity-epic:not(.cos-border):not(.rarity-border-hidden):not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) {
+  --rarity-frame-color: #a56bd4;
+  border-width: 3px !important;
+  border-color: var(--rarity-frame-color) !important;
+}
+:is(.creature-card, .specimen, .de-card, .de-viewer-card).rarity-legendary:not(.cos-border):not(.rarity-border-hidden):not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) {
+  --rarity-frame-color: #d4a52e;
+  border-width: 3px !important;
+  border-color: var(--rarity-frame-color) !important;
+}
+
+:is(.bt-card[data-rarity="common"], .bt-card[data-rarity="uncommon"], .bt-card[data-rarity="rare"], .bt-card[data-rarity="epic"], .bt-card[data-rarity="legendary"], .bt-card[data-rarity="mythic"], .bt-card[data-rarity="mythical"]) {
+  --rarity-frame-width: 3px;
+}
+:is(.bt-card[data-rarity="common"], .bt-card[data-rarity="uncommon"], .bt-card[data-rarity="rare"], .bt-card[data-rarity="epic"], .bt-card[data-rarity="legendary"]):not(.cos-border):not(.rarity-border-hidden):not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) {
+  border-width: 3px !important;
+  border-color: var(--rarity-frame-color, var(--arena-rarity, #a8744d)) !important;
+}
+.bt-card[data-rarity="common"] { --rarity-frame-color: #a8744d; }
+.bt-card[data-rarity="uncommon"] { --rarity-frame-color: #61b875; }
+.bt-card[data-rarity="rare"] { --rarity-frame-color: #5d9fe6; }
+.bt-card[data-rarity="epic"] { --rarity-frame-color: #a56bd4; }
+.bt-card[data-rarity="legendary"] { --rarity-frame-color: #d4a52e; }
+.bt-card:is([data-rarity="mythic"], [data-rarity="mythical"]) { --rarity-frame-color: #b65ad3; }
+
+/* Mythic rainbow edges match the bold Legendary frame and cover the base edge. */
+:is(.creature-card, .specimen, .de-card, .de-viewer-card).rarity-mythical:not(.cos-border):not(.rarity-border-hidden):not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) {
+  --rarity-frame-width: 3px;
+  border-width: 0 !important;
+  border-color: transparent !important;
+}
+.bt-card:is([data-rarity="mythic"], [data-rarity="mythical"]):not(.cos-border):not(.rarity-border-hidden):not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"])) {
+  border-width: 0 !important;
+  border-color: transparent !important;
+}
+
+/* Mythical cards use a rounded, full-width rainbow frame rather than a dull base edge. */
+:is(.creature-card, .specimen, .de-card, .de-viewer-card).rarity-mythical:not(.cos-border):not(.rarity-border-hidden):not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"]))::after,
+.bt-card:is([data-rarity="mythic"], [data-rarity="mythical"]):not(.cos-border):not(.rarity-border-hidden):not(.is-golden):not(.is-monochrome):not(:has(> .cfx[data-effects~="variant"]))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  box-sizing: border-box;
+  border: var(--rarity-frame-width, 3px) solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--mythic-frame-angle, 0deg),
+    #ef4b9b 0deg,
+    #ffc53d 125deg,
+    #29bce4 240deg,
+    #ef4b9b 360deg
+  ) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  box-shadow: 0 0 8px color-mix(in srgb, #ffc53d 62%, transparent);
+  animation: mythic-frame-turn 5.5s linear infinite;
+}
+
+@keyframes mythic-frame-turn { to { --mythic-frame-angle: 1turn; } }
+
+/* A cosmetic ring takes over from the rarity frame without a second border. */
+:is(.creature-card, .specimen, .de-card, .de-viewer-card, .bt-card).cos-border {
+  border-width: 0 !important;
+  border-color: transparent !important;
+}
+:is(.creature-card, .specimen, .de-card, .de-viewer-card, .bt-card).rarity-border-hidden {
+  border-color: transparent !important;
+}
+:is(.creature-card, .specimen, .de-card, .de-viewer-card).rarity-mythical.rarity-border-hidden::after,
+.bt-card:is([data-rarity="mythic"], [data-rarity="mythical"]).rarity-border-hidden::after {
+  display: none !important;
+}
+html[data-motion-effects="reduced"] :is(.creature-card, .specimen, .de-card, .de-viewer-card).rarity-mythical::after,
+html[data-motion-effects="reduced"] .bt-card:is([data-rarity="mythic"], [data-rarity="mythical"])::after {
+  animation: none !important;
+}

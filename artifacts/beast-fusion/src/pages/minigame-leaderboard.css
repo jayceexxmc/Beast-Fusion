@@ -1,0 +1,9 @@
+.mgl-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+.mgl-tabs .btn { min-height:42px; }
+.mgl .ykl-row { grid-template-columns:38px minmax(120px,1fr) 105px 165px; }
+.mgl .ykl-prize { flex-wrap:wrap; }
+@media(max-width:640px) {
+  .mgl .ykl-row { grid-template-columns:25px minmax(80px,1fr) 55px 104px; gap:6px; padding:10px 7px; font-size:12px; }
+  .mgl .ykl-name-avatar { gap:5px; flex-wrap:wrap; }
+  .mgl .ykl-prize { font-size:11px; gap:4px; }
+}

@@ -1,0 +1,198 @@
+.raid-assault-scene {
+  position: relative;
+  width: 100%;
+  max-width: 330px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #f6ead655;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 50%, #e9ad5133 0 18%, transparent 19%),
+    radial-gradient(ellipse at 50% 50%, #f6ead622 0 32%, transparent 68%),
+    linear-gradient(145deg, #1c211caa, #6b3e2f99);
+}
+.raid-assault-orbit {
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed #f6ead655;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.raid-assault-pet {
+  position: absolute;
+  z-index: 2;
+  width: clamp(36px, 16%, 52px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 3px 5px #0009);
+}
+.raid-assault-pet .raid-art.small {
+  width: 100%;
+  height: 100%;
+  border: 2px solid #f2c56b;
+  border-radius: 15px;
+  box-shadow: 0 0 0 2px #151b17aa;
+}
+.raid-assault-level {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(100% + 2px);
+  padding: 1px 4px;
+  border: 1px solid #f6ead688;
+  border-radius: 999px;
+  background: #211a15ed;
+  color: #fff6ea;
+  font: 700 8px/1.1 var(--app-font-mono);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.raid-assault-rank {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 1px solid #fff6ea;
+  border-radius: 50%;
+  background: #38251f;
+  color: #fff6ea;
+  font: 700 10px var(--app-font-mono);
+}
+.raid-assault-pet.has-level .raid-assault-rank {
+  top: -5px;
+  bottom: auto;
+}
+.raid-assault-boss {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: 42%;
+  max-width: 132px;
+  min-width: 86px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 14px #f3bb5c88);
+}
+.raid-assault-boss .raid-art {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  border: 3px solid #f2c56b;
+  border-radius: 24px;
+  box-shadow: 0 0 0 4px #261e18bb, 0 8px 24px #0008;
+}
+.raid-assault-boss.is-hit-a {
+  animation: raid-assault-boss-hit-a 500ms ease-in-out 260ms both;
+}
+.raid-assault-boss.is-hit-b {
+  animation: raid-assault-boss-hit-b 500ms ease-in-out 260ms both;
+}
+.raid-assault-boss.is-ground-pounding {
+  animation: raid-assault-boss-ground-pound 780ms cubic-bezier(.2,.72,.25,1) both;
+}
+.raid-assault-shockwave {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: 38%;
+  aspect-ratio: 1;
+  border: 4px solid #ffe18a;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #fff1af, 0 0 28px #ff9d35;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: raid-assault-shockwave 850ms cubic-bezier(.15,.65,.2,1) both;
+}
+.raid-assault-pet.is-smashing-a {
+  z-index: 4;
+  animation: raid-assault-smash-a 780ms cubic-bezier(.2,.72,.25,1) both;
+}
+.raid-assault-pet.is-smashing-b {
+  z-index: 4;
+  animation: raid-assault-smash-b 780ms cubic-bezier(.2,.72,.25,1) both;
+}
+.raid-assault-pet.is-spinning {
+  z-index: 4;
+  animation: raid-assault-pet-spin 575ms cubic-bezier(.2,.72,.25,1) 760ms both;
+}
+.raid-assault-impact {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  color: #ffe18a;
+  font: 900 clamp(32px, 9vw, 56px)/1 system-ui, sans-serif;
+  pointer-events: none;
+  text-shadow: 0 0 8px #fff1af, 0 0 26px #ff9d35;
+  transform: translate(-50%, -50%);
+  animation: raid-assault-impact 620ms ease-out both;
+}
+@keyframes raid-assault-smash-a {
+  0%, 100% { left: var(--orbit-x); top: var(--orbit-y); transform: translate(-50%, -50%) scale(1); }
+  38% { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.78); }
+  48% { left: 49%; top: 51%; transform: translate(-50%, -50%) scale(.72) rotate(-9deg); }
+  60% { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.82); }
+}
+@keyframes raid-assault-smash-b {
+  0%, 100% { left: var(--orbit-x); top: var(--orbit-y); transform: translate(-50%, -50%) scale(1); }
+  34% { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.8); }
+  46% { left: 51%; top: 49%; transform: translate(-50%, -50%) scale(.7) rotate(10deg); }
+  62% { left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.84); }
+}
+@keyframes raid-assault-pet-spin {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  18% { transform: translate(-50%, -50%) rotate(144deg) scale(.82); }
+  36% { transform: translate(-50%, -50%) rotate(288deg) scale(1); }
+  54% { transform: translate(-50%, -50%) rotate(432deg) scale(.82); }
+  72% { transform: translate(-50%, -50%) rotate(576deg) scale(1); }
+  100% { transform: translate(-50%, -50%) rotate(720deg) scale(1); }
+}
+@keyframes raid-assault-boss-hit-a {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  18% { transform: translate(-52%, -50%) rotate(-5deg) scale(1.04); }
+  36% { transform: translate(-48%, -50%) rotate(5deg) scale(.98); }
+  54% { transform: translate(-52%, -50%) rotate(-3deg) scale(1.02); }
+  72% { transform: translate(-49%, -50%) rotate(2deg) scale(1); }
+}
+@keyframes raid-assault-boss-hit-b {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  18% { transform: translate(-48%, -50%) rotate(5deg) scale(1.04); }
+  36% { transform: translate(-52%, -50%) rotate(-5deg) scale(.98); }
+  54% { transform: translate(-48%, -50%) rotate(3deg) scale(1.02); }
+  72% { transform: translate(-51%, -50%) rotate(-2deg) scale(1); }
+}
+@keyframes raid-assault-boss-ground-pound {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  20% { transform: translate(-50%, -58%) scale(.9); }
+  43% { transform: translate(-50%, -45%) scale(1.13); }
+  58% { transform: translate(-50%, -52%) scale(.98); }
+  74% { transform: translate(-50%, -49%) scale(1.03); }
+}
+@keyframes raid-assault-shockwave {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.35); }
+  14% { opacity: 1; transform: translate(-50%, -50%) scale(.65); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.55); }
+}
+@keyframes raid-assault-impact {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-20deg); }
+  28% { opacity: 1; transform: translate(-50%, -50%) scale(1.3) rotate(12deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.8) rotate(35deg); }
+}
+@media (max-width: 800px) {
+  .raid-assault-scene { max-width: 310px; }
+  .rr-stage-top { grid-template-columns: minmax(0, 1fr); }
+}
+html[data-motion-effects="reduced"] .raid-assault-pet,
+html[data-motion-effects="reduced"] .raid-assault-impact,
+html[data-motion-effects="reduced"] .raid-assault-boss,
+html[data-motion-effects="reduced"] .raid-assault-shockwave {
+  animation: none !important;
+  transition: none !important;
+}

@@ -1,0 +1,6 @@
+.coin-history-filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.coin-history .eco-row{align-items:flex-start}
+.coin-history .row-main{min-width:0;overflow-wrap:anywhere}
+.coin-history .eco-amt{flex-shrink:0;min-width:66px}
+.coin-history time{display:block;margin-top:4px}
+@media(max-width:480px){.coin-history .section-head{flex-wrap:wrap;gap:10px}.coin-history-filters .btn{padding:9px 12px;font-size:13px}}

@@ -1,0 +1,49 @@
+.bible-hub-records { min-width: 0; padding: 18px; color: #f5f0dd; border: 1px solid rgba(198, 169, 104, .3); border-radius: 20px; background: linear-gradient(145deg, rgba(22, 43, 34, .97), rgba(32, 54, 40, .95)); box-shadow: 0 14px 38px rgba(0, 0, 0, .18); }
+.bible-record-disclosure { padding: 0; overflow: hidden; }
+.bible-record-disclosure-summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; list-style: none; cursor: pointer; }
+.bible-record-disclosure-summary::-webkit-details-marker { display: none; }
+.bible-record-disclosure-summary:focus-visible { outline: 2px solid #dec77c; outline-offset: -3px; border-radius: 18px; }
+.bible-record-disclosure-heading { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 5px 9px; min-width: 0; }
+.bible-record-disclosure-heading > svg { grid-row: span 2; color: #dec77c; }
+.bible-record-disclosure-heading h2 { margin: 0; font-size: 17px; }
+.bible-record-disclosure-hint { color: rgba(245, 240, 221, .68); font-size: 10px; line-height: 1.4; }
+.bible-record-disclosure-instruction { grid-column: 2; color: #d9c783; font-size: 11px; line-height: 1.4; }
+.bible-record-disclosure-chevron { flex: 0 0 auto; transition: transform .18s ease; }
+.bible-record-disclosure[open] .bible-record-disclosure-chevron { transform: rotate(180deg); }
+.bible-record-disclosure-content { padding: 0 18px 18px; }
+.bible-hub-records .bible-card-heading { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; }
+.bible-hub-records .bible-card-heading h2 { margin: 0; font-size: 19px; }
+.bible-hub-records .bible-progress-note { margin: 8px 0; color: rgba(245, 240, 221, .82); font-size: 12px; line-height: 1.55; }
+.bible-hub-records .bible-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 12px; }
+.bible-hub-records .bible-status.error { color: #ffe7dc; border: 1px solid rgba(218, 119, 91, .5); background: rgba(112, 43, 35, .5); }
+.bible-record-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.bible-record-metrics > div { min-width: 0; padding: 12px 10px; border: 1px solid rgba(81, 106, 75, .25); border-radius: 13px; background: rgba(95, 125, 75, .08); }
+.bible-record-metrics span { display: block; font-size: 11px; line-height: 1.35; opacity: .75; }
+.bible-record-metrics strong { display: block; margin-top: 5px; font-size: clamp(15px, 3.2vw, 21px); overflow-wrap: anywhere; }
+.bible-record-privacy { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(81, 106, 75, .25); }
+.bible-record-privacy > div { display: grid; gap: 5px; min-width: 0; }
+.bible-record-privacy strong { font-size: 13px; }
+.bible-record-privacy span { max-width: 520px; font-size: 11px; line-height: 1.5; opacity: .78; }
+.bible-record-privacy .btn { flex: 0 0 auto; min-height: 42px; }
+.bible-record-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.bible-record-board { min-width: 0; padding: 12px; border: 1px solid rgba(81, 106, 75, .25); border-radius: 14px; background: rgba(95, 125, 75, .07); }
+.bible-record-board-title { display: flex; align-items: center; gap: 8px; }
+.bible-record-board-title h3 { margin: 0; font-size: 14px; }
+.bible-record-list { list-style: none; display: grid; gap: 3px; margin: 10px 0 0; padding: 0; }
+.bible-record-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 7px; padding: 7px 0; border-top: 1px solid rgba(81, 106, 75, .16); }
+.bible-record-rank { font-size: 12px; opacity: .7; }
+.bible-record-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.bible-record-list strong { font-size: 12px; white-space: nowrap; }
+.bible-record-updated { margin: 9px 0 0; font-size: 10px; opacity: .68; }
+@media (max-width: 640px) {
+  .bible-hub-records { padding: 15px; border-radius: 17px; }
+  .bible-record-disclosure { padding: 0; }
+  .bible-record-disclosure-summary { padding: 14px; }
+  .bible-record-disclosure-content { padding: 0 14px 14px; }
+  .bible-record-disclosure-heading h2 { font-size: 16px; }
+  .bible-record-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bible-record-metrics > div:last-child { grid-column: 1 / -1; }
+  .bible-record-boards { grid-template-columns: 1fr; }
+  .bible-record-privacy { align-items: stretch; flex-direction: column; }
+  .bible-record-privacy .btn { width: 100%; }
+}

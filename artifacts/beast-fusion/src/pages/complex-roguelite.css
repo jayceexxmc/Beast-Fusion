@@ -1,0 +1,765 @@
+.rogue-page {
+  --rogue-ink: #101d1a;
+  --rogue-panel: #182925;
+  --rogue-panel-hi: #203630;
+  --rogue-line: rgba(177, 213, 186, .18);
+  --rogue-text: #f1f1df;
+  --rogue-muted: #a9b9a9;
+  --rogue-lime: #d4eb72;
+  --rogue-mint: #79d6bd;
+  --rogue-copper: #efaa72;
+  --rogue-red: #f08070;
+  min-height: 100dvh;
+  padding: clamp(18px, 3vw, 42px);
+  color: var(--rogue-text);
+  background:
+    radial-gradient(ellipse at 76% 4%, rgba(115, 172, 124, .12), transparent 32rem),
+    radial-gradient(ellipse at 6% 28%, rgba(223, 158, 91, .07), transparent 30rem),
+    #101d1a;
+  font-family: var(--app-font-sans, 'Manrope', sans-serif);
+}
+.rogue-shell { width: min(1320px, 100%); margin: 0 auto; }
+.rogue-topline { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 18px;border-bottom:1px solid var(--rogue-line); }
+.rogue-brand { display:flex;align-items:center;gap:10px;color:#e7edce;font:700 12px var(--app-font-mono,monospace);letter-spacing:.15em;text-transform:uppercase; }
+.rogue-brand-mark { display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(212,235,114,.55);border-radius:11px;color:var(--rogue-lime);transform:rotate(-6deg); }
+.rogue-brand-mark svg { transform:rotate(6deg); }
+.rogue-mode-tag { color:#aab8a2;font:500 10px var(--app-font-mono,monospace);letter-spacing:.14em;text-transform:uppercase; }
+.rogue-hero { position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px;overflow:hidden;padding:clamp(25px,5vw,60px) 0 34px; }
+.rogue-hero:after { content:"";position:absolute;right:4%;top:5%;width:clamp(150px,22vw,290px);aspect-ratio:1;border:1px solid rgba(212,235,114,.16);border-radius:50%;box-shadow:0 0 0 23px rgba(212,235,114,.025),0 0 0 47px rgba(212,235,114,.02);pointer-events:none; }
+.rogue-hero-copy { position:relative;z-index:1; }
+.rogue-eyebrow { display:flex;align-items:center;gap:8px;color:var(--rogue-mint);font:500 10px var(--app-font-mono,monospace);letter-spacing:.16em;text-transform:uppercase; }
+.rogue-eyebrow:before { content:"";width:20px;height:1px;background:currentColor; }
+.rogue-title { max-width:780px;margin:14px 0 12px;color:var(--rogue-text);font:700 clamp(42px,7vw,82px)/.91 var(--app-font-serif,'Space Grotesk',sans-serif);letter-spacing:-.075em; }
+.rogue-title em { color:var(--rogue-lime);font-style:normal; }
+.rogue-intro { max-width:560px;margin:0;color:#b6c1b4;font-size:13px;line-height:1.7; }
+.rogue-mark { position:relative;z-index:1;display:grid;place-items:center;width:112px;height:112px;margin:0 3vw 5px 0;border:1px solid rgba(239,170,114,.32);border-radius:50%;color:var(--rogue-copper); }
+.rogue-mark:before,.rogue-mark:after { content:"";position:absolute;inset:8px;border:1px dashed rgba(239,170,114,.24);border-radius:50%; }
+.rogue-mark:after { inset:-7px;border-color:rgba(239,170,114,.12); }
+.rogue-mark svg { width:40px;height:40px;stroke-width:1.2; }
+.rogue-status-line { display:flex;align-items:center;gap:9px;margin:6px 0 24px;color:#aebdaf;font:500 10px var(--app-font-mono,monospace);letter-spacing:.11em;text-transform:uppercase; }
+.rogue-status-dot { width:7px;height:7px;border-radius:50%;background:var(--rogue-lime);box-shadow:0 0 0 4px rgba(212,235,114,.1); }
+.rogue-status-dot.is-idle { background:#81948a;box-shadow:0 0 0 4px rgba(129,148,138,.1); }
+.rogue-jump-nav { position:relative;z-index:2;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 14px;padding:9px 11px;border:1px solid rgba(174,207,180,.14);border-radius:12px;background:rgba(10,25,21,.72); }
+.rogue-jump-nav > span { margin-right:3px;color:#91a598;font:600 8px var(--app-font-mono,monospace);letter-spacing:.08em;text-transform:uppercase; }
+.rogue-jump-nav button { min-height:30px;padding:5px 10px;border:1px solid rgba(174,207,180,.2);border-radius:999px;background:rgba(196,221,195,.06);color:#d6e4d3;font-size:10px;font-weight:700; }
+.rogue-jump-nav button:hover { border-color:rgba(212,235,114,.44);background:rgba(212,235,114,.1);color:#eff5d5; }
+#rogue-deck-section,#rogue-upgrade-section,#rogue-shop-section,#rogue-collection-section,#rogue-relics-section { scroll-margin-top:18px; }
+.rogue-run-grid { display:grid;grid-template-columns:minmax(0,1.58fr) minmax(280px,.82fr);gap:16px;align-items:start; }
+.rogue-primary,.rogue-side { display:grid;gap:16px;min-width:0; }
+.rogue-panel { min-width:0;padding:clamp(18px,2.2vw,27px);border:1px solid var(--rogue-line);border-radius:18px;background:linear-gradient(145deg,rgba(31,54,47,.94),rgba(22,39,35,.97));box-shadow:inset 0 1px rgba(244,255,229,.035),0 16px 36px rgba(0,0,0,.13); }
+.rogue-panel-heading { display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px; }
+.rogue-panel-heading h2 { margin:4px 0 0;color:#eff2df;font:700 21px/1.15 var(--app-font-serif,'Space Grotesk',sans-serif);letter-spacing:-.04em; }
+.rogue-panel-heading p { margin:6px 0 0;color:var(--rogue-muted);font-size:11px;line-height:1.55; }
+.rogue-kicker { color:#95b7a3;font:500 9px var(--app-font-mono,monospace);letter-spacing:.15em;text-transform:uppercase; }
+.rogue-run-identity { display:flex;align-items:center;gap:10px;flex:0 0 auto;padding:8px 11px;border:1px solid rgba(212,235,114,.22);border-radius:10px;background:rgba(212,235,114,.06);color:var(--rogue-lime);font:500 10px var(--app-font-mono,monospace);text-transform:uppercase;letter-spacing:.08em; }
+.rogue-run-identity svg { width:14px;height:14px; }
+.rogue-metrics { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px; }
+.rogue-metric { min-width:0;padding:13px 14px;border:1px solid rgba(184,216,190,.13);border-radius:12px;background:rgba(8,20,17,.26); }
+.rogue-metric span { display:block;color:#9fb0a2;font:500 9px var(--app-font-mono,monospace);letter-spacing:.1em;text-transform:uppercase; }
+.rogue-metric strong { display:block;margin-top:7px;color:#f3f0dd;font:700 25px/1 var(--app-font-serif,'Space Grotesk',sans-serif);letter-spacing:-.04em; }
+.rogue-metric.is-points strong { color:var(--rogue-lime); }
+.rogue-run-strip { display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border:1px solid rgba(121,214,189,.2);border-radius:13px;background:linear-gradient(100deg,rgba(63,135,110,.18),rgba(35,80,71,.14)); }
+.rogue-run-strip-copy { min-width:0; }
+.rogue-run-strip strong { display:block;color:#eaf1df;font-size:13px; }
+.rogue-run-strip span { display:block;margin-top:4px;color:#aebdb0;font-size:10px;line-height:1.45; }
+.rogue-btn { display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 15px;border:1px solid transparent;border-radius:11px;background:var(--rogue-lime,#d4eb72);color:#1b281e;font-size:12px;font-weight:850;transition:transform .18s ease,background .18s ease,opacity .18s ease; }
+.rogue-btn:hover:not(:disabled) { transform:translateY(-2px);background:#e0f68b; }
+.rogue-btn:disabled { cursor:not-allowed;opacity:.48; }
+.rogue-btn svg { width:15px;height:15px; }
+.rogue-btn.secondary { border-color:rgba(174,207,180,.24);background:rgba(242,244,222,.06);color:#e3eddf; }
+.rogue-btn.secondary:hover:not(:disabled) { background:rgba(242,244,222,.12); }
+.rogue-btn.danger { border-color:rgba(240,128,112,.25);background:rgba(120,45,41,.38);color:#ffb5a6; }
+.rogue-btn.small { min-height:34px;padding:7px 10px;font-size:10px; }
+.rogue-deck-layout { display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:15px; }
+.rogue-deck-cardlist { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px; }
+.rogue-card-tile { position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;aspect-ratio:.73;padding:9px;overflow:hidden;border:1px solid rgba(193,218,178,.23);border-radius:10px;background:linear-gradient(155deg,#355747,#172a27 65%,#1a2429); }
+.rogue-card-tile:before { content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(202,228,135,.19),transparent 55%);pointer-events:none; }
+.rogue-card-tile img,.rogue-card-tile video { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.68;mask-image:linear-gradient(to bottom,black 25%,transparent 100%); }
+.rogue-card-tile-info { position:relative;z-index:1; }
+.rogue-card-tile strong { display:block;overflow:hidden;color:#f1f2df;font-size:10px;line-height:1.2;text-overflow:ellipsis; }
+.rogue-card-tile span { display:block;margin-top:4px;color:#c1d0b7;font:500 8px var(--app-font-mono,monospace); }
+.rogue-card-tile-info .rogue-card-upgrade { color:#d4eb72;font-size:7px;text-transform:uppercase; }
+.complex-deck-run-upgrades { display:grid; gap:4px; margin:0; padding:7px 9px; border-left:2px solid #88d9a9; border-radius:0 8px 8px 0; background:rgba(11,34,28,.56); color:#c9dfd1; font-size:.68rem; line-height:1.35; list-style:none; }
+.complex-deck-run-upgrades li { overflow-wrap:anywhere; }
+.complex-deck-run-upgrades li:first-child { color:#e0f0a7; font-weight:750; }
+.rogue-run-upgrades { display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:10px;padding:8px 10px;border:1px solid rgba(212,235,114,.24);border-radius:10px;background:rgba(212,235,114,.055);color:#dbe8bf;font-size:9px; }
+.rogue-run-upgrades strong { color:#f1eddb; }
+.rogue-run-upgrades span { padding:4px 7px;border-radius:999px;background:rgba(212,235,114,.09); }
+.rogue-draft-odds { display:grid;gap:7px;margin-top:10px;padding:9px;border:1px solid rgba(174,207,180,.17);border-radius:10px;background:rgba(7,20,18,.28); }
+.rogue-draft-odds-heading { display:flex;align-items:baseline;justify-content:space-between;gap:8px; }
+.rogue-draft-odds-heading strong { color:#e7eddb;font-size:10px; }
+.rogue-draft-odds-heading > span { color:#92a495;font:500 8px var(--app-font-mono,monospace); }
+.rogue-draft-odds-list { display:flex;flex-wrap:wrap;gap:5px; }
+.rogue-draft-odds-chip { display:inline-flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid rgba(174,207,180,.16);border-radius:7px;background:rgba(48,76,60,.32);color:#c9d5c6;font-size:8px; }
+.rogue-draft-odds-chip b { color:var(--rogue-lime);font:600 8px var(--app-font-mono,monospace); }
+.rogue-draft-odds-chip small { color:#93a396;font:500 7px var(--app-font-mono,monospace); }
+.rogue-draft-odds-note { margin:0;color:#98a99b;font-size:8px;line-height:1.45; }
+.rogue-draft-odds-note.is-error { color:#efb3a9; }
+.rogue-card-power { position:absolute;z-index:2;top:7px;right:7px;display:grid;place-items:center;min-width:25px;height:25px;padding:0 4px;border:1px solid rgba(212,235,114,.5);border-radius:8px;background:rgba(12,27,22,.83);color:var(--rogue-lime);font:700 10px var(--app-font-mono,monospace); }
+.rogue-deck-slots { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-content:start; }
+.rogue-deck-slot { display:grid;align-content:center;justify-items:center;min-height:64px;padding:6px;border:1px dashed rgba(174,205,176,.2);border-radius:9px;background:rgba(7,20,18,.16);color:#83988b;text-align:center; }
+.rogue-deck-slot.is-filled { border-style:solid;border-color:rgba(121,214,189,.25);background:rgba(77,140,111,.1);color:#d2e5d2; }
+.rogue-deck-slot b { color:#d4eb72;font:600 9px var(--app-font-mono,monospace); }
+.rogue-deck-slot span { max-width:100%;margin-top:4px;overflow:hidden;color:inherit;font-size:8px;text-overflow:ellipsis;white-space:nowrap; }
+.rogue-empty-inline { display:grid;place-items:center;min-height:100px;padding:18px;border:1px dashed rgba(190,218,177,.22);border-radius:12px;color:#a8b7a8;font-size:11px;text-align:center; }
+.rogue-actions { display:flex;flex-wrap:wrap;gap:8px;margin-top:14px; }
+.rogue-entry-cost { display:grid;align-content:center;gap:4px;min-width:220px;padding:7px 11px;border:1px solid rgba(212,235,114,.2);border-radius:10px;background:rgba(7,20,18,.26); }
+.rogue-entry-cost strong { display:flex;align-items:center;gap:6px;color:#e7eddb;font-size:10px; }
+.rogue-entry-cost strong svg { color:var(--rogue-lime); }
+.rogue-entry-cost span { color:#aebdaf;font-size:9px;line-height:1.35; }
+.rogue-entry-cost span.is-insufficient { color:#ffc1b2; }
+.rogue-result { display:grid;grid-template-columns:32px minmax(0,1fr);align-items:start;gap:12px;padding:14px;border:1px solid rgba(239,170,114,.25);border-radius:12px;background:rgba(239,170,114,.07); }
+.rogue-result-mark { display:grid;grid-column:1;grid-row:1;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(239,170,114,.13);color:var(--rogue-copper); }
+.rogue-result-copy { grid-column:2;grid-row:1;min-width:0; }
+.rogue-result > :not(.rogue-result-mark):not(.rogue-result-copy) { grid-column:1 / -1;min-width:0;max-width:100%;box-sizing:border-box; }
+.rogue-result-copy strong { color:#ffe0bd;font-size:12px; }
+.rogue-result-copy p { margin:5px 0 0;color:#c9c2ae;font-size:10px;line-height:1.55; }
+.rogue-bonus-life-offer { display:grid;gap:8px;padding:12px;border:1px solid rgba(212,235,114,.36);border-radius:12px;background:linear-gradient(135deg,rgba(73,99,46,.36),rgba(18,40,31,.8)); }
+.rogue-bonus-life-offer > div:first-child strong { color:#efffa2;font-size:12px; }
+.rogue-bonus-life-offer p { margin:4px 0 0;color:#d1ddc4;font-size:10px;line-height:1.5; }
+.rogue-bonus-life-balances { display:flex;flex-wrap:wrap;gap:7px; }
+.rogue-bonus-life-balances span { padding:4px 7px;border:1px solid rgba(174,207,180,.2);border-radius:7px;background:rgba(7,20,18,.32);color:#d9e6d4;font:600 9px var(--app-font-mono,monospace); }
+.rogue-bonus-life-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+.rogue-bonus-life-actions .rogue-btn { min-width:0;min-height:42px;padding:8px;white-space:normal;text-align:center; }
+.rogue-bonus-life-actions .rogue-btn:disabled { opacity:.58; }
+.rogue-section-list { display:grid;gap:8px; }
+.rogue-list-item { display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px;border:1px solid rgba(174,207,180,.13);border-radius:12px;background:rgba(9,22,19,.23); }
+.rogue-list-item-copy { min-width:0; }
+.rogue-list-item-copy strong { display:block;color:#e7eddb;font-size:12px;line-height:1.3; }
+.rogue-list-item-copy p { margin:5px 0 0;color:#a9b8a8;font-size:10px;line-height:1.5; }
+.rogue-list-item-copy small { display:block;margin-top:7px;color:#92a495;font:500 8px var(--app-font-mono,monospace);letter-spacing:.06em;text-transform:uppercase; }
+.rogue-shop-item { display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:10px; }
+.rogue-shop-item > .roguelite-item-visual.is-pack { width:58px;height:78px;border-radius:10px; }
+.rogue-shop-item > .roguelite-item-visual.is-pack > img { display:block;box-sizing:border-box;width:100%;height:100%;padding:2px;object-fit:contain!important;object-position:center; }
+.rogue-relic-item { display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:10px; }
+.rogue-shop-controls { display:grid;justify-items:end;gap:8px; }
+.rogue-shop-price-wrap { display:grid;justify-items:end;gap:3px; }
+.rogue-price { flex:0 0 auto;color:var(--rogue-lime);font:600 10px var(--app-font-mono,monospace);white-space:nowrap; }
+.rogue-original-price { color:rgba(202,219,206,.55);font:500 9px var(--app-font-mono,monospace);white-space:nowrap; }
+.rogue-discount-badge { color:var(--rogue-lime);font:700 8px var(--app-font-mono,monospace);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap; }
+.rogue-shop-actions { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px; }
+.rogue-shop-reroll { display:grid;gap:10px;margin-top:12px;padding:12px;border:1px solid rgba(174,207,180,.18);border-radius:12px;background:rgba(9,22,19,.28); }
+.rogue-shop-reroll > div:first-child { display:grid;gap:3px; }
+.rogue-shop-reroll strong { color:#e7eddb;font-size:11px; }
+.rogue-shop-reroll span { color:#a9b8a8;font-size:9px;line-height:1.45; }
+.rogue-shop-reroll-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+.rogue-shop-reroll-actions .rogue-btn { min-width:0;justify-content:center;gap:5px;white-space:normal;text-align:center; }
+.rogue-lock-note { margin:10px 0 0;color:#97a99c;font-size:9px;line-height:1.45; }
+.rogue-event { position:relative;overflow:hidden;border-color:rgba(239,170,114,.28);background:linear-gradient(140deg,rgba(98,66,44,.24),rgba(26,42,37,.96) 65%); }
+.rogue-event:after { content:"";position:absolute;right:-27px;top:-40px;width:124px;height:124px;border:1px solid rgba(239,170,114,.16);border-radius:50%;box-shadow:0 0 0 14px rgba(239,170,114,.035),0 0 0 29px rgba(239,170,114,.025);pointer-events:none; }
+.rogue-event .rogue-panel-heading { position:relative;z-index:1; }
+.rogue-event-choices { display:grid;gap:8px; }
+.rogue-event-choice { display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px;border:1px solid rgba(239,170,114,.2);border-radius:10px;background:rgba(10,20,17,.36);color:#f0e8d5;text-align:left; }
+.rogue-event-choice:hover:not(:disabled) { border-color:rgba(239,170,114,.55);background:rgba(117,78,47,.2); }
+.rogue-event-choice:disabled { opacity:.55;cursor:not-allowed; }
+.rogue-event-choice span { font-size:11px;line-height:1.4; }
+.rogue-event-choice svg { flex:0 0 auto;width:14px;height:14px;color:var(--rogue-copper); }
+.rogue-event-card-reward { display:grid;justify-items:center;gap:9px;margin-top:14px;padding:14px;border:1px solid rgba(212,235,114,.22);border-radius:13px;background:rgba(5,17,14,.28);text-align:center; }
+.rogue-event-card-preview { width:min(100%,210px); }
+.rogue-event-card-preview > .specimen { width:100%;margin:0; }
+.rogue-boss-pack-reward { display:grid;gap:10px;margin-top:12px;padding:12px;border:1px solid rgba(212,235,114,.3);border-radius:14px;background:linear-gradient(145deg,rgba(212,235,114,.09),rgba(5,17,14,.34)); }
+.rogue-boss-pack-heading { display:flex;align-items:center;gap:10px;min-width:0; }
+.rogue-boss-pack-heading > span:last-child { display:grid;gap:3px;min-width:0; }
+.rogue-boss-pack-heading small { color:#d2e69a;font:700 8px var(--app-font-mono,monospace);letter-spacing:.07em;text-transform:uppercase; }
+.rogue-boss-pack-heading strong { color:#f0f2dc;font-size:13px;line-height:1.3; }
+.rogue-boss-pack-heading em { color:#a9b8a8;font-size:9px;font-style:normal; }
+.rogue-boss-pack-cards { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start; }
+.rogue-boss-pack-cards .rogue-event-card-reward { min-width:0;margin:0;padding:7px; }
+.rogue-boss-pack-cards .rogue-event-card-reward .rogue-kicker { display:none; }
+.rogue-boss-pack-cards .rogue-event-card-preview { width:100%;min-width:0;align-items:stretch; }
+.rogue-boss-pack-cards .rogue-event-card-preview > .specimen { box-sizing:border-box;width:100%;max-width:none;margin:0;aspect-ratio:.69; }
+.rogue-boss-pack-cards .reward-card-preview-hint { align-self:center;box-sizing:border-box;width:100%;min-height:22px;padding:3px 4px;font-size:9px;white-space:normal; }
+.rogue-cosmetic-reward { position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px 12px;border:1px solid rgba(239,170,114,.26);border-radius:12px;background:linear-gradient(115deg,rgba(239,170,114,.1),rgba(10,20,17,.32)); }
+.rogue-cosmetic-reward-avatar { display:grid;flex:0 0 76px;place-items:center;width:76px;height:76px;border:1px solid rgba(239,206,151,.28);border-radius:18px;background:radial-gradient(circle at 50% 35%,rgba(239,170,114,.16),rgba(11,26,21,.58) 72%); }
+.rogue-cosmetic-reward-copy { display:grid;gap:5px;min-width:0; }
+.rogue-cosmetic-reward-copy span { color:#d9b991;font:600 8px var(--app-font-mono,monospace);letter-spacing:.08em;text-transform:uppercase; }
+.rogue-cosmetic-reward-copy strong { color:#f1eddb;font-size:13px;line-height:1.3;overflow-wrap:anywhere; }
+.rogue-leaderboard { counter-reset:leaderboard; }
+.rogue-leader-row { display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(174,207,180,.11); }
+.rogue-leader-row:last-child { border-bottom:0; }
+.rogue-rank { display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:rgba(224,234,210,.06);color:#9cafa1;font:600 9px var(--app-font-mono,monospace); }
+.rogue-leader-row:nth-child(1) .rogue-rank { background:rgba(212,235,114,.13);color:var(--rogue-lime); }
+.rogue-player { display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;color:#e4ecdd;font-size:11px;font-weight:750;white-space:nowrap; }
+.rogue-player-name { min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.rogue-player-streak { flex:0 0 auto;max-width:108px;overflow:hidden;padding:3px 6px;border:1px solid rgba(212,235,114,.18);border-radius:999px;background:rgba(212,235,114,.07);color:#d8e7ad;font:600 8px var(--app-font-mono,monospace);letter-spacing:.01em;text-overflow:ellipsis;white-space:nowrap; }
+.rogue-level { color:#b3c1ad;font:500 9px var(--app-font-mono,monospace);white-space:nowrap; }
+.rogue-leader-footer { margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(174,207,180,.13);color:#96a798;font-size:9px;line-height:1.5; }
+.rogue-skeleton { height:130px;border-radius:16px;background:linear-gradient(105deg,rgba(196,217,192,.045) 20%,rgba(196,217,192,.1) 42%,rgba(196,217,192,.045) 64%);background-size:220% 100%;animation:rogue-shimmer 1.5s ease-in-out infinite; }
+@keyframes rogue-shimmer { to { background-position:-220% 0; } }
+.rogue-feedback { margin:14px 0 0;padding:11px 13px;border:1px solid rgba(121,214,189,.22);border-radius:10px;background:rgba(55,128,101,.12);color:#c6edda;font-size:11px;line-height:1.5; }
+.rogue-feedback.is-error { border-color:rgba(240,128,112,.28);background:rgba(131,48,41,.18);color:#ffc1b2; }
+.rogue-draft-reopen { display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap; }
+.rogue-draft-reopen .rogue-btn { flex:none;margin:0; }
+.rogue-error { padding:20px;border:1px solid rgba(240,128,112,.3);border-radius:14px;background:rgba(127,44,39,.13);color:#ffc1b2; }
+.rogue-error strong { display:block;margin-bottom:6px;font-size:13px; }
+.rogue-error p { margin:0 0 14px;color:#d9b8ad;font-size:11px;line-height:1.5; }
+.rogue-loading-state { display:grid;gap:12px; }
+.rogue-empty-run { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:clamp(20px,4vw,38px);border:1px solid rgba(212,235,114,.24);border-radius:18px;background:linear-gradient(120deg,rgba(56,90,66,.35),rgba(24,43,38,.92) 58%); }
+.rogue-empty-run h2 { margin:8px 0;color:#eff1dd;font:700 clamp(24px,3vw,35px)/1.08 var(--app-font-serif,'Space Grotesk',sans-serif);letter-spacing:-.05em; }
+.rogue-empty-run p { max-width:540px;margin:0;color:#b6c4b2;font-size:12px;line-height:1.7; }
+.rogue-empty-icon { display:grid;place-items:center;width:76px;height:76px;border:1px solid rgba(212,235,114,.34);border-radius:23px;color:var(--rogue-lime);transform:rotate(7deg); }
+.rogue-empty-icon svg { width:32px;height:32px;transform:rotate(-7deg); }
+.rogue-subsections { display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:16px;align-items:start; }
+.rogue-run-actions-after-collection { grid-column:1/-1; }
+.rogue-card-mini { display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid rgba(174,207,180,.12);border-radius:10px;background:rgba(8,20,17,.2); }
+.rogue-obtained-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:8px; }
+.rogue-obtained-card { display:grid;grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:7px;min-width:0;padding:8px; }
+.rogue-obtained-card .rogue-card-mini-art { width:100%;height:76px;border:1px solid rgba(174,207,180,.14);border-radius:8px; }
+.rogue-obtained-card .rogue-card-mini-copy { width:100%; }
+.rogue-obtained-card .rogue-card-mini-copy strong { overflow-wrap:anywhere;white-space:normal; }
+.rogue-obtained-card .rogue-card-mini-copy > span { overflow-wrap:anywhere;font-size:7px;line-height:1.35; }
+.rogue-obtained-card .rogue-card-mini-ability { font-size:9px;line-height:1.35; }
+.rogue-obtained-card .rogue-card-mini-ability b { overflow-wrap:anywhere;font-size:9px;line-height:1.25; }
+.rogue-obtained-card .rogue-card-mini-ability span { font-size:9px;line-height:1.35; }
+.rogue-obtained-card > .rogue-price { justify-self:start; }
+.rogue-card-pager { display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(174,207,180,.13); }
+.rogue-card-pager > span { color:#a9b9a9;font:500 9px var(--app-font-mono,monospace);text-align:center; }
+.rogue-card-mini-art { display:grid;flex:0 0 auto;place-items:center;width:38px;height:48px;overflow:hidden;border-radius:7px;background:linear-gradient(145deg,#4a7456,#1b3028);color:#d4eb72;font:700 10px var(--app-font-mono,monospace); }
+.rogue-card-mini-art img,.rogue-card-mini-art video { width:100%;height:100%;object-fit:cover; }
+.rogue-card-mini-copy { min-width:0;flex:1; }
+.rogue-card-mini-copy strong { display:block;overflow:hidden;color:#e9efdc;font-size:10px;text-overflow:ellipsis;white-space:nowrap; }
+.rogue-card-mini-copy span { display:block;margin-top:4px;color:#9eaf9f;font:500 8px var(--app-font-mono,monospace); }
+.rogue-card-mini-copy .rogue-card-mini-ability { margin-top:7px;color:#c7d5c2;font:400 10px/1.4 var(--app-font-sans,system-ui); }
+.rogue-card-mini-copy .rogue-card-mini-ability b { display:block;color:#d4eb72;font-size:10px;font-weight:700; }
+.rogue-card-mini-copy .rogue-card-mini-ability span { margin-top:2px;color:#c0cec0;font:400 10px/1.4 var(--app-font-sans,system-ui);white-space:normal; }
+.rogue-upgrade-card { display:grid;grid-template-columns:76px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:12px;row-gap:10px;padding:13px; }
+.rogue-upgrade-card[data-rarity="common"] { --rogue-upgrade-rarity:#c29a67; }
+.rogue-upgrade-card[data-rarity="uncommon"] { --rogue-upgrade-rarity:#79d68d; }
+.rogue-upgrade-card[data-rarity="rare"] { --rogue-upgrade-rarity:#70c9f3; }
+.rogue-upgrade-card[data-rarity="epic"] { --rogue-upgrade-rarity:#c393ff; }
+.rogue-upgrade-card[data-rarity="legendary"] { --rogue-upgrade-rarity:#ffd06e; }
+.rogue-upgrade-card[data-rarity="mythical"] { --rogue-upgrade-rarity:#f17ad8; }
+.rogue-upgrade-card[data-rarity="one_of_one"] { --rogue-upgrade-rarity:#ff72d6; }
+.rogue-card-mini-art.is-upgrade-art { position:relative;grid-row:1 / 3;width:76px;height:100px;border:1px solid rgba(212,235,114,.24);border-radius:11px;font-size:12px; }
+.rogue-card-mini-art.has-rarity { position:relative; }
+.rogue-obtained-art-rarity { position:absolute;top:4px;left:4px;z-index:2;display:grid;width:13px;height:13px;place-items:center;filter:drop-shadow(0 1px 2px rgba(0,0,0,.95));pointer-events:none; }
+.rogue-upgrade-art-rarity { position:absolute;top:3px;left:3px;z-index:2;display:grid;width:19px;height:19px;place-items:center;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(5,17,15,.82);box-shadow:0 2px 7px rgba(0,0,0,.5); }
+.rogue-upgrade-art-elements { position:absolute;bottom:3px;left:3px;z-index:2;display:flex;max-width:calc(100% - 6px);padding:0;border:0;border-radius:0;background:transparent; }
+.rogue-upgrade-art-elements .el-pills { display:flex;gap:2px; }
+.rogue-upgrade-art-elements .pill { display:grid;place-items:center;width:18px;height:18px;overflow:hidden;padding:0;border-radius:50%;font-size:0; }
+.rogue-upgrade-art-elements .pill svg { width:12px;height:12px; }
+.rogue-upgrade-card .rogue-card-mini-copy { align-self:end; }
+.rogue-upgrade-card .rogue-card-mini-copy strong { font-size:12px; }
+.rogue-upgrade-card-title { display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;min-width:0; }
+.rogue-upgrade-card .rogue-upgrade-card-title strong { display:inline;overflow:visible;color:var(--rogue-upgrade-rarity,#e9efdc);font-size:12px;line-height:1.25;text-overflow:clip;white-space:normal;overflow-wrap:anywhere; }
+.rogue-upgrade-card[data-rarity="mythical"] .rogue-upgrade-card-title strong { background:linear-gradient(100deg,#ff929d,#f2baff 52%,#8fd6ff);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.rogue-upgrade-card[data-rarity="one_of_one"] .rogue-upgrade-card-title strong { background:linear-gradient(100deg,#ff8c96,#ffd36e 25%,#7ee7a8 52%,#85c9ff 76%,#e1a0ff);background-clip:text;-webkit-background-clip:text;color:transparent; }
+.rogue-upgrade-card-ability { color:#d1dfd2;font-size:12px;font-weight:600;line-height:1.3; }
+.rogue-upgrade-card-ability::before { content:"· ";color:#a1b6a6; }
+.rogue-card-copy-label,.rogue-editor-copy-label { display:block;margin-top:3px;color:#a9b9a9;font:500 8px var(--app-font-mono,monospace); }
+.rogue-editor-copy-label { margin:3px 0 0; }
+.rogue-upgrade-options { display:grid;grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0; }
+.rogue-upgrade-options button { display:flex;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-width:0;min-height:52px;padding:7px 9px;border:1px solid rgba(212,235,114,.24);border-radius:10px;background:rgba(212,235,114,.07);color:#dce9c9;text-align:left; }
+.rogue-upgrade-options button .roguelite-item-visual.is-compact { width:26px;height:26px;border-radius:7px; }
+.rogue-upgrade-options button .roguelite-item-visual.is-compact > svg { width:15px;height:15px; }
+.rogue-upgrade-action-copy { display:flex;min-width:0;flex:1;flex-direction:column;gap:3px;line-height:1.1; }
+.rogue-upgrade-action-copy strong { overflow:visible;font-size:9px;font-weight:700;text-overflow:clip;white-space:normal;overflow-wrap:break-word; }
+.rogue-upgrade-action-copy small { color:#aabb98;font:600 9px var(--app-font-mono,monospace);white-space:nowrap; }
+.rogue-upgrade-options button:hover:not(:disabled) { border-color:rgba(212,235,114,.56);background:rgba(212,235,114,.14); }
+.rogue-upgrade-options button:disabled { opacity:.4;cursor:not-allowed; }
+.rogue-upgrade-confirm-backdrop { position:fixed;z-index:10010;inset:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(3,10,8,.78);backdrop-filter:blur(8px); }
+.rogue-upgrade-confirm { box-sizing:border-box;display:flex;flex-direction:column;width:min(100%,500px);max-height:min(90vh,760px);max-height:min(90dvh,760px);min-height:0;overflow:hidden;padding:20px;border:1px solid rgba(212,235,114,.32);border-radius:18px;background:linear-gradient(155deg,#203a31,#10231f 72%);box-shadow:0 26px 90px rgba(0,0,0,.48); }
+.rogue-upgrade-confirm-heading { display:flex;flex:0 0 auto;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px; }
+.rogue-upgrade-confirm-heading h2 { margin:6px 0 0;color:#eff1dd;font-size:22px;line-height:1.15; }
+.rogue-upgrade-confirm-close { display:grid;place-items:center;width:36px;height:36px;flex:0 0 auto;border:1px solid rgba(174,207,180,.25);border-radius:10px;background:rgba(255,255,255,.04);color:#dce9c9; }
+.rogue-upgrade-confirm-card { display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;padding:12px;border:1px solid rgba(174,207,180,.16);border-radius:13px;background:rgba(5,17,14,.3); }
+.rogue-upgrade-confirm-art { width:96px; }
+.rogue-upgrade-confirm-art .complex-card-thumbnail { border-radius:10px; }
+.rogue-upgrade-confirm-scroll { flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px;margin-right:-2px; }
+.rogue-upgrade-confirm-copy { min-width:0; }
+.rogue-upgrade-confirm-copy > strong { display:block;color:#f0f3e6;font-size:16px;line-height:1.3; }
+.rogue-upgrade-confirm-copy p { margin:7px 0 12px;color:#b7c6b7;font-size:11px;line-height:1.55; }
+.rogue-upgrade-confirm-cost,.rogue-upgrade-confirm-balance { display:flex;justify-content:space-between;gap:12px;padding-top:8px;color:#acbcad;font-size:10px; }
+.rogue-upgrade-confirm-cost { border-top:1px solid rgba(174,207,180,.14); }
+.rogue-upgrade-confirm-cost b { color:var(--rogue-lime);font:700 11px var(--app-font-mono,monospace); }
+.rogue-upgrade-confirm-balance b { color:#edf1e2;font:600 10px var(--app-font-mono,monospace); }
+.rogue-upgrade-confirm-warning,.rogue-upgrade-confirm-error { margin:12px 0 0;padding:10px 12px;border:1px solid rgba(240,172,113,.25);border-radius:9px;background:rgba(146,80,39,.16);color:#f0c9a5;font-size:10px;line-height:1.5; }
+.rogue-upgrade-confirm-error { border-color:rgba(240,128,112,.3);background:rgba(131,48,41,.2);color:#ffc1b2; }
+.rogue-upgrade-confirm-actions { position:sticky;bottom:0;z-index:2;display:flex;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end;gap:9px;margin:12px -2px -2px;padding:12px 2px max(4px,env(safe-area-inset-bottom));border-top:1px solid rgba(174,207,180,.18);background:#10231f; }
+.rogue-upgrade-confirm-actions .rogue-btn { min-height:44px; }
+.rogue-upgrade-confirm-actions .rogue-btn:not(.secondary) { border-color:#efffa2;background:#d4eb72;color:#18251a;box-shadow:0 0 0 2px rgba(212,235,114,.18),0 4px 14px rgba(212,235,114,.2);font-weight:900; }
+.rogue-upgrade-confirm-actions .rogue-btn:not(.secondary):hover:not(:disabled) { background:#e3f88a; }
+.rogue-upgrade-confirm-actions .rogue-btn:disabled { opacity:.78; }
+.rogue-forfeit-confirm-backdrop { position:fixed;z-index:10030;inset:0;box-sizing:border-box;display:grid;place-items:center;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));background:rgba(3,10,8,.82);backdrop-filter:blur(8px); }
+.rogue-forfeit-confirm { width:min(100%,460px);padding:22px;border:1px solid rgba(240,128,112,.42);border-radius:18px;background:radial-gradient(ellipse at 95% 0,rgba(240,128,112,.12),transparent 45%),linear-gradient(155deg,#263a32,#10231f 72%);box-shadow:0 26px 90px rgba(0,0,0,.55); }
+.rogue-forfeit-confirm-heading { display:flex;align-items:center;gap:13px;margin-bottom:16px; }
+.rogue-forfeit-confirm-heading > div { min-width:0; }
+.rogue-forfeit-confirm-heading h2 { margin:5px 0 0;color:#fff0e8;font-size:22px;line-height:1.2; }
+.rogue-forfeit-confirm-icon { display:grid;flex:0 0 auto;place-items:center;width:46px;height:46px;border:1px solid rgba(240,128,112,.42);border-radius:14px;background:rgba(131,48,41,.22);color:#ff9f8d; }
+.rogue-forfeit-confirm > p { margin:0;padding:14px;border:1px solid rgba(240,128,112,.2);border-radius:12px;background:rgba(5,17,14,.34);color:#d7d4c8;font-size:12px;line-height:1.65; }
+.rogue-forfeit-confirm-actions { display:flex;justify-content:flex-end;gap:9px;margin-top:16px; }
+.rogue-forfeit-confirm-actions .rogue-btn { min-height:42px; }
+.rogue-forfeit-confirm-actions .rogue-btn.danger { border-color:rgba(240,128,112,.5);background:#8b3d35;color:#fff0e8; }
+.rogue-forfeit-confirm-actions .rogue-btn.danger:hover:not(:disabled) { background:#a5483f; }
+.rogue-forfeit-confirm :focus-visible { outline:2px solid var(--rogue-lime);outline-offset:3px; }
+.rogue-post-battle-event-portal { --rogue-lime:#d4eb72;--rogue-copper:#efaa72;--rogue-ink:#101d1a;position:fixed;z-index:10020;inset:0;isolation:isolate; }
+.rogue-post-battle-event-backdrop { position:absolute;inset:0;box-sizing:border-box;display:grid;place-items:center;overflow-y:auto;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));background:rgba(3,10,8,.8);backdrop-filter:blur(9px); }
+.rogue-post-battle-event-dialog { width:min(100%,500px);max-height:min(90dvh,760px);overflow-y:auto;padding:22px;border:1px solid rgba(239,170,114,.42);border-radius:18px;background:radial-gradient(ellipse at 95% 0,rgba(239,170,114,.13),transparent 45%),linear-gradient(155deg,#203a31,#10231f 72%);box-shadow:0 26px 90px rgba(0,0,0,.5); }
+.rogue-post-battle-event-heading { display:flex;align-items:center;gap:13px;margin-bottom:16px; }
+.rogue-post-battle-event-heading > div { flex:1;min-width:0; }
+.rogue-post-battle-event-heading h2 { margin:5px 0 0;color:#eff1dd;font-size:21px;line-height:1.2; }
+.rogue-post-battle-event-icon { display:grid;place-items:center;width:44px;height:44px;flex:0 0 auto;border:1px solid rgba(239,170,114,.36);border-radius:13px;background:rgba(239,170,114,.1);color:var(--rogue-copper); }
+.rogue-post-battle-event-description { margin:0;padding:14px;border:1px solid rgba(174,207,180,.15);border-radius:12px;background:rgba(5,17,14,.3);color:#c7d2c2;font-size:13px;line-height:1.65; }
+.rogue-post-battle-event-actions { display:flex;justify-content:flex-end;margin-top:16px; }
+.rogue-post-battle-event-error { font-size:11px; }
+.rogue-post-battle-event-dialog :focus-visible { outline:2px solid var(--rogue-lime);outline-offset:3px; }
+.rogue-complete { border-color:rgba(239,170,114,.28); }
+.rogue-warning { margin:12px 0 0;color:#e6b89a;font-size:10px;line-height:1.55; }
+.rogue-shop-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+.rogue-shop-grid > .rogue-shop-item { grid-template-columns:54px minmax(0,1fr);align-items:start;gap:9px;min-width:0; }
+.rogue-shop-grid > .rogue-shop-item > .roguelite-item-visual { width:48px;height:48px;border-radius:10px; }
+.rogue-shop-grid > .rogue-shop-item > .roguelite-item-visual.is-pack { width:48px;height:64px; }
+.rogue-shop-grid .rogue-list-item-copy { min-width:0;overflow-wrap:anywhere; }
+.rogue-shop-grid > .rogue-shop-item > .rogue-shop-controls { grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:stretch;gap:9px;padding-top:9px;border-top:1px solid rgba(174,207,180,.12); }
+.rogue-shop-grid .rogue-shop-price-wrap { justify-items:start; }
+.rogue-shop-grid .rogue-shop-actions { justify-content:flex-end;flex-wrap:wrap; }
+.rogue-shop-grid .rogue-shop-actions .rogue-btn { min-height:32px;padding:6px 8px;font-size:9px; }
+@media (max-width: 620px) {
+  .rogue-shop-grid > .rogue-shop-item { grid-template-columns:minmax(0,1fr);align-content:start; }
+  .rogue-shop-grid > .rogue-shop-item > .roguelite-item-visual { width:42px;height:42px; }
+  .rogue-shop-grid > .rogue-shop-item > .roguelite-item-visual.is-pack { width:44px;height:58px; }
+  .rogue-shop-grid > .rogue-shop-item > .rogue-list-item-copy { grid-column:1; }
+  .rogue-shop-grid > .rogue-shop-item > .rogue-shop-controls { grid-column:1;grid-template-columns:minmax(0,1fr);align-items:start;gap:8px; }
+  .rogue-shop-grid .rogue-shop-actions { justify-content:flex-start; }
+}
+@media (max-width: 380px) {
+  .rogue-shop-grid { gap:7px; }
+  .rogue-shop-grid > .rogue-shop-item { gap:7px;padding:9px; }
+  .rogue-shop-grid .rogue-shop-actions { gap:4px; }
+  .rogue-shop-grid .rogue-shop-actions .rogue-btn { padding-inline:6px;font-size:8px; }
+  .rogue-shop-grid .rogue-discount-badge { white-space:normal; }
+  .rogue-shop-reroll { padding:10px; }
+  .rogue-shop-reroll-actions { gap:6px; }
+  .rogue-shop-reroll-actions .rogue-btn { padding-inline:5px;font-size:8px; }
+  .rogue-bonus-life-actions { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width: 880px) {
+  .rogue-run-grid { grid-template-columns:minmax(0,1fr); }
+  .rogue-side { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .rogue-side .rogue-leaderboard-panel { grid-column:1/-1; }
+}
+@media (max-width: 620px) {
+  .rogue-page { padding:16px 13px 34px; }
+  .rogue-hero { grid-template-columns:1fr;padding:34px 0 24px; }
+  .rogue-mark { position:absolute;right:10px;top:25px;width:62px;height:62px;opacity:.72; }
+  .rogue-mark svg { width:26px;height:26px; }
+  .rogue-title { max-width:calc(100% - 14px);font-size:clamp(40px,13vw,64px); }
+  .rogue-title em { display:block; }
+  .rogue-mode-tag { max-width:110px;text-align:right;line-height:1.5; }
+  .rogue-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .rogue-run-strip { align-items:stretch;flex-direction:column; }
+  .rogue-upgrade-confirm-backdrop { align-items:center;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); }
+  .rogue-upgrade-confirm { width:100%;max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:16px;border-radius:16px; }
+  .rogue-forfeit-confirm-backdrop { align-items:end;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom)); }
+  .rogue-forfeit-confirm { width:100%;padding:17px;border-radius:16px; }
+  .rogue-forfeit-confirm-heading h2 { font-size:19px; }
+  .rogue-forfeit-confirm-actions { display:grid;grid-template-columns:1fr; }
+  .rogue-forfeit-confirm-actions .rogue-btn { width:100%; }
+  .rogue-post-battle-event-backdrop { padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom)); }
+  .rogue-post-battle-event-dialog { width:100%;max-height:88dvh;padding:17px;border-radius:16px; }
+  .rogue-upgrade-confirm-card { grid-template-columns:78px minmax(0,1fr);gap:12px;padding:10px; }
+  .rogue-upgrade-confirm-art { width:78px; }
+  .rogue-upgrade-confirm-heading h2 { font-size:19px; }
+  .rogue-post-battle-event-heading h2 { font-size:19px; }
+  .rogue-shop-item { grid-template-columns:58px minmax(0,1fr);align-items:start; }
+  .rogue-shop-item > .rogue-list-item-copy { grid-column:2; }
+  .rogue-jump-nav { position:relative;gap:5px;padding:8px; }
+  .rogue-jump-nav > span { flex-basis:100%; }
+  .rogue-jump-nav button { flex:1 1 auto;padding-inline:8px;font-size:9px; }
+  .rogue-boss-pack-cards { gap:8px; }
+  .rogue-shop-controls { grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:stretch;gap:10px;padding-top:9px;border-top:1px solid rgba(174,207,180,.12); }
+  .rogue-shop-actions { flex-wrap:nowrap; }
+  .rogue-deck-layout { grid-template-columns:1fr; }
+  .rogue-deck-cardlist { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .rogue-deck-slots { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .rogue-side,.rogue-subsections { grid-template-columns:1fr; }
+  .rogue-obtained-grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
+  .rogue-obtained-card { gap:6px;padding:7px; }
+  .rogue-obtained-card .rogue-card-mini-art { height:68px; }
+  .rogue-card-pager { grid-template-columns:auto minmax(0,1fr) auto;gap:5px; }
+  .rogue-card-pager .rogue-btn { min-height:32px;padding-inline:7px; }
+  .rogue-card-pager > span { font-size:8px; }
+  .rogue-empty-run { grid-template-columns:minmax(0,1fr); }
+  .rogue-empty-icon { display:none; }
+  .rogue-panel { padding:16px; }
+  .rogue-list-item { padding:11px; }
+}
+@media (max-width: 380px) {
+  .rogue-boss-pack-cards { grid-template-columns:minmax(0,1fr); }
+  .rogue-boss-pack-cards .rogue-event-card-reward { padding:8px; }
+  .rogue-boss-pack-cards .rogue-event-card-preview { width:min(100%,220px);justify-self:center; }
+  .rogue-upgrade-card { grid-template-columns:64px minmax(0,1fr);column-gap:9px;padding:10px; }
+  .rogue-card-mini-art.is-upgrade-art { width:64px;height:86px; }
+  .rogue-upgrade-options { gap:5px; }
+  .rogue-upgrade-options button { gap:5px;min-height:48px;padding:6px 5px; }
+  .rogue-upgrade-options button .roguelite-item-visual.is-compact { width:23px;height:23px; }
+  .rogue-upgrade-options button .roguelite-item-visual.is-compact > svg { width:14px;height:14px; }
+  .rogue-upgrade-action-copy strong,.rogue-upgrade-action-copy small { font-size:8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rogue-skeleton { animation:none; }
+  .rogue-btn,.rogue-event-choice { transition:none; }
+}
+
+/* Keep run-earned card descriptions readable in the narrower deck editor. */
+.rogue-complex-deck-editor .complex-card-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+.rogue-complex-deck-editor .complex-card-option-actions .complex-remove-copy-button {
+  min-height: 34px;
+  gap: 4px;
+  justify-content: center;
+  padding-inline: 5px;
+  font-size: .7rem;
+  line-height: 1.15;
+  white-space: normal;
+}
+
+@media (max-width: 620px) {
+  .rogue-complex-deck-editor .complex-card-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  .rogue-complex-deck-editor .complex-card-option {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 104px;
+    align-items: start;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .rogue-complex-deck-editor .complex-card-option-copy {
+    width: 100%;
+    gap: 7px;
+  }
+
+  .rogue-complex-deck-editor .complex-card-option-copy > strong {
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  .rogue-complex-deck-editor .complex-card-power,
+  .rogue-complex-deck-editor .complex-card-description {
+    font-size: .82rem;
+    line-height: 1.45;
+  }
+
+  .rogue-complex-deck-editor .complex-card-ability {
+    font-size: .88rem;
+  }
+
+  .rogue-complex-deck-editor .complex-card-option-actions {
+    display: grid;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: start;
+    width: 104px;
+    gap: 9px;
+  }
+
+  .rogue-complex-deck-editor .complex-card-option-actions .complex-add-button {
+    min-height: 40px;
+    padding-inline: 7px;
+    font-size: .78rem;
+  }
+
+  .rogue-complex-deck-editor .complex-card-option-actions .complex-remove-copy-button {
+    font-size: .68rem;
+  }
+
+  .rogue-complex-deck-editor .complex-card-option-actions .complex-card-thumbnail {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+@media (max-width: 380px) {
+  .rogue-complex-deck-editor .complex-card-option {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .rogue-complex-deck-editor .complex-card-option-actions {
+    width: 88px;
+  }
+}
+
+.rogue-saved-decks {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.rogue-saved-deck-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.rogue-saved-deck {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(174, 207, 180, .16);
+  border-radius: 11px;
+  background: rgba(9, 22, 19, .3);
+}
+.rogue-saved-deck.is-main {
+  border-color: rgba(212, 235, 114, .42);
+  background: rgba(212, 235, 114, .07);
+}
+.rogue-saved-deck-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.rogue-saved-deck-copy strong {
+  overflow: hidden;
+  color: #e8efdc;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rogue-saved-deck-copy span {
+  color: #a9b9a9;
+  font-size: 9px;
+}
+.rogue-saved-deck-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.rogue-deck-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.rogue-deck-title-row h2 {
+  margin: 0;
+}
+.rogue-deck-title-rename {
+  min-height: 34px;
+}
+.rogue-deck-editor-name-footer {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 12px;
+}
+.rogue-deck-editor-name-footer > .rogue-deck-name-form {
+  width: min(100%, 560px);
+}
+.rogue-deck-name-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(174, 207, 180, .2);
+  border-radius: 11px;
+  background: rgba(9, 22, 19, .42);
+}
+.rogue-deck-name-form label {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  gap: 8px;
+  color: #dce8d8;
+  font-size: 10px;
+  font-weight: 700;
+}
+.rogue-deck-name-form label span {
+  color: #9daf9f;
+  font-size: 9px;
+  font-weight: 500;
+}
+.rogue-deck-name-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid rgba(174, 207, 180, .3);
+  border-radius: 9px;
+  background: rgba(4, 14, 11, .72);
+  color: #edf3e4;
+  font: inherit;
+}
+.rogue-deck-name-form input:focus-visible {
+  outline: 2px solid #d4eb72;
+  outline-offset: 2px;
+}
+.rogue-add-saved-deck {
+  justify-self: start;
+}
+.rogue-boss-preview {
+  display: grid;
+  gap: 13px;
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 1px solid rgba(164, 138, 255, .38);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(150, 121, 255, .14), transparent 54%),
+    linear-gradient(145deg, rgba(47, 41, 72, .44), rgba(10, 22, 20, .52));
+}
+.rogue-boss-preview-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rogue-boss-preview-heading .roguelite-boss-avatar-frame {
+  flex-basis: 56px;
+  width: 56px;
+  height: 56px;
+}
+.rogue-boss-preview-heading .roguelite-boss-avatar-frame .player-avatar {
+  width: 48px !important;
+  height: 48px !important;
+}
+.rogue-boss-preview-heading > div {
+  min-width: 0;
+}
+.rogue-boss-preview-heading h3 {
+  margin: 3px 0 0;
+  color: #f2edff;
+  font-size: 15px;
+}
+.rogue-boss-preview-heading p {
+  margin: 4px 0 0;
+  color: #b9b2cf;
+  font-size: 9px;
+}
+.rogue-boss-preview-relics {
+  display: grid;
+  gap: 7px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(198, 180, 255, .16);
+}
+.rogue-boss-preview-relics > strong {
+  color: #e6d9ff;
+  font-size: 11px;
+}
+.rogue-boss-preview-relics > p {
+  margin: -3px 0 0;
+  color: #b8b2c7;
+  font-size: 9px;
+  line-height: 1.45;
+}
+.rogue-boss-preview-list {
+  display: grid;
+  gap: 7px;
+}
+.rogue-boss-preview-relic {
+  display: grid;
+  grid-template-columns: 29px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid rgba(198, 180, 255, .12);
+  border-radius: 9px;
+  background: rgba(8, 16, 19, .32);
+}
+.rogue-boss-preview-relic > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.rogue-boss-preview-relic b {
+  color: #eee7ff;
+  font-size: 10px;
+}
+.rogue-boss-preview-relic small {
+  color: #b9b5c7;
+  font-size: 9px;
+  line-height: 1.4;
+}
+.rogue-boss-preview-status {
+  color: #b8b2c7;
+  font-size: 9px;
+}
+.rogue-boss-preview-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #ffc1b2;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+@media (max-width: 620px) {
+  .rogue-saved-deck {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .rogue-saved-deck-actions {
+    justify-content: flex-start;
+  }
+  .rogue-deck-name-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .rogue-deck-name-form input {
+    grid-column: 1 / -1;
+  }
+  .rogue-boss-preview-error {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Give each jump-to section a distinct accent, shared with its shortcut tab. */
+.rogue-panel[data-rogue-section="deck"],
+.rogue-jump-nav button[data-rogue-shortcut="deck"] {
+  --rogue-section-accent: #69d8c1;
+}
+.rogue-panel[data-rogue-section="upgrade"],
+.rogue-jump-nav button[data-rogue-shortcut="upgrade"] {
+  --rogue-section-accent: #f1c76b;
+}
+.rogue-panel[data-rogue-section="shop"],
+.rogue-jump-nav button[data-rogue-shortcut="shop"] {
+  --rogue-section-accent: #ff9f6a;
+}
+.rogue-panel[data-rogue-section="collection"],
+.rogue-jump-nav button[data-rogue-shortcut="collection"] {
+  --rogue-section-accent: #85c7ff;
+}
+.rogue-panel[data-rogue-section="relics"],
+.rogue-jump-nav button[data-rogue-shortcut="relics"] {
+  --rogue-section-accent: #c09dff;
+}
+.rogue-panel[data-rogue-section] {
+  border-color: color-mix(in srgb, var(--rogue-section-accent) 42%, rgba(177, 213, 186, .18));
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--rogue-section-accent) 9%, transparent), transparent 58%),
+    linear-gradient(145deg, rgba(31, 54, 47, .94), rgba(22, 39, 35, .97));
+  box-shadow:
+    inset 4px 0 0 color-mix(in srgb, var(--rogue-section-accent) 76%, transparent),
+    inset 0 1px rgba(244, 255, 229, .035),
+    0 16px 36px rgba(0, 0, 0, .13);
+}
+.rogue-panel[data-rogue-section] .rogue-kicker {
+  color: var(--rogue-section-accent);
+}
+.rogue-jump-nav button[data-rogue-shortcut] {
+  border-color: color-mix(in srgb, var(--rogue-section-accent) 48%, transparent);
+  background: color-mix(in srgb, var(--rogue-section-accent) 11%, transparent);
+  color: var(--rogue-section-accent);
+}
+.rogue-jump-nav button[data-rogue-shortcut]:hover {
+  border-color: color-mix(in srgb, var(--rogue-section-accent) 78%, transparent);
+  background: color-mix(in srgb, var(--rogue-section-accent) 22%, transparent);
+  color: #f4f4e8;
+}
+.rogue-jump-nav button[data-rogue-shortcut]:focus-visible {
+  outline: 2px solid var(--rogue-section-accent);
+  outline-offset: 2px;
+}
