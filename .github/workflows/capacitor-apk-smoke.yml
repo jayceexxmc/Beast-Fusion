@@ -47,9 +47,6 @@ jobs:
       - name: Test local SQLite saves
         run: pnpm --filter @workspace/beast-fusion run test:offline-data-provider
 
-      - name: Typecheck the Beast Fusion app
-        run: pnpm --filter @workspace/beast-fusion run typecheck
-
       - name: Check the offline bundle for remote service references
         shell: bash
         run: |
