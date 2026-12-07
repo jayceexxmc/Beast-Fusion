@@ -1,0 +1,163 @@
+name: Capacitor APK smoke test
+
+on:
+  push:
+    branches:
+      - offline-android
+  pull_request:
+    branches:
+      - offline-android
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the offline branch
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.26.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build the existing Beast Fusion web app
+        run: PORT=19859 BASE_PATH=/ pnpm --filter @workspace/beast-fusion run build
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [[ -z "$SDK_ROOT" || ! -d "$SDK_ROOT/cmdline-tools" ]]; then
+            echo "Android command-line tools were not found on this runner." >&2
+            exit 1
+          fi
+          export ANDROID_HOME="$SDK_ROOT"
+          export ANDROID_SDK_ROOT="$SDK_ROOT"
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -maxdepth 4 -type f -name sdkmanager -print -quit)"
+          if [[ -z "$SDKMANAGER" ]]; then
+            echo "sdkmanager was not found in the Android SDK." >&2
+            exit 1
+          fi
+          SDK_BIN="$(dirname "$SDKMANAGER")"
+          export PATH="$SDK_BIN:$SDK_ROOT/platform-tools:$SDK_ROOT/emulator:$PATH"
+          {
+            echo "$SDK_BIN"
+            echo "$SDK_ROOT/platform-tools"
+            echo "$SDK_ROOT/emulator"
+          } >> "$GITHUB_PATH"
+          {
+            echo "ANDROID_HOME=$SDK_ROOT"
+            echo "ANDROID_SDK_ROOT=$SDK_ROOT"
+          } >> "$GITHUB_ENV"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          set -o pipefail
+          "$SDKMANAGER" --install \
+            "platform-tools" \
+            "platforms;android-36" \
+            "build-tools;35.0.0" \
+            "build-tools;36.0.0" \
+            "emulator" \
+            "system-images;android-36;google_apis;x86_64"
+
+      - name: Create an Android emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          AVDMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -maxdepth 4 -type f -name avdmanager -print -quit)"
+          if [[ -z "$AVDMANAGER" ]]; then
+            echo "avdmanager was not found in the Android SDK." >&2
+            exit 1
+          fi
+          printf 'no\n' | "$AVDMANAGER" create avd \
+            --name beastFusionApkSmoke \
+            --package "system-images;android-36;google_apis;x86_64" \
+            --device pixel_2 \
+            --force
+
+      - name: Package the web build with Capacitor
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROBE_DIR="$RUNNER_TEMP/beast-fusion-capacitor"
+          mkdir -p "$PROBE_DIR/www"
+          cp -a artifacts/beast-fusion/dist/public/. "$PROBE_DIR/www/"
+          cd "$PROBE_DIR"
+          cat > package.json <<'JSON'
+          {
+            "name": "beast-fusion-capacitor-smoke",
+            "version": "1.0.0",
+            "private": true,
+            "type": "module",
+            "devDependencies": {
+              "@capacitor/android": "8.6.3",
+              "@capacitor/cli": "8.6.3",
+              "@capacitor/core": "8.6.3"
+            }
+          }
+          JSON
+          cat > capacitor.config.json <<'JSON'
+          {
+            "appId": "com.beastfusion.offline.probe",
+            "appName": "Beast Fusion",
+            "webDir": "www"
+          }
+          JSON
+          pnpm install
+          pnpm exec cap add android
+          cd android
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Install and launch the APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -r /dev/kvm ]]; then
+            echo "This runner has no readable /dev/kvm device; accelerated emulator testing is unavailable." >&2
+            exit 1
+          fi
+          emulator -avd beastFusionApkSmoke \
+            -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect -accel on \
+            > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          adb wait-for-device
+          ready=0
+          for attempt in $(seq 1 120); do
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == "1" ]]; then
+              ready=1
+              break
+            fi
+            sleep 5
+          done
+          if [[ "$ready" != "1" ]]; then
+            cat "$RUNNER_TEMP/emulator.log"
+            echo "The Android emulator did not finish booting." >&2
+            exit 1
+          fi
+          adb install -r "$RUNNER_TEMP/beast-fusion-capacitor/android/app/build/outputs/apk/debug/app-debug.apk"
+          adb shell monkey -p com.beastfusion.offline.probe 1
+          sleep 8
+          adb shell pm path com.beastfusion.offline.probe
+          adb shell pidof com.beastfusion.offline.probe
