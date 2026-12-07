@@ -110,6 +110,82 @@ test('currency changes are atomic, non-negative, and idempotent', async () => {
   database.close();
 });
 
+test('game rewards update local XP and coins exactly once in one transaction', async () => {
+  const { database, provider } = createTestProvider();
+  const profile = await provider.createProfile('Reward player');
+  const slot = await provider.getActiveSaveSlot(profile.id);
+  assert.ok(slot);
+
+  const request = {
+    slotId: slot.id,
+    game: 'chess',
+    requestId: 'chess-game-result-1',
+    outcome: 'win' as const,
+    coins: 50,
+    accountXp: 100,
+  };
+  const receipt = await provider.settleGameReward(request);
+  assert.deepEqual(receipt, {
+    balance: 50,
+    totalXp: 100,
+    level: 2,
+    coins: 50,
+    accountXp: 100,
+    duplicate: false,
+  });
+  assert.deepEqual(await provider.settleGameReward(request), { ...receipt, duplicate: true });
+  await assert.rejects(
+    provider.settleGameReward({ ...request, coins: 500 }),
+    /already used for a different result/i,
+  );
+
+  const updated = await provider.getActiveSaveSlot(profile.id);
+  assert.equal(updated?.total_xp, 100);
+  assert.equal(updated?.wins, 1);
+  assert.equal(updated?.matches_played, 1);
+  assert.equal(await provider.getWalletBalance(slot.id, 'coins'), 50);
+  assert.equal(
+    Number(database.prepare('SELECT COUNT(*) AS count FROM offline_game_results').get()?.count),
+    1,
+  );
+  assert.equal(
+    Number(database.prepare('SELECT COUNT(*) AS count FROM offline_currency_ledger').get()?.count),
+    1,
+  );
+  database.close();
+});
+
+test('failed coin recording rolls back the whole game reward', async () => {
+  const { database, provider } = createTestProvider();
+  const profile = await provider.createProfile('Atomic reward');
+  const slot = await provider.getActiveSaveSlot(profile.id);
+  assert.ok(slot);
+  database.prepare(
+    `INSERT INTO offline_currency_ledger(
+      id, slot_id, currency, delta, balance_after, reason, idempotency_key, created_at
+    ) VALUES (?, ?, 'coins', 1, 1, 'existing action', ?, ?)`,
+  ).run('prior-ledger-row', slot.id, 'chess:atomic-result:coins', '2026-12-07T00:01:00.000Z');
+
+  await assert.rejects(
+    provider.settleGameReward({
+      slotId: slot.id,
+      game: 'chess',
+      requestId: 'chess:atomic-result',
+      outcome: 'win',
+      coins: 50,
+      accountXp: 100,
+    }),
+  );
+  assert.equal((await provider.getActiveSaveSlot(profile.id))?.total_xp, 0);
+  assert.equal((await provider.getActiveSaveSlot(profile.id))?.matches_played, 0);
+  assert.equal(await provider.getWalletBalance(slot.id, 'coins'), 0);
+  assert.equal(
+    Number(database.prepare('SELECT COUNT(*) AS count FROM offline_game_results').get()?.count),
+    0,
+  );
+  database.close();
+});
+
 test('automatic and manual saves keep a recoverable prior checkpoint', async () => {
   const { database, provider } = createTestProvider();
   const profile = await provider.createProfile('Save recovery');

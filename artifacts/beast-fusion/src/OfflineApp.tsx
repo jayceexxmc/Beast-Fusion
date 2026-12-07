@@ -2,6 +2,7 @@ import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useR
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { OfflineChessPanel } from './OfflineChessPanel';
 import type { OfflinePlayerProfile, OfflineSaveSlot } from './lib/data-providers/contracts';
 import { openSQLiteDataProvider } from './lib/data-providers/native-sqlite';
 import { MAX_OFFLINE_SAVE_ARCHIVE_BYTES } from './lib/data-providers/offline-save-archive';
@@ -206,6 +207,7 @@ export default function OfflineApp() {
   };
 
   const activeProfile = state.profiles.find((profile) => profile.id === state.activeProfileId) ?? null;
+  const activeSlot = state.slots.find((slot) => slot.id === state.activeSlotId) ?? null;
 
   return (
     <main className="offline-shell">
@@ -359,6 +361,9 @@ export default function OfflineApp() {
               <strong>Progress is isolated</strong>
               <span>These local saves cannot change online cards, currency, or leaderboards.</span>
             </div>
+            {provider && activeSlot && (
+              <OfflineChessPanel key={activeSlot.id} provider={provider} slot={activeSlot} />
+            )}
           </div>
         )}
       </section>

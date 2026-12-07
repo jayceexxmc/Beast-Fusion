@@ -7,7 +7,7 @@
 
 The existing product is a connected web game, not a self-contained web client that can be switched to offline mode with a single setting. Gameplay and economy logic are split between the React client, an Express API, PostgreSQL/Supabase RPCs and triggers, scheduled workers, and remote media. Simply placing the current website in a WebView would still require authentication, network services, and remote artwork.
 
-The offline build currently compiles as a small independent Capacitor shell with a SQLite profile/save foundation. It has no game screens or gameplay yet. Its generated web bundle is about **264 KB** and contains no bundled game artwork. The current source tree contains about **33.0 MB** of checked-in files across `src/assets` and `public`; that includes multi-megabyte instructional videos and duplicate logo variants that are not automatically included in the offline build. The total remote art library size is unknown and must be measured before choosing content for the APK.
+The offline build currently compiles as an independent Capacitor app with a SQLite profile/save foundation and one local Chess-vs-AI slice. It supports local rewards and JSON backup/restore, but does not yet include the rest of the game. Its generated web bundle is about **328 KB** and contains no bundled game artwork. The current source tree contains about **33.0 MB** of checked-in files across `src/assets` and `public`; that includes multi-megabyte instructional videos and duplicate logo variants that are not automatically included in the offline build. The total remote art library size is unknown and must be measured before choosing content for the APK.
 
 ## 1. Supabase dependencies
 
@@ -29,7 +29,7 @@ The offline build currently compiles as a small independent Capacitor shell with
 - Game artwork is mostly addressed by storage paths and resolved through Supabase Storage, signed URLs, or helper APIs. Known buckets include card art, catalog art, care treasures, arena music, avatar hats, login-feature media, discovery art, and stickers.
 - Some server routes proxy or sign media. The source also includes Cloudflare-generated artwork workflows and Replit object storage for public assets.
 - Checked-in assets total approximately **33.0 MB** (about 30.3 MB under `src/assets` and 2.7 MB under `public`). This is not the full game asset requirement: remote storage size, formats, duplication, and per-feature essentiality remain unmeasured.
-- The current offline build is **264 KB** with no game artwork, music, or bundled game content. No reliable final APK storage estimate is possible until the offline feature set and media catalog are selected. The first offline content package should be measured after conversion/selection; optional large collections should not be silently bundled.
+- The current offline web bundle is about **328 KB** with no game artwork, music, or bundled game catalog. No reliable final APK storage estimate is possible until the offline feature set and media catalog are selected. The first offline content package should be measured after conversion/selection; optional large collections should not be silently bundled.
 
 ## 4. Server-owned gameplay and economy
 
@@ -45,7 +45,7 @@ No gameplay parity claim is made by the current save foundation.
 
 ## 5. Features that currently do not work in the offline edition
 
-- Cards, collection browsing, packs, fusions, pets, Care Den, grading, achievements, cosmetics, raids, Trophy Wars, minigames, seasonal events, and rewards are not connected to SQLite or rendered in the offline app.
+- Chess against the local AI is the first ported gameplay slice. Cards, collection browsing, packs, fusions, pets, Care Den, grading, achievements, cosmetics, raids, Trophy Wars, other minigames, seasonal events, and their reward systems are not yet connected to SQLite or rendered in the offline app.
 - There is no offline catalog/content manifest, starter collection, local image resolver, optimized game-asset bundle, music bundle, or downloadable content system.
 - Online PvP, shared rooms, trading, public leaderboards, paid checkout, account sign-in/transfer, push, remote moderation, generated art, and server-based content are intentionally not part of the local save path.
 - Android back navigation, orientation policy, background/resume save hooks, and release signing/update delivery have not yet been implemented or verified.
@@ -61,6 +61,7 @@ Already implemented in the offline foundation:
 - versioned schema migration tracking;
 - feature-state saves with bounded recovery snapshots;
 - JSON backup export/import as a **new local profile**, with validation and ID remapping. Import does not replace an existing profile.
+- local Chess-vs-AI using the existing move engine, automatic save after every move, and transactional/idempotent local XP and coin settlement.
 
 Still required:
 
@@ -99,6 +100,6 @@ Still required:
 
 ## Verification status at audit time
 
-- Offline web build and local SQLite provider tests pass. Current provider coverage: profile/slot isolation, transaction idempotency, recovery, and backup export/import.
+- Offline web build and local typecheck pass. Current tests cover profile/slot isolation, transaction idempotency and rollback, recovery, backup export/import, and legal Chess moves against the local AI.
 - GitHub Actions successfully packages the Capacitor APK and checks that the APK has no internet permission. The airplane-mode emulator launch/database-open test is running; an installed APK is not yet claimed as verified.
 - The website build and local web workflow remain separate from the offline app.

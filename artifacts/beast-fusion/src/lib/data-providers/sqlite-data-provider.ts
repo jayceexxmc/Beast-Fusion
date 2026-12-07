@@ -1,6 +1,8 @@
 import type {
   CurrencyDeltaRequest,
   CurrencyDeltaResult,
+  GameRewardReceipt,
+  GameRewardRequest,
   OfflineDataProvider,
   OfflinePlayerProfile,
   OfflineSaveKind,
@@ -8,6 +10,7 @@ import type {
   OfflineSaveSlot,
 } from './contracts';
 import { OFFLINE_SCHEMA_MIGRATIONS, OFFLINE_SCHEMA_VERSION } from './offline-schema';
+import { accountLevelForXp } from '../account-level';
 import {
   MAX_OFFLINE_SAVE_ARCHIVE_BYTES,
   OFFLINE_SAVE_ARCHIVE_FORMAT,
@@ -519,6 +522,148 @@ export class SQLiteDataProvider implements OfflineDataProvider {
         false,
       );
       return { balance: nextBalance, duplicate: false };
+    });
+  }
+
+  async settleGameReward(request: GameRewardRequest): Promise<GameRewardReceipt> {
+    await this.initialize();
+    const game = requiredName(request.game, 'Game', 80);
+    const requestId = requiredName(request.requestId, 'Game reward request ID', MAX_IDEMPOTENCY_KEY_LENGTH);
+    if (!['win', 'loss', 'draw', 'resigned'].includes(request.outcome)) {
+      throw new Error('Game result is invalid.');
+    }
+    if (
+      !Number.isSafeInteger(request.coins) ||
+      request.coins < 0 ||
+      !Number.isSafeInteger(request.accountXp) ||
+      request.accountXp < 0 ||
+      (request.outcome === 'resigned' && (request.coins !== 0 || request.accountXp !== 0))
+    ) {
+      throw new Error('Game rewards must be non-negative safe integers.');
+    }
+
+    return this.withWriteTransaction(async () => {
+      const existing = rows<{ game: string; result_json: string }>(
+        await this.database.query(
+          'SELECT game, result_json FROM offline_game_results WHERE slot_id = ? AND idempotency_key = ?',
+          [request.slotId, requestId],
+        ),
+      )[0];
+      if (existing) {
+        let previous: { outcome?: string; coins?: number; accountXp?: number; balance?: number; totalXp?: number; level?: number };
+        try {
+          previous = JSON.parse(existing.result_json) as typeof previous;
+        } catch {
+          throw new Error('The saved game reward receipt is damaged.');
+        }
+        if (
+          existing.game !== game ||
+          previous.outcome !== request.outcome ||
+          previous.coins !== request.coins ||
+          previous.accountXp !== request.accountXp
+        ) {
+          throw new Error('That game reward key was already used for a different result.');
+        }
+        return {
+          balance: asNonNegativeInteger(previous.balance, 'reward balance'),
+          totalXp: asNonNegativeInteger(previous.totalXp, 'reward XP'),
+          level: asNonNegativeInteger(previous.level, 'reward level'),
+          coins: request.coins,
+          accountXp: request.accountXp,
+          duplicate: true,
+        };
+      }
+
+      const slot = rows<{
+        id: string;
+        total_xp: number;
+        level: number;
+        wins: number;
+        losses: number;
+        matches_played: number;
+      }>(
+        await this.database.query(
+          `SELECT id, total_xp, level, wins, losses, matches_played
+          FROM offline_save_slots WHERE id = ?`,
+          [request.slotId],
+        ),
+      )[0];
+      if (!slot) throw new Error('That local save slot no longer exists.');
+      const currentXp = asNonNegativeInteger(slot.total_xp, 'player XP');
+      const nextXp = currentXp + request.accountXp;
+      if (!Number.isSafeInteger(nextXp)) throw new Error('The game reward exceeds the local XP limit.');
+      const nextLevel = accountLevelForXp(nextXp);
+      const currentBalance = await this.getWalletBalance(request.slotId, 'coins');
+      const nextBalance = currentBalance + request.coins;
+      if (!Number.isSafeInteger(nextBalance)) throw new Error('The game reward exceeds the local coin limit.');
+      const timestamp = this.now();
+
+      if (request.coins > 0) {
+        await this.database.run(
+          `INSERT INTO offline_currency_ledger(
+            id, slot_id, currency, delta, balance_after, reason, idempotency_key, created_at
+          ) VALUES (?, ?, 'coins', ?, ?, ?, ?, ?)`,
+          [
+            this.createId(),
+            request.slotId,
+            request.coins,
+            nextBalance,
+            `${game} ${request.outcome} reward`,
+            `${requestId}:coins`,
+            timestamp,
+          ],
+          false,
+        );
+        await this.database.run(
+          `INSERT INTO offline_wallets(slot_id, currency, balance, updated_at)
+          VALUES (?, 'coins', ?, ?)
+          ON CONFLICT(slot_id, currency)
+          DO UPDATE SET balance = excluded.balance, updated_at = excluded.updated_at`,
+          [request.slotId, nextBalance, timestamp],
+          false,
+        );
+      }
+
+      const wins = asNonNegativeInteger(slot.wins, 'win count') + Number(request.outcome === 'win');
+      const losses = asNonNegativeInteger(slot.losses, 'loss count')
+        + Number(request.outcome === 'loss' || request.outcome === 'resigned');
+      const matchesPlayed = asNonNegativeInteger(slot.matches_played, 'match count') + 1;
+      await this.database.run(
+        `UPDATE offline_save_slots
+        SET total_xp = ?, level = ?, wins = ?, losses = ?, matches_played = ?, updated_at = ?
+        WHERE id = ?`,
+        [nextXp, nextLevel, wins, losses, matchesPlayed, timestamp, request.slotId],
+        false,
+      );
+      await this.database.run(
+        `INSERT INTO offline_game_results(id, slot_id, game, result_json, idempotency_key, created_at)
+        VALUES (?, ?, ?, ?, ?, ?)`,
+        [
+          this.createId(),
+          request.slotId,
+          game,
+          JSON.stringify({
+            outcome: request.outcome,
+            coins: request.coins,
+            accountXp: request.accountXp,
+            balance: nextBalance,
+            totalXp: nextXp,
+            level: nextLevel,
+          }),
+          requestId,
+          timestamp,
+        ],
+        false,
+      );
+
+      return {
+        balance: nextBalance,
+        totalXp: nextXp,
+        level: nextLevel,
+        coins: request.coins,
+        accountXp: request.accountXp,
+        duplicate: false,
+      };
     });
   }
 

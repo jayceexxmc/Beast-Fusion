@@ -48,6 +48,24 @@ export type CurrencyDeltaResult = {
   duplicate: boolean;
 };
 
+export type GameRewardRequest = {
+  slotId: string;
+  game: string;
+  requestId: string;
+  outcome: 'win' | 'loss' | 'draw' | 'resigned';
+  coins: number;
+  accountXp: number;
+};
+
+export type GameRewardReceipt = {
+  balance: number;
+  totalXp: number;
+  level: number;
+  coins: number;
+  accountXp: number;
+  duplicate: boolean;
+};
+
 export interface OfflineDataProvider extends ProfileDataProvider<OfflinePlayerProfile> {
   initialize(): Promise<void>;
   listProfiles(): Promise<OfflinePlayerProfile[]>;
@@ -61,6 +79,7 @@ export interface OfflineDataProvider extends ProfileDataProvider<OfflinePlayerPr
   importProfile(archive: unknown): Promise<OfflinePlayerProfile>;
   getWalletBalance(slotId: string, currency: string): Promise<number>;
   applyCurrencyDelta(request: CurrencyDeltaRequest): Promise<CurrencyDeltaResult>;
+  settleGameReward(request: GameRewardRequest): Promise<GameRewardReceipt>;
   saveGameState<T>(
     slotId: string,
     featureKey: string,

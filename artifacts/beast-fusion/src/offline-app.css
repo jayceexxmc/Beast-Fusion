@@ -340,6 +340,141 @@ button {
   clip-path: inset(50%);
 }
 
+.offline-chess {
+  gap: 14px;
+}
+
+.offline-chess-intro {
+  margin: -5px 0 0;
+  color: #b6c4ba;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.offline-chess-start {
+  display: grid;
+  gap: 12px;
+}
+
+.offline-chess-result {
+  display: grid;
+  gap: 5px;
+  border: 1px solid rgba(141, 221, 146, 0.24);
+  border-radius: 12px;
+  background: rgba(141, 221, 146, 0.07);
+  color: #d2ead5;
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.offline-chess-result strong {
+  color: #f2f6ef;
+  font-size: 1rem;
+}
+
+.offline-chess-result.is-loss,
+.offline-chess-result.is-resigned {
+  border-color: rgba(236, 128, 128, 0.25);
+  background: rgba(126, 39, 39, 0.12);
+}
+
+.offline-chess-result.is-draw {
+  border-color: rgba(205, 193, 121, 0.28);
+  background: rgba(205, 193, 121, 0.08);
+}
+
+.offline-chess-status,
+.offline-chess-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.offline-chess-status {
+  color: #c4d3c8;
+  font-size: 0.82rem;
+}
+
+.offline-chess-status strong {
+  color: #f2f6ef;
+  font-size: 0.97rem;
+}
+
+.offline-chess-status span,
+.offline-chess-footer {
+  color: #aebdb2;
+  font-size: 0.75rem;
+}
+
+.offline-chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  width: min(100%, 430px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 3px solid rgba(225, 235, 226, 0.24);
+  border-radius: 12px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+}
+
+.offline-chess-square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", serif;
+  font-size: clamp(1.35rem, 8vw, 3rem);
+  line-height: 1;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.offline-chess-square.is-light {
+  background: #c6d1b6;
+  color: #15211a;
+}
+
+.offline-chess-square.is-dark {
+  background: #55745e;
+  color: #f3f6e9;
+}
+
+.offline-chess-square.is-selected {
+  box-shadow: inset 0 0 0 4px #f0d56b;
+  z-index: 1;
+}
+
+.offline-chess-square.is-target::after {
+  position: absolute;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(18, 35, 24, 0.44);
+  content: "";
+  pointer-events: none;
+}
+
+.offline-chess-square:disabled {
+  cursor: wait;
+}
+
+.offline-chess-square:focus-visible {
+  outline: 3px solid #fff4aa;
+  outline-offset: -3px;
+  z-index: 2;
+}
+
+.offline-chess-footer {
+  padding: 0 2px;
+}
+
 .offline-input-row {
   display: flex;
   gap: 8px;
@@ -418,5 +553,10 @@ button {
 
   .offline-save-actions {
     grid-template-columns: 1fr;
+  }
+
+  .offline-chess-status {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
