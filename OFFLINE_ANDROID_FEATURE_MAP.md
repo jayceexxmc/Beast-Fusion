@@ -28,8 +28,9 @@ Audit date: 2026-12-07. This maps the web routes in `artifacts/beast-fusion/src/
 
 - A new player can create a local profile and play without signing in, including on first launch with no network.
 - An existing player may sign in once in the Android app to transfer their own supported profile, collection, pets, decks, cosmetics, settings, and progress.
+- In-app transfer requires Android Internet permission. Android does not show a runtime permission prompt for it, so enforce local-only behavior in the app: no request when a player skips transfer, and no gameplay requests after a verified import.
 - The transfer must be authenticated, scoped to the signed-in player, retry-safe, validated before import, and never mutate the online account.
-- Once a transfer is verified, gameplay must not make recurring network requests. Local progression, bots, and rewards remain separate from online balances and leaderboards.
+- Clear the temporary auth session after a verified import. Local progression, bots, and rewards remain separate from online balances and leaderboards.
 
 ## Remaining inventory limits
 

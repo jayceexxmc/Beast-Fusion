@@ -9,6 +9,8 @@ The existing product is a connected web game, not a self-contained web client th
 
 `OFFLINE_ANDROID_FEATURE_MAP.md` maps all 57 current web routes to their offline status and remaining local replacement or online-only disposition.
 
+`OFFLINE_ANDROID_TRANSFER_MAP.md` inventories the account-scoped transfer sources, identifies startup side effects that must not run during migration, and specifies the transfer validation and asset-import boundary.
+
 The offline build currently compiles as an independent Capacitor app with a SQLite profile/save foundation and local Chess, Checkers, Connect Four, and Word Rush. These modes use local game rules and reward settlement, and JSON backups import as a separate local profile. A read-only raid catalog snapshot now includes six active room-raid templates and 11 optimized WebP boss/background images totaling about **1.17 MB**. Raid combat and reward claiming are not implemented yet, and the general creature/card catalog is still absent. The rest of the game is not included yet. Its full generated web bundle is about **3.73 MB** (3.69 MB minified JavaScript); the initial entry stays near **353 KB** because the 3.38 MB Word Rush dictionary chunk loads only when that game is opened. The current source tree contains about **34.2 MB** of checked-in files across `src/assets`, `src/offline-public`, and `public`; that includes multi-megabyte instructional videos and duplicate logo variants that are not automatically included in the offline build. The total remote art library size is unknown and must be measured before choosing additional content for the APK.
 
 ## 1. Supabase dependencies
@@ -77,11 +79,11 @@ Still required:
 
 ## 7. Security and save integrity
 
-- The Android manifest disables Android backup and removes `android.permission.INTERNET`; the offline bundle check rejects Supabase, Google Fonts, and Replit API references.
+- The current prototype disables Android backup and removes `android.permission.INTERNET`, which proves fully local play but also prevents the approved in-app sign-in/transfer. The transfer phase must restore Internet permission for that optional flow and isolate it from gameplay. Android treats Internet access as a normal permission, so local-only behavior and post-transfer isolation must be enforced in code and tests, not by a runtime permission prompt.
 - SQLite encryption is currently disabled. App-private storage is isolated by Android, but local data is not tamper-proof.
 - JSON backups are portable and validated, but are not signed or encrypted. A player can alter local progress; this cannot affect the online economy because there is no sync/write path.
 - Debug APKs are not a distribution/update solution. Release signing and signing-key custody must be designed before shipping an APK/AAB. Never place signing credentials in source control.
-- The offline source must continue to avoid importing the web app’s Supabase client or server-action modules. Bundle scanning alone is not a substitute for code review and offline runtime tests.
+- Keep the Supabase client and transfer calls isolated from local gameplay. The static bundle check currently rejects all remote endpoints; when the explicit transfer flow is implemented, narrow the rule to allow only that flow while verifying that new local profiles and transferred saves make no gameplay requests and that the transfer token is cleared after successful import.
 
 ## 8. Phased implementation plan
 
@@ -99,12 +101,12 @@ Still required:
 - Currency, XP, inventory, and reward settlement either commit together or not at all; retrying the same action cannot double-award.
 - Export/import round-trips every implemented feature and imports as an independent profile; malformed, oversized, future-version, or constraint-breaking files do not partially import.
 - Core gameplay and starter artwork/audio load with network disabled; every intentionally online-only entry point is clearly labeled or unavailable.
-- Automated checks prove no Supabase/API request or online economy mutation is reachable from the offline build.
+- Automated checks prove that new local-only players make no network requests, transferred gameplay makes no recurring Supabase/API requests, and no local action can mutate the online economy. The one-time transfer is explicitly user-triggered and limited to the signed-in account.
 - Local simulated leaderboard and raid participants are visibly identified, affect local-only results as specified, and can never claim rewards.
 - Android back, orientation, touch, background/resume, and recovery behavior are verified on a real emulator or device.
 
 ## Verification status at audit time
 
 - Offline web build and local typecheck pass. Current tests cover profile/slot isolation, transaction idempotency and rollback, recovery, backup export/import, board-game moves, Word Rush scoring/validation, raid difficulty/reward rules, and the bundled raid catalog.
-- GitHub Actions successfully builds the Capacitor debug APK and unsigned App Bundle, verifies the APK has no internet permission, installs and launches it offline, confirms the SQLite database exists, and resumes it after backgrounding. The generated packages are CI artifacts; the App Bundle is not signed for Play distribution.
+- GitHub Actions successfully builds the current Capacitor debug APK and unsigned App Bundle, verifies this prototype APK has no internet permission, installs and launches it offline, confirms the SQLite database exists, and resumes it after backgrounding. That permission assertion must change when the optional in-app transfer is implemented. The generated packages are CI artifacts; the App Bundle is not signed for Play distribution.
 - The website build and local web workflow remain separate from the offline app.
