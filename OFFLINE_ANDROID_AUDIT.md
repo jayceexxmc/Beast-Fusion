@@ -7,6 +7,8 @@
 
 The existing product is a connected web game, not a self-contained web client that can be switched to offline mode with a single setting. Gameplay and economy logic are split between the React client, an Express API, PostgreSQL/Supabase RPCs and triggers, scheduled workers, and remote media. Simply placing the current website in a WebView would still require authentication, network services, and remote artwork.
 
+`OFFLINE_ANDROID_FEATURE_MAP.md` maps all 57 current web routes to their offline status and remaining local replacement or online-only disposition.
+
 The offline build currently compiles as an independent Capacitor app with a SQLite profile/save foundation and local Chess, Checkers, Connect Four, and Word Rush. These modes use local game rules and reward settlement, and JSON backups import as a separate local profile. A read-only raid catalog snapshot now includes six active room-raid templates and 11 optimized WebP boss/background images totaling about **1.17 MB**. Raid combat and reward claiming are not implemented yet, and the general creature/card catalog is still absent. The rest of the game is not included yet. Its full generated web bundle is about **3.73 MB** (3.69 MB minified JavaScript); the initial entry stays near **353 KB** because the 3.38 MB Word Rush dictionary chunk loads only when that game is opened. The current source tree contains about **34.2 MB** of checked-in files across `src/assets`, `src/offline-public`, and `public`; that includes multi-megabyte instructional videos and duplicate logo variants that are not automatically included in the offline build. The total remote art library size is unknown and must be measured before choosing additional content for the APK.
 
 ## 1. Supabase dependencies
@@ -48,7 +50,7 @@ The current Chess, Checkers, Connect Four, and Word Rush slices are the first ve
 
 - Chess, Checkers, and Connect Four against local AI plus Word Rush with a bundled dictionary are the first ported gameplay slices. The offline app can now browse a bundled raid-template catalog, but raid combat, pet enrollment, and reward claiming are not connected to SQLite. Cards, collection browsing, packs, fusions, pets, Care Den, grading, achievements, cosmetics, Trophy Wars, other minigames, seasonal events, and their reward systems are not yet connected.
 - There is no complete offline catalog/content manifest or starter collection. The raid catalog has local image paths and optimized artwork; local image resolution for other content, a music bundle, and downloadable content are not implemented.
-- Online PvP, shared rooms, trading, public leaderboards, paid checkout, account sign-in or transfer, push, remote moderation, generated art, and server-based content are not part of the local save path. Local simulated leaderboard competitors and raid participants are intended to stay clearly labeled as bots, affect only local standings and raid scaling, and never claim prizes; those simulations are not implemented yet.
+- Online PvP, shared rooms, trading, public leaderboards, paid checkout, recurring account sign-in/sync, push, remote moderation, generated art, and server-based content are not part of ongoing local play. The approved one-time sign-in and progress transfer has not been implemented yet; after a verified transfer, the game must make no recurring network requests. Local simulated leaderboard competitors and raid participants are intended to stay clearly labeled as bots, affect only local standings and raid scaling, and never claim prizes; those simulations are not implemented yet.
 - Android Back now closes the latest open disclosure first, then an open Word Rush panel, then follows WebView history or exits at the root. Returning to the foreground refreshes the active local profile/slot and reloads feature state from SQLite. A fresh APK install, offline launch, SQLite database creation, and background/resume flow passed on an Android 11 (API 30) AOSP emulator with Wi-Fi and mobile data disabled.
 - Screen orientation follows Android's device setting with responsive layouts rather than a forced lock. Release App Bundle builds are unsigned; store signing and update delivery are not configured.
 
@@ -83,16 +85,16 @@ Still required:
 
 ## 8. Phased implementation plan
 
-1. **Complete — audit and packaging route.** The offline branch uses Capacitor, keeps the online website/backend unchanged, and has passed an Android 11 AOSP emulator launch with Wi-Fi and mobile data disabled.
+1. **Complete — audit, feature map, and packaging route.** The offline branch uses Capacitor, keeps the online website/backend unchanged, maps all 57 current web routes, and has passed an Android 11 AOSP emulator launch with Wi-Fi and mobile data disabled.
 2. **Continue provider isolation.** Keep Supabase and all online writes in the web edition; build/test SQLite contracts for local profiles, save slots, inventory, and rewards without importing online modules.
-3. **Port one gameplay slice at a time.** Add the local collection and deterministic solo modes, then packs, fusions, pets, raids, grading, Trophy Wars AI, and other features with matching rules and reward tests. Implement the approved simulated leaderboard/raid competitors only on-device; do not add account sign-in, sync, or one-time account transfer.
+3. **Port one gameplay slice at a time.** Add the local collection and deterministic solo modes, then packs, fusions, pets, raids, grading, Trophy Wars AI, and other features with matching rules and reward tests. Implement the approved simulated leaderboard/raid competitors only on-device. Add the approved one-time sign-in and progress transfer, then stop all network access for gameplay; do not add ongoing sync.
 4. **In progress — choose and package content.** Six active raid templates and 11 approved boss/background images are bundled as WebP (about 1.17 MB). Inventory the remaining media by feature, rights, format, and byte size; bundle only essential launch content, preserve transparency where needed, and define optional packs for large collections.
 5. **Complete saves and device behavior.** Add lifecycle-aware autosaves, cross-feature transactions, save-format migrations, recovery/import/export tests, back-button behavior, touch checks, and an explicit orientation policy. Save-file import creates a separate local profile; it is not an online account migration.
 6. **Harden and verify.** Test no-network cold launch, gameplay/reward results, database migration/recovery, no online writes, asset availability, update preservation, and a release-signed install/update path. Build an AAB only after the required signing process is available.
 
 ## 9. Automated acceptance criteria
 
-- A fresh install starts in airplane mode with no login and no external requests.
+- A new local-only player can set up and launch in airplane mode without logging in. An existing player can optionally sign in once to transfer their profile; after a verified import, gameplay works in airplane mode without recurring requests.
 - A local profile, each save slot, all supported gameplay state, and wallet survive process death and an APK update.
 - Currency, XP, inventory, and reward settlement either commit together or not at all; retrying the same action cannot double-award.
 - Export/import round-trips every implemented feature and imports as an independent profile; malformed, oversized, future-version, or constraint-breaking files do not partially import.
