@@ -956,6 +956,27 @@ button {
   line-height: 1.45;
 }
 
+.offline-online-limits {
+  border: 1px solid rgba(205, 193, 121, 0.18);
+  border-radius: 12px;
+  background: rgba(205, 193, 121, 0.055);
+  padding: 11px 13px;
+}
+
+.offline-online-limits summary {
+  color: #e0d79b;
+  font-size: 0.8rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.offline-online-limits p {
+  margin: 9px 0 0 !important;
+  color: #c2c3ad !important;
+  font-size: 0.78rem !important;
+  line-height: 1.5 !important;
+}
+
 .offline-error {
   margin: 0 0 16px;
   border: 1px solid rgba(236, 128, 128, 0.35);

@@ -372,6 +372,13 @@ export default function OfflineApp() {
               <strong>Progress is isolated</strong>
               <span>These local saves cannot change online cards, currency, or leaderboards.</span>
             </div>
+            <details className="offline-online-limits">
+              <summary>About features that need internet</summary>
+              <p>
+                Online rooms and PvP, trading, live leaderboards, account sign-in or cloud sync, and purchases are not available in this local edition.
+                Only the offline games shown below are playable here; other game systems are not included yet.
+              </p>
+            </details>
             {provider && activeSlot && (
               <OfflineChessPanel
                 key={activeSlot.id}
