@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./connect-four": "./src/connect-four.ts",
     "./word-rush": "./src/word-rush.ts"
   },
   "dependencies": {

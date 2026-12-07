@@ -2,6 +2,7 @@ import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useR
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { OfflineConnectFourPanel } from './OfflineConnectFourPanel';
 import { OfflineCheckersPanel } from './OfflineCheckersPanel';
 import { OfflineChessPanel } from './OfflineChessPanel';
 import type { OfflinePlayerProfile, OfflineSaveSlot } from './lib/data-providers/contracts';
@@ -382,6 +383,14 @@ export default function OfflineApp() {
             {provider && activeSlot && (
               <OfflineCheckersPanel
                 key={`checkers-${activeSlot.id}`}
+                provider={provider}
+                slot={activeSlot}
+                progressRevision={progressRevision}
+                onProgress={refreshLocalProgress}
+              />
+            )}
+            {provider && activeSlot && (
+              <OfflineConnectFourPanel
                 provider={provider}
                 slot={activeSlot}
                 progressRevision={progressRevision}

@@ -656,6 +656,115 @@ button {
   line-height: 1.4;
 }
 
+.offline-connect-four {
+  gap: 12px;
+}
+
+.offline-connect-four-intro {
+  margin: -4px 0 0;
+  color: #b6c4ba;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.offline-connect-four-start {
+  display: grid;
+  gap: 12px;
+}
+
+.offline-connect-four-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #dce8dd;
+  font-size: 0.9rem;
+}
+
+.offline-connect-four-status span {
+  color: #aebdb2;
+  font-size: 0.76rem;
+}
+
+.offline-connect-four-controls,
+.offline-connect-four-board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  width: min(100%, 430px);
+  margin: 0 auto;
+}
+
+.offline-connect-four-controls {
+  gap: 5px;
+  padding: 0 8px;
+}
+
+.offline-connect-four-drop {
+  min-width: 0;
+  border: 1px solid rgba(154, 213, 178, 0.22);
+  border-radius: 8px;
+  background: rgba(91, 160, 111, 0.12);
+  color: #d4ebd9;
+  padding: 7px 0;
+  font-size: clamp(0.64rem, 2.7vw, 0.84rem);
+  font-weight: 800;
+}
+
+.offline-connect-four-drop:not(:disabled) {
+  cursor: pointer;
+}
+
+.offline-connect-four-drop:disabled {
+  opacity: 0.36;
+}
+
+.offline-connect-four-board {
+  overflow: hidden;
+  aspect-ratio: 7 / 6;
+  border: 3px solid rgba(212, 230, 219, 0.22);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #315774, #203b53);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+}
+
+.offline-connect-four-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 8%;
+}
+
+.offline-connect-four-cell.is-last-move {
+  background: rgba(243, 220, 123, 0.14);
+}
+
+.offline-connect-four-piece {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid rgba(4, 11, 17, 0.28);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #193042, #0e1b25 72%);
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.offline-connect-four-piece.is-red {
+  border-color: rgba(255, 205, 189, 0.28);
+  background: radial-gradient(circle at 35% 28%, #ff8a70, #bf382d 68%, #84221e);
+}
+
+.offline-connect-four-piece.is-yellow {
+  border-color: rgba(255, 245, 186, 0.35);
+  background: radial-gradient(circle at 35% 28%, #fff08b, #e1b630 68%, #927018);
+}
+
+.offline-connect-four-hint {
+  margin: 0;
+  color: #aebdb2;
+  font-size: 0.76rem;
+  text-align: center;
+}
+
 .offline-chess-footer {
   padding: 0 2px;
 }
@@ -757,5 +866,14 @@ button {
   .offline-checkers-actions {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .offline-connect-four-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .offline-connect-four-cell {
+    padding: 6%;
   }
 }
