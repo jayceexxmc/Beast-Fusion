@@ -7,6 +7,7 @@ import { OfflineWordRushLauncher } from './OfflineWordRushLauncher';
 import { OfflineConnectFourPanel } from './OfflineConnectFourPanel';
 import { OfflineCheckersPanel } from './OfflineCheckersPanel';
 import { OfflineChessPanel } from './OfflineChessPanel';
+import { OfflineRaidCatalogPanel } from './OfflineRaidCatalogPanel';
 import type { OfflinePlayerProfile, OfflineSaveSlot } from './lib/data-providers/contracts';
 import { openSQLiteDataProvider } from './lib/data-providers/native-sqlite';
 import { MAX_OFFLINE_SAVE_ARCHIVE_BYTES } from './lib/data-providers/offline-save-archive';
@@ -33,7 +34,10 @@ function localErrorMessage(error: unknown) {
 }
 
 export default function OfflineApp() {
-  const providerPromise = useMemo(() => openSQLiteDataProvider(), []);
+  const providerPromise = useMemo(
+    () => Capacitor.isNativePlatform() ? openSQLiteDataProvider() : Promise.resolve(null),
+    [],
+  );
   const [provider, setProvider] = useState<SQLiteDataProvider | null>(null);
   const [state, setState] = useState<OfflineState>(emptyState);
   const [profileName, setProfileName] = useState('');
@@ -80,6 +84,10 @@ export default function OfflineApp() {
     let current = true;
     providerPromise.then(async (dataProvider) => {
       if (!current) return;
+      if (!dataProvider) {
+        setLoading(false);
+        return;
+      }
       setProvider(dataProvider);
       await refresh(dataProvider);
       if (current) setLoading(false);
@@ -436,6 +444,7 @@ export default function OfflineApp() {
                 Only the offline games shown below are playable here; other game systems are not included yet.
               </p>
             </details>
+            <OfflineRaidCatalogPanel />
             {provider && activeSlot && (
               <OfflineChessPanel
                 key={activeSlot.id}

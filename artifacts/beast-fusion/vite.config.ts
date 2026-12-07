@@ -131,7 +131,9 @@ export default defineConfig({
   // Test fixtures and old build output are not application entry points.
   optimizeDeps: { entries: ['index.html'] },
   base: basePath.endsWith('/') ? basePath : `${basePath}/`,
-  publicDir: offlineBuild ? false : path.resolve(import.meta.dirname, 'public'),
+  publicDir: offlineBuild
+    ? path.resolve(import.meta.dirname, 'src/offline-public')
+    : path.resolve(import.meta.dirname, 'public'),
   plugins: [
     react(),
     tailwindcss(),

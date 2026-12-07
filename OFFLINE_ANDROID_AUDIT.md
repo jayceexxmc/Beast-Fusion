@@ -1,13 +1,13 @@
 # Beast Fusion Offline Android Audit
 
 **Audit date:** 2026-12-07  
-**Scope:** Repository architecture and checked-in assets. Production player data and remote object-storage contents were not queried or changed.
+**Scope:** Repository architecture and checked-in assets. Production player data was not queried or changed. With approval, only the six active room-raid catalog templates and their referenced approved catalog artwork were read and bundled.
 
 ## Summary
 
 The existing product is a connected web game, not a self-contained web client that can be switched to offline mode with a single setting. Gameplay and economy logic are split between the React client, an Express API, PostgreSQL/Supabase RPCs and triggers, scheduled workers, and remote media. Simply placing the current website in a WebView would still require authentication, network services, and remote artwork.
 
-The offline build currently compiles as an independent Capacitor app with a SQLite profile/save foundation and local Chess, Checkers, Connect Four, and Word Rush. These modes use local game rules and reward settlement, and JSON backups import as a separate local profile. The rest of the game is not included yet. Its full generated web bundle is about **3.73 MB** (3.69 MB minified JavaScript); the initial entry stays near **353 KB** because the 3.38 MB Word Rush dictionary chunk loads only when that game is opened. It contains no bundled creature catalog or card artwork. The current source tree contains about **33.0 MB** of checked-in files across `src/assets` and `public`; that includes multi-megabyte instructional videos and duplicate logo variants that are not automatically included in the offline build. The total remote art library size is unknown and must be measured before choosing content for the APK. No packaged catalog snapshot was found in the app source; the content catalog currently depends on the database.
+The offline build currently compiles as an independent Capacitor app with a SQLite profile/save foundation and local Chess, Checkers, Connect Four, and Word Rush. These modes use local game rules and reward settlement, and JSON backups import as a separate local profile. A read-only raid catalog snapshot now includes six active room-raid templates and 11 optimized WebP boss/background images totaling about **1.17 MB**. Raid combat and reward claiming are not implemented yet, and the general creature/card catalog is still absent. The rest of the game is not included yet. Its full generated web bundle is about **3.73 MB** (3.69 MB minified JavaScript); the initial entry stays near **353 KB** because the 3.38 MB Word Rush dictionary chunk loads only when that game is opened. The current source tree contains about **34.2 MB** of checked-in files across `src/assets`, `src/offline-public`, and `public`; that includes multi-megabyte instructional videos and duplicate logo variants that are not automatically included in the offline build. The total remote art library size is unknown and must be measured before choosing additional content for the APK.
 
 ## 1. Supabase dependencies
 
@@ -28,9 +28,9 @@ The offline build currently compiles as an independent Capacitor app with a SQLi
 - The checked-in web stylesheet imports Google Fonts. The separate offline entry does not import that stylesheet and currently uses system fonts.
 - Game artwork is mostly addressed by storage paths and resolved through Supabase Storage, signed URLs, or helper APIs. Known buckets include card art, catalog art, care treasures, arena music, avatar hats, login-feature media, discovery art, and stickers.
 - Some server routes proxy or sign media. The source also includes Cloudflare-generated artwork workflows and Replit object storage for public assets.
-- Checked-in assets total approximately **33.0 MB** (about 30.3 MB under `src/assets` and 2.7 MB under `public`). This is not the full game asset requirement: remote storage size, formats, duplication, and per-feature essentiality remain unmeasured.
-- The app source contains no complete catalog seed file; most creature, treasure, and cosmetic metadata is queried from PostgreSQL. Only a small number of hand-maintained expansion JSON files were found, so a local content pack needs a deliberate, privacy-safe export and a manifest.
-- The current offline web bundle is about **3.73 MB** (3.69 MB minified JavaScript), including the locally lazy-loaded Word Rush dictionary; the initial entry is about **353 KB**. There is no bundled game artwork, music, or creature catalog. No reliable final APK storage estimate is possible until the offline feature set and media catalog are selected. The first offline content package should be measured after conversion/selection; optional large collections should not be silently bundled.
+- Checked-in assets total approximately **34.2 MB** (including the 1.17 MB raid pack under `src/offline-public`). This is not the full game asset requirement: remote storage size, formats, duplication, and per-feature essentiality remain unmeasured.
+- The app source still has no complete creature/catalog seed; most creature, treasure, and cosmetic metadata is queried from PostgreSQL. The raid-only snapshot is intentionally limited to six available templates and approved boss/background art.
+- The current offline web bundle is about **3.73 MB** (3.69 MB minified JavaScript), including the locally lazy-loaded Word Rush dictionary; the initial entry is about **353 KB**. Raid boss and background artwork is bundled; the general creature catalog, other game art, and music are not. No reliable final APK storage estimate is possible until the remaining offline features and media are selected. Optional large collections should not be silently bundled.
 
 ## 4. Server-owned gameplay and economy
 
@@ -46,8 +46,8 @@ The current Chess, Checkers, Connect Four, and Word Rush slices are the first ve
 
 ## 5. Features that currently do not work in the offline edition
 
-- Chess, Checkers, and Connect Four against local AI plus Word Rush with a bundled dictionary are the first ported gameplay slices. Cards, collection browsing, packs, fusions, pets, Care Den, grading, achievements, cosmetics, raids, Trophy Wars, other minigames, seasonal events, and their reward systems are not yet connected to SQLite or rendered in the offline app.
-- There is no offline catalog/content manifest, starter collection, local image resolver, optimized game-asset bundle, music bundle, or downloadable content system.
+- Chess, Checkers, and Connect Four against local AI plus Word Rush with a bundled dictionary are the first ported gameplay slices. The offline app can now browse a bundled raid-template catalog, but raid combat, pet enrollment, and reward claiming are not connected to SQLite. Cards, collection browsing, packs, fusions, pets, Care Den, grading, achievements, cosmetics, Trophy Wars, other minigames, seasonal events, and their reward systems are not yet connected.
+- There is no complete offline catalog/content manifest or starter collection. The raid catalog has local image paths and optimized artwork; local image resolution for other content, a music bundle, and downloadable content are not implemented.
 - Online PvP, shared rooms, trading, public leaderboards, paid checkout, account sign-in or transfer, push, remote moderation, generated art, and server-based content are not part of the local save path. Local simulated leaderboard competitors and raid participants are intended to stay clearly labeled as bots, affect only local standings and raid scaling, and never claim prizes; those simulations are not implemented yet.
 - Android Back now closes the latest open disclosure first, then an open Word Rush panel, then follows WebView history or exits at the root. Returning to the foreground refreshes the active local profile/slot and reloads feature state from SQLite. A fresh APK install, offline launch, SQLite database creation, and background/resume flow passed on an Android 11 (API 30) AOSP emulator with Wi-Fi and mobile data disabled.
 - Screen orientation follows Android's device setting with responsive layouts rather than a forced lock. Release App Bundle builds are unsigned; store signing and update delivery are not configured.
@@ -86,7 +86,7 @@ Still required:
 1. **Complete — audit and packaging route.** The offline branch uses Capacitor, keeps the online website/backend unchanged, and has passed an Android 11 AOSP emulator launch with Wi-Fi and mobile data disabled.
 2. **Continue provider isolation.** Keep Supabase and all online writes in the web edition; build/test SQLite contracts for local profiles, save slots, inventory, and rewards without importing online modules.
 3. **Port one gameplay slice at a time.** Add the local collection and deterministic solo modes, then packs, fusions, pets, raids, grading, Trophy Wars AI, and other features with matching rules and reward tests. Implement the approved simulated leaderboard/raid competitors only on-device; do not add account sign-in, sync, or one-time account transfer.
-4. **Choose and package content.** Inventory local and remote media by feature, rights, format, and byte size. Bundle only essential launch content, convert eligible images to WebP while retaining transparency, and define explicit optional packs for large collections.
+4. **In progress — choose and package content.** Six active raid templates and 11 approved boss/background images are bundled as WebP (about 1.17 MB). Inventory the remaining media by feature, rights, format, and byte size; bundle only essential launch content, preserve transparency where needed, and define optional packs for large collections.
 5. **Complete saves and device behavior.** Add lifecycle-aware autosaves, cross-feature transactions, save-format migrations, recovery/import/export tests, back-button behavior, touch checks, and an explicit orientation policy. Save-file import creates a separate local profile; it is not an online account migration.
 6. **Harden and verify.** Test no-network cold launch, gameplay/reward results, database migration/recovery, no online writes, asset availability, update preservation, and a release-signed install/update path. Build an AAB only after the required signing process is available.
 
@@ -103,6 +103,6 @@ Still required:
 
 ## Verification status at audit time
 
-- Offline web build and local typecheck pass. Current tests cover profile/slot isolation, transaction idempotency and rollback, recovery, backup export/import, board-game moves, and Word Rush scoring/validation.
+- Offline web build and local typecheck pass. Current tests cover profile/slot isolation, transaction idempotency and rollback, recovery, backup export/import, board-game moves, Word Rush scoring/validation, raid difficulty/reward rules, and the bundled raid catalog.
 - GitHub Actions successfully builds the Capacitor debug APK and unsigned App Bundle, verifies the APK has no internet permission, installs and launches it offline, confirms the SQLite database exists, and resumes it after backgrounding. The generated packages are CI artifacts; the App Bundle is not signed for Play distribution.
 - The website build and local web workflow remain separate from the offline app.

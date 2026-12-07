@@ -147,6 +147,138 @@ button {
   background: rgba(5, 19, 14, 0.52);
 }
 
+.offline-raid-catalog {
+  gap: 16px;
+}
+
+.offline-raid-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.offline-raid-boss {
+  overflow: hidden;
+  border: 1px solid rgba(171, 204, 180, 0.18);
+  border-radius: 15px;
+  background: rgba(11, 30, 22, 0.88);
+}
+
+.offline-raid-art {
+  position: relative;
+  display: grid;
+  min-height: 208px;
+  aspect-ratio: 1.8 / 1;
+  place-items: center;
+  overflow: hidden;
+  background-color: #071710;
+  background-position: center;
+  background-size: cover;
+}
+
+.offline-raid-art::after {
+  position: absolute;
+  z-index: 1;
+  background: linear-gradient(rgba(4, 16, 12, 0.2), rgba(4, 16, 12, 0.52));
+  content: "";
+  inset: 0;
+  pointer-events: none;
+}
+
+.offline-raid-art .offline-raid-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+.offline-raid-art img:not(.offline-raid-background) {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+
+.offline-raid-boss-copy {
+  display: grid;
+  gap: 7px;
+  padding: 14px;
+}
+
+.offline-raid-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.offline-raid-title-row h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  letter-spacing: -0.02em;
+}
+
+.offline-raid-difficulty {
+  flex: none;
+  border: 1px solid rgba(141, 221, 146, 0.32);
+  border-radius: 999px;
+  background: rgba(81, 136, 92, 0.15);
+  color: #c7ebc9;
+  font-size: 0.72rem;
+  font-weight: 750;
+  padding: 5px 9px;
+}
+
+.offline-card .offline-raid-hp,
+.offline-card .offline-raid-rewards {
+  margin: 0;
+  font-size: 0.84rem;
+}
+
+.offline-card .offline-raid-rewards {
+  color: #f0e2b6;
+  font-weight: 700;
+}
+
+.offline-raid-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.offline-raid-extras span {
+  border: 1px solid rgba(171, 204, 180, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #c0ccc3;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  padding: 5px 8px;
+}
+
+.offline-card .offline-raid-bonus {
+  margin-top: 6px;
+  border-left: 3px solid #8ddd92;
+  padding-left: 10px;
+  color: #c7ebc9;
+  font-size: 0.83rem;
+}
+
+.offline-raid-notice {
+  border-left: 3px solid #c3a763;
+  border-radius: 7px;
+  background: rgba(195, 167, 99, 0.09);
+  color: #dccd9f;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  padding: 10px 12px;
+}
+
 .offline-card h2 {
   margin: 0;
   font-size: 1.28rem;
