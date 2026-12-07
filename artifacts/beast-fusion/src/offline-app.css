@@ -769,6 +769,14 @@ button {
   gap: 14px;
 }
 
+.offline-word-rush-launcher {
+  gap: 12px;
+}
+
+.offline-word-rush-launcher > p {
+  margin: -4px 0 0 !important;
+}
+
 .offline-word-rush-intro {
   margin: -4px 0 0;
   color: #b6c4ba;

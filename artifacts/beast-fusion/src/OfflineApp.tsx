@@ -2,7 +2,7 @@ import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useR
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
-import { OfflineWordRushPanel } from './OfflineWordRushPanel';
+import { OfflineWordRushLauncher } from './OfflineWordRushLauncher';
 import { OfflineConnectFourPanel } from './OfflineConnectFourPanel';
 import { OfflineCheckersPanel } from './OfflineCheckersPanel';
 import { OfflineChessPanel } from './OfflineChessPanel';
@@ -399,7 +399,7 @@ export default function OfflineApp() {
               />
             )}
             {provider && activeSlot && (
-              <OfflineWordRushPanel
+              <OfflineWordRushLauncher
                 provider={provider}
                 slot={activeSlot}
                 progressRevision={progressRevision}
