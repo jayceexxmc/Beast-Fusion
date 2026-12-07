@@ -44,7 +44,7 @@ jobs:
       - name: Build the offline Android web app
         run: pnpm --filter @workspace/beast-fusion run build:offline
 
-      - name: Test offline SQLite and Chess
+      - name: Test offline SQLite, Chess, and Checkers
         run: pnpm --filter @workspace/beast-fusion run test:offline-android
 
       - name: Check the offline bundle for remote service references

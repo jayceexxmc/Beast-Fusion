@@ -83,10 +83,12 @@ function statusText(position: ChessPosition): string {
 export function OfflineChessPanel({
   provider,
   slot,
+  progressRevision,
   onProgress,
 }: {
   provider: SQLiteDataProvider;
   slot: OfflineSaveSlot;
+  progressRevision: number;
   onProgress: () => void;
 }) {
   const [game, setGame] = useState<OfflineChessSave | null>(null);
@@ -109,9 +111,9 @@ export function OfflineChessPanel({
       accountXp: reward.accountXp,
     });
     setCoinBalance(receipt.balance);
-    onProgress();
     const settled = { ...saved, rewardSettled: true, reward: receipt };
     await provider.saveGameState(slot.id, 'chess-offline', 1, settled);
+    onProgress();
     return settled;
   }, [onProgress, provider, slot.id]);
 
@@ -123,7 +125,7 @@ export function OfflineChessPanel({
         if (current) setError(cause instanceof Error ? cause.message : 'Your local coin balance could not be loaded.');
       });
     return () => { current = false; };
-  }, [provider, slot.id]);
+  }, [progressRevision, provider, slot.id]);
 
   useEffect(() => {
     let current = true;

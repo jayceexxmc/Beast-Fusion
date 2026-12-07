@@ -477,6 +477,185 @@ button {
   z-index: 2;
 }
 
+.offline-checkers {
+  gap: 12px;
+}
+
+.offline-checkers-intro {
+  margin: -4px 0 0;
+  color: #b6c4ba;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.offline-checkers-start {
+  display: grid;
+  gap: 12px;
+}
+
+.offline-checkers-status,
+.offline-checkers-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.offline-checkers-status {
+  color: #dce8dd;
+  font-size: 0.9rem;
+}
+
+.offline-checkers-status span,
+.offline-checkers-actions > span {
+  color: #aebdb2;
+  font-size: 0.76rem;
+}
+
+.offline-checkers-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  width: min(100%, 430px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 3px solid rgba(225, 235, 226, 0.24);
+  border-radius: 12px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+}
+
+.offline-checkers-square {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.offline-checkers-square.is-light {
+  background: #c6d1b6;
+}
+
+.offline-checkers-square.is-dark {
+  position: relative;
+  background: #55745e;
+  cursor: pointer;
+}
+
+.offline-checkers-square.is-last-move {
+  box-shadow: inset 0 0 0 3px rgba(240, 213, 107, 0.72);
+}
+
+.offline-checkers-square.is-selected {
+  box-shadow: inset 0 0 0 4px #f0d56b;
+  z-index: 1;
+}
+
+.offline-checkers-square.is-target::after {
+  position: absolute;
+  width: 20%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(18, 35, 24, 0.48);
+  content: "";
+  pointer-events: none;
+}
+
+.offline-checkers-square:focus-visible {
+  outline: 3px solid #fff4aa;
+  outline-offset: -3px;
+  z-index: 2;
+}
+
+.offline-checkers-piece {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.3), inset 0 -4px 6px rgba(0, 0, 0, 0.35), 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+.offline-checkers-piece.is-red {
+  background: linear-gradient(145deg, #ef7968, #a72b25 66%, #761c1b);
+}
+
+.offline-checkers-piece.is-black {
+  background: linear-gradient(145deg, #75817a, #303a37 62%, #17201c);
+}
+
+.offline-checkers-piece > span {
+  color: #f4d57e;
+  font-size: clamp(0.65rem, 5vw, 1.6rem);
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.7);
+}
+
+.offline-checkers-result {
+  display: grid;
+  gap: 5px;
+  border: 1px solid rgba(141, 221, 146, 0.24);
+  border-radius: 12px;
+  background: rgba(141, 221, 146, 0.07);
+  color: #d2ead5;
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.offline-checkers-result strong {
+  color: #f2f6ef;
+  font-size: 1rem;
+}
+
+.offline-checkers-result.is-loss,
+.offline-checkers-result.is-resigned {
+  border-color: rgba(236, 128, 128, 0.25);
+  background: rgba(126, 39, 39, 0.12);
+}
+
+.offline-checkers-result.is-draw {
+  border-color: rgba(205, 193, 121, 0.28);
+  background: rgba(205, 193, 121, 0.08);
+}
+
+.offline-checkers-rewards summary {
+  color: #dce8dd;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.offline-checkers-reward-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.offline-checkers-reward-grid > div {
+  display: grid;
+  gap: 4px;
+  border: 1px solid rgba(216, 232, 219, 0.12);
+  border-radius: 10px;
+  background: rgba(8, 18, 14, 0.32);
+  padding: 9px;
+}
+
+.offline-checkers-reward-grid strong {
+  color: #f2f6ef;
+  font-size: 0.8rem;
+}
+
+.offline-checkers-reward-grid span,
+.offline-checkers-rewards > p {
+  color: #aebdb2;
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
 .offline-chess-footer {
   padding: 0 2px;
 }
@@ -562,6 +741,20 @@ button {
   }
 
   .offline-chess-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .offline-checkers-reward-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .offline-checkers-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .offline-checkers-actions {
     align-items: flex-start;
     flex-direction: column;
   }

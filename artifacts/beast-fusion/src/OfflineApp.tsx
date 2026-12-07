@@ -2,6 +2,7 @@ import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useR
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import { OfflineCheckersPanel } from './OfflineCheckersPanel';
 import { OfflineChessPanel } from './OfflineChessPanel';
 import type { OfflinePlayerProfile, OfflineSaveSlot } from './lib/data-providers/contracts';
 import { openSQLiteDataProvider } from './lib/data-providers/native-sqlite';
@@ -36,6 +37,7 @@ export default function OfflineApp() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [progressRevision, setProgressRevision] = useState(0);
   const saveFileInput = useRef<HTMLInputElement>(null);
 
   const refresh = useCallback(async (
@@ -209,6 +211,7 @@ export default function OfflineApp() {
   const activeProfile = state.profiles.find((profile) => profile.id === state.activeProfileId) ?? null;
   const activeSlot = state.slots.find((slot) => slot.id === state.activeSlotId) ?? null;
   const refreshLocalProgress = useCallback(() => {
+    setProgressRevision((revision) => revision + 1);
     if (provider && state.activeProfileId) void refresh(provider, state.activeProfileId);
   }, [provider, refresh, state.activeProfileId]);
 
@@ -372,6 +375,16 @@ export default function OfflineApp() {
                 key={activeSlot.id}
                 provider={provider}
                 slot={activeSlot}
+                progressRevision={progressRevision}
+                onProgress={refreshLocalProgress}
+              />
+            )}
+            {provider && activeSlot && (
+              <OfflineCheckersPanel
+                key={`checkers-${activeSlot.id}`}
+                provider={provider}
+                slot={activeSlot}
+                progressRevision={progressRevision}
                 onProgress={refreshLocalProgress}
               />
             )}

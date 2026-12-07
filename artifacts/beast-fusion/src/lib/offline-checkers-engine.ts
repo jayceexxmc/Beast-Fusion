@@ -136,6 +136,23 @@ function surrenderReason(board: number[], human: CheckersColor): string | null {
   return null;
 }
 
+export function createOfflineCheckersPosition(): CheckersPosition {
+  const board = Array.from({ length: 64 }, (_, at) => {
+    const row = Math.floor(at / 8);
+    return (row + at % 8) % 2 ? row < 3 ? 2 : row > 4 ? 1 : 0 : 0;
+  });
+  return {
+    board,
+    turn: 'r',
+    quiet: 0,
+    repetitions: { [key(board, 'r')]: 1 },
+    moves: [],
+    legal_moves: legalMoves(board, 'r'),
+    outcome: 'playing',
+    reason: '',
+  };
+}
+
 export function advanceOfflineCheckers(
   position: CheckersPosition,
   path: number[],
