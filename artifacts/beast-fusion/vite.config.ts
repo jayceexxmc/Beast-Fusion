@@ -105,6 +105,7 @@ self.addEventListener('fetch', (event) => {
 };
 
 const rawPort = process.env.PORT;
+const offlineBuild = process.env.BUILD_FLAVOR === 'offline';
 
 if (!rawPort) {
   throw new Error(
@@ -118,7 +119,7 @@ if (Number.isNaN(port) || port <= 0) {
   throw new Error(`Invalid PORT value: "${rawPort}"`);
 }
 
-const basePath = process.env.BASE_PATH;
+const basePath = offlineBuild ? './' : process.env.BASE_PATH;
 
 if (!basePath) {
   throw new Error(
@@ -130,11 +131,12 @@ export default defineConfig({
   // Test fixtures and old build output are not application entry points.
   optimizeDeps: { entries: ['index.html'] },
   base: basePath.endsWith('/') ? basePath : `${basePath}/`,
+  publicDir: offlineBuild ? false : path.resolve(import.meta.dirname, 'public'),
   plugins: [
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
-    offlineShellPlugin,
+    ...(!offlineBuild ? [offlineShellPlugin] : []),
     ...(process.env.NODE_ENV !== 'production' &&
     process.env.REPL_ID !== undefined
       ? [
@@ -164,8 +166,11 @@ export default defineConfig({
   },
   root: path.resolve(import.meta.dirname),
   build: {
-    outDir: path.resolve(import.meta.dirname, 'dist/public'),
+    outDir: path.resolve(import.meta.dirname, offlineBuild ? 'dist/offline' : 'dist/public'),
     emptyOutDir: true,
+    rollupOptions: {
+      input: path.resolve(import.meta.dirname, offlineBuild ? 'offline.html' : 'index.html'),
+    },
   },
   server: {
     port,

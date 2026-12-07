@@ -6,6 +6,7 @@ import { createAuthFetch } from './auth-request';
 import { fetchAllPostgrestPages } from './postgrest-pagination';
 import { displayAnimalName } from './animal-name-display';
 import { cardDisplayArtPath, SHARED_ART_PREFIX } from './card-art-display';
+import type { PlayerProfileRecord, ProfileDataProvider } from './data-providers/contracts';
 export { cardDisplayArtPath, fusionArtSource, SHARED_ART_PREFIX } from './card-art-display';
 
 export type ElementType = 'Air' | 'Water' | 'Earth';
@@ -59,9 +60,8 @@ export function cardElements(card: Pick<CardRecord, 'element' | 'secondary_eleme
 export function cardHasElement(card: Pick<CardRecord, 'element' | 'secondary_element' | 'tertiary_element'>, element: ElementType) {
   return cardElements(card).includes(element);
 }
-export type Profile = {
-  id: string; username: string; avatar_url: string | null; avatar_border?: string | null; avatar_hat?: string | null;
-  total_xp: number; level: number; wins: number; losses: number; matches_played: number;
+export type Profile = PlayerProfileRecord & {
+  avatar_border?: string | null; avatar_hat?: string | null;
   username_effect?: string | null; temporary_username_effect?: string | null; temporary_username_effect_until?: string | null;
 };
 export type Deck = { id: string; owner_id: string; name: string; card_ids: string[]; updated_at: string };
@@ -79,11 +79,18 @@ export function requireDb() {
   if (!supabase) throw new Error('Account features are temporarily unavailable. Please try again later.');
   return supabase;
 }
-export async function getProfile(userId: string) {
-  const { data, error } = await requireDb().from('profiles').select('*').eq('id', userId).maybeSingle();
-  if (error) throw error;
-  return data as Profile | null;
+
+export class SupabaseDataProvider implements ProfileDataProvider<Profile> {
+  async getProfile(userId: string): Promise<Profile | null> {
+    const { data, error } = await requireDb().from('profiles').select('*').eq('id', userId).maybeSingle();
+    if (error) throw error;
+    return data as Profile | null;
+  }
 }
+
+export const supabaseDataProvider = new SupabaseDataProvider();
+export const getProfile = (userId: string) => supabaseDataProvider.getProfile(userId);
+
 export async function loadCardsWithOwnedVariants(userId: string, ids?: string[]) {
   if (ids?.length === 0) return { cards: [] as CardRecord[], ownedVariantIds: [] as string[] };
   const db = requireDb();

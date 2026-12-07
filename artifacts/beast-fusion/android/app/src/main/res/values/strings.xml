@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Beast Fusion Offline</string>
+    <string name="title_activity_main">Beast Fusion Offline</string>
+    <string name="package_name">com.jayceexxmc.beastfusionoffline</string>
+    <string name="custom_url_scheme">com.jayceexxmc.beastfusionoffline</string>
+</resources>
