@@ -93,6 +93,7 @@ export function OfflineChessPanel({
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [coinBalance, setCoinBalance] = useState<number | null>(null);
 
   const settleFinishedGame = useCallback(async (saved: OfflineChessSave): Promise<OfflineChessSave> => {
     if (saved.position.outcome === 'playing' || saved.rewardSettled) return saved;
@@ -105,9 +106,20 @@ export function OfflineChessPanel({
       coins: reward.coins,
       accountXp: reward.accountXp,
     });
+    setCoinBalance(receipt.balance);
     const settled = { ...saved, rewardSettled: true, reward: receipt };
     await provider.saveGameState(slot.id, 'chess-offline', 1, settled);
     return settled;
+  }, [provider, slot.id]);
+
+  useEffect(() => {
+    let current = true;
+    provider.getWalletBalance(slot.id, 'coins')
+      .then((balance) => { if (current) setCoinBalance(balance); })
+      .catch((cause: unknown) => {
+        if (current) setError(cause instanceof Error ? cause.message : 'Your local coin balance could not be loaded.');
+      });
+    return () => { current = false; };
   }, [provider, slot.id]);
 
   useEffect(() => {
@@ -269,7 +281,11 @@ export function OfflineChessPanel({
         <>
           <div className="offline-chess-status" role="status">
             <strong>{statusText(game.position)}</strong>
-            <span>{game.difficulty[0]!.toUpperCase() + game.difficulty.slice(1)} · Saved after every move</span>
+            <span>
+              {game.difficulty[0]!.toUpperCase() + game.difficulty.slice(1)}
+              {' · '}{coinBalance?.toLocaleString() ?? '…'} local coins
+              {' · '}Saved after every move
+            </span>
           </div>
           <div className="offline-chess-board" role="group" aria-label="Chess board">
             {board?.map((rank, row) => rank.map((piece, col) => {

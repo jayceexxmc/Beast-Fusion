@@ -143,10 +143,21 @@ test('game rewards update local XP and coins exactly once in one transaction', a
   assert.equal(updated?.total_xp, 100);
   assert.equal(updated?.wins, 1);
   assert.equal(updated?.matches_played, 1);
+  const resignation = await provider.settleGameReward({
+    slotId: slot.id,
+    game: 'chess',
+    requestId: 'chess-game-resignation',
+    outcome: 'resigned',
+    coins: 0,
+    accountXp: 0,
+  });
+  assert.equal(resignation.balance, 50);
+  assert.equal((await provider.getActiveSaveSlot(profile.id))?.losses, 0);
+  assert.equal((await provider.getActiveSaveSlot(profile.id))?.matches_played, 2);
   assert.equal(await provider.getWalletBalance(slot.id, 'coins'), 50);
   assert.equal(
     Number(database.prepare('SELECT COUNT(*) AS count FROM offline_game_results').get()?.count),
-    1,
+    2,
   );
   assert.equal(
     Number(database.prepare('SELECT COUNT(*) AS count FROM offline_currency_ledger').get()?.count),

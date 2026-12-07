@@ -626,7 +626,7 @@ export class SQLiteDataProvider implements OfflineDataProvider {
 
       const wins = asNonNegativeInteger(slot.wins, 'win count') + Number(request.outcome === 'win');
       const losses = asNonNegativeInteger(slot.losses, 'loss count')
-        + Number(request.outcome === 'loss' || request.outcome === 'resigned');
+        + Number(request.outcome === 'loss');
       const matchesPlayed = asNonNegativeInteger(slot.matches_played, 'match count') + 1;
       await this.database.run(
         `UPDATE offline_save_slots
