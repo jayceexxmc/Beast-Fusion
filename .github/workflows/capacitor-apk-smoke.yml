@@ -96,6 +96,20 @@ jobs:
             --package "system-images;android-36;google_apis;x86_64" \
             --device pixel_2 \
             --force
+          AVD_HOME="${ANDROID_AVD_HOME:-$HOME/.android/avd}"
+          AVD_CONFIG="$AVD_HOME/beastFusionApkSmoke.avd/config.ini"
+          sed -i -e '/^hw.lcd.width=/d' \
+            -e '/^hw.lcd.height=/d' \
+            -e '/^hw.lcd.density=/d' \
+            -e '/^hw.ramSize=/d' \
+            -e '/^hw.cpu.ncore=/d' "$AVD_CONFIG"
+          cat >> "$AVD_CONFIG" <<'CONFIG'
+          hw.lcd.width=720
+          hw.lcd.height=1280
+          hw.lcd.density=240
+          hw.ramSize=2048
+          hw.cpu.ncore=2
+          CONFIG
 
       - name: Package the web build with Capacitor
         shell: bash
@@ -134,17 +148,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ ! -r /dev/kvm ]]; then
-            echo "This runner has no readable /dev/kvm device; accelerated emulator testing is unavailable." >&2
-            exit 1
+          ACCEL=off
+          if [[ -r /dev/kvm ]]; then
+            ACCEL=on
+          else
+            echo "No /dev/kvm device is available; trying software emulation."
           fi
           emulator -avd beastFusionApkSmoke \
             -no-window -no-audio -no-boot-anim -no-snapshot \
-            -gpu swiftshader_indirect -accel on \
+            -gpu swiftshader_indirect -accel "$ACCEL" \
             > "$RUNNER_TEMP/emulator.log" 2>&1 &
           adb wait-for-device
           ready=0
-          for attempt in $(seq 1 120); do
+          for attempt in $(seq 1 180); do
             if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == "1" ]]; then
               ready=1
               break
