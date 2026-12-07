@@ -208,6 +208,9 @@ export default function OfflineApp() {
 
   const activeProfile = state.profiles.find((profile) => profile.id === state.activeProfileId) ?? null;
   const activeSlot = state.slots.find((slot) => slot.id === state.activeSlotId) ?? null;
+  const refreshLocalProgress = useCallback(() => {
+    if (provider && state.activeProfileId) void refresh(provider, state.activeProfileId);
+  }, [provider, refresh, state.activeProfileId]);
 
   return (
     <main className="offline-shell">
@@ -279,6 +282,9 @@ export default function OfflineApp() {
                 <div>
                   <p className="offline-eyebrow">Local player</p>
                   <h2>{activeProfile?.username ?? 'Player'}</h2>
+                  <p className="offline-profile-progress">
+                    Level {activeProfile?.level ?? 1} · {(activeProfile?.total_xp ?? 0).toLocaleString()} account XP
+                  </p>
                 </div>
                 <span className="offline-small-badge">Saved here</span>
               </div>
@@ -362,7 +368,12 @@ export default function OfflineApp() {
               <span>These local saves cannot change online cards, currency, or leaderboards.</span>
             </div>
             {provider && activeSlot && (
-              <OfflineChessPanel key={activeSlot.id} provider={provider} slot={activeSlot} />
+              <OfflineChessPanel
+                key={activeSlot.id}
+                provider={provider}
+                slot={activeSlot}
+                onProgress={refreshLocalProgress}
+              />
             )}
           </div>
         )}

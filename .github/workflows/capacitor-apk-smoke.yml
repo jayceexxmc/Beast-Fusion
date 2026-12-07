@@ -52,7 +52,7 @@ jobs:
         run: |
           set -euo pipefail
           test -f artifacts/beast-fusion/dist/offline/index.html
-          if grep -RniE 'supabase\.co|fonts\.googleapis\.com|fonts\.gstatic\.com' artifacts/beast-fusion/dist/offline; then
+          if grep -RniE 'supabase\.co|fonts\.googleapis\.com|fonts\.gstatic\.com|/api/beast/' artifacts/beast-fusion/dist/offline; then
             echo "The offline build contains a remote service or font reference." >&2
             exit 1
           fi

@@ -283,6 +283,13 @@ test('save import rejects unsupported and damaged archives without creating a pr
   const damaged = structuredClone(archive);
   damaged.slots[0]!.tables.wallets.push({ currency: 'coins' });
   await assert.rejects(provider.importProfile(damaged), /incomplete wallets record/i);
+  const invalidConstraint = structuredClone(archive);
+  invalidConstraint.slots[0]!.tables.wallets.push({
+    currency: 'coins',
+    balance: -10,
+    updated_at: '2026-12-07T00:01:00.000Z',
+  });
+  await assert.rejects(provider.importProfile(invalidConstraint));
 
   assert.equal((await provider.listProfiles()).length, profilesBeforeImport.length);
   assert.equal(await provider.getActiveProfileId(), profile.id);

@@ -7,7 +7,7 @@
 
 The existing product is a connected web game, not a self-contained web client that can be switched to offline mode with a single setting. Gameplay and economy logic are split between the React client, an Express API, PostgreSQL/Supabase RPCs and triggers, scheduled workers, and remote media. Simply placing the current website in a WebView would still require authentication, network services, and remote artwork.
 
-The offline build currently compiles as an independent Capacitor app with a SQLite profile/save foundation and one local Chess-vs-AI slice. It supports local rewards and JSON backup/restore, but does not yet include the rest of the game. Its generated web bundle is about **328 KB** and contains no bundled game artwork. The current source tree contains about **33.0 MB** of checked-in files across `src/assets` and `public`; that includes multi-megabyte instructional videos and duplicate logo variants that are not automatically included in the offline build. The total remote art library size is unknown and must be measured before choosing content for the APK.
+The offline build currently compiles as an independent Capacitor app with a SQLite profile/save foundation and one local Chess-vs-AI slice. It supports local rewards and JSON backup/restore, but does not yet include the rest of the game. Its generated web bundle is about **328 KB** and contains no bundled game artwork. The current source tree contains about **33.0 MB** of checked-in files across `src/assets` and `public`; that includes multi-megabyte instructional videos and duplicate logo variants that are not automatically included in the offline build. The total remote art library size is unknown and must be measured before choosing content for the APK. No packaged catalog snapshot was found in the app source; the content catalog currently depends on the database.
 
 ## 1. Supabase dependencies
 
@@ -29,6 +29,7 @@ The offline build currently compiles as an independent Capacitor app with a SQLi
 - Game artwork is mostly addressed by storage paths and resolved through Supabase Storage, signed URLs, or helper APIs. Known buckets include card art, catalog art, care treasures, arena music, avatar hats, login-feature media, discovery art, and stickers.
 - Some server routes proxy or sign media. The source also includes Cloudflare-generated artwork workflows and Replit object storage for public assets.
 - Checked-in assets total approximately **33.0 MB** (about 30.3 MB under `src/assets` and 2.7 MB under `public`). This is not the full game asset requirement: remote storage size, formats, duplication, and per-feature essentiality remain unmeasured.
+- The app source contains no complete catalog seed file; most creature, treasure, and cosmetic metadata is queried from PostgreSQL. Only a small number of hand-maintained expansion JSON files were found, so a local content pack needs a deliberate, privacy-safe export and a manifest.
 - The current offline web bundle is about **328 KB** with no game artwork, music, or bundled game catalog. No reliable final APK storage estimate is possible until the offline feature set and media catalog are selected. The first offline content package should be measured after conversion/selection; optional large collections should not be silently bundled.
 
 ## 4. Server-owned gameplay and economy
@@ -41,7 +42,7 @@ For each feature, the port must distinguish:
 2. server-authoritative rules that need a local implementation and focused tests;
 3. features that require online players, payments, moderation, or shared state and should be disabled or labeled online-only.
 
-No gameplay parity claim is made by the current save foundation.
+The current Chess slice is a first vertical slice, not a gameplay-parity claim for the rest of the application.
 
 ## 5. Features that currently do not work in the offline edition
 
@@ -73,7 +74,7 @@ Still required:
 
 ## 7. Security and save integrity
 
-- The Android manifest disables Android backup and removes `android.permission.INTERNET`; the offline bundle check rejects Supabase and Google Fonts URLs.
+- The Android manifest disables Android backup and removes `android.permission.INTERNET`; the offline bundle check rejects Supabase, Google Fonts, and Replit API references.
 - SQLite encryption is currently disabled. App-private storage is isolated by Android, but local data is not tamper-proof.
 - JSON backups are portable and validated, but are not signed or encrypted. A player can alter local progress; this cannot affect the online economy because there is no sync/write path.
 - Debug APKs are not a distribution/update solution. Release signing and signing-key custody must be designed before shipping an APK/AAB. Never place signing credentials in source control.

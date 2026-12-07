@@ -83,9 +83,11 @@ function statusText(position: ChessPosition): string {
 export function OfflineChessPanel({
   provider,
   slot,
+  onProgress,
 }: {
   provider: SQLiteDataProvider;
   slot: OfflineSaveSlot;
+  onProgress: () => void;
 }) {
   const [game, setGame] = useState<OfflineChessSave | null>(null);
   const [difficulty, setDifficulty] = useState<ChessDifficulty>('normal');
@@ -107,10 +109,11 @@ export function OfflineChessPanel({
       accountXp: reward.accountXp,
     });
     setCoinBalance(receipt.balance);
+    onProgress();
     const settled = { ...saved, rewardSettled: true, reward: receipt };
     await provider.saveGameState(slot.id, 'chess-offline', 1, settled);
     return settled;
-  }, [provider, slot.id]);
+  }, [onProgress, provider, slot.id]);
 
   useEffect(() => {
     let current = true;

@@ -224,6 +224,12 @@ button {
   gap: 14px;
 }
 
+.offline-profile-progress {
+  margin: 5px 0 0 !important;
+  color: #aebdb2 !important;
+  font-size: 0.82rem !important;
+}
+
 .offline-small-badge {
   border-color: rgba(205, 193, 121, 0.24);
   background: rgba(205, 193, 121, 0.08);
