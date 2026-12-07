@@ -49,7 +49,7 @@ The current Chess, Checkers, Connect Four, and Word Rush slices are the first ve
 - Chess, Checkers, and Connect Four against local AI plus Word Rush with a bundled dictionary are the first ported gameplay slices. Cards, collection browsing, packs, fusions, pets, Care Den, grading, achievements, cosmetics, raids, Trophy Wars, other minigames, seasonal events, and their reward systems are not yet connected to SQLite or rendered in the offline app.
 - There is no offline catalog/content manifest, starter collection, local image resolver, optimized game-asset bundle, music bundle, or downloadable content system.
 - Online PvP, shared rooms, trading, public leaderboards, paid checkout, account sign-in/transfer, push, remote moderation, generated art, and server-based content are intentionally not part of the local save path.
-- Android Back now closes the latest open disclosure first, then an open Word Rush panel, then follows WebView history or exits at the root. Returning to the foreground refreshes the active local profile/slot and reloads feature state from SQLite; the native lifecycle path still needs emulator validation.
+- Android Back now closes the latest open disclosure first, then an open Word Rush panel, then follows WebView history or exits at the root. Returning to the foreground refreshes the active local profile/slot and reloads feature state from SQLite. A fresh APK install, offline launch, SQLite database creation, and background/resume flow passed on an Android 11 (API 30) AOSP emulator with Wi-Fi and mobile data disabled.
 - Screen orientation follows Android's device setting with responsive layouts rather than a forced lock. Release App Bundle builds are unsigned; store signing and update delivery are not configured.
 
 ## 6. Current local data model and required changes
@@ -103,5 +103,5 @@ Still required:
 ## Verification status at audit time
 
 - Offline web build and local typecheck pass. Current tests cover profile/slot isolation, transaction idempotency and rollback, recovery, backup export/import, board-game moves, and Word Rush scoring/validation.
-- GitHub Actions successfully packages the Capacitor APK and checks that the APK has no internet permission. The airplane-mode emulator launch/database-open test is running; an installed APK is not yet claimed as verified.
+- GitHub Actions successfully builds the Capacitor debug APK and unsigned App Bundle, verifies the APK has no internet permission, installs and launches it offline, confirms the SQLite database exists, and resumes it after backgrounding. The generated packages are CI artifacts; the App Bundle is not signed for Play distribution.
 - The website build and local web workflow remain separate from the offline app.
