@@ -357,8 +357,8 @@ export function OfflineWordRushPanel({
         </div>
       ) : (
         <>
-          <div className="offline-word-rush-status" role="status">
-            <strong>{formatTime(remaining)} remaining</strong>
+          <div className="offline-word-rush-status" role="group" aria-label="Word Rush round progress">
+            <strong role="timer" aria-label={`${formatTime(remaining)} remaining`}>{formatTime(remaining)} remaining</strong>
             <span>{game.foundWords.length} unique words · {game.currentBoardWords.length}/{possibleWords.length} on this board</span>
           </div>
 
