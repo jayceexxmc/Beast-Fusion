@@ -12,7 +12,7 @@
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test:offline-data-provider": "tsx --test src/lib/data-providers/sqlite-data-provider.test.ts",
-    "test:offline-android": "tsx --test src/lib/data-providers/sqlite-data-provider.test.ts src/lib/offline-chess-engine.test.ts src/lib/offline-checkers-engine.test.ts src/lib/offline-connect-four-engine.test.ts src/lib/offline-word-rush-engine.test.ts src/lib/offline-navigation.test.ts",
+    "test:offline-android": "tsx --test src/lib/data-providers/sqlite-data-provider.test.ts src/lib/offline-chess-engine.test.ts src/lib/offline-checkers-engine.test.ts src/lib/offline-connect-four-engine.test.ts src/lib/offline-raid-balance.test.ts src/lib/offline-word-rush-engine.test.ts src/lib/offline-navigation.test.ts",
     "test:account-level": "tsx --test src/lib/account-level.test.ts",
     "test:auth-session-policy": "tsx --test src/lib/auth-session-policy.test.ts",
     "test:offline-quiz-progress": "tsx --test src/lib/offline-quiz-progress.test.ts",
