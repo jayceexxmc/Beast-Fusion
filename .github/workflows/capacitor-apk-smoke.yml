@@ -202,6 +202,8 @@ jobs:
       - name: Install and launch the APK
         if: always() && steps.apk.outcome == 'success'
         shell: bash
+        env:
+          ANDROID_I_WANT_MY_TCG: "yes"
         run: |
           set -euo pipefail
           ACCEL=off
