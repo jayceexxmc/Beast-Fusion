@@ -1,4 +1,7 @@
 import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
 import type { OfflinePlayerProfile, OfflineSaveSlot } from './lib/data-providers/contracts';
 import { openSQLiteDataProvider } from './lib/data-providers/native-sqlite';
 import { MAX_OFFLINE_SAVE_ARCHIVE_BYTES } from './lib/data-providers/offline-save-archive';
@@ -134,9 +137,27 @@ export default function OfflineApp() {
     if (!state.activeProfileId) return;
     void runAction(async (dataProvider) => {
       const archive = await dataProvider.exportProfile(state.activeProfileId!);
+      const fileName = `beast-fusion-save-${new Date().toISOString().slice(0, 10)}.json`;
+      const serialized = JSON.stringify(archive, null, 2);
+      if (Capacitor.isNativePlatform()) {
+        const result = await Filesystem.writeFile({
+          path: fileName,
+          data: serialized,
+          directory: Directory.Cache,
+          encoding: Encoding.UTF8,
+        });
+        await Share.share({
+          title: 'Beast Fusion save',
+          text: 'Keep this file as a backup of your local Beast Fusion progress.',
+          files: [result.uri],
+          dialogTitle: 'Save or share backup',
+        });
+        return;
+      }
+
       const file = new File(
-        [JSON.stringify(archive, null, 2)],
-        `beast-fusion-save-${new Date().toISOString().slice(0, 10)}.json`,
+        [serialized],
+        fileName,
         { type: 'application/json' },
       );
       if (navigator.canShare?.({ files: [file] }) && navigator.share) {

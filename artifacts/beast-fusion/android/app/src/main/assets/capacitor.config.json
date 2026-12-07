@@ -1,0 +1,13 @@
+{
+	"appId": "com.jayceexxmc.beastfusionoffline",
+	"appName": "Beast Fusion Offline",
+	"webDir": "dist/offline",
+	"server": {
+		"androidScheme": "https"
+	},
+	"plugins": {
+		"CapacitorSQLite": {
+			"androidIsEncryption": false
+		}
+	}
+}
