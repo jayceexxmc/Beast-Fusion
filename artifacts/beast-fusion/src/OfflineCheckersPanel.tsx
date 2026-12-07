@@ -290,7 +290,7 @@ export function OfflineCheckersPanel({
         <span className="offline-pill">{coinBalance?.toLocaleString() ?? '…'} local coins</span>
       </div>
       <p className="offline-checkers-intro">
-        American Checkers against a local bot. Captures are mandatory, jump chains must be completed, and your board saves after every turn.
+        American Checkers against a local bot. Tap a red piece, then a highlighted square. Captures are mandatory, jump chains must be completed, and the board saves after every turn.
       </p>
 
       {loading ? <p className="offline-muted">Loading this save slot…</p> : !active ? (
@@ -325,7 +325,7 @@ export function OfflineCheckersPanel({
             <strong>{busy ? 'Bot is moving…' : selection.length ? 'Choose a highlighted landing square' : 'Your move · Red'}</strong>
             <span>{DIFFICULTY_LABEL[game.difficulty]} · {busyMoves} moves · autosaved</span>
           </div>
-          <div className="offline-checkers-board" role="grid" aria-label="Checkers board. You play red.">
+          <div className="offline-checkers-board" role="group" aria-label="Checkers board. You play red.">
             {Array.from({ length: 64 }, (_, index) => {
               const row = Math.floor(index / 8);
               const dark = (row + index % 8) % 2 === 1;
@@ -337,7 +337,6 @@ export function OfflineCheckersPanel({
                 <button
                   key={index}
                   type="button"
-                  role="gridcell"
                   className={`offline-checkers-square ${dark ? 'is-dark' : 'is-light'}${selected ? ' is-selected' : ''}${isTarget ? ' is-target' : ''}${isLast ? ' is-last-move' : ''}`}
                   aria-label={`${squareName(index)}, ${pieceName(piece)}${isTarget ? ', legal move' : ''}`}
                   aria-pressed={selected}
