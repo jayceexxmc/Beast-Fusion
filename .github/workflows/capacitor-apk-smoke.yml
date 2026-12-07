@@ -251,6 +251,14 @@ jobs:
             echo "The offline app did not stay open after launch." >&2
             exit 1
           fi
+          adb shell input keyevent KEYCODE_HOME
+          sleep 2
+          adb shell monkey -p "$PACKAGE_ID" 1
+          sleep 8
+          if ! adb shell pidof "$PACKAGE_ID"; then
+            echo "The offline app did not resume after backgrounding." >&2
+            exit 1
+          fi
           adb shell run-as "$PACKAGE_ID" test -s databases/beast_fusion_offlineSQLite.db
 
       - name: Upload the debug APK and unsigned Android App Bundle
