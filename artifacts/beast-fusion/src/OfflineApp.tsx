@@ -1,4 +1,5 @@
 import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
@@ -10,6 +11,7 @@ import type { OfflinePlayerProfile, OfflineSaveSlot } from './lib/data-providers
 import { openSQLiteDataProvider } from './lib/data-providers/native-sqlite';
 import { MAX_OFFLINE_SAVE_ARCHIVE_BYTES } from './lib/data-providers/offline-save-archive';
 import type { SQLiteDataProvider } from './lib/data-providers/sqlite-data-provider';
+import { resolveOfflineBackAction } from './lib/offline-navigation';
 
 type OfflineState = {
   profiles: OfflinePlayerProfile[];
@@ -41,6 +43,7 @@ export default function OfflineApp() {
   const [error, setError] = useState('');
   const [progressRevision, setProgressRevision] = useState(0);
   const saveFileInput = useRef<HTMLInputElement>(null);
+  const refreshingAfterResume = useRef(false);
 
   const refresh = useCallback(async (
     dataProvider: SQLiteDataProvider,
@@ -87,6 +90,60 @@ export default function OfflineApp() {
     });
     return () => { current = false; };
   }, [providerPromise, refresh]);
+
+  useEffect(() => {
+    if (!provider || !Capacitor.isNativePlatform()) return;
+    let current = true;
+    const handles: Array<{ remove: () => Promise<void> }> = [];
+    const attach = (
+      listener: Promise<{ remove: () => Promise<void> }>,
+    ) => {
+      void listener.then((handle) => {
+        if (current) handles.push(handle);
+        else void handle.remove();
+      }).catch((cause: unknown) => {
+        if (current) setError(localErrorMessage(cause));
+      });
+    };
+
+    attach(App.addListener('backButton', ({ canGoBack }) => {
+      const openDetails = [...document.querySelectorAll<HTMLDetailsElement>('details[open]')].at(-1);
+      const closeControl = document.querySelector<HTMLButtonElement>('button[data-offline-back-control]');
+      const action = resolveOfflineBackAction({
+        hasOpenDisclosure: !!openDetails,
+        hasOpenGame: !!closeControl,
+        canGoBack,
+      });
+      if (action === 'close-disclosure' && openDetails) {
+        openDetails.open = false;
+        return;
+      }
+      if (action === 'close-game' && closeControl) {
+        closeControl.click();
+        return;
+      }
+      if (action === 'navigate-back') window.history.back();
+      else void App.exitApp();
+    }));
+
+    attach(App.addListener('appStateChange', async ({ isActive }) => {
+      if (!isActive || refreshingAfterResume.current) return;
+      refreshingAfterResume.current = true;
+      try {
+        await refresh(provider);
+        setProgressRevision((revision) => revision + 1);
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : 'Local progress could not be refreshed.');
+      } finally {
+        refreshingAfterResume.current = false;
+      }
+    }));
+
+    return () => {
+      current = false;
+      for (const handle of handles) void handle.remove();
+    };
+  }, [provider, refresh]);
 
   const runAction = useCallback(async (action: (dataProvider: SQLiteDataProvider) => Promise<void>) => {
     if (!provider || busy) return;

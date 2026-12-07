@@ -26,7 +26,12 @@ export function OfflineWordRushLauncher({
           <p className="offline-eyebrow">Offline minigame</p>
           <h2 id="offline-word-rush-launch-title">Word Rush</h2>
         </div>
-        <button className="offline-secondary" type="button" onClick={() => setOpen((current) => !current)}>
+        <button
+          className="offline-secondary"
+          type="button"
+          data-offline-back-control={open ? 'true' : undefined}
+          onClick={() => setOpen((current) => !current)}
+        >
           {open ? 'Close' : 'Open Word Rush'}
         </button>
       </div>

@@ -49,7 +49,8 @@ The current Chess, Checkers, Connect Four, and Word Rush slices are the first ve
 - Chess, Checkers, and Connect Four against local AI plus Word Rush with a bundled dictionary are the first ported gameplay slices. Cards, collection browsing, packs, fusions, pets, Care Den, grading, achievements, cosmetics, raids, Trophy Wars, other minigames, seasonal events, and their reward systems are not yet connected to SQLite or rendered in the offline app.
 - There is no offline catalog/content manifest, starter collection, local image resolver, optimized game-asset bundle, music bundle, or downloadable content system.
 - Online PvP, shared rooms, trading, public leaderboards, paid checkout, account sign-in/transfer, push, remote moderation, generated art, and server-based content are intentionally not part of the local save path.
-- Android back navigation, orientation policy, background/resume save hooks, and release signing/update delivery have not yet been implemented or verified.
+- Android Back now closes the latest open disclosure first, then an open Word Rush panel, then follows WebView history or exits at the root. Returning to the foreground refreshes the active local profile/slot and reloads feature state from SQLite; the native lifecycle path still needs emulator validation.
+- Screen orientation follows Android's device setting with responsive layouts rather than a forced lock. Release App Bundle builds are unsigned; store signing and update delivery are not configured.
 
 ## 6. Current local data model and required changes
 
