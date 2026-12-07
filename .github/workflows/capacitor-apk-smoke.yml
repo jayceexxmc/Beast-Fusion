@@ -145,7 +145,25 @@ jobs:
           cd artifacts/beast-fusion
           pnpm exec cap sync android
           cd android
-          ./gradlew --no-daemon assembleDebug
+          build_status=0
+          for attempt in 1 2 3; do
+            set +e
+            ./gradlew --no-daemon --max-workers=2 assembleDebug 2>&1 | tee "$RUNNER_TEMP/gradle-build.log"
+            build_status=${PIPESTATUS[0]}
+            set -e
+            if [[ "$build_status" == "0" ]]; then
+              break
+            fi
+            if ! grep -qE 'status code 429|HTTP 429|Too Many Requests' "$RUNNER_TEMP/gradle-build.log"; then
+              exit "$build_status"
+            fi
+            if [[ "$attempt" == "3" ]]; then
+              echo "Maven Central continued to rate-limit the Android build after retries." >&2
+              exit "$build_status"
+            fi
+            echo "Maven Central rate-limited dependency downloads; retrying in $((attempt * 20)) seconds."
+            sleep $((attempt * 20))
+          done
           APK="app/build/outputs/apk/debug/app-debug.apk"
           AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
           test -s "$APK"
