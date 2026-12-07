@@ -48,7 +48,7 @@ The current Chess, Checkers, Connect Four, and Word Rush slices are the first ve
 
 - Chess, Checkers, and Connect Four against local AI plus Word Rush with a bundled dictionary are the first ported gameplay slices. Cards, collection browsing, packs, fusions, pets, Care Den, grading, achievements, cosmetics, raids, Trophy Wars, other minigames, seasonal events, and their reward systems are not yet connected to SQLite or rendered in the offline app.
 - There is no offline catalog/content manifest, starter collection, local image resolver, optimized game-asset bundle, music bundle, or downloadable content system.
-- Online PvP, shared rooms, trading, public leaderboards, paid checkout, account sign-in/transfer, push, remote moderation, generated art, and server-based content are intentionally not part of the local save path.
+- Online PvP, shared rooms, trading, public leaderboards, paid checkout, account sign-in or transfer, push, remote moderation, generated art, and server-based content are not part of the local save path. Local simulated leaderboard competitors and raid participants are intended to stay clearly labeled as bots, affect only local standings and raid scaling, and never claim prizes; those simulations are not implemented yet.
 - Android Back now closes the latest open disclosure first, then an open Word Rush panel, then follows WebView history or exits at the root. Returning to the foreground refreshes the active local profile/slot and reloads feature state from SQLite. A fresh APK install, offline launch, SQLite database creation, and background/resume flow passed on an Android 11 (API 30) AOSP emulator with Wi-Fi and mobile data disabled.
 - Screen orientation follows Android's device setting with responsive layouts rather than a forced lock. Release App Bundle builds are unsigned; store signing and update delivery are not configured.
 
@@ -83,11 +83,11 @@ Still required:
 
 ## 8. Phased implementation plan
 
-1. **Prove the package route and isolate it.** Keep the production website/backend unchanged, build from the `offline-android` branch, and verify first launch in airplane mode on an emulator/device.
-2. **Define shared boundaries.** Keep the online Supabase provider for the web app; build/test SQLite provider contracts for local profile, save, inventory, and reward operations without importing online modules.
-3. **Audit and port one gameplay slice at a time.** Start with an offline-safe vertical slice (local collection, a deterministic solo mode, and exactly-once local rewards). Port packs, fusions, pets, raids, grading, Trophy Wars AI, and other features only with matching domain tests.
+1. **Complete — audit and packaging route.** The offline branch uses Capacitor, keeps the online website/backend unchanged, and has passed an Android 11 AOSP emulator launch with Wi-Fi and mobile data disabled.
+2. **Continue provider isolation.** Keep Supabase and all online writes in the web edition; build/test SQLite contracts for local profiles, save slots, inventory, and rewards without importing online modules.
+3. **Port one gameplay slice at a time.** Add the local collection and deterministic solo modes, then packs, fusions, pets, raids, grading, Trophy Wars AI, and other features with matching rules and reward tests. Implement the approved simulated leaderboard/raid competitors only on-device; do not add account sign-in, sync, or one-time account transfer.
 4. **Choose and package content.** Inventory local and remote media by feature, rights, format, and byte size. Bundle only essential launch content, convert eligible images to WebP while retaining transparency, and define explicit optional packs for large collections.
-5. **Complete saves and device behavior.** Add lifecycle-aware autosaves, cross-feature transactions, save-format migrations, recovery/import/export tests, back-button behavior, touch checks, and an explicit orientation policy.
+5. **Complete saves and device behavior.** Add lifecycle-aware autosaves, cross-feature transactions, save-format migrations, recovery/import/export tests, back-button behavior, touch checks, and an explicit orientation policy. Save-file import creates a separate local profile; it is not an online account migration.
 6. **Harden and verify.** Test no-network cold launch, gameplay/reward results, database migration/recovery, no online writes, asset availability, update preservation, and a release-signed install/update path. Build an AAB only after the required signing process is available.
 
 ## 9. Automated acceptance criteria
@@ -98,6 +98,7 @@ Still required:
 - Export/import round-trips every implemented feature and imports as an independent profile; malformed, oversized, future-version, or constraint-breaking files do not partially import.
 - Core gameplay and starter artwork/audio load with network disabled; every intentionally online-only entry point is clearly labeled or unavailable.
 - Automated checks prove no Supabase/API request or online economy mutation is reachable from the offline build.
+- Local simulated leaderboard and raid participants are visibly identified, affect local-only results as specified, and can never claim rewards.
 - Android back, orientation, touch, background/resume, and recovery behavior are verified on a real emulator or device.
 
 ## Verification status at audit time
