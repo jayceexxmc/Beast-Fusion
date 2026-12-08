@@ -7,6 +7,7 @@ import type {
   OfflineDeck,
   OfflineInventoryItem,
   OfflinePackOpeningReceipt,
+  OfflinePackPurchaseReceipt,
   OfflinePetCompanion,
   OfflinePetTrainingStat,
 } from './lib/data-providers/contracts';
@@ -36,6 +37,7 @@ import {
   OFFLINE_PACK_BY_KEY,
   offlineGradedCardPackTarget,
 } from './lib/data-providers/offline-pack-opening';
+import { OFFLINE_PACK_SHOP_OFFERS, quoteOfflinePackPurchase } from './lib/data-providers/offline-pack-shop';
 import { OfflineBfaGradeSeal } from './components/offline-bfa-grade-seal';
 import { OfflineFusionPanel } from './OfflineFusionPanel';
 import { OfflineDeckEditor } from './OfflineDeckEditor';
@@ -51,6 +53,7 @@ type Props = {
 
 type LocalCardImage = { cardId: string; source: string };
 type PendingOfflinePackOpen = { packKey: string; requestId: string };
+type PendingOfflinePackPurchase = { packKey: string; quantity: number; requestId: string };
 const FEED_OPTIONS: CareFeedQuantity[] = [1, 5, 10, 20, 'max'];
 const PET_TRAINING_STATS: OfflinePetTrainingStat[] = [
   'strength',
@@ -173,6 +176,15 @@ function isPendingOfflinePackOpen(value: unknown): value is PendingOfflinePackOp
     && typeof (value as Record<string, unknown>).requestId === 'string';
 }
 
+function isPendingOfflinePackPurchase(value: unknown): value is PendingOfflinePackPurchase {
+  return !!value
+    && typeof value === 'object'
+    && !Array.isArray(value)
+    && typeof (value as Record<string, unknown>).packKey === 'string'
+    && Number.isSafeInteger((value as Record<string, unknown>).quantity)
+    && typeof (value as Record<string, unknown>).requestId === 'string';
+}
+
 function rarityClass(rarity: string): string {
   const normalized = rarity.toLowerCase().replace(/[^a-z0-9_-]/g, '');
   return normalized ? `offline-rarity-${normalized}` : 'offline-rarity-default';
@@ -211,6 +223,9 @@ export function OfflineCollectionPanel({ provider, slot, revision, onAccountProg
   const [selected, setSelected] = useState<OfflineCollectionCard | null>(null);
   const [selectedPackGrade, setSelectedPackGrade] = useState<{ cardId: string; grade: number } | null>(null);
   const [openedPack, setOpenedPack] = useState<OfflinePackOpeningReceipt | null>(null);
+  const [pendingPackPurchase, setPendingPackPurchase] = useState<PendingOfflinePackPurchase | null>(null);
+  const [packPurchaseStatus, setPackPurchaseStatus] = useState('');
+  const [buyingPackKey, setBuyingPackKey] = useState<string | null>(null);
   const [revealedPackCards, setRevealedPackCards] = useState<number[]>([]);
   const [pendingPackOpen, setPendingPackOpen] = useState<PendingOfflinePackOpen | null>(null);
   const [openingPackKey, setOpeningPackKey] = useState<string | null>(null);
@@ -232,6 +247,7 @@ export function OfflineCollectionPanel({ provider, slot, revision, onAccountProg
   const explorationInFlight = useRef(false);
   const petProgressInFlight = useRef(false);
   const packOpenInFlight = useRef(false);
+  const packPurchaseInFlight = useRef(false);
   const activeSlotId = useRef(slot.id);
 
   const finishPackOpening = async (
@@ -278,6 +294,73 @@ export function OfflineCollectionPanel({ provider, slot, revision, onAccountProg
     }
   };
 
+  const finishPackPurchase = async (slotId: string, pending: PendingOfflinePackPurchase) => {
+    if (packPurchaseInFlight.current) return;
+    packPurchaseInFlight.current = true;
+    setBuyingPackKey(`${pending.packKey}:${pending.quantity}`);
+    setError('');
+    setPackPurchaseStatus('');
+    try {
+      const receipt: OfflinePackPurchaseReceipt = await provider.purchaseOfflinePack({
+        slotId,
+        packKey: pending.packKey,
+        quantity: pending.quantity,
+        requestId: pending.requestId,
+      });
+      await provider.saveGameState<PendingOfflinePackPurchase | null>(
+        slotId,
+        'offline-pack-purchase-pending',
+        1,
+        null,
+        'automatic',
+      );
+      const [savedInventory, balance] = await Promise.all([
+        provider.listInventory(slotId),
+        provider.getWalletBalance(slotId, 'coins'),
+      ]);
+      if (activeSlotId.current !== slotId) return;
+      setInventory(savedInventory);
+      setCoinBalance(balance);
+      setPendingPackPurchase(null);
+      setPackPurchaseStatus(
+        `${receipt.receivedQuantity} sealed ${receipt.packName}${receipt.receivedQuantity === 1 ? '' : 's'} added. `
+        + `${receipt.coinsSpent.toLocaleString()} coins spent; ${receipt.balance.toLocaleString()} remain.`,
+      );
+    } catch (cause) {
+      if (activeSlotId.current === slotId) {
+        setPendingPackPurchase(pending);
+        setError(cause instanceof Error
+          ? cause.message
+          : 'The local pack purchase could not be confirmed. Resume it to safely check the receipt.');
+      }
+    } finally {
+      packPurchaseInFlight.current = false;
+      if (activeSlotId.current === slotId) setBuyingPackKey(null);
+    }
+  };
+
+  const startPackPurchase = async (packKey: string, quantity: number) => {
+    if (packPurchaseInFlight.current || loading) return;
+    if (pendingPackPurchase) {
+      await finishPackPurchase(slot.id, pendingPackPurchase);
+      return;
+    }
+    const pending = { packKey, quantity, requestId: globalThis.crypto.randomUUID() };
+    try {
+      await provider.saveGameState(
+        slot.id,
+        'offline-pack-purchase-pending',
+        1,
+        pending,
+        'automatic',
+      );
+      setPendingPackPurchase(pending);
+      await finishPackPurchase(slot.id, pending);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'The local pack purchase could not be started.');
+    }
+  };
+
   const startPackOpening = async (packKey: string) => {
     if (packOpenInFlight.current || loading) return;
     if (pendingPackOpen) {
@@ -308,6 +391,8 @@ export function OfflineCollectionPanel({ provider, slot, revision, onAccountProg
     setPetActionStatus('');
     setPetProgressAction(null);
     setOpenedPack(null);
+    setPendingPackPurchase(null);
+    setPackPurchaseStatus('');
     setRevealedPackCards([]);
     setPendingPackOpen(null);
     setOpeningPackKey(null);
@@ -335,6 +420,9 @@ export function OfflineCollectionPanel({ provider, slot, revision, onAccountProg
     setOpenedPack(null);
     setRevealedPackCards([]);
     setPendingPackOpen(null);
+    setPendingPackPurchase(null);
+    setPackPurchaseStatus('');
+    setBuyingPackKey(null);
     setOpeningPackKey(null);
     setSearch('');
     setVisibleCount(60);
@@ -346,7 +434,8 @@ export function OfflineCollectionPanel({ provider, slot, revision, onAccountProg
       provider.loadGameState<OfflineCareAccountState>(slot.id, 'care-account-state'),
       provider.getWalletBalance(slot.id, 'coins'),
       provider.loadGameState<PendingOfflinePackOpen | null>(slot.id, 'offline-pack-opening-pending'),
-    ]).then(([savedCards, savedInventory, savedDecks, savedPets, savedCareState, savedCoins, pendingPack]) => {
+      provider.loadGameState<PendingOfflinePackPurchase | null>(slot.id, 'offline-pack-purchase-pending'),
+    ]).then(([savedCards, savedInventory, savedDecks, savedPets, savedCareState, savedCoins, pendingPack, pendingPurchase]) => {
       if (!live) return;
       setCards(savedCards);
       setInventory(savedInventory);
@@ -357,6 +446,10 @@ export function OfflineCollectionPanel({ provider, slot, revision, onAccountProg
       if (isPendingOfflinePackOpen(pendingPack)) {
         setPendingPackOpen(pendingPack);
         void finishPackOpening(slot.id, pendingPack);
+      }
+      if (isPendingOfflinePackPurchase(pendingPurchase)) {
+        setPendingPackPurchase(pendingPurchase);
+        void finishPackPurchase(slot.id, pendingPurchase);
       }
     }).catch((cause: unknown) => {
       if (!live) return;
@@ -961,6 +1054,73 @@ export function OfflineCollectionPanel({ provider, slot, revision, onAccountProg
       <p className="offline-muted">
         Collection data stays on this device. Supported animal packs open locally; treasure selling is not available yet.
       </p>
+      <section className="offline-pack-shop" aria-labelledby="offline-pack-shop-title">
+        <div className="offline-pack-shop-heading">
+          <div>
+            <p className="offline-eyebrow">Local coin shop</p>
+            <h3 id="offline-pack-shop-title">Card Packs</h3>
+          </div>
+          <span className="offline-pack-shop-balance">{coinBalance.toLocaleString()} coins</span>
+        </div>
+        <p className="offline-muted">
+          Buy sealed packs to open here. Buying 10 of one pack grants one extra pack.
+        </p>
+        <div className="offline-pack-shop-grid">
+          {OFFLINE_PACK_SHOP_OFFERS.map((offer) => {
+            const stock = inventory.find((item) => item.item_id === `crate:${offer.key}`)?.quantity ?? 0;
+            const singleQuote = quoteOfflinePackPurchase(offer.key, 1);
+            const bulkQuote = quoteOfflinePackPurchase(offer.key, 10);
+            const purchaseBusy = buyingPackKey !== null;
+            return (
+              <article className="offline-pack-shop-offer" key={offer.key}>
+                <div className="offline-pack-shop-copy">
+                  <strong>{offer.name}</strong>
+                  <span>{offer.description}</span>
+                  <small>{offer.cardCount} cards per pack · {stock.toLocaleString()} sealed</small>
+                </div>
+                {pendingPackPurchase ? (
+                  <button
+                    className="offline-pet-select"
+                    type="button"
+                    disabled={purchaseBusy || loading}
+                    onClick={() => void startPackPurchase(
+                      pendingPackPurchase.packKey,
+                      pendingPackPurchase.quantity,
+                    )}
+                  >
+                    {purchaseBusy ? 'Checking purchase…' : 'Resume saved purchase'}
+                  </button>
+                ) : (
+                  <div className="offline-pack-shop-actions">
+                    <button
+                      className="offline-pet-select"
+                      type="button"
+                      disabled={loading || purchaseBusy || coinBalance < singleQuote.coinsSpent}
+                      onClick={() => void startPackPurchase(offer.key, 1)}
+                      aria-label={`Buy one ${offer.name} for ${singleQuote.coinsSpent} coins`}
+                    >
+                      Buy 1 · {singleQuote.coinsSpent.toLocaleString()}
+                    </button>
+                    <button
+                      className="offline-pet-select"
+                      type="button"
+                      disabled={loading || purchaseBusy || coinBalance < bulkQuote.coinsSpent}
+                      onClick={() => void startPackPurchase(offer.key, 10)}
+                      aria-label={`Buy ten ${offer.name} and get one free for ${bulkQuote.coinsSpent} coins`}
+                    >
+                      Buy 10 + 1 · {bulkQuote.coinsSpent.toLocaleString()}
+                    </button>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+        {packPurchaseStatus && <p className="offline-pack-shop-status" role="status">{packPurchaseStatus}</p>}
+        <p className="offline-pack-shop-note">
+          Local prices are 100 coins per Wild, elemental, or Fusion Pack. Online-only offers are not sold here.
+        </p>
+      </section>
       <OfflineFusionPanel
         provider={provider}
         slot={slot}

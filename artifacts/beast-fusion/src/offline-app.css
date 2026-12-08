@@ -3582,3 +3582,118 @@ button {
     height: 60px;
   }
 }
+
+.offline-pack-shop {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 16px;
+  border: 1px solid rgba(213, 182, 107, 0.35);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(209, 159, 63, 0.14), transparent 40%),
+    linear-gradient(150deg, rgba(62, 49, 29, 0.72), rgba(19, 32, 25, 0.88));
+}
+
+.offline-pack-shop-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.offline-pack-shop-heading h3 {
+  margin: 0;
+  color: #f4e6bb;
+  font-size: 1.05rem;
+}
+
+.offline-pack-shop-heading .offline-eyebrow {
+  margin-bottom: 4px;
+  color: #d8ba70;
+}
+
+.offline-pack-shop-balance {
+  flex: 0 0 auto;
+  border: 1px solid rgba(229, 197, 117, 0.34);
+  border-radius: 999px;
+  background: rgba(229, 197, 117, 0.1);
+  color: #f5df9f;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 7px 10px;
+}
+
+.offline-pack-shop > .offline-muted {
+  margin: 0;
+}
+
+.offline-pack-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.offline-pack-shop-offer {
+  display: grid;
+  align-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  border: 1px solid rgba(224, 205, 154, 0.22);
+  border-radius: 12px;
+  background: rgba(7, 19, 14, 0.58);
+  padding: 12px;
+}
+
+.offline-pack-shop-copy {
+  display: grid;
+  gap: 5px;
+}
+
+.offline-pack-shop-copy strong {
+  color: #f4e6bb;
+  font-size: 0.88rem;
+}
+
+.offline-pack-shop-copy span,
+.offline-pack-shop-copy small,
+.offline-pack-shop-note {
+  color: #c5d0c5;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.offline-pack-shop-copy small {
+  color: #d9c99b;
+}
+
+.offline-pack-shop-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.offline-pack-shop-actions .offline-pet-select,
+.offline-pack-shop-offer > .offline-pet-select {
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 8px;
+  font-size: 0.69rem;
+}
+
+.offline-pack-shop-status {
+  margin: 0;
+  color: #a9e5b7;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.offline-pack-shop-note {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .offline-pack-shop-grid {
+    grid-template-columns: 1fr;
+  }
+}

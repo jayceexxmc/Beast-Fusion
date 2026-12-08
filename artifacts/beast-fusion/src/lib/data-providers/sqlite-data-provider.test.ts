@@ -2441,3 +2441,93 @@ test('offline Fusion refuses graded, unaffordable, and invalid element inputs wi
   assert.equal(Number(database.prepare('SELECT COUNT(*) AS count FROM offline_cards WHERE slot_id = ? AND data_json LIKE ?').get(slot.id, '%"category":"Fusion"%')?.count), 0);
   database.close();
 });
+
+test('offline pack purchase atomically charges coins, grants the ten-pack bonus, and replays once', async () => {
+  const { database, provider } = createTestProvider();
+  const profile = await provider.createProfile('Pack shop');
+  const slot = (await provider.listSaveSlots(profile.id))[0]!;
+  await provider.applyCurrencyDelta({
+    slotId: slot.id,
+    currency: 'coins',
+    delta: 1_000,
+    reason: 'test-funding',
+    idempotencyKey: 'test-pack-shop-funding',
+  });
+
+  const request = {
+    slotId: slot.id,
+    packKey: 'wild',
+    quantity: 10,
+    requestId: 'pack-shop-order-1',
+  };
+  const purchase = await provider.purchaseOfflinePack(request);
+  assert.deepEqual({
+    coinsSpent: purchase.coinsSpent,
+    balance: purchase.balance,
+    purchasedQuantity: purchase.purchasedQuantity,
+    bonusQuantity: purchase.bonusQuantity,
+    receivedQuantity: purchase.receivedQuantity,
+    inventoryQuantity: purchase.inventoryQuantity,
+    duplicate: purchase.duplicate,
+  }, {
+    coinsSpent: 1_000,
+    balance: 0,
+    purchasedQuantity: 10,
+    bonusQuantity: 1,
+    receivedQuantity: 11,
+    inventoryQuantity: 11,
+    duplicate: false,
+  });
+
+  const replay = await provider.purchaseOfflinePack(request);
+  assert.equal(replay.duplicate, true);
+  assert.equal(replay.inventoryQuantity, 11);
+  assert.equal(await provider.getWalletBalance(slot.id, 'coins'), 0);
+  assert.equal(
+    (await provider.listInventory(slot.id)).find((item) => item.item_id === 'crate:wild')?.quantity,
+    11,
+  );
+  assert.equal(
+    Number(database.prepare(
+      "SELECT COUNT(*) AS count FROM offline_currency_ledger WHERE slot_id = ? AND reason = 'offline-pack-purchase'",
+    ).get(slot.id)?.count),
+    1,
+  );
+  await assert.rejects(
+    provider.purchaseOfflinePack({ ...request, quantity: 1 }),
+    /already used for a different request/i,
+  );
+  database.close();
+});
+
+test('offline pack purchase leaves no charge or pack behind when the player cannot afford it', async () => {
+  const { database, provider } = createTestProvider();
+  const profile = await provider.createProfile('Pack shop balance');
+  const slot = (await provider.listSaveSlots(profile.id))[0]!;
+  await provider.applyCurrencyDelta({
+    slotId: slot.id,
+    currency: 'coins',
+    delta: 99,
+    reason: 'test-funding',
+    idempotencyKey: 'test-pack-shop-insufficient-funding',
+  });
+
+  await assert.rejects(
+    provider.purchaseOfflinePack({
+      slotId: slot.id,
+      packKey: 'air',
+      quantity: 1,
+      requestId: 'pack-shop-insufficient',
+    }),
+    /not enough local coins/i,
+  );
+  assert.equal(await provider.getWalletBalance(slot.id, 'coins'), 99);
+  assert.equal((await provider.listInventory(slot.id)).length, 0);
+  assert.equal(
+    Number(database.prepare(
+      "SELECT COUNT(*) AS count FROM offline_currency_ledger WHERE slot_id = ? AND reason = 'offline-pack-purchase'",
+    ).get(slot.id)?.count),
+    0,
+  );
+  database.close();
+});

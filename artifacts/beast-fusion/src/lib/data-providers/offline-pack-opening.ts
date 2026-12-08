@@ -132,7 +132,7 @@ export const OFFLINE_PACK_DEFINITIONS: readonly OfflinePackDefinition[] = [
   },
   {
     key: 'fusion',
-    name: 'Duplicates Only Pack',
+    name: 'Fusion Pack',
     element: null,
     cardCount: 5,
     guaranteedNewCards: 0,

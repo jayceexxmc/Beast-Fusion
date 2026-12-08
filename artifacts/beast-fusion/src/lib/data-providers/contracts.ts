@@ -456,6 +456,7 @@ export interface OfflineDataProvider extends ProfileDataProvider<OfflinePlayerPr
   tapPetExploration(request: OfflinePetExplorationTapRequest): Promise<OfflinePetExplorationTapReceipt>;
   returnPetExploration(request: OfflinePetExplorationReturnRequest): Promise<OfflinePetExplorationReturnReceipt>;
   openInventoryPack(request: OfflinePackOpenRequest): Promise<OfflinePackOpeningReceipt>;
+  purchaseOfflinePack(request: OfflinePackPurchaseRequest): Promise<OfflinePackPurchaseReceipt>;
   listFusionIngredients(slotId: string): Promise<OfflineFusionIngredient[]>;
   createFusion(request: OfflineFusionCreateRequest): Promise<OfflineFusionCreateReceipt>;
   saveGameState<T>(
@@ -472,6 +473,26 @@ export type OfflinePackOpenRequest = {
   slotId: string;
   packKey: string;
   requestId: string;
+};
+
+export type OfflinePackPurchaseRequest = {
+  slotId: string;
+  packKey: string;
+  quantity: number;
+  requestId: string;
+};
+
+export type OfflinePackPurchaseReceipt = {
+  packKey: string;
+  packName: string;
+  pricePerPack: number;
+  purchasedQuantity: number;
+  bonusQuantity: number;
+  receivedQuantity: number;
+  coinsSpent: number;
+  balance: number;
+  inventoryQuantity: number;
+  duplicate: boolean;
 };
 
 export type OfflineFusionCreateRequest = {

@@ -43,6 +43,8 @@ import type {
   OfflinePlayerProfile,
   OfflinePackOpenRequest,
   OfflinePackOpeningReceipt,
+  OfflinePackPurchaseRequest,
+  OfflinePackPurchaseReceipt,
   OfflineSaveKind,
   OfflineSaveArchive,
   OfflineSaveSlot,
@@ -84,6 +86,7 @@ import {
   resolveOfflinePackOpening,
   type OfflineGradedPackResolution,
 } from './offline-pack-opening';
+import { quoteOfflinePackPurchase } from './offline-pack-shop';
 import {
   resolveOfflineExplorationTap,
   resolveOfflineExplorationReturn,
@@ -2106,6 +2109,94 @@ export class SQLiteDataProvider implements OfflineDataProvider {
     );
     const row = rows<{ balance: number }>(result)[0];
     return row ? asNonNegativeInteger(row.balance, 'wallet balance') : 0;
+  }
+
+  async purchaseOfflinePack(
+    requestValue: OfflinePackPurchaseRequest,
+  ): Promise<OfflinePackPurchaseReceipt> {
+    await this.initialize();
+    const slotId = requiredName(requestValue.slotId, 'Save slot ID', 128);
+    const requestId = requiredName(requestValue.requestId, 'Pack purchase request ID', MAX_IDEMPOTENCY_KEY_LENGTH);
+    const quote = quoteOfflinePackPurchase(requestValue.packKey, requestValue.quantity);
+    const game = 'offline-pack-purchase';
+    const request = { packKey: quote.packKey, quantity: quote.purchasedQuantity };
+    const idempotencyKey = `${game}:${requestId}`;
+
+    return this.withWriteTransaction(async () => {
+      const previous = await this.readCareActionReceipt(slotId, idempotencyKey, game, request);
+      if (previous) return { ...previous, duplicate: true } as unknown as OfflinePackPurchaseReceipt;
+
+      const balance = await this.getWalletBalance(slotId, 'coins');
+      const nextBalance = balance - quote.coinsSpent;
+      if (!Number.isSafeInteger(nextBalance) || nextBalance < 0) {
+        throw new Error('There are not enough local coins for that pack order.');
+      }
+
+      const timestamp = this.now();
+      const inventoryItemId = `crate:${quote.packKey}`;
+      const currentInventoryQuantity = rows<{ quantity: number }>(
+        await this.database.query(
+          'SELECT quantity FROM offline_inventory WHERE slot_id = ? AND item_id = ?',
+          [slotId, inventoryItemId],
+        ),
+      )[0]?.quantity ?? 0;
+      const nextInventoryQuantity = asNonNegativeInteger(currentInventoryQuantity, 'pack inventory')
+        + quote.receivedQuantity;
+      if (!Number.isSafeInteger(nextInventoryQuantity)) {
+        throw new Error('That pack order exceeds the local inventory limit.');
+      }
+
+      await this.database.run(
+        `INSERT INTO offline_currency_ledger(
+          id, slot_id, currency, delta, balance_after, reason, idempotency_key, created_at
+        ) VALUES (?, ?, 'coins', ?, ?, 'offline-pack-purchase', ?, ?)`,
+        [
+          this.createId(),
+          slotId,
+          -quote.coinsSpent,
+          nextBalance,
+          idempotencyKey,
+          timestamp,
+        ],
+        false,
+      );
+      await this.database.run(
+        `INSERT INTO offline_wallets(slot_id, currency, balance, updated_at)
+        VALUES (?, 'coins', ?, ?)
+        ON CONFLICT(slot_id, currency)
+        DO UPDATE SET balance = excluded.balance, updated_at = excluded.updated_at`,
+        [slotId, nextBalance, timestamp],
+        false,
+      );
+      await this.addCareInventory(
+        slotId,
+        inventoryItemId,
+        quote.receivedQuantity,
+        { kind: 'pack', pack_key: quote.packKey },
+        timestamp,
+      );
+
+      const receipt: OfflinePackPurchaseReceipt = {
+        ...quote,
+        balance: nextBalance,
+        inventoryQuantity: nextInventoryQuantity,
+        duplicate: false,
+      };
+      await this.saveCareActionReceipt(
+        slotId,
+        idempotencyKey,
+        game,
+        request,
+        receipt as unknown as Record<string, unknown>,
+        timestamp,
+      );
+      await this.database.run(
+        'UPDATE offline_save_slots SET updated_at = ? WHERE id = ?',
+        [timestamp, slotId],
+        false,
+      );
+      return receipt;
+    });
   }
 
   async applyCurrencyDelta(request: CurrencyDeltaRequest): Promise<CurrencyDeltaResult> {
