@@ -43,6 +43,9 @@ jobs:
 
       - name: Build the offline Android web app
         run: pnpm --filter @workspace/beast-fusion run build:offline
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
 
       - name: Test offline SQLite, games, rewards, and Android navigation
         run: pnpm --filter @workspace/beast-fusion run test:offline-android
@@ -51,9 +54,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -f artifacts/beast-fusion/dist/offline/index.html
-          if grep -RniE 'supabase\.co|fonts\.googleapis\.com|fonts\.gstatic\.com|/api/beast/' artifacts/beast-fusion/dist/offline; then
-            echo "The offline build contains a remote service or font reference." >&2
+          DIST="artifacts/beast-fusion/dist/offline"
+          test -f "$DIST/index.html"
+          if grep -qi 'one-time-transfer-client' "$DIST/index.html"; then
+            echo "The one-time transfer client must not be preloaded at app launch." >&2
+            exit 1
+          fi
+          if grep -RliE 'fonts\.googleapis\.com|fonts\.gstatic\.com|/api/beast/' "$DIST"; then
+            echo "The offline build contains a remote asset or gameplay API reference." >&2
+            exit 1
+          fi
+          if grep -RliE 'supabase\.co' "$DIST" --exclude='one-time-transfer-client-*.js'; then
+            echo "Supabase references must remain inside the deferred one-time transfer client." >&2
             exit 1
           fi
 
@@ -167,8 +179,8 @@ jobs:
           APK="app/build/outputs/apk/debug/app-debug.apk"
           AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
           test -s "$APK"
-          if "$AAPT" dump permissions "$APK" | grep -q 'android.permission.INTERNET'; then
-            echo "The offline APK still requests internet access." >&2
+          if ! "$AAPT" dump permissions "$APK" | grep -q 'android.permission.INTERNET'; then
+            echo "The APK is missing the permission required for the optional one-time transfer." >&2
             exit 1
           fi
 
