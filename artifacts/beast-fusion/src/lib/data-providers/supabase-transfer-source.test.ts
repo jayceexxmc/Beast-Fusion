@@ -120,6 +120,37 @@ function createReadOnlyClient() {
       if (name === 'bf_offline_transfer_pet_training_state') {
         return { data: petTrainingRows, error: null };
       }
+      if (name === 'bf_trophy_wars_state') {
+        return {
+          data: {
+            owned_trophies: [{
+              id: 'trophy-1',
+              name: 'Clouded Leopard',
+              image_path: 'shared:trophies/leopard.webp',
+              active: true,
+              created_at: '2026-04-01T00:00:00.000Z',
+              quantity: 2,
+              invaluable_quantity: 1,
+              monochrome_quantity: 0,
+              user_id: 'online-user-secret',
+            }],
+            trophy_progress: [{
+              trophy_id: 'trophy-1',
+              wins: 4,
+              gold_unlocked_at: null,
+              xp_total: 125,
+              upgrades_used: 1,
+            }],
+            teams: [{
+              slot: 1,
+              name: 'Pines Team',
+              roster: [{ trophy_id: 'trophy-1', form: 'standard', class: 'defender' }],
+              updated_at: '2026-06-01T00:00:00.000Z',
+            }],
+          },
+          error: null,
+        };
+      }
       if (name !== 'bf_offline_transfer_grading_state') {
         if (name === 'bf_cosmetics_state') {
           return {
@@ -232,6 +263,10 @@ test('transfer source reads only the signed-in account and uses the safe grading
   assert.equal('user_id' in snapshot.cosmeticItems[0]!, false);
   assert.equal('founder_id' in snapshot.ownedVariants[0]!, false);
   assert.equal('founder_username' in snapshot.ownedVariants[0]!, true);
+  assert.equal(snapshot.trophyWars.ownedTrophies[0]?.id, 'trophy-1');
+  assert.equal('user_id' in snapshot.trophyWars.ownedTrophies[0]!, false);
+  assert.equal(snapshot.trophyWars.progress[0]?.xp_total, 125);
+  assert.equal(snapshot.trophyWars.teams[0]?.name, 'Pines Team');
   assert.equal(snapshot.questAssignments[0]?.id, 'daily_visit_bible');
   assert.equal(snapshot.questClaims[0]?.quest_id, 'daily_visit_bible');
   assert.equal(snapshot.questStateCapturedAt, '2026-12-07T12:00:00.000Z');
@@ -241,12 +276,14 @@ test('transfer source reads only the signed-in account and uses the safe grading
     'avatar/player.png',
     'players/pet.png',
     'shared:treasures/hat.webp',
+    'shared:trophies/leopard.webp',
     'variants/moonlit.webp',
   ]);
   assert.deepEqual(snapshot.omissions, [
     'specialized pack/treasure gameplay and full Care Den activity history are not available yet',
     'avatar cosmetics, level rewards, and browser preferences are not transferred yet',
-    'mode-specific saves and history are not transferred until their local games are ported',
+    'Trophy Wars active matches, multiplayer, weekly standings, and online reward history are not transferred',
+    'other mode-specific saves and history are not transferred until their local games are ported',
   ]);
   assert.equal(calls.length, 9);
   assert.deepEqual(rpcCalls, [
@@ -256,6 +293,7 @@ test('transfer source reads only the signed-in account and uses the safe grading
     'bf_cosmetics_state',
     'bf_discovery_art_state',
     'bf_offline_transfer_quest_state',
+    'bf_trophy_wars_state',
   ]);
   assert.deepEqual(snapshot.cosmeticItems.map((item) => item.key), ['border-blue']);
   assert.deepEqual(snapshot.ownedVariants.map((variant) => variant.id), ['owned-variant-1']);

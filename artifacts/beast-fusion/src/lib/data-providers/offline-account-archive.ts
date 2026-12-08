@@ -436,6 +436,71 @@ export function buildOfflineAccountArchive(
     });
   }
 
+  const trophyIds = new Set<string>();
+  for (const trophy of snapshot.trophyWars.ownedTrophies) {
+    const trophyId = requiredText(trophy.id, 'Trophy Wars trophy ID', 128);
+    if (trophyIds.has(trophyId)) throw new Error('The account transfer contains duplicate Trophy Wars trophies.');
+    trophyIds.add(trophyId);
+    const quantity = safeCount(trophy.quantity, 'Trophy Wars trophy quantity', 1);
+    const invaluableQuantity = safeCount(trophy.invaluable_quantity ?? 0, 'invaluable trophy quantity');
+    const monochromeQuantity = safeCount(trophy.monochrome_quantity ?? 0, 'monochrome trophy quantity');
+    if (invaluableQuantity + monochromeQuantity > quantity) {
+      throw new Error('The account transfer contains more special-form trophies than owned copies.');
+    }
+    const trophyData = rewriteArtworkPaths({
+      id: trophyId,
+      name: requiredText(trophy.name, 'Trophy Wars trophy name', 120),
+      image_path: requiredText(trophy.image_path, 'Trophy Wars trophy artwork path', 1024),
+      active: safeBoolean(trophy.active, 'Trophy Wars trophy availability'),
+      invaluable_quantity: invaluableQuantity,
+      monochrome_quantity: monochromeQuantity,
+    }, stagedArtwork) as Record<string, unknown>;
+    tables.inventory.push({
+      item_id: `trophy-wars:${trophyId}`,
+      quantity,
+      data_json: safeJson({ kind: 'trophy_wars_trophy', ...trophyData }, 'Trophy Wars inventory'),
+      updated_at: capturedAt,
+    });
+  }
+
+  const progressIds = new Set<string>();
+  const trophyProgress = snapshot.trophyWars.progress.map((entry) => {
+    const trophyId = requiredText(entry.trophy_id, 'Trophy Wars progress trophy ID', 128);
+    if (progressIds.has(trophyId)) throw new Error('The account transfer contains duplicate Trophy Wars progress.');
+    progressIds.add(trophyId);
+    return {
+      trophy_id: trophyId,
+      wins: safeCount(entry.wins, 'Trophy Wars trophy wins'),
+      gold_unlocked_at: entry.gold_unlocked_at == null
+        ? null
+        : safeTimestamp(entry.gold_unlocked_at, 'Trophy Wars gold unlock date'),
+      xp_total: safeCount(entry.xp_total ?? 0, 'Trophy Wars trophy XP'),
+      upgrades_used: safeCount(entry.upgrades_used ?? 0, 'Trophy Wars upgrades used'),
+    };
+  });
+  const teamSlots = new Set<number>();
+  const trophyTeams = snapshot.trophyWars.teams.map((team) => {
+    const slot = safeCount(team.slot, 'Trophy Wars team slot', 1);
+    if (teamSlots.has(slot)) throw new Error('The account transfer contains duplicate Trophy Wars team slots.');
+    teamSlots.add(slot);
+    if (!Array.isArray(team.roster)) throw new Error('The account transfer contains an invalid Trophy Wars roster.');
+    return {
+      slot,
+      name: requiredText(team.name, 'Trophy Wars team name', 32),
+      roster: stripAccountIdentifiers(team.roster),
+      updated_at: safeTimestamp(team.updated_at, 'Trophy Wars team date', capturedAt),
+    };
+  });
+  if (trophyProgress.length || trophyTeams.length) {
+    tables.gameState.push({
+      feature_key: 'trophy-wars-account-progress',
+      version: 1,
+      state_json: safeJson({ progress: trophyProgress, teams: trophyTeams }, 'Trophy Wars progress'),
+      save_kind: 'automatic',
+      updated_at: capturedAt,
+    });
+  }
+
   for (const companion of snapshot.companions) {
     const cardId = requiredText(companion.card_id, 'companion card ID', 128);
     if (!cardsById.has(cardId)) {

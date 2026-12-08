@@ -99,6 +99,31 @@ function createSnapshot(): OfflineAccountSourceSnapshot {
       claimed_at: '2026-12-07T11:00:00.000Z',
     }],
     questStateCapturedAt: '2026-12-07T12:00:00.000Z',
+    trophyWars: {
+      ownedTrophies: [{
+        id: 'trophy-leopard',
+        name: 'Clouded Leopard',
+        image_path: 'shared:trophies/leopard.webp',
+        active: true,
+        created_at: '2026-04-01T00:00:00.000Z',
+        quantity: 2,
+        invaluable_quantity: 1,
+        monochrome_quantity: 0,
+      }],
+      progress: [{
+        trophy_id: 'trophy-leopard',
+        wins: 12,
+        gold_unlocked_at: '2026-06-01T00:00:00.000Z',
+        xp_total: 125,
+        upgrades_used: 1,
+      }],
+      teams: [{
+        slot: 1,
+        name: 'Pines Team',
+        roster: [{ trophy_id: 'trophy-leopard', form: 'standard', class: 'defender' }],
+        updated_at: '2026-06-01T00:00:00.000Z',
+      }],
+    },
     decks: [{
       id: 'deck-1',
       name: 'Wild Deck',
@@ -143,11 +168,12 @@ function createSnapshot(): OfflineAccountSourceSnapshot {
       }],
       treasure_favorites: [{ slot: 1, treasure_id: 'treasure-1' }],
     },
-    artworkPaths: ['avatar/player.webp', 'cards/leopard.webp', 'variants/moonlit.webp'],
+    artworkPaths: ['avatar/player.webp', 'cards/leopard.webp', 'shared:trophies/leopard.webp', 'variants/moonlit.webp'],
     omissions: [
       'full Care Den activities/history and local pack/treasure gameplay are not available yet',
       'avatar cosmetics, level rewards, and browser preferences are not transferred yet',
-      'mode-specific saves and history are not transferred until their local games are ported',
+      'Trophy Wars active matches, multiplayer, weekly standings, and online reward history are not transferred',
+      'other mode-specific saves and history are not transferred until their local games are ported',
     ],
   };
 }
@@ -157,6 +183,7 @@ const stagedArtwork = {
   'cards/leopard.webp': 'offline-assets/cards/leopard.webp',
   'variants/moonlit.webp': 'offline-assets/variants/moonlit.webp',
   'shared:treasures/hat.webp': 'offline-assets/treasures/hat.webp',
+  'shared:trophies/leopard.webp': 'offline-assets/trophies/leopard.webp',
 };
 
 test('account snapshot maps supported progress into a validated offline archive', () => {
@@ -182,6 +209,7 @@ test('account snapshot maps supported progress into a validated offline archive'
       ['graded_card_pack:8', 2],
       ['treasure:treasure-1', 1],
       ['treasure_favorite:1', 1],
+      ['trophy-wars:trophy-leopard', 2],
     ],
   );
   assert.equal(slot.tables.cards[0]?.quantity, 2);
@@ -209,6 +237,25 @@ test('account snapshot maps supported progress into a validated offline archive'
   const transferredTreasure = slot.tables.inventory.find((row) => row.item_id === 'treasure:treasure-1');
   assert.ok(transferredTreasure);
   assert.equal(JSON.parse(String(transferredTreasure.data_json)).image_path, 'offline-assets/treasures/hat.webp');
+  const transferredTrophy = slot.tables.inventory.find((row) => row.item_id === 'trophy-wars:trophy-leopard');
+  assert.ok(transferredTrophy);
+  const transferredTrophyData = JSON.parse(String(transferredTrophy.data_json)) as Record<string, unknown>;
+  assert.equal(transferredTrophyData.image_path, 'offline-assets/trophies/leopard.webp');
+  assert.equal(transferredTrophyData.invaluable_quantity, 1);
+  const trophyProgress = slot.tables.gameState.find((row) => row.feature_key === 'trophy-wars-account-progress');
+  assert.ok(trophyProgress);
+  const trophyProgressState = JSON.parse(String(trophyProgress.state_json)) as {
+    progress: Array<{ wins: number; xp_total: number; upgrades_used: number }>;
+    teams: Array<{ name: string; roster: Array<{ trophy_id: string }> }>;
+  };
+  assert.deepEqual(trophyProgressState.progress[0], {
+    trophy_id: 'trophy-leopard',
+    wins: 12,
+    gold_unlocked_at: '2026-06-01T00:00:00.000Z',
+    xp_total: 125,
+    upgrades_used: 1,
+  });
+  assert.equal(trophyProgressState.teams[0]?.roster[0]?.trophy_id, 'trophy-leopard');
   assert.ok(slot.tables.gameState.find((row) => row.feature_key === 'care-pet-slots'));
   assert.ok(slot.tables.gameState.find((row) => row.feature_key === 'care-breeding-progress'));
   const appearance = JSON.parse(String(slot.tables.cosmetics[0]?.data_json)) as Record<string, unknown>;
@@ -240,7 +287,8 @@ test('account snapshot maps supported progress into a validated offline archive'
   assert.deepEqual(result.omissions, [
     'full Care Den activities/history and local pack/treasure gameplay are not available yet',
     'avatar cosmetics, level rewards, and browser preferences are not transferred yet',
-    'mode-specific saves and history are not transferred until their local games are ported',
+    'Trophy Wars active matches, multiplayer, weekly standings, and online reward history are not transferred',
+    'other mode-specific saves and history are not transferred until their local games are ported',
   ]);
   assert.equal(slot.tables.currencyLedger.length, 0);
 });
@@ -249,6 +297,15 @@ test('account archive creation refuses artwork that has not been staged locally'
   assert.throws(
     () => buildOfflineAccountArchive(createSnapshot(), {}),
     /no staged local copy/i,
+  );
+});
+
+test('account archive rejects Trophy Wars special forms beyond the owned copy count', () => {
+  const snapshot = createSnapshot();
+  snapshot.trophyWars.ownedTrophies[0]!.monochrome_quantity = 2;
+  assert.throws(
+    () => buildOfflineAccountArchive(snapshot, stagedArtwork),
+    /more special-form trophies than owned copies/i,
   );
 });
 
@@ -274,5 +331,5 @@ test('account transfer envelope contains the mapped archive without persisting t
   assert.equal(verified.archive.profile.username, 'Offline Player');
   assert.equal(serialized.includes(snapshot.sourceAccountId), false);
   assert.equal(verified.accountDigest.length, 64);
-  assert.equal(omissions.length, 3);
+  assert.equal(omissions.length, 4);
 });

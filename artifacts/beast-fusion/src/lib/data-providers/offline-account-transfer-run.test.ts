@@ -38,6 +38,7 @@ function createSnapshot(): OfflineAccountSourceSnapshot {
     lifetimeQuestProgress: [],
     questClaims: [],
     questStateCapturedAt: '2026-12-07T12:00:00.000Z',
+    trophyWars: { ownedTrophies: [], progress: [], teams: [] },
     artworkPaths: ['cards/example.webp'],
     omissions: [],
   };

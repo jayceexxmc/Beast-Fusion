@@ -41,6 +41,11 @@ export type OfflineAccountSourceSnapshot = {
   lifetimeQuestProgress: SourceRecord[];
   questClaims: SourceRecord[];
   questStateCapturedAt: string;
+  trophyWars: {
+    ownedTrophies: SourceRecord[];
+    progress: SourceRecord[];
+    teams: SourceRecord[];
+  };
   artworkPaths: string[];
   omissions: string[];
 };
@@ -242,16 +247,21 @@ export async function readOfflineAccountSourceSnapshot(
     { data: cosmeticsData, error: cosmeticsError },
     { data: discoveryArtData, error: discoveryArtError },
     { data: questData, error: questError },
+    { data: trophyWarsData, error: trophyWarsError },
   ] =
     await Promise.all([
       db.rpc('bf_cosmetics_state'),
       db.rpc('bf_discovery_art_state'),
       db.rpc('bf_offline_transfer_quest_state'),
+      db.rpc('bf_trophy_wars_state'),
     ]);
   if (cosmeticsError) throw new Error(`Could not read owned cosmetics: ${cosmeticsError.message}`);
   if (discoveryArtError) throw new Error(`Could not read owned card variants: ${discoveryArtError.message}`);
   if (questError) {
     throw new Error(`Could not read quest progress without creating or changing assignments: ${questError.message}`);
+  }
+  if (trophyWarsError) {
+    throw new Error(`Could not read Trophy Wars inventory and progress: ${trophyWarsError.message}`);
   }
   if (
     !isRecord(cosmeticsData)
@@ -291,6 +301,58 @@ export async function readOfflineAccountSourceSnapshot(
   ) {
     throw new Error('The account returned incomplete quest transfer data.');
   }
+  if (
+    !isRecord(trophyWarsData)
+    || !Array.isArray(trophyWarsData.owned_trophies)
+    || !Array.isArray(trophyWarsData.trophy_progress)
+    || !Array.isArray(trophyWarsData.teams)
+    || trophyWarsData.owned_trophies.length > MAX_SOURCE_ROWS
+    || trophyWarsData.trophy_progress.length > MAX_SOURCE_ROWS
+    || trophyWarsData.teams.length > 100
+  ) {
+    throw new Error('The account returned incomplete Trophy Wars transfer data.');
+  }
+  const ownedTrophies = trophyWarsData.owned_trophies.filter(isRecord);
+  const trophyProgress = trophyWarsData.trophy_progress.filter(isRecord);
+  const teams = trophyWarsData.teams.filter(isRecord);
+  if (
+    ownedTrophies.length !== trophyWarsData.owned_trophies.length
+    || trophyProgress.length !== trophyWarsData.trophy_progress.length
+    || teams.length !== trophyWarsData.teams.length
+    || ownedTrophies.some((trophy) =>
+      typeof trophy.id !== 'string'
+      || !trophy.id.trim()
+      || typeof trophy.name !== 'string'
+      || !trophy.name.trim()
+      || typeof trophy.image_path !== 'string'
+      || !trophy.image_path.trim()
+      || typeof trophy.active !== 'boolean'
+      || !Number.isSafeInteger(Number(trophy.quantity))
+      || Number(trophy.quantity) < 1
+      || !Number.isSafeInteger(Number(trophy.invaluable_quantity ?? 0))
+      || Number(trophy.invaluable_quantity ?? 0) < 0
+      || !Number.isSafeInteger(Number(trophy.monochrome_quantity ?? 0))
+      || Number(trophy.monochrome_quantity ?? 0) < 0
+      || Number(trophy.invaluable_quantity ?? 0) + Number(trophy.monochrome_quantity ?? 0) > Number(trophy.quantity))
+    || trophyProgress.some((entry) =>
+      typeof entry.trophy_id !== 'string'
+      || !entry.trophy_id.trim()
+      || !Number.isSafeInteger(Number(entry.wins))
+      || Number(entry.wins) < 0
+      || !Number.isSafeInteger(Number(entry.xp_total ?? 0))
+      || Number(entry.xp_total ?? 0) < 0
+      || !Number.isSafeInteger(Number(entry.upgrades_used ?? 0))
+      || Number(entry.upgrades_used ?? 0) < 0
+      || (entry.gold_unlocked_at != null
+        && (typeof entry.gold_unlocked_at !== 'string' || !Number.isFinite(Date.parse(entry.gold_unlocked_at)))))
+    || teams.some((team) =>
+      !Number.isSafeInteger(Number(team.slot))
+      || Number(team.slot) < 1
+      || typeof team.name !== 'string'
+      || !Array.isArray(team.roster))
+  ) {
+    throw new Error('The account returned invalid Trophy Wars transfer records.');
+  }
 
   const profileWithoutAccountId = Object.fromEntries(
     Object.entries(profileResult.data).filter(([key]) => key.toLowerCase() !== 'id'),
@@ -312,6 +374,15 @@ export async function readOfflineAccountSourceSnapshot(
   const safeQuestAssignments = stripAccountIdentifiers(questData.assignments) as SourceRecord[];
   const safeLifetimeQuestProgress = stripAccountIdentifiers(questData.lifetime_progress) as SourceRecord[];
   const safeQuestClaims = stripAccountIdentifiers(questData.claims) as SourceRecord[];
+  const safeTrophyWars = stripAccountIdentifiers({
+    ownedTrophies,
+    progress: trophyProgress,
+    teams,
+  }) as {
+    ownedTrophies: SourceRecord[];
+    progress: SourceRecord[];
+    teams: SourceRecord[];
+  };
   const safeInventory = stripAccountIdentifiers(inventoryResult.data) as SourceRecord;
   const artworkPaths = new Set<string>();
   collectArtworkPaths(profile, artworkPaths);
@@ -319,6 +390,7 @@ export async function readOfflineAccountSourceSnapshot(
   collectArtworkPaths(safeCompanions, artworkPaths);
   collectArtworkPaths(safeOwnedVariants, artworkPaths);
   collectArtworkPaths(safeInventory, artworkPaths);
+  collectArtworkPaths(safeTrophyWars.ownedTrophies, artworkPaths);
 
   return {
     sourceAccountId: userId,
@@ -344,6 +416,7 @@ export async function readOfflineAccountSourceSnapshot(
     lifetimeQuestProgress: safeLifetimeQuestProgress,
     questClaims: safeQuestClaims,
     questStateCapturedAt: questData.captured_at,
+    trophyWars: safeTrophyWars,
     artworkPaths: [...artworkPaths].sort(),
     omissions: [
       ...(gradedCopiesExcludedInTrade > 0
@@ -351,7 +424,8 @@ export async function readOfflineAccountSourceSnapshot(
         : []),
       'specialized pack/treasure gameplay and full Care Den activity history are not available yet',
       'avatar cosmetics, level rewards, and browser preferences are not transferred yet',
-      'mode-specific saves and history are not transferred until their local games are ported',
+      'Trophy Wars active matches, multiplayer, weekly standings, and online reward history are not transferred',
+      'other mode-specific saves and history are not transferred until their local games are ported',
     ],
   };
 }
