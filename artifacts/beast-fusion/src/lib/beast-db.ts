@@ -7,9 +7,11 @@ import { fetchAllPostgrestPages } from './postgrest-pagination';
 import { displayAnimalName } from './animal-name-display';
 import { cardDisplayArtPath, SHARED_ART_PREFIX } from './card-art-display';
 import type { PlayerProfileRecord, ProfileDataProvider } from './data-providers/contracts';
+import { cardElements, type ElementType } from './card-elements';
 export { cardDisplayArtPath, fusionArtSource, SHARED_ART_PREFIX } from './card-art-display';
+export { cardElements } from './card-elements';
+export type { ElementType } from './card-elements';
 
-export type ElementType = 'Air' | 'Water' | 'Earth';
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythical' | 'one_of_one';
 export const CARD_CATEGORIES = ['Animal', 'Fusion', 'Fakimal'] as const;
 export type CardCategory = typeof CARD_CATEGORIES[number];
@@ -54,9 +56,6 @@ export type CardRecord = {
   graded_copies?: CardGradeRecord[];
   cosmetics?: CardCosmetics;
 };
-export function cardElements(card: Pick<CardRecord, 'element' | 'secondary_element' | 'tertiary_element'>): ElementType[] {
-  return [...new Set([card.element, card.secondary_element, card.tertiary_element].filter(Boolean))] as ElementType[];
-}
 export function cardHasElement(card: Pick<CardRecord, 'element' | 'secondary_element' | 'tertiary_element'>, element: ElementType) {
   return cardElements(card).includes(element);
 }

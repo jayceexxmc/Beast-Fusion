@@ -1,5 +1,6 @@
 import { useId } from 'react';
-import { cardElements, type ElementType, type Rarity } from '@/lib/beast-db';
+import { cardElements } from '@/lib/card-elements';
+import type { ElementType, Rarity } from '@/lib/beast-db';
 import { CARD_RARITIES, normalizeRarity, RARITY_LABEL } from '@/lib/card-rarity';
 export { CARD_RARITIES, normalizeRarity, RARITIES, RARITY_LABEL } from '@/lib/card-rarity';
 import './card-traits.css';
