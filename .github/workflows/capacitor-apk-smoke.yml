@@ -142,11 +142,11 @@ jobs:
             -e '/^hw.ramSize=/d' \
             -e '/^hw.cpu.ncore=/d' "$AVD_CONFIG"
           cat >> "$AVD_CONFIG" <<'CONFIG'
-          hw.lcd.width=720
-          hw.lcd.height=1280
-          hw.lcd.density=240
-          hw.ramSize=2048
-          hw.cpu.ncore=2
+          hw.lcd.width=480
+          hw.lcd.height=854
+          hw.lcd.density=160
+          hw.ramSize=4096
+          hw.cpu.ncore=4
           CONFIG
 
       - name: Package the offline app with Capacitor
@@ -270,7 +270,8 @@ jobs:
             sleep 2
           done
           if [[ "$launched" != "1" ]]; then
-            adb logcat -d -t 300 -s AndroidRuntime:E CapacitorConsole:E chromium:E
+            adb logcat -d -t 1200 | tail -n 300
+            adb shell dumpsys activity top || true
             echo "The offline app did not stay open after launch." >&2
             exit 1
           fi
@@ -280,7 +281,8 @@ jobs:
           adb shell am start -W -n "$ACTIVITY"
           sleep 5
           if ! adb shell pidof "$PACKAGE_ID"; then
-            adb logcat -d -t 300 -s AndroidRuntime:E CapacitorConsole:E chromium:E
+            adb logcat -d -t 1200 | tail -n 300
+            adb shell dumpsys activity top || true
             echo "The offline app did not resume after backgrounding." >&2
             exit 1
           fi
@@ -295,7 +297,9 @@ jobs:
           done
           if [[ "$database_ready" != "1" ]]; then
             adb shell run-as "$PACKAGE_ID" sh -c 'ls -la .; ls -la databases files 2>&1' || true
-            adb logcat -d -t 300 -s AndroidRuntime:E CapacitorConsole:E chromium:E
+            adb logcat -d -t 1200 | tail -n 300
+            adb shell dumpsys activity top || true
+            adb shell dumpsys meminfo "$PACKAGE_ID" || true
             echo "The offline SQLite database was not created after app startup." >&2
             exit 1
           fi
