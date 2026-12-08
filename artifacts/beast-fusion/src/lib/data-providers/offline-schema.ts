@@ -3,7 +3,7 @@ export type OfflineSchemaMigration = {
   statements: string[];
 };
 
-export const OFFLINE_SCHEMA_VERSION = 1;
+export const OFFLINE_SCHEMA_VERSION = 2;
 
 export const OFFLINE_SCHEMA_MIGRATIONS: OfflineSchemaMigration[] = [
   {
@@ -157,6 +157,18 @@ export const OFFLINE_SCHEMA_MIGRATIONS: OfflineSchemaMigration[] = [
         created_at TEXT NOT NULL
       )`,
       'CREATE INDEX offline_recovery_by_feature ON offline_recovery_snapshots(slot_id, feature_key, created_at DESC)',
+    ],
+  },
+  {
+    version: 2,
+    statements: [
+      `CREATE TABLE offline_transfer_receipts (
+        account_digest TEXT PRIMARY KEY NOT NULL CHECK(length(account_digest) = 64),
+        transfer_id TEXT NOT NULL,
+        archive_sha256 TEXT NOT NULL CHECK(length(archive_sha256) = 64),
+        profile_id TEXT NOT NULL UNIQUE REFERENCES offline_profiles(id) ON DELETE CASCADE,
+        imported_at TEXT NOT NULL
+      )`,
     ],
   },
 ];

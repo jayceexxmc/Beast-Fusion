@@ -4,6 +4,7 @@ import type { SQLiteDataProvider } from './lib/data-providers/sqlite-data-provid
 import type { CheckersDifficulty, CheckersPosition } from './lib/checkers-db';
 import { advanceOfflineCheckers, createOfflineCheckersPosition } from './lib/offline-checkers-engine';
 import type { GameRewardReceipt } from './lib/data-providers/contracts';
+import { OfflineGameWeeklyLeaderboard } from './OfflineGameWeeklyLeaderboard';
 
 type SavedCheckersGame = {
   id: string;
@@ -155,6 +156,9 @@ export function OfflineCheckersPanel({
       outcome,
       coins: reward.coins,
       accountXp: reward.accountXp,
+      ...(outcome === 'win'
+        ? { weeklyBoard: { game: 'checkers' as const, difficulty: finished.difficulty } }
+        : {}),
     });
     setCoinBalance(receipt.balance);
     const settled = { ...finished, rewardSettled: true, reward: receipt };
@@ -374,6 +378,14 @@ export function OfflineCheckersPanel({
         </div>
         <p>Resigning gives no reward. Local progress never updates the online account or leaderboard.</p>
       </details>
+      <OfflineGameWeeklyLeaderboard
+        provider={provider}
+        slotId={slot.id}
+        game="checkers"
+        difficulty={game?.difficulty ?? difficulty}
+        progressRevision={progressRevision}
+        onProgress={onProgress}
+      />
     </section>
   );
 }

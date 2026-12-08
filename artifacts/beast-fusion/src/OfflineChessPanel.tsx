@@ -7,6 +7,7 @@ import type {
 import type { SQLiteDataProvider } from './lib/data-providers/sqlite-data-provider';
 import type { ChessDifficulty, ChessMove, ChessPosition } from './lib/chess-db';
 import { advanceOfflineChess } from './lib/offline-chess-engine';
+import { OfflineGameWeeklyLeaderboard } from './OfflineGameWeeklyLeaderboard';
 
 type OfflineChessSave = {
   gameId: string;
@@ -109,6 +110,9 @@ export function OfflineChessPanel({
       outcome: saved.position.outcome,
       coins: reward.coins,
       accountXp: reward.accountXp,
+      ...(saved.position.outcome === 'win'
+        ? { weeklyBoard: { game: 'chess' as const, difficulty: saved.difficulty } }
+        : {}),
     });
     setCoinBalance(receipt.balance);
     const settled = { ...saved, rewardSettled: true, reward: receipt };
@@ -326,6 +330,14 @@ export function OfflineChessPanel({
           </button>
         </>
       )}
+      <OfflineGameWeeklyLeaderboard
+        provider={provider}
+        slotId={slot.id}
+        game="chess"
+        difficulty={game?.difficulty ?? difficulty}
+        progressRevision={progressRevision}
+        onProgress={onProgress}
+      />
     </section>
   );
 }

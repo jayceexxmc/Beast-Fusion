@@ -3,16 +3,25 @@ import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { OfflineWordRushLauncher } from './OfflineWordRushLauncher';
+import { OfflineBlackjackPanel } from './OfflineBlackjackPanel';
+import { OfflineBeastdokuPanel } from './OfflineBeastdokuPanel';
+import { OfflineBeastPegglePanel } from './OfflineBeastPegglePanel';
 import { OfflineConnectFourPanel } from './OfflineConnectFourPanel';
 import { OfflineCheckersPanel } from './OfflineCheckersPanel';
 import { OfflineChessPanel } from './OfflineChessPanel';
-import { OfflineRaidCatalogPanel } from './OfflineRaidCatalogPanel';
+import { OfflineAnimalQuizPanel } from './OfflineAnimalQuizPanel';
+import { OfflineRoomRaidPanel } from './OfflineRoomRaidPanel';
+import { OfflineCollectionPanel } from './OfflineCollectionPanel';
 import type { OfflinePlayerProfile, OfflineSaveSlot } from './lib/data-providers/contracts';
+import { importOfflineProfile } from './lib/data-providers/import-offline-profile';
 import { openSQLiteDataProvider } from './lib/data-providers/native-sqlite';
-import { MAX_OFFLINE_SAVE_ARCHIVE_BYTES } from './lib/data-providers/offline-save-archive';
+import { MAX_OFFLINE_ACCOUNT_TRANSFER_BYTES } from './lib/data-providers/offline-account-transfer';
 import type { SQLiteDataProvider } from './lib/data-providers/sqlite-data-provider';
 import { resolveOfflineBackAction } from './lib/offline-navigation';
+
+declare const __BF_OFFLINE_TRANSFER_CONFIGURED__: boolean;
 
 type OfflineState = {
   profiles: OfflinePlayerProfile[];
@@ -42,12 +51,17 @@ export default function OfflineApp() {
   const [state, setState] = useState<OfflineState>(emptyState);
   const [profileName, setProfileName] = useState('');
   const [saveName, setSaveName] = useState('');
+  const [transferEmail, setTransferEmail] = useState('');
+  const [transferPassword, setTransferPassword] = useState('');
+  const [transferConsent, setTransferConsent] = useState(false);
+  const [transferReport, setTransferReport] = useState('');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [progressRevision, setProgressRevision] = useState(0);
   const saveFileInput = useRef<HTMLInputElement>(null);
   const refreshingAfterResume = useRef(false);
+  const oneTimeTransferAvailable = __BF_OFFLINE_TRANSFER_CONFIGURED__;
 
   const refresh = useCallback(async (
     dataProvider: SQLiteDataProvider,
@@ -259,8 +273,8 @@ export default function OfflineApp() {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = '';
     if (!file) return;
-    if (file.size > MAX_OFFLINE_SAVE_ARCHIVE_BYTES) {
-      setError('That save file is too large to import.');
+    if (file.size > MAX_OFFLINE_ACCOUNT_TRANSFER_BYTES) {
+      setError('That save or account transfer file is too large to import.');
       return;
     }
     void runAction(async (dataProvider) => {
@@ -270,13 +284,81 @@ export default function OfflineApp() {
       } catch {
         throw new Error('That file is not valid save data.');
       }
-      const importedProfile = await dataProvider.importProfile(save);
+      const importedProfile = await importOfflineProfile(dataProvider, save);
       await refresh(dataProvider, importedProfile.id);
     });
   };
 
+  const transferOnlineProgress = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!provider || busy || !transferConsent) return;
+    setBusy(true);
+    setError('');
+    setTransferReport('');
+    let temporaryClient: SupabaseClient | null = null;
+    let transferRunOwnsCleanup = false;
+
+    void (async () => {
+      try {
+        const [
+          { createOneTimeTransferClient, getOneTimeTransferConfig },
+          { importOnlineAccountToOffline },
+        ] = await Promise.all([
+          import('./lib/data-providers/one-time-transfer-client'),
+          import('./lib/data-providers/offline-account-transfer-run'),
+        ]);
+        const config = getOneTimeTransferConfig();
+        if (!config.url || !config.anonKey) {
+          throw new Error('This APK does not include the optional one-time transfer connection. Local play and save import still work.');
+        }
+        temporaryClient = createOneTimeTransferClient(config.url, config.anonKey);
+        const { data, error: signInError } = await temporaryClient.auth.signInWithPassword({
+          email: transferEmail.trim(),
+          password: transferPassword,
+        });
+        if (signInError) throw new Error(`Online sign-in failed: ${signInError.message}`);
+        if (!data.user) throw new Error('The online account could not be verified.');
+
+        transferRunOwnsCleanup = true;
+        const result = await importOnlineAccountToOffline(temporaryClient, provider);
+        setTransferEmail('');
+        setTransferConsent(false);
+        const missing = result.omissions.length
+          ? ` Not included yet: ${result.omissions.join('; ')}.`
+          : '';
+        const sessionNote = result.credentialsCleared
+          ? ' The temporary online session was cleared.'
+          : ' The temporary client does not save sessions, but its in-memory sign-out did not confirm.';
+        const completedReport =
+          `A separate local profile was created. Your online account and existing local saves were not changed.${missing}${sessionNote}`;
+        setTransferReport(completedReport);
+        try {
+          await refresh(provider, result.profile.id);
+        } catch {
+          setTransferReport(
+            `${completedReport} The local copy was saved, but this screen could not reload it. Restart the app to open the new profile.`,
+          );
+        }
+      } catch (cause) {
+        setError(localErrorMessage(cause));
+      } finally {
+        if (temporaryClient && !transferRunOwnsCleanup) {
+          await temporaryClient.auth.signOut({ scope: 'local' }).catch(() => undefined);
+        }
+        setTransferPassword('');
+        setBusy(false);
+      }
+    })();
+  };
+
   const activeProfile = state.profiles.find((profile) => profile.id === state.activeProfileId) ?? null;
   const activeSlot = state.slots.find((slot) => slot.id === state.activeSlotId) ?? null;
+  const onAccountProgressChanged = useCallback(() => {
+    if (!provider) return;
+    void refresh(provider)
+      .then(() => setProgressRevision((revision) => revision + 1))
+      .catch((cause: unknown) => setError(localErrorMessage(cause)));
+  }, [provider, refresh]);
   const refreshLocalProgress = useCallback(() => {
     setProgressRevision((revision) => revision + 1);
     if (provider && state.activeProfileId) void refresh(provider, state.activeProfileId);
@@ -296,7 +378,7 @@ export default function OfflineApp() {
         </header>
 
         <p className="offline-intro">
-          Your offline saves stay on this device. No sign-in or internet connection is required.
+          Play and save locally with no sign-in or internet connection. An optional one-time transfer can copy supported progress from an existing online account.
         </p>
 
         {error && <div className="offline-error" role="alert">{error}</div>}
@@ -437,14 +519,31 @@ export default function OfflineApp() {
               <strong>Progress is isolated</strong>
               <span>These local saves cannot change online cards, currency, or leaderboards.</span>
             </div>
+            {provider && activeSlot && (
+              <OfflineCollectionPanel
+                provider={provider}
+                slot={activeSlot}
+                revision={progressRevision}
+                onAccountProgressChanged={onAccountProgressChanged}
+              />
+            )}
             <details className="offline-online-limits">
               <summary>About features that need internet</summary>
               <p>
-                Online rooms and PvP, trading, live leaderboards, account sign-in or cloud sync, and purchases are not available in this local edition.
-                Only the offline games shown below are playable here; other game systems are not included yet.
+                Online rooms and PvP, trading, live leaderboards, cloud sync, and purchases are not available in this local edition.
+                Local Battle Arena Duel, Blackjack, Beastdoku, Beast Peggle, Chess, Checkers, Connect Four, Word Rush, Animal Art Quiz, and Room Raids are playable; other game systems are not included yet.
+                Local BFA card grading is available from the collection.
               </p>
             </details>
-            <OfflineRaidCatalogPanel />
+            {provider && activeSlot && (
+              <OfflineRoomRaidPanel
+                key={`room-raids-${activeSlot.id}`}
+                provider={provider}
+                slot={activeSlot}
+                progressRevision={progressRevision}
+                onProgress={refreshLocalProgress}
+              />
+            )}
             {provider && activeSlot && (
               <OfflineChessPanel
                 key={activeSlot.id}
@@ -472,7 +571,43 @@ export default function OfflineApp() {
               />
             )}
             {provider && activeSlot && (
+              <OfflineBlackjackPanel
+                key={`blackjack-${activeSlot.id}`}
+                provider={provider}
+                slot={activeSlot}
+                progressRevision={progressRevision}
+                onProgress={refreshLocalProgress}
+              />
+            )}
+            {provider && activeSlot && (
+              <OfflineBeastdokuPanel
+                key={`beastdoku-${activeSlot.id}`}
+                provider={provider}
+                slot={activeSlot}
+                progressRevision={progressRevision}
+                onProgress={refreshLocalProgress}
+              />
+            )}
+            {provider && activeSlot && (
+              <OfflineBeastPegglePanel
+                key={`beast-peggle-${activeSlot.id}`}
+                provider={provider}
+                slot={activeSlot}
+                progressRevision={progressRevision}
+                onProgress={refreshLocalProgress}
+              />
+            )}
+            {provider && activeSlot && (
               <OfflineWordRushLauncher
+                provider={provider}
+                slot={activeSlot}
+                progressRevision={progressRevision}
+                onProgress={refreshLocalProgress}
+              />
+            )}
+            {provider && activeSlot && (
+              <OfflineAnimalQuizPanel
+                key={`animal-quiz-${activeSlot.id}`}
                 provider={provider}
                 slot={activeSlot}
                 progressRevision={progressRevision}
@@ -481,8 +616,72 @@ export default function OfflineApp() {
             )}
           </div>
         )}
+        {provider && !loading && (oneTimeTransferAvailable ? (
+          <form className="offline-card offline-form offline-transfer-card" onSubmit={transferOnlineProgress}>
+            <div>
+              <p className="offline-eyebrow">Optional one-time copy</p>
+              <h2>Transfer online progress</h2>
+              <p>
+                This creates a separate local profile. It does not change your online account or existing local saves.
+              </p>
+              <p>
+                Supported so far: profile, cards, decks, wallet balances, basic pet levels/slots, breeding and active-care snapshots,
+                unopened packs, graded packs, ranked items, treasures, card cosmetics, graded copies, and quest progress.
+                Full Care Den activity/history, using transferred packs and treasures in local gameplay, avatar reward history,
+                browser preferences, and game histories are not ready yet.
+              </p>
+            </div>
+            {transferReport && <div className="offline-transfer-success" role="status">{transferReport}</div>}
+            <label htmlFor="offline-transfer-email">Online account email</label>
+            <input
+              id="offline-transfer-email"
+              type="email"
+              autoComplete="username"
+              maxLength={254}
+              value={transferEmail}
+              onChange={(event) => setTransferEmail(event.target.value)}
+              required
+            />
+            <label htmlFor="offline-transfer-password">Online account password</label>
+            <input
+              id="offline-transfer-password"
+              type="password"
+              autoComplete="current-password"
+              value={transferPassword}
+              onChange={(event) => setTransferPassword(event.target.value)}
+              required
+            />
+            <label className="offline-transfer-consent">
+              <input
+                type="checkbox"
+                checked={transferConsent}
+                onChange={(event) => setTransferConsent(event.target.checked)}
+                required
+              />
+              <span>I understand this is a one-time partial copy and the listed data is not included yet.</span>
+            </label>
+            <button
+              className="offline-secondary"
+              type="submit"
+              disabled={busy || !transferConsent || !transferEmail.trim() || !transferPassword}
+            >
+              {busy ? 'Copying progress…' : 'Sign in and copy progress'}
+            </button>
+            <p className="offline-transfer-note">
+              Online access is used only after you submit this form. The temporary sign-in is not saved; all normal play stays offline.
+            </p>
+          </form>
+        ) : (
+          <div className="offline-card offline-transfer-card">
+            <div>
+              <p className="offline-eyebrow">Optional one-time copy</p>
+              <h2>Transfer online progress</h2>
+              <p>This APK was built without the optional transfer connection. Local play and save import still work.</p>
+            </div>
+          </div>
+        ))}
       </section>
-      <p className="offline-footer">Local save system · No network access needed</p>
+      <p className="offline-footer">Offline play · Optional one-time online transfer</p>
     </main>
   );
 }

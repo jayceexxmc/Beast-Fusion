@@ -1,0 +1,83 @@
+.offline-card-grading-hub {
+  margin-block: 18px;
+}
+
+.offline-card-grading-hub .offline-success {
+  margin: 0;
+  border: 1px solid rgba(143, 206, 147, 0.4);
+  border-radius: 12px;
+  background: rgba(54, 103, 69, 0.25);
+  padding: 12px 14px;
+  color: #dff7df;
+}
+
+.offline-grade-card-art {
+  display: grid;
+  min-height: 150px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #52675a;
+  border-radius: 12px;
+  background: #0e201a;
+  color: #c7d4ca;
+}
+
+.offline-grade-card-art img {
+  display: block;
+  width: 100%;
+  max-height: 230px;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.offline-grade-pending-art {
+  display: grid;
+  width: min(150px, 100%);
+  min-height: 120px;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  border: 1px dashed #799087;
+  border-radius: 12px;
+  background: #17251f;
+  padding: 12px;
+  color: #d9f078;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.offline-card-grading-hub .card-grading-graded-copy-art {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+}
+
+.offline-card-grading-hub .card-grading-graded-card {
+  min-width: 0;
+}
+
+.offline-card-grading-hub .card-grading-copy-status {
+  color: #dbe5dc;
+  font-size: 12px;
+  text-align: center;
+}
+
+.offline-card-grading-hub .card-grading-copy-preview-trigger {
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .offline-card-grading-hub {
+    padding: 14px;
+  }
+
+  .offline-card-grading-hub .card-grading-picker-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .offline-card-grading-hub .card-grading-preview {
+    grid-template-columns: minmax(94px, 120px) minmax(0, 1fr);
+    padding: 9px;
+  }
+}

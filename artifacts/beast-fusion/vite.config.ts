@@ -106,6 +106,9 @@ self.addEventListener('fetch', (event) => {
 
 const rawPort = process.env.PORT;
 const offlineBuild = process.env.BUILD_FLAVOR === 'offline';
+const offlineTransferConfigured = Boolean(
+  process.env.VITE_SUPABASE_URL && process.env.VITE_SUPABASE_ANON_KEY,
+);
 
 if (!rawPort) {
   throw new Error(
@@ -128,6 +131,9 @@ if (!basePath) {
 }
 
 export default defineConfig({
+  define: {
+    __BF_OFFLINE_TRANSFER_CONFIGURED__: JSON.stringify(offlineBuild && offlineTransferConfigured),
+  },
   // Test fixtures and old build output are not application entry points.
   optimizeDeps: { entries: ['index.html'] },
   base: basePath.endsWith('/') ? basePath : `${basePath}/`,

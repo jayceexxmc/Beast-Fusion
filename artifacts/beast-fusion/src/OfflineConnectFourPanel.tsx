@@ -14,6 +14,7 @@ import {
   type OfflineConnectFourGame,
   type OfflineConnectFourOutcome,
 } from './lib/offline-connect-four-engine';
+import { OfflineGameWeeklyLeaderboard } from './OfflineGameWeeklyLeaderboard';
 
 type SavedConnectFourGame = OfflineConnectFourGame & {
   id: string;
@@ -117,6 +118,9 @@ export function OfflineConnectFourPanel({
       outcome: finished.outcome,
       coins: reward.coins,
       accountXp: reward.xp,
+      ...(finished.outcome === 'win'
+        ? { weeklyBoard: { game: 'connect_four' as const, difficulty: finished.difficulty } }
+        : {}),
     });
     const settled = { ...finished, rewardSettled: true, reward: receipt };
     await provider.saveGameState(slot.id, 'connect-four-offline', 1, settled);
@@ -278,6 +282,14 @@ export function OfflineConnectFourPanel({
         </div>
         <p>Local results do not update online accounts or leaderboards.</p>
       </details>
+      <OfflineGameWeeklyLeaderboard
+        provider={provider}
+        slotId={slot.id}
+        game="connect_four"
+        difficulty={game?.difficulty ?? difficulty}
+        progressRevision={progressRevision}
+        onProgress={onProgress}
+      />
     </section>
   );
 }
