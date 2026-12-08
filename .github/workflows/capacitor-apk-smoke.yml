@@ -284,6 +284,7 @@ jobs:
             echo "The offline app did not resume after backgrounding." >&2
             exit 1
           fi
+          adb exec-out screencap -p > "$RUNNER_TEMP/offline-app.png"
           database_ready=0
           for attempt in $(seq 1 30); do
             if adb shell run-as "$PACKAGE_ID" test -s databases/beast_fusion_offlineSQLite.db; then
@@ -293,7 +294,7 @@ jobs:
             sleep 2
           done
           if [[ "$database_ready" != "1" ]]; then
-            adb shell run-as "$PACKAGE_ID" ls -la databases || true
+            adb shell run-as "$PACKAGE_ID" sh -c 'ls -la .; ls -la databases files 2>&1' || true
             adb logcat -d -t 300 -s AndroidRuntime:E CapacitorConsole:E chromium:E
             echo "The offline SQLite database was not created after app startup." >&2
             exit 1
@@ -307,5 +308,6 @@ jobs:
           path: |
             artifacts/beast-fusion/android/app/build/outputs/apk/debug/app-debug.apk
             artifacts/beast-fusion/android/app/build/outputs/bundle/release/app-release.aab
+            ${{ runner.temp }}/offline-app.png
           if-no-files-found: warn
           retention-days: 7
