@@ -1,18 +1,45 @@
-import { type ChangeEvent, type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  type ChangeEvent,
+  type FormEvent,
+  type ReactNode,
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { App } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { OfflineWordRushLauncher } from './OfflineWordRushLauncher';
-import { OfflineBlackjackPanel } from './OfflineBlackjackPanel';
-import { OfflineBeastdokuPanel } from './OfflineBeastdokuPanel';
-import { OfflineBeastPegglePanel } from './OfflineBeastPegglePanel';
-import { OfflineConnectFourPanel } from './OfflineConnectFourPanel';
-import { OfflineCheckersPanel } from './OfflineCheckersPanel';
-import { OfflineChessPanel } from './OfflineChessPanel';
-import { OfflineAnimalQuizPanel } from './OfflineAnimalQuizPanel';
-import { OfflineRoomRaidPanel } from './OfflineRoomRaidPanel';
+const OfflineBlackjackPanel = lazy(() =>
+  import('./OfflineBlackjackPanel').then((module) => ({ default: module.OfflineBlackjackPanel })),
+);
+const OfflineBeastdokuPanel = lazy(() =>
+  import('./OfflineBeastdokuPanel').then((module) => ({ default: module.OfflineBeastdokuPanel })),
+);
+const OfflineBeastPegglePanel = lazy(() =>
+  import('./OfflineBeastPegglePanel').then((module) => ({ default: module.OfflineBeastPegglePanel })),
+);
+const OfflineConnectFourPanel = lazy(() =>
+  import('./OfflineConnectFourPanel').then((module) => ({ default: module.OfflineConnectFourPanel })),
+);
+const OfflineCheckersPanel = lazy(() =>
+  import('./OfflineCheckersPanel').then((module) => ({ default: module.OfflineCheckersPanel })),
+);
+const OfflineChessPanel = lazy(() =>
+  import('./OfflineChessPanel').then((module) => ({ default: module.OfflineChessPanel })),
+);
+const OfflineAnimalQuizPanel = lazy(() =>
+  import('./OfflineAnimalQuizPanel').then((module) => ({ default: module.OfflineAnimalQuizPanel })),
+);
+const OfflineRoomRaidPanel = lazy(() =>
+  import('./OfflineRoomRaidPanel').then((module) => ({ default: module.OfflineRoomRaidPanel })),
+);
 import { OfflineCollectionPanel } from './OfflineCollectionPanel';
 import type { OfflinePlayerProfile, OfflineSaveSlot } from './lib/data-providers/contracts';
 import { importOfflineProfile } from './lib/data-providers/import-offline-profile';
@@ -36,6 +63,43 @@ const emptyState: OfflineState = {
   slots: [],
   activeSlotId: null,
 };
+
+function OfflineFeatureLauncher({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section className="offline-card offline-feature-launcher" aria-labelledby={`offline-launch-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+      <div className="offline-section-heading">
+        <div>
+          <p className="offline-eyebrow">Offline game</p>
+          <h2 id={`offline-launch-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{title}</h2>
+        </div>
+        <button
+          className="offline-secondary"
+          type="button"
+          data-offline-back-control={open ? 'true' : undefined}
+          aria-expanded={open}
+          onClick={() => setOpen((current) => !current)}
+        >
+          {open ? 'Close' : `Open ${title}`}
+        </button>
+      </div>
+      <p>{description}</p>
+      {open && (
+        <Suspense fallback={<p className="offline-muted" role="status">Loading this local game…</p>}>
+          {children}
+        </Suspense>
+      )}
+    </section>
+  );
+}
 
 function localErrorMessage(error: unknown) {
   if (error instanceof Error) return error.message;
@@ -530,72 +594,107 @@ export default function OfflineApp() {
             <details className="offline-online-limits">
               <summary>About features that need internet</summary>
               <p>
-                Online rooms and PvP, trading, live leaderboards, cloud sync, and purchases are not available in this local edition.
-                Local Battle Arena Duel, Blackjack, Beastdoku, Beast Peggle, Chess, Checkers, Connect Four, Word Rush, Animal Art Quiz, and Room Raids are playable; other game systems are not included yet.
+                Trophy Wars, Bible features, online rooms and PvP, trading, live leaderboards, cloud sync, and purchases are not included in this offline build yet.
+                Local Battle Arena Duel, Blackjack, Beastdoku, Beast Peggle, Chess, Checkers, Connect Four, Word Rush, Animal Art Quiz, and Room Raids are playable.
                 Local BFA card grading is available from the collection.
               </p>
             </details>
             {provider && activeSlot && (
-              <OfflineRoomRaidPanel
-                key={`room-raids-${activeSlot.id}`}
-                provider={provider}
-                slot={activeSlot}
-                progressRevision={progressRevision}
-                onProgress={refreshLocalProgress}
-              />
+              <OfflineFeatureLauncher
+                title="Room Raids"
+                description="Fight bundled bosses locally. Your raids and rewards stay in this save."
+              >
+                <OfflineRoomRaidPanel
+                  key={`room-raids-${activeSlot.id}`}
+                  provider={provider}
+                  slot={activeSlot}
+                  progressRevision={progressRevision}
+                  onProgress={refreshLocalProgress}
+                />
+              </OfflineFeatureLauncher>
             )}
             {provider && activeSlot && (
-              <OfflineChessPanel
-                key={activeSlot.id}
-                provider={provider}
-                slot={activeSlot}
-                progressRevision={progressRevision}
-                onProgress={refreshLocalProgress}
-              />
+              <OfflineFeatureLauncher
+                title="Chess"
+                description="Play a saved chess match against the local opponent."
+              >
+                <OfflineChessPanel
+                  key={activeSlot.id}
+                  provider={provider}
+                  slot={activeSlot}
+                  progressRevision={progressRevision}
+                  onProgress={refreshLocalProgress}
+                />
+              </OfflineFeatureLauncher>
             )}
             {provider && activeSlot && (
-              <OfflineCheckersPanel
-                key={`checkers-${activeSlot.id}`}
-                provider={provider}
-                slot={activeSlot}
-                progressRevision={progressRevision}
-                onProgress={refreshLocalProgress}
-              />
+              <OfflineFeatureLauncher
+                title="Checkers"
+                description="Play American Checkers against the local opponent."
+              >
+                <OfflineCheckersPanel
+                  key={`checkers-${activeSlot.id}`}
+                  provider={provider}
+                  slot={activeSlot}
+                  progressRevision={progressRevision}
+                  onProgress={refreshLocalProgress}
+                />
+              </OfflineFeatureLauncher>
             )}
             {provider && activeSlot && (
-              <OfflineConnectFourPanel
-                provider={provider}
-                slot={activeSlot}
-                progressRevision={progressRevision}
-                onProgress={refreshLocalProgress}
-              />
+              <OfflineFeatureLauncher
+                title="Connect Four"
+                description="Start a local match with a simulated opponent."
+              >
+                <OfflineConnectFourPanel
+                  provider={provider}
+                  slot={activeSlot}
+                  progressRevision={progressRevision}
+                  onProgress={refreshLocalProgress}
+                />
+              </OfflineFeatureLauncher>
             )}
             {provider && activeSlot && (
-              <OfflineBlackjackPanel
-                key={`blackjack-${activeSlot.id}`}
-                provider={provider}
-                slot={activeSlot}
-                progressRevision={progressRevision}
-                onProgress={refreshLocalProgress}
-              />
+              <OfflineFeatureLauncher
+                title="Blackjack"
+                description="Play Blackjack with local coins and saved round state."
+              >
+                <OfflineBlackjackPanel
+                  key={`blackjack-${activeSlot.id}`}
+                  provider={provider}
+                  slot={activeSlot}
+                  progressRevision={progressRevision}
+                  onProgress={refreshLocalProgress}
+                />
+              </OfflineFeatureLauncher>
             )}
             {provider && activeSlot && (
-              <OfflineBeastdokuPanel
-                key={`beastdoku-${activeSlot.id}`}
-                provider={provider}
-                slot={activeSlot}
-                progressRevision={progressRevision}
-                onProgress={refreshLocalProgress}
-              />
+              <OfflineFeatureLauncher
+                title="Beastdoku"
+                description="Solve locally generated Beastdoku puzzles and keep your progress on this device."
+              >
+                <OfflineBeastdokuPanel
+                  key={`beastdoku-${activeSlot.id}`}
+                  provider={provider}
+                  slot={activeSlot}
+                  progressRevision={progressRevision}
+                  onProgress={refreshLocalProgress}
+                />
+              </OfflineFeatureLauncher>
             )}
             {provider && activeSlot && (
-              <OfflineBeastPegglePanel
-                key={`beast-peggle-${activeSlot.id}`}
-                provider={provider}
-                slot={activeSlot}
-                progressRevision={progressRevision}
-                onProgress={refreshLocalProgress}
-              />
+              <OfflineFeatureLauncher
+                title="Beast Peggle"
+                description="Play local Peggle boards and earn offline progression rewards."
+              >
+                <OfflineBeastPegglePanel
+                  key={`beast-peggle-${activeSlot.id}`}
+                  provider={provider}
+                  slot={activeSlot}
+                  progressRevision={progressRevision}
+                  onProgress={refreshLocalProgress}
+                />
+              </OfflineFeatureLauncher>
             )}
             {provider && activeSlot && (
               <OfflineWordRushLauncher
@@ -606,13 +705,18 @@ export default function OfflineApp() {
               />
             )}
             {provider && activeSlot && (
-              <OfflineAnimalQuizPanel
-                key={`animal-quiz-${activeSlot.id}`}
-                provider={provider}
-                slot={activeSlot}
-                progressRevision={progressRevision}
-                onProgress={refreshLocalProgress}
-              />
+              <OfflineFeatureLauncher
+                title="Animal Art Quiz"
+                description="Guess bundled animal art locally. Quiz progress is saved in this slot."
+              >
+                <OfflineAnimalQuizPanel
+                  key={`animal-quiz-${activeSlot.id}`}
+                  provider={provider}
+                  slot={activeSlot}
+                  progressRevision={progressRevision}
+                  onProgress={refreshLocalProgress}
+                />
+              </OfflineFeatureLauncher>
             )}
           </div>
         )}
